@@ -1,0 +1,20 @@
+;EL71v45
+;Fixes for S68 hardware
+;Фиксы для железа S68
+;(c) Evgr, Marie, Allsiemens
+;(r) Dimadze
+;(t) Marie
+
+063D73A: 4132F021 B0228421 ; EL71v45 лечим размер экрана везде кроме явы (нет цветной каши)
+094FF38: FF224132 B0220032 ;FIX_JAVA_MENU H
+094FF3C: F021 8421 ;FIX_JAVA_MENU W 
+0A19204: 8369 7047 ; убрать пикофф по адресу A0A1920E (в медиаплеере)
+
+;063D74C MMI
+;08DC0B6 OPWV
+;094FF4E JAVA
+
+;How to find: search xref with create layer, recalc screen w & h, enjoy!
+
+
+;locale=Russian_Russia.1251
