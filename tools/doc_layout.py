@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Write doc/patches/02_layout_code.md: every record of patches/02_layout_code.vkp by purpose.
+
+  doc_layout.py
+
+The sections below say what each group patches and why; the address tables come from the site
+lists in tools/gen_layout.py, so the document follows the patch. A site that no section covers
+stops the script: add it to a section (or a new one) when adding sites to gen_layout.py.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_layout as g  # noqa: E402
+
+ROOT = g.ROOT
+OUT = os.path.join(ROOT, 'doc', 'patches', '02_layout_code.md')
+
+# (title, why, [(lo, hi) EL71 address ranges, inclusive])
+SECTIONS = [
+    ('Screen size and the main LCD layer',
+     'EL71 code builds its screen size from immediates (240 = 0xF0, 320 = 0xFF + 0x41). The main LCD '
+     'layer is the screen buffer every screen draws into; at 240x320 it is larger than the S68 display '
+     'and drawing goes off the visible area. Each value is the one the S68v52 firmware has at the '
+     'matching code (address in brackets).',
+     [(0xA08DC09A, 0xA08DC0A4), (0xA05AB6F6, 0xA05AB6FC), (0xA05C39F8, 0xA05C39FA), (0xA0A2D172, 0xA0A2D174),
+      (0xA071053A, 0xA071053C), (0xA0A2D066, 0xA0A2D066), (0xA0A2D14C, 0xA0A2D14C)]),
+    ('Icon bar and header',
+     'EL71 has a 24 px icon bar and a 32 px header. SE89 keeps the icon bar, shrunk to 16 px, '
+     'and uses the S68 22 px header below it, so the main area starts at y 38. '
+     'S68 has no icon bar above its header, so where S68 has 0 the SE89 value is the icon bar height.',
+     [(0xA09622D0, 0xA09622D6), (0xA0A31888, 0xA0A31CC8), (0xA0A27360, 0xA0A2AA4E), (0xA05C25A6, 0xA05C25B0),
+      (0xA07C08FC, 0xA07C08FC)]),
+    ('GUI region table',
+     'A095E8xx fills the table of screen regions (icon bar, header, main area, softkey bar) that the GUI '
+     'uses to place windows. Without it, screens open with EL71 positions.',
+     [(0xA095E8BE, 0xA095E8DA)]),
+    ('Default RECTs and softkey bar',
+     'A RECT of all zeros means "whole screen" and is replaced by a hardcoded EL71 screen size. The '
+     'softkey bar top is 154 (176 - 22) as on S68.',
+     [(0xA0A2BDF4, 0xA0A2BE18), (0xA06702B6, 0xA06702B8)]),
+    ('Battery icon',
+     'The battery is drawn at a fixed position at the right of the icon bar (EL71 52x16 at x 182); '
+     'moved to the right end of the 132 px icon bar and sized for the 16 px bar.',
+     [(0xA05C231C, 0xA05C235C), (0xA05C2BDE, 0xA05C2BF8)]),
+    ('Idle screen',
+     'Idle screen text rows (date, clock, operator name, info lines) and the info picture are placed '
+     'with hardcoded widths and y values; mapped to the S68 idle rows, moved down by the icon bar.',
+     [(0xA0670C7A, 0xA0670EE8), (0xA06714A4, 0xA06714A8), (0xA0670338, 0xA0670338), (0xA05C6102, 0xA05C6102)]),
+    ('Text editor (SMS and other input)',
+     'The editor keeps its own text surface (stride 2 * width bytes), input field and line positions. '
+     'With the EL71 stride the text came out skewed; the field and line positions are the S68 ones.',
+     [(0xA06D7C4E, 0xA06D9ADC), (0xA0B28758, 0xA0B29A4E), (0xA0B2A378, 0xA0B2A37A)]),
+    ('Tab bar',
+     'Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68 size 104x20 at '
+     'x 14, at the top of the main area.',
+     [(0xA0A2EEE6, 0xA0A2EF02)]),
+    ('Feedback dialog icon box',
+     'Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme '
+     'icons are 55% of the EL71 ones (tools/make_theme.py), so the box is 32x85.',
+     [(0xA0A2FA06, 0xA0A2FA0A)]),
+    ('Openwave UI (messaging, browser)',
+     'Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 fixed point. The '
+     'font sizes are the S68 ones; the dialog padding, margins and icon box are the S68 values, so the '
+     'text is not pushed to x 71 by a 58 px icon box. The font table ascents/descents are raised so '
+     'ascent + descent is the height of the S68 font, otherwise the top row of glyphs was cut.',
+     [(0xA0764E04, 0xA0764E72), (0xA0191848, 0xA01918A2), (0xA087F258, 0xA087F258 + 20 * 12)]),
+    ('Other screens with a 240 px width or the EL71 main area',
+     'RECTs and widths found by comparing with the matching S68 code (main area bottom 153, x2 131, '
+     'right edge line, centring width).',
+     [(0xA0639AE0, 0xA0639AE0), (0xA0790A5C, 0xA0790A68), (0xA0A863CC, 0xA0A863D4), (0xA09A2F9A, 0xA09A3176)]),
+    ('Surface getpixel',
+     'el71v45_fixes_for_s68_hardware.vkp turned the surface getpixel (A0A19204) into "bx lr" because '
+     'reading the 240x320 screen crashed. It then returned the surface address as the pixel colour, so '
+     'scrolling text in lists and headers got an olive (0x9D00 from A8EA9D00) or purple background. '
+     'With the 132x176 screen the original instruction works and is restored.',
+     [(0xA0A19204, 0xA0A19204)]),
+    ('List icons (FlexMenu Java)',
+     'The romized FlexMenu Java code creates 26x26 list icon images. Lists make the icon column '
+     'min(width / 3, icon width), so 26 px icons narrowed the text until it scrolled. S68 uses 14x14.',
+     [(0xA03039FC, 0xA03039FC)]),
+    ('Picture viewer (My stuff > Pictures)',
+     'The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded the next picture at '
+     'that size into a buffer allocated for the 132x176 screen; the copy (A06A0408) took a data abort '
+     'at the end of the buffer and the viewer task stopped, which looked like a hang. Its screen size, '
+     'the image decode sizes (S68 uses 132x176 at the matching code), its bar heights (56/32/34) and the '
+     'centring of the picture and its overlay icons on 240/320/232 are changed to SE89 values.',
+     [(0xA073C574, 0xA073C57C), (0xA0CFBB24, 0xA0CFBB24), (0xA0D060C8, 0xA0D060C8), (0xA07A010C, 0xA07A010C),
+      (0xA07A0154, 0xA07A0154), (0xA07B92E4, 0xA07B92E4), (0xA07B14A0, 0xA07B9F20)]),
+    ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
+     'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
+     'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '
+     'moved below the icon bar. The list style\'s last three values are EL71-only right margins.',
+     [(0xA0C429AC, 0xA0C42C2C), (0xA0C5E1D8, 0xA0C5E1F8)]),
+    ('Idle screen row tables',
+     'Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows.',
+     [(0xA0852B00, 0xA0852F00), (0xA0830830, 0xA08308E0)]),
+]
+
+
+def sites():
+    L = g.layout(16)
+    out = [(a, str(o), str(n), w) for a, o, n, w in g.code_sites(L)]
+    out += [(a, f'{o:04X}', f'{n:04X}', w) for a, o, n, w in g.insn_sites()]
+    out += [(a, o, n, w) for a, o, n, w in g.byte_sites()]
+    out += [(a, str(o), str(n), w) for a, o, n, w in g.arm_imm_sites()]
+    out += [(a, ','.join(map(str, o)), ','.join(map(str, n)), w) for a, o, n, w in g.data_sites(L)]
+    return out
+
+
+def main():
+    all_sites = sites()
+    used = set()
+    lines = ['# 02_layout_code.vkp: hardcoded geometry in code and data', '',
+             'Generated by `tools/gen_layout.py` (patch) and `tools/doc_layout.py` (this file). EL71v45 '
+             'code and data hold the 240x320 layout as immediates and tables; each record changes one '
+             'of them to the SE89 132x176 layout (16 px icon bar, 22 px header, main area y 38..153, '
+             '22 px softkey bar). The values come from the matching S68v52 code where one exists '
+             '(found with `tools/xmatch.py`, `tools/scanimm.py`, `tools/scan9.py`), and the S68 address '
+             'is given in brackets. Decimal values are Thumb imm8 or ARM immediates; four hex digits are '
+             'whole Thumb instructions; longer hex strings are bytes; comma lists are int32 data.',
+             '', 'A value like 0xFF + 0x41 is two instructions (movs #0xFF; adds #0x41), listed as two '
+             'records; the second becomes 0.', '']
+    for title, why, ranges in SECTIONS:
+        rows = [s for s in all_sites if any(lo <= s[0] <= hi for lo, hi in ranges)]
+        if not rows:
+            raise SystemExit(f'section {title!r} has no sites')
+        lines += [f'## {title}', '', why, '', '| EL71 address | EL71 | SE89 | what |', '|---|---|---|---|']
+        for a, o, n, w in rows:
+            used.add(a)
+            lines.append(f'| {a:08X} | {o} | {n} | {w} |')
+        lines.append('')
+    missing = [f'{a:08X} {w}' for a, o, n, w in all_sites if a not in used]
+    if missing:
+        raise SystemExit('sites without a section:\n' + '\n'.join(missing))
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    open(OUT, 'w').write('\n'.join(lines))
+    print(f'wrote {os.path.relpath(OUT, ROOT)}: {len(all_sites)} sites in {len(SECTIONS)} sections')
+
+
+if __name__ == '__main__':
+    main()

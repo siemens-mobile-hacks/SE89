@@ -77,6 +77,11 @@ combination is kept.
 Apply the same patch set (including the 3 initial ones) to `EL71_2022-01-29_22-45-49.bin`
 to make an SE89 build from it, checking first that every patch's old bytes match.
 
+# Patch documentation
+
+`doc/patches/` has one file per non-graphic patch: what it changes and why. Update it with the
+patch (`tools/doc_layout.py` regenerates the one for `02_layout_code.vkp`).
+
 # Tools
 
 - `tools/build.py [--base se89|el71|el71-2022] [--upto NN] [--only NN,..]`: copies the base fullflash
