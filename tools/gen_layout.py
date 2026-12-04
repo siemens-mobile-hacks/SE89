@@ -316,7 +316,7 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + please_wait_sites() + city_sites() + media_wait_sites() + keylock_sites() + screensaver_sites()
+    ] + please_wait_sites() + city_sites() + media_wait_sites() + keylock_sites() + screensaver_sites() + media_bar_sites()
 
 
 def media_wait_sites():
@@ -374,6 +374,28 @@ def screensaver_sites():
     rects += [(a, (0, 299, 16, 319), (0, 165, 9, 175), 'icon at the bottom left') for a in (0xA08784E8, 0xA08784F8)]
     return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
              f'screensaver: {w} {o} -> {n}') for a, o, n, w in rects]
+
+
+def media_bar_sites():
+    """Media/video player: no progress bar before the total time is known.
+
+    The layout function A07B2848 (audio and video) puts the time centred over the bar (86..152, the bar
+    is 96..153) while the total [[obj+0xA4]+0x20] is 0, but draws the bar from its own flags, so for a
+    frame or two of AAC/MP3 playback the time overlapped the bar. MIDI has no bar and keeps the centred
+    time, as on S75. The bar check at A07B2990 branches to a stub in the FF padding before A1300000
+    that also requires a known total:
+
+        ldrsb r0,[r4,#0xc4]; cmp r0,#1; ldrbeq r0,[r4,#0x9d]; cmpeq r0,#1
+        ldreq r0,[r4,#0xa4]; ldreq r0,[r0,#0x20]; movne r0,#0; cmp r0,#0
+        bne A07B29B4                                        ; bar rect as before
+        mov r3,#0; str r3,[sp]; mov r2,#0; mov r1,#0; b A07B29D4   ; empty bar rect
+    """
+    stub = ('D40CD4E1010050E39D00D40501005003A4009405200090050000A013000050E3A3CAD21A'
+            '0030A0E300308DE50020A0E30010A0E3A6CAD2EA')
+    return [
+        (0xA07B2990, 'D40CD4E1', '5A352DEA', 'media time row: bar check -> stub A12FFF00 (b)'),
+        (0xA12FFF00, 'FF' * (len(stub) // 2), stub, 'media time row: bar only when the total time is known'),
+    ]
 
 
 def city_sites():

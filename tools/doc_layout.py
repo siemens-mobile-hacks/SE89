@@ -132,6 +132,15 @@ SECTIONS = [
      '(drawn over the key). Placed as on S68: key at the left of the main area, "Keypad locked" right of it, '
      'the hint centred under them.',
      [(0xA0853278, 0xA08534EC), (0xA0C426B4, 0xA0C426D0)]),
+    ('Media player: no progress bar before the total time is known',
+     'The audio and video players share the time row layout (A07B2848). While the total time is not '
+     'known yet ([[obj+0xA4]+0x20] = 0) it shows one time centred (EL71 86..152), over the bar (96..153), '
+     'and the bar is drawn from its own flags, so for a frame or two after starting a track the time '
+     'overlapped the bar. MIDI files have no bar and show the centred time, as on S75. The bar check at '
+     'A07B2990 now branches to a 14-instruction ARM stub at A12FFF00 (FF padding before the A1300000 '
+     'block, unused by every patch) that also requires a known total, otherwise it sets an empty bar rect '
+     'as the original code does when the bar is off.',
+     [(0xA07B2990, 0xA07B2990), (0xA12FFF00, 0xA12FFF00)]),
     ('Screensaver',
      'The picture screensaver is centred in an EL71 area (0,0,240,286) from templates A08784B8.., so the '
      '132x176 theme picture was drawn at 54,55 and mostly off the screen; the area is the whole screen as '

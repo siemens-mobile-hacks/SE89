@@ -326,6 +326,7 @@ mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time a
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
+| A07B2990 | D40CD4E1 | 5A352DEA | media time row: bar check -> stub A12FFF00 (b) |
 | A07B291C | 256 | 138 | video: time row y1 |
 | A07B2944 | 256 | 138 | video: time row y1 |
 | A07B2960 | 256 | 138 | video: time row y1 |
@@ -799,6 +800,15 @@ The message is built from templates (A0853278.., A0853478.., A0C426B4) with abso
 | A08534CC | 50009f00ef003f01 | 2c005a0083009900 | keypad locked message: text under the key, fourth template (80, 159, 239, 319) -> (44, 90, 131, 153) |
 | A0C426B4 | 3c005000ef008f00 | 2800360083005400 | keypad locked message: "Keypad locked" text, second template (60, 80, 239, 143) -> (40, 54, 131, 84) |
 | A0C426D0 | 0000ad00ef001f01 | 0000640083009900 | keypad locked message: hint text, second template (0, 173, 239, 287) -> (0, 100, 131, 153) |
+
+## Media player: no progress bar before the total time is known
+
+The audio and video players share the time row layout (A07B2848). While the total time is not known yet ([[obj+0xA4]+0x20] = 0) it shows one time centred (EL71 86..152), over the bar (96..153), and the bar is drawn from its own flags, so for a frame or two after starting a track the time overlapped the bar. MIDI files have no bar and show the centred time, as on S75. The bar check at A07B2990 now branches to a 14-instruction ARM stub at A12FFF00 (FF padding before the A1300000 block, unused by every patch) that also requires a known total, otherwise it sets an empty bar rect as the original code does when the bar is off.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A07B2990 | D40CD4E1 | 5A352DEA | media time row: bar check -> stub A12FFF00 (b) |
+| A12FFF00 | FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF | D40CD4E1010050E39D00D40501005003A4009405200090050000A013000050E3A3CAD21A0030A0E300308DE50020A0E30010A0E3A6CAD2EA | media time row: bar only when the total time is known |
 
 ## Screensaver
 
