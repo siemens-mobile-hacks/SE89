@@ -59,8 +59,8 @@ SECTIONS = [
      'Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme '
      'icons are 55% of the EL71 ones (tools/make_theme.py), so the box is 32x85. The text next to it '
      'starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 '
-     'puts it at x 40, width 82.',
-     [(0xA0A2FA06, 0xA0A2FA0A), (0xA09606C6, 0xA09606C8)]),
+     'puts it at x 40, width 82. Popups without the icon box use x 14, width 212 and a 14 px margin; S68 8, 116 and 10.',
+     [(0xA0A2FA06, 0xA0A2FA0A), (0xA09606C6, 0xA09606C8), (0xA09607CC, 0xA09609A6)]),
     ('Openwave UI (messaging, browser)',
      'Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 fixed point. The '
      'font sizes are the S68 ones; the dialog padding, margins and icon box are the S68 values, so the '
@@ -119,6 +119,13 @@ SECTIONS = [
      'The city list starts at map height + 18 + 6 (A030DD05); S68 has + 18, and the extra 6 left a gap '
      'under the UTC row and only one list row visible.',
      [(0xA02C5258, 0xA02C5DEF), (0xA030DD05, 0xA030DD05)]),
+    ('Media player "Refreshing database" popup',
+     'The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with children from a template at '
+     'A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar '
+     'at y 149. In the SE89 popup the hourglass was against the right edge and the progress bar under the '
+     'popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); '
+     'the hourglass picture is drawn 29 px below its rect top, so the rect starts higher.',
+     [(0xA08B47B4, 0xA08B4820)]),
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '

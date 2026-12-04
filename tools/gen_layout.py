@@ -166,6 +166,10 @@ def code_sites(L):
         (0xA0A2FA0A, 0x3A, 32, 'feedback dialog icon box width 58 -> 32'),
         (0xA09606C6, 0x4E, 40, 'feedback dialog text x next to the icon box (S68 A08052B2)'),
         (0xA09606C8, 0x94, 82, 'feedback dialog text width (S68 A08052B4)'),
+        (0xA09607CC, 0x0E, 8, 'popup without icon box (progress, wait): text x (S68 A08053AA)'),
+        (0xA09607CE, 0xD4, 116, 'popup without icon box: text width 212 (S68 A08053AC)'),
+        (0xA09608BA, 0x0E, 10, 'popup without icon box: left margin (S68 A080548A)'),
+        (0xA09609A6, 0x0E, 10, 'popup without icon box: left margin (S68 A080548A)'),
         (0xA0A2D172, 0xFF, H, 'screen height 0xFF+0x41 (S68 A08924BC: 176)'),
         (0xA0A2D174, 0x41, 0, ''),
         (0xA0B2A378, 0xFF, main[3], 'editor main area y2 0xFF+0x20 (S68 A04DD57E: 153)'),
@@ -243,8 +247,8 @@ def data_sites(L):
          'STD_GUI_DEFINITIONS margins (S68 A0A152D4)'),
         (0xA0C429CC, [10, 60, 229, 283], [6, 42 + ib, 125, 133],
          'STD_GUI_DEFINITIONS popup RECT (S68 6,42,125,133; top moved below icon bar)'),
-        (0xA0C429DC, [10, 71, 229, 240], [6, 49 + ib, 125, 124],
-         'STD_GUI_DEFINITIONS small popup RECT (EL71 only, scaled)'),
+        (0xA0C429DC, [10, 71, 229, 240], [6, 30 + ib, 125, 136],
+         'STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 90 so the media player wait popup fits as on S75)'),
         (0xA0C429EC, [0, 60, 239, 283], [0, 25 + ib, 131, 150],
          'STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150)'),
         (0xA0C42B68, [8], [11], 'list style (S68 A0A15468)'),
@@ -309,7 +313,25 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + please_wait_sites() + city_sites()
+    ] + please_wait_sites() + city_sites() + media_wait_sites()
+
+
+def media_wait_sites():
+    """The media player's "Refreshing database" popup (template A08B47B8, children relative to the popup).
+
+    EL71 lays it out in its 219x169 small popup: text (5,5,214,129), hourglass animation
+    (85,31,121,186), progress bar (5,149,214,164) and two rects under it. In the 119x90 SE89 popup the
+    hourglass was right-aligned and the progress bar below the popup. Laid out as on S75: text at the
+    top, the hourglass centred under it, the progress bar near the bottom.
+    """
+    import struct
+    rects = [(0xA08B47B4, (5, 5, 214, 129), (3, 3, 116, 40), 'text'),
+             (0xA08B47D0, (3, 164, 53, 179), (2, 82, 29, 88), 'left rect under the bar'),
+             (0xA08B47EC, (169, 164, 219, 179), (90, 82, 119, 88), 'right rect under the bar'),
+             (0xA08B4808, (85, 31, 121, 186), (41, 13, 77, 64), 'hourglass animation (the picture is drawn 29 px below the rect top)'),
+             (0xA08B4818, (5, 149, 214, 164), (6, 66, 113, 80), 'progress bar')]
+    return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
+             f'media player wait popup: {w} {o} -> {n}') for a, o, n, w in rects]
 
 
 def city_sites():

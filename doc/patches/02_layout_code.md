@@ -173,7 +173,7 @@ Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68
 
 ## Feedback dialog icon box
 
-Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme icons are 55% of the EL71 ones (tools/make_theme.py), so the box is 32x85. The text next to it starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 puts it at x 40, width 82.
+Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme icons are 55% of the EL71 ones (tools/make_theme.py), so the box is 32x85. The text next to it starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 puts it at x 40, width 82. Popups without the icon box use x 14, width 212 and a 14 px margin; S68 8, 116 and 10.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -181,6 +181,10 @@ Information, warning and question popups reserve a 58x154 box for the theme icon
 | A0A2FA0A | 58 | 32 | feedback dialog icon box width 58 -> 32 |
 | A09606C6 | 78 | 40 | feedback dialog text x next to the icon box (S68 A08052B2) |
 | A09606C8 | 148 | 82 | feedback dialog text width (S68 A08052B4) |
+| A09607CC | 14 | 8 | popup without icon box (progress, wait): text x (S68 A08053AA) |
+| A09607CE | 212 | 116 | popup without icon box: text width 212 (S68 A08053AC) |
+| A09608BA | 14 | 10 | popup without icon box: left margin (S68 A080548A) |
+| A09609A6 | 14 | 10 | popup without icon box: left margin (S68 A080548A) |
 
 ## Openwave UI (messaging, browser)
 
@@ -764,6 +768,18 @@ SE89 shows the EL71 240x130 world maps scaled to 132x72 (pictures 1606..1643, al
 | A02C5DE7 | 1007 | 1004 | Zone: city x 7 -> 4 |
 | A02C5DE9 | 1057 | 1030 | Zone: city y 87 -> 48 |
 
+## Media player "Refreshing database" popup
+
+The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with children from a template at A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar at y 149. In the SE89 popup the hourglass was against the right edge and the progress bar under the popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); the hourglass picture is drawn 29 px below its rect top, so the rect starts higher.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A08B47B4 | 05000500d6008100 | 0300030074002800 | media player wait popup: text (5, 5, 214, 129) -> (3, 3, 116, 40) |
+| A08B47D0 | 0300a4003500b300 | 020052001d005800 | media player wait popup: left rect under the bar (3, 164, 53, 179) -> (2, 82, 29, 88) |
+| A08B47EC | a900a400db00b300 | 5a00520077005800 | media player wait popup: right rect under the bar (169, 164, 219, 179) -> (90, 82, 119, 88) |
+| A08B4808 | 55001f007900ba00 | 29000d004d004000 | media player wait popup: hourglass animation (the picture is drawn 29 px below the rect top) (85, 31, 121, 186) -> (41, 13, 77, 64) |
+| A08B4818 | 05009500d600a400 | 0600420071005000 | media player wait popup: progress bar (5, 149, 214, 164) -> (6, 66, 113, 80) |
+
 ## GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs
 
 The firmware's table of GUI metrics: margins, popup RECTs, list style paddings and item width, bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops moved below the icon bar. The list style's last three values are EL71-only right margins.
@@ -772,7 +788,7 @@ The firmware's table of GUI metrics: margins, popup RECTs, list style paddings a
 |---|---|---|---|
 | A0C429AC | 6,3,4,2000,6,4 | 4,2,4,2000,8,4 | STD_GUI_DEFINITIONS margins (S68 A0A152D4) |
 | A0C429CC | 10,60,229,283 | 6,58,125,133 | STD_GUI_DEFINITIONS popup RECT (S68 6,42,125,133; top moved below icon bar) |
-| A0C429DC | 10,71,229,240 | 6,65,125,124 | STD_GUI_DEFINITIONS small popup RECT (EL71 only, scaled) |
+| A0C429DC | 10,71,229,240 | 6,46,125,136 | STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 90 so the media player wait popup fits as on S75) |
 | A0C429EC | 0,60,239,283 | 0,41,131,150 | STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150) |
 | A0C42B68 | 8 | 11 | list style (S68 A0A15468) |
 | A0C42B78 | 4,6,6,6,6,6,4,4,1,0,2,0,232,1,4,10,8,10 | 3,3,3,8,6,8,2,2,1,0,1,0,130,1,4,8,6,8 | list style paddings and item width (S68 A0A15478), top margin is read at +0x30 by A095E7A4; the last three are EL71-only right margins (+0x44/48/4C), S68 uses the left ones (+0x14/18/1C) |
