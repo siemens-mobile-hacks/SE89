@@ -321,6 +321,12 @@ def arm_imm_sites():
         (0xA07B2A50, 83, y(83), 'picture viewer: rect y1 in the main area'),
         (0xA07B2744, 232, bot - top, 'picture viewer: centre on the main area height'),
         (0xA07B2750, 56, top, 'picture viewer: + main area top'),
+        (0xA07E69E4, 240, 132, 'picture zoom: screen width (the zoomed picture is copied into a screen-sized '
+                               'buffer: data abort on the centre key)'),
+        (0xA07E69EC, 320, 176, 'picture zoom: screen height'),
+        (0xA07E8790, 239, 131, 'picture zoom: right-aligned x = screen width - 1 - w'),
+        (0xA07E8798, 56, top, 'picture zoom: y = main area top'),
+        (0xA07F8F78, 239, 131, 'picture zoom: centre on the screen width'),
         (0xA07B4C78, 240, 132, 'picture viewer: picture area width'),
         (0xA07B4C80, 195, round(195 * (bot - top) / 232), 'picture viewer: picture area height'),
     ]

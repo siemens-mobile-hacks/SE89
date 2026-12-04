@@ -249,7 +249,7 @@ The romized FlexMenu Java code creates 26x26 list icon images. Lists make the ic
 
 ## Picture viewer (My stuff > Pictures)
 
-The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded the next picture at that size into a buffer allocated for the 132x176 screen; the copy (A06A0408) took a data abort at the end of the buffer and the viewer task stopped, which looked like a hang. Its screen size, the image decode sizes (S68 uses 132x176 at the matching code), its bar heights (56/32/34) and the centring of the picture and its overlay icons on 240/320/232 are changed to SE89 values.
+The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded the next picture at that size into a buffer allocated for the 132x176 screen; the copy (A06A0408) took a data abort at the end of the buffer and the viewer task stopped, which looked like a hang. Its screen size, the image decode sizes (S68 uses 132x176 at the matching code), its bar heights (56/32/34) and the centring of the picture and its overlay icons on 240/320/232 are changed to SE89 values. Zoom (centre key) has its own 240x320 screen size (A07E69E4) and the same data abort.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -283,6 +283,11 @@ The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded th
 | A07B2A50 | 83 | 52 | picture viewer: rect y1 in the main area |
 | A07B2744 | 232 | 116 | picture viewer: centre on the main area height |
 | A07B2750 | 56 | 38 | picture viewer: + main area top |
+| A07E69E4 | 240 | 132 | picture zoom: screen width (the zoomed picture is copied into a screen-sized buffer: data abort on the centre key) |
+| A07E69EC | 320 | 176 | picture zoom: screen height |
+| A07E8790 | 239 | 131 | picture zoom: right-aligned x = screen width - 1 - w |
+| A07E8798 | 56 | 38 | picture zoom: y = main area top |
+| A07F8F78 | 239 | 131 | picture zoom: centre on the screen width |
 | A07B4C78 | 240 | 132 | picture viewer: picture area width |
 | A07B4C80 | 195 | 98 | picture viewer: picture area height |
 

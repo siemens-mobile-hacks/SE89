@@ -157,6 +157,11 @@
 07B2A50: 5320A003 3420A003 ; picture viewer: rect y1 in the main area: 83 -> 52
 07B2744: E80062E2 740062E2 ; picture viewer: centre on the main area height: 232 -> 116
 07B2750: 380080E2 260080E2 ; picture viewer: + main area top: 56 -> 38
+07E69E4: F010A0E3 8410A0E3 ; picture zoom: screen width (the zoomed picture is copied into a screen-sized buffer: data abort on the centre key): 240 -> 132
+07E69EC: 501FA0E3 B010A0E3 ; picture zoom: screen height: 320 -> 176
+07E8790: EF1060E2 831060E2 ; picture zoom: right-aligned x = screen width - 1 - w: 239 -> 131
+07E8798: 3820A0E3 2620A0E3 ; picture zoom: y = main area top: 56 -> 38
+07F8F78: EF0060E2 830060E2 ; picture zoom: centre on the screen width: 239 -> 131
 07B4C78: F000A0E3 8400A0E3 ; picture viewer: picture area width: 240 -> 132
 07B4C80: C300A0E3 6200A0E3 ; picture viewer: picture area height: 195 -> 98
 073C574: F000A0E3 8400A0E3 ; picture viewer screen width 240 -> 132: it decodes the next picture at this size into a buffer allocated for the 132x176 screen (data abort on "down")

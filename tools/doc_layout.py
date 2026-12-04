@@ -84,9 +84,11 @@ SECTIONS = [
      'that size into a buffer allocated for the 132x176 screen; the copy (A06A0408) took a data abort '
      'at the end of the buffer and the viewer task stopped, which looked like a hang. Its screen size, '
      'the image decode sizes (S68 uses 132x176 at the matching code), its bar heights (56/32/34) and the '
-     'centring of the picture and its overlay icons on 240/320/232 are changed to SE89 values.',
+     'centring of the picture and its overlay icons on 240/320/232 are changed to SE89 values. Zoom (centre '
+     'key) has its own 240x320 screen size (A07E69E4) and the same data abort.',
      [(0xA073C574, 0xA073C57C), (0xA0CFBB24, 0xA0CFBB24), (0xA0D060C8, 0xA0D060C8), (0xA07A010C, 0xA07A010C),
-      (0xA07A0154, 0xA07A0154), (0xA07B92E4, 0xA07B92E4), (0xA07B14A0, 0xA07B9F20)]),
+      (0xA07A0154, 0xA07A0154), (0xA07B92E4, 0xA07B92E4), (0xA07B14A0, 0xA07B9F20),
+      (0xA07E69E4, 0xA07F8F78)]),
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '
