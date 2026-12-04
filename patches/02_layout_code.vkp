@@ -35,6 +35,13 @@
 05C2BE6: B621 5D21 ; 182 -> 93: battery rect x (S68 A0267D48)
 05C2BE8: E923 7F23 ; 233 -> 127: battery rect x2 (S68 A0267D4A)
 05C2BF8: B620 5D20 ; 182 -> 93: battery picture x (S68 A0267D5A)
+06D8F3C: EF21 8121 ; 239 -> 129: editor header counter x = this - width (S68 A04722DC)
+06D8F40: 1A21 1221 ; 26 -> 18: editor header counter y (S68 A04722E0: 2)
+06D8DA2: 2528 1A28 ; 37 -> 26: editor header title + counter length limit (S68 A0472148)
+0764E04: 1A20 0E20 ; 26 -> 14: Openwave default font size (S68 A04AA878)
+0764E52: 1C29 1029 ; 28 -> 16: Openwave font size clamp (S68 A04AA8C6)
+0764E56: 2C25 1625 ; 44 -> 22: Openwave largest font size (S68 A04AA8CA)
+0764E72: 2C2C 162C ; 44 -> 22: Openwave font size table fill (S68 A04AA8E6)
 0670C7A: F023 8323 ; 240 -> 131: idle text row width (S68 A02D3E62)
 0670E04: F023 8323 ; 240 -> 131: idle text row width
 0670ECC: 0A31 0631 ; 10 -> 6: idle info picture x: rect x + (w - pic w) / 2
@@ -63,6 +70,8 @@
 06D9AD0: 2032 0032 ; 32 -> 0: 
 071053A: FF21 AF21 ; 255 -> 175: screen y2 0xFF+0x40 (S68 A032FEBA: 175)
 071053C: 4031 0031 ; 64 -> 0: 
+0A2FA06: 9A22 5522 ; 154 -> 85: feedback dialog icon box height 154 -> 85 (theme icons are 55% of the EL71 58x154)
+0A2FA0A: 3A23 2023 ; 58 -> 32: feedback dialog icon box width 58 -> 32
 0A2D172: FF23 B023 ; 255 -> 176: screen height 0xFF+0x41 (S68 A08924BC: 176)
 0A2D174: 4133 0033 ; 65 -> 0: 
 0B2A378: FF23 9923 ; 255 -> 153: editor main area y2 0xFF+0x20 (S68 A04DD57E: 153)
@@ -119,6 +128,14 @@
 0A2D14C: F021 8421 ; 240 -> 132: width for alignment (S68 A0892494: 0x84)
 05AB6FC: F022 8422 ; 240 -> 132: width (S68 A0252EBA: 0x84)
 
+0191848: 3F05 BF04 ; Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)
+019185C: 0321 0121 ; Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)
+0191868: 1838 0838 ; Openwave dialog text width W - 24 -> W - 8
+0191872: 1D20 0D20 ; Openwave dialog icon box width 58.0 -> 26.0 (S68 A015A248)
+0191878: 4D20 5720 ; Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ...
+019187A: 4004 0004 ; ... lsls #17 -> #16
+01918A2: 2038 0838 ; Openwave dialog without icon: text width W - 32 -> W - 8
+
 0C429AC: 060000000300000004000000D00700000600000004000000 040000000200000004000000D00700000800000004000000 ; STD_GUI_DEFINITIONS margins (S68 A0A152D4)
 0C429CC: 0A0000003C000000E50000001B010000 060000003A0000007D00000085000000 ; STD_GUI_DEFINITIONS popup RECT (S68 6,42,125,133; top moved below icon bar)
 0C429DC: 0A00000047000000E5000000F0000000 06000000410000007D0000007C000000 ; STD_GUI_DEFINITIONS small popup RECT (EL71 only, scaled)
@@ -132,6 +149,18 @@
 0C5E1D8: 0000000000000000EF0000003F010000 000000000000000083000000AF000000 ; screen RECT (S68 A0A2A4F8)
 0C5E1E8: 0000000038000000EF0000001F010000 00000000260000008300000099000000 ; main area RECT (S68 A0A2A508)
 0C5E1F8: 0000000020010000EF0000003F010000 000000009A00000083000000AF000000 ; softkey bar RECT (S68 A0A2A518)
+087F258: 080000001200000004000000 080000000B00000001000000 ; Openwave font table: font 8 ascent/descent of the S68 font it shows
+087F26C: 090000001200000004000000 090000000B00000001000000 ; Openwave font table: font 9 ascent/descent of the S68 font it shows
+087F280: 0A0000001200000004000000 0A0000000B00000001000000 ; Openwave font table: font 10 ascent/descent of the S68 font it shows
+087F294: 0B0000001200000004000000 0B0000000B00000001000000 ; Openwave font table: font 11 ascent/descent of the S68 font it shows
+087F2A8: 040000001600000004000000 040000000D00000002000000 ; Openwave font table: font 4 ascent/descent of the S68 font it shows
+087F2BC: 050000001600000004000000 050000000D00000002000000 ; Openwave font table: font 5 ascent/descent of the S68 font it shows
+087F2D0: 060000001600000004000000 060000000D00000002000000 ; Openwave font table: font 6 ascent/descent of the S68 font it shows
+087F2E4: 070000001600000004000000 070000000D00000002000000 ; Openwave font table: font 7 ascent/descent of the S68 font it shows
+087F2F8: 000000002400000008000000 000000001300000004000000 ; Openwave font table: font 0 ascent/descent of the S68 font it shows
+087F30C: 010000002400000008000000 010000001300000004000000 ; Openwave font table: font 1 ascent/descent of the S68 font it shows
+087F320: 020000002400000008000000 020000001300000004000000 ; Openwave font table: font 2 ascent/descent of the S68 font it shows
+087F334: 030000002400000008000000 030000001300000004000000 ; Openwave font table: font 3 ascent/descent of the S68 font it shows
 0852BDC: 1D000000 13000000 ; idle text row y 29 (S68 rows 27/99/117/135 at A03F66EC)
 0852BF8: BF000000 64000000 ; idle text row y 191 (S68 rows 27/99/117/135 at A03F66EC)
 0852C14: DF000000 76000000 ; idle text row y 223 (S68 rows 27/99/117/135 at A03F66EC)

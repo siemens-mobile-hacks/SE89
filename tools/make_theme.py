@@ -14,9 +14,12 @@ height, 176 - softkey bar - header - icon bar, because the firmware centres popu
 """
 import argparse
 import io
+import os
 import re
 import subprocess
 import zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def main():
@@ -48,6 +51,15 @@ def main():
             files[m.group(1)] = subprocess.run(
                 ['convert', 'png:-', '-resize', f'132x{main_h}!', 'png:-'],
                 input=files[m.group(1)], capture_output=True, check=True).stdout
+    # 132x176 themes have no feedback icons; the firmware then uses the 58x154 EL71 defaults.
+    for kind in ('hint', 'negative', 'positive', 'question', 'warning'):
+        res = f'feedback_icon_{kind}'
+        if f'name="{res}"' in cfg:
+            continue
+        src = os.path.join(ROOT, 'tmp', 'el71_fs', 'FFS_2', 'Default', f'{kind.capitalize()}FeedbackIcon.png')
+        files[f'{res}.png'] = subprocess.run(
+            ['convert', src, '-resize', '55%', 'png:-'], capture_output=True, check=True).stdout
+        cfg = cfg.replace('</format>', f'\t<res name="{res}"\tsrc="{res}.png"/>\n</format>')
     files['config.spc'] = cfg.encode('utf-8')
 
     buf = io.BytesIO()

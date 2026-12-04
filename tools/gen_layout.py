@@ -109,6 +109,13 @@ def code_sites(L):
         (0xA05C2BE6, 0xB6, 93, 'battery rect x (S68 A0267D48)'),
         (0xA05C2BE8, 0xE9, 127, 'battery rect x2 (S68 A0267D4A)'),
         (0xA05C2BF8, 0xB6, 93, 'battery picture x (S68 A0267D5A)'),
+        (0xA06D8F3C, 0xEF, 0x81, 'editor header counter x = this - width (S68 A04722DC)'),
+        (0xA06D8F40, 0x1A, ib[3] + 3, 'editor header counter y (S68 A04722E0: 2)'),
+        (0xA06D8DA2, 0x25, 0x1A, 'editor header title + counter length limit (S68 A0472148)'),
+        (0xA0764E04, 0x1A, 0x0E, 'Openwave default font size (S68 A04AA878)'),
+        (0xA0764E52, 0x1C, 0x10, 'Openwave font size clamp (S68 A04AA8C6)'),
+        (0xA0764E56, 0x2C, 0x16, 'Openwave largest font size (S68 A04AA8CA)'),
+        (0xA0764E72, 0x2C, 0x16, 'Openwave font size table fill (S68 A04AA8E6)'),
         (0xA0670C7A, 0xF0, 0x83, 'idle text row width (S68 A02D3E62)'),
         (0xA0670E04, 0xF0, 0x83, 'idle text row width'),
         (0xA0670ECC, 0x0A, 6, 'idle info picture x: rect x + (w - pic w) / 2'),
@@ -137,6 +144,8 @@ def code_sites(L):
         (0xA06D9AD0, 0x20, 0, ''),
         (0xA071053A, 0xFF, H - 1, 'screen y2 0xFF+0x40 (S68 A032FEBA: 175)'),
         (0xA071053C, 0x40, 0, ''),
+        (0xA0A2FA06, 0x9A, 85, 'feedback dialog icon box height 154 -> 85 (theme icons are 55% of the EL71 58x154)'),
+        (0xA0A2FA0A, 0x3A, 32, 'feedback dialog icon box width 58 -> 32'),
         (0xA0A2D172, 0xFF, H, 'screen height 0xFF+0x41 (S68 A08924BC: 176)'),
         (0xA0A2D174, 0x41, 0, ''),
         (0xA0B2A378, 0xFF, main[3], 'editor main area y2 0xFF+0x20 (S68 A04DD57E: 153)'),
@@ -201,6 +210,10 @@ EL71_IDLE = bytes(0x852B00) + EL71_IDLE
 
 
 EL71_ROWS = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()[0x830830:0x8308E0]
+OW_FONTS = [(8, 18, 4), (9, 18, 4), (10, 18, 4), (11, 18, 4), (4, 22, 4), (5, 22, 4), (6, 22, 4), (7, 22, 4),
+            (0, 36, 8), (1, 36, 8), (2, 36, 8), (3, 36, 8)]
+# ascent + descent = height of the S68 font shown (12, 15, 23), as in the EL71 table; the S68 table is 1 px short
+OW_METRICS = {18: [11, 1], 22: [13, 2], 36: [19, 4]}
 IDLE_ROWS = {29: 11, 63: 30, 95: 48, 156: 64, 223: 102, 255: 120}
 
 
@@ -230,6 +243,10 @@ def data_sites(L):
         (0xA0C5E1D8, [0, 0, 239, 319], list(L['full']), 'screen RECT (S68 A0A2A4F8)'),
         (0xA0C5E1E8, [0, 56, 239, 287], list(L['main']), 'main area RECT (S68 A0A2A508)'),
         (0xA0C5E1F8, [0, 288, 239, 319], [0, H - SK, W - 1, H - 1], 'softkey bar RECT (S68 A0A2A518)'),
+    ] + [
+        (0xA087F258 + 20 * i, [fid, asc, desc], [fid, *OW_METRICS[asc]],
+         f'Openwave font table: font {fid} ascent/descent of the S68 font it shows')
+        for i, (fid, asc, desc) in enumerate(OW_FONTS)
     ] + [(a, [y], [ny], f'idle text row y {y} (S68 rows 27/99/117/135 at A03F66EC)')
          for t in (0xA0852BD8, 0xA0852DE4) for i in range(5)
          for a in [t + 4 + 28 * i]
@@ -238,6 +255,32 @@ def data_sites(L):
         (a, [y], [IDLE_ROWS[y] + ib - 8], f'idle row y {y} {{y, font, colours}} (S68 rows 11/30/48/64/102/120 at A03F7BD4)')
         for a in list(range(0xA0830830, 0xA08308E0, 16))
         for y in [int.from_bytes(EL71_ROWS[a - 0xA0830830:a - 0xA0830830 + 4], 'little')]]
+
+
+def insn_sites():
+    """(EL71 address, EL71 halfword, new halfword, comment): Thumb instructions that are not imm8 ones."""
+    return [
+        # Openwave dialog (A01913A0, S68 A0159D84): icon box and margins in 16.16, S68 values
+        (0xA0191848, 0x053F, 0x04BF, 'Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)'),
+        (0xA019185C, 0x2103, 0x2101, 'Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)'),
+        (0xA0191868, 0x3818, 0x3808, 'Openwave dialog text width W - 24 -> W - 8'),
+        (0xA0191872, 0x201D, 0x200D, 'Openwave dialog icon box width 58.0 -> 26.0 (S68 A015A248)'),
+        (0xA0191878, 0x204D, 0x2057, 'Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ...'),
+        (0xA019187A, 0x0440, 0x0400, '... lsls #17 -> #16'),
+        (0xA01918A2, 0x3820, 0x3808, 'Openwave dialog without icon: text width W - 32 -> W - 8'),
+    ]
+
+
+def gen_insns(ref):
+    lines = []
+    for addr, old, new, what in insn_sites():
+        o = addr - 0xA0000000
+        h = ref[o] | ref[o + 1] << 8
+        if h != old:
+            raise SystemExit(f'{addr:08X}: expected {old:04X}, found {h:04X}')
+        lines.append(f'{o:07X}: {h.to_bytes(2, "little").hex().upper()} {new.to_bytes(2, "little").hex().upper()}'
+                     f' ; {what}')
+    return lines
 
 
 def gen_data(ref, L):
@@ -275,7 +318,7 @@ def main():
     ref = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()
     write_vkp('01_layout_rects.vkp', f'ES89: GUI RECTs for 132x176 (icon bar {a.ib}px)', gen_rects(ref, L))
     write_vkp('02_layout_code.vkp', f'ES89: hardcoded geometry in code for 132x176 (icon bar {a.ib}px)',
-              gen_code(ref, L) + [''] + gen_data(ref, L))
+              gen_code(ref, L) + [''] + gen_insns(ref) + [''] + gen_data(ref, L))
 
 
 if __name__ == '__main__':
