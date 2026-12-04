@@ -132,6 +132,13 @@ SECTIONS = [
      '(drawn over the key). Placed as on S68: key at the left of the main area, "Keypad locked" right of it, '
      'the hint centred under them.',
      [(0xA0853278, 0xA08534EC), (0xA0C426B4, 0xA0C426D0)]),
+    ('Screensaver',
+     'The picture screensaver is centred in an EL71 area (0,0,240,286) from templates A08784B8.., so the '
+     '132x176 theme picture was drawn at 54,55 and mostly off the screen; the area is the whole screen as '
+     'on S68. The analogue clock draws its dial from the screen size but its hands from the EL71 '
+     'height: minute hand (248.0 - top) / 2 - 41 = 83 px on a 53 px dial (A0710548); 248.0 -> 164.0 gives '
+     '41 px (EL71 proportions), the hour hand is 0.6 of it.',
+     [(0xA08784B8, 0xA08784F8), (0xA071070C, 0xA071070C)]),
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '

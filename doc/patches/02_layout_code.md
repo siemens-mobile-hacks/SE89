@@ -800,6 +800,19 @@ The message is built from templates (A0853278.., A0853478.., A0C426B4) with abso
 | A0C426B4 | 3c005000ef008f00 | 2800360083005400 | keypad locked message: "Keypad locked" text, second template (60, 80, 239, 143) -> (40, 54, 131, 84) |
 | A0C426D0 | 0000ad00ef001f01 | 0000640083009900 | keypad locked message: hint text, second template (0, 173, 239, 287) -> (0, 100, 131, 153) |
 
+## Screensaver
+
+The picture screensaver is centred in an EL71 area (0,0,240,286) from templates A08784B8.., so the 132x176 theme picture was drawn at 54,55 and mostly off the screen; the area is the whole screen as on S68. The analogue clock draws its dial from the screen size but its hands from the EL71 height: minute hand (248.0 - top) / 2 - 41 = 83 px on a 53 px dial (A0710548); 248.0 -> 164.0 gives 41 px (EL71 proportions), the hour hand is 0.6 of it.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A08784B8 | 00000000f0001e01 | 000000008400b000 | screensaver: screensaver area (0, 0, 240, 286) -> (0, 0, 132, 176) |
+| A08784C8 | 00000000f0001e01 | 000000008400b000 | screensaver: screensaver area (0, 0, 240, 286) -> (0, 0, 132, 176) |
+| A08784D8 | 00000000f0001e01 | 000000008400b000 | screensaver: screensaver area (0, 0, 240, 286) -> (0, 0, 132, 176) |
+| A08784E8 | 00002b0110003f01 | 0000a5000900af00 | screensaver: icon at the bottom left (0, 299, 16, 319) -> (0, 165, 9, 175) |
+| A08784F8 | 00002b0110003f01 | 0000a5000900af00 | screensaver: icon at the bottom left (0, 299, 16, 319) -> (0, 165, 9, 175) |
+| A071070C | 1131937792 | 1126432768 | analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it) |
+
 ## GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs
 
 The firmware's table of GUI metrics: margins, popup RECTs, list style paddings and item width, bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops moved below the icon bar. The list style's last three values are EL71-only right margins.

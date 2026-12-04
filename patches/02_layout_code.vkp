@@ -622,6 +622,11 @@
 08534CC: 50009F00EF003F01 2C005A0083009900 ; keypad locked message: text under the key, fourth template (80, 159, 239, 319) -> (44, 90, 131, 153)
 0C426B4: 3C005000EF008F00 2800360083005400 ; keypad locked message: "Keypad locked" text, second template (60, 80, 239, 143) -> (40, 54, 131, 84)
 0C426D0: 0000AD00EF001F01 0000640083009900 ; keypad locked message: hint text, second template (0, 173, 239, 287) -> (0, 100, 131, 153)
+08784B8: 00000000F0001E01 000000008400B000 ; screensaver: screensaver area (0, 0, 240, 286) -> (0, 0, 132, 176)
+08784C8: 00000000F0001E01 000000008400B000 ; screensaver: screensaver area (0, 0, 240, 286) -> (0, 0, 132, 176)
+08784D8: 00000000F0001E01 000000008400B000 ; screensaver: screensaver area (0, 0, 240, 286) -> (0, 0, 132, 176)
+08784E8: 00002B0110003F01 0000A5000900AF00 ; screensaver: icon at the bottom left (0, 299, 16, 319) -> (0, 165, 9, 175)
+08784F8: 00002B0110003F01 0000A5000900AF00 ; screensaver: icon at the bottom left (0, 299, 16, 319) -> (0, 165, 9, 175)
 0A19204: 7047 8369 ; surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)
 0191848: 3F05 BF04 ; Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)
 019185C: 0321 0121 ; Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)
@@ -645,6 +650,7 @@
 0C5E1E8: 0000000038000000EF0000001F010000 00000000260000008300000099000000 ; main area RECT (S68 A0A2A508)
 0C5E1F8: 0000000020010000EF0000003F010000 000000009A00000083000000AF000000 ; softkey bar RECT (S68 A0A2A518)
 07B2B98: 1E010000 99000000 ; video: time row y2 (literal of A07B2918)
+071070C: 00007843 00002443 ; analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it)
 087F258: 080000001200000004000000 080000000B00000001000000 ; Openwave font table: font 8 ascent/descent of the S68 font it shows
 087F26C: 090000001200000004000000 090000000B00000001000000 ; Openwave font table: font 9 ascent/descent of the S68 font it shows
 087F280: 0A0000001200000004000000 0A0000000B00000001000000 ; Openwave font table: font 10 ascent/descent of the S68 font it shows

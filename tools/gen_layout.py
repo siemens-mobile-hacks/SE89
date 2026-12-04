@@ -266,6 +266,9 @@ def data_sites(L):
         (0xA0C5E1E8, [0, 56, 239, 287], list(L['main']), 'main area RECT (S68 A0A2A508)'),
         (0xA0C5E1F8, [0, 288, 239, 319], [0, H - SK, W - 1, H - 1], 'softkey bar RECT (S68 A0A2A518)'),
         (0xA07B2B98, [286], [H - SK - 1], 'video: time row y2 (literal of A07B2918)'),
+        (0xA071070C, [0x43780000], [0x43240000],
+         'analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the '
+         '53 px dial; hour hand 0.6 of it)'),
     ] + [
         (0xA087F258 + 20 * i, [fid, asc, desc], [fid, *OW_METRICS[asc]],
          f'Openwave font table: font {fid} ascent/descent of the S68 font it shows')
@@ -313,7 +316,7 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + please_wait_sites() + city_sites() + media_wait_sites() + keylock_sites()
+    ] + please_wait_sites() + city_sites() + media_wait_sites() + keylock_sites() + screensaver_sites()
 
 
 def media_wait_sites():
@@ -357,6 +360,20 @@ def keylock_sites():
              (0xA0C426D0, (0, 173, 239, 287), (0, 100, 131, 153), 'hint text, second template')]
     return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
              f'keypad locked message: {w} {o} -> {n}') for a, o, n, w in rects]
+
+
+def screensaver_sites():
+    """The screensaver (templates A08784B8..A08784F8, absolute EL71 rects).
+
+    The picture is centred in (0,0,240,286), so a 132x176 picture was drawn at 54,55 and most of it was
+    off the screen. The area is the whole 132x176 screen as on S68; the small icon at the bottom left
+    (0,299,16,319) is moved into the SE89 bottom left corner.
+    """
+    import struct
+    rects = [(a, (0, 0, 240, 286), (0, 0, 132, 176), 'screensaver area') for a in (0xA08784B8, 0xA08784C8, 0xA08784D8)]
+    rects += [(a, (0, 299, 16, 319), (0, 165, 9, 175), 'icon at the bottom left') for a in (0xA08784E8, 0xA08784F8)]
+    return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
+             f'screensaver: {w} {o} -> {n}') for a, o, n, w in rects]
 
 
 def city_sites():
