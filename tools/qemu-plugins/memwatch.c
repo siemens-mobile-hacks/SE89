@@ -3,7 +3,7 @@
  *
  *   -plugin memwatch.so[,lo=0xAD209BA8,hi=0xAD209BB8][,val=0x900000[,size=4]][,pc=ADDR][,regs=on[,stack=N]][,loads=on][,max=N][,out=log]
  *
- * One line per store: vaddr size value pc; with regs=on also r0-r3 sp lr and N (default 8) stack words.
+ * One line per store: vaddr size value pc; with regs=on also r0-r12 sp lr and N (default 8) stack words.
  * Used instead of gdb watchpoints, which stall the pmb887x target, and instead of fixed heap
  * addresses, which change between boots.
  */
@@ -61,7 +61,10 @@ static void on_mem(unsigned int cpu, qemu_plugin_meminfo_t info, uint64_t vaddr,
     fprintf(out, "%08" PRIx64 " %u %" PRIx64 " pc=%08" PRIx64, vaddr, size, val, (uint64_t)(uintptr_t)udata);
     if (regs) {
         uint32_t sp = rd(13);
-        fprintf(out, " r0=%08x r1=%08x r2=%08x r3=%08x sp=%08x lr=%08x stack:", rd(0), rd(1), rd(2), rd(3), sp, rd(14));
+        fprintf(out, " r0=%08x r1=%08x r2=%08x r3=%08x", rd(0), rd(1), rd(2), rd(3));
+        for (int i = 4; i <= 12; i++)
+            fprintf(out, " r%d=%08x", i, rd(i));
+        fprintf(out, " sp=%08x lr=%08x stack:", sp, rd(14));
         GByteArray *b = g_byte_array_new();
         if (qemu_plugin_read_memory_vaddr(sp, b, 4 * stack_words))
             for (int i = 0; i < stack_words; i++)

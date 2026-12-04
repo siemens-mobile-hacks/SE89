@@ -47,6 +47,10 @@ def rect_map(L):
         (14, 104, 226, 287): ((6, 51, 126, 153), 'dialer number field, 3 lines (S68 6,51,126,153)'),
         (14, 81, 226, 287): ((6, 38, 126, 153), 'dialer number field, 4 lines (S68 6,38,126,153)'),
         (14, 88, 226, 287): ((6, 54, 126, 153), 'number field (main area mapped)'),
+        # video progress bar between the two times (MediaDWidget A0897A10)
+        (96, 259, 153, 277): ((53, 140, 84, 148), 'video progress bar'),
+        (96, 259, 153, 268): ((53, 140, 84, 144), 'video progress bar, top half'),
+        (96, 269, 153, 278): ((53, 145, 84, 149), 'video progress bar, bottom half'),
         (14, 64, 226, 287): ((6, 42, 126, 153), 'number field (main area mapped)'),
     }
 
@@ -257,6 +261,7 @@ def data_sites(L):
         (0xA0C5E1D8, [0, 0, 239, 319], list(L['full']), 'screen RECT (S68 A0A2A4F8)'),
         (0xA0C5E1E8, [0, 56, 239, 287], list(L['main']), 'main area RECT (S68 A0A2A508)'),
         (0xA0C5E1F8, [0, 288, 239, 319], [0, H - SK, W - 1, H - 1], 'softkey bar RECT (S68 A0A2A518)'),
+        (0xA07B2B98, [286], [H - SK - 1], 'video: time row y2 (literal of A07B2918)'),
     ] + [
         (0xA087F258 + 20 * i, [fid, asc, desc], [fid, *OW_METRICS[asc]],
          f'Openwave font table: font {fid} ascent/descent of the S68 font it shows')
@@ -339,6 +344,50 @@ def arm_imm_sites():
         (0xA07B4C78, 240, 132, 'picture viewer: picture area width'),
         (0xA07B4C80, 195, round(195 * (bot - top) / 232), 'picture viewer: picture area height'),
     ]
+
+    def x(v):
+        return round(v * 132 / 240)
+
+    # video (My stuff > Videos, mediadv_main.c A07B2848): progress row y 256..286 (literal A07B2B98) at the
+    # bottom of the main area, as on S75; counter row, bar, and the video position in the main area
+    out += [(a, 256, y(256), 'video: time row y1') for a in (0xA07B291C, 0xA07B2944, 0xA07B2960)]
+    out += [
+        (0xA07B2928, 30, x(30), 'video: elapsed time x1'),
+        (0xA07B2924, 94, x(94), 'video: elapsed time x2'),
+        (0xA07B2950, 155, x(155), 'video: total time x1'),
+        (0xA07B294C, 219, x(219), 'video: total time x2'),
+        (0xA07B296C, 86, x(86), 'video: time without total, x1'),
+        (0xA07B2968, 152, x(152), 'video: time without total, x2'),
+        (0xA07B29D0, 10, x(10), 'video: bar x1'),
+        (0xA07B29CC, 219, y(219), 'video: bar y1'),
+        (0xA07B29C8, 229, x(229), 'video: bar x2'),
+        (0xA07B29C0, 244, y(244), 'video: bar y2'),
+        (0xA07B2A10, 60, y(60), 'video: counter y1'),
+        (0xA07B2A0C, 229, x(229), 'video: counter x2'),
+        (0xA07B2A14, 229, x(229), 'video: counter x1 = x2 - width'),
+        (0xA07B2A00, 86, y(86), 'video: counter y2'),
+        (0xA07B2714, 194, y(250) - top, 'video: height of the video area (56..250)'),
+        (0xA07B2718, 194, y(250) - top, 'video: centre on the video area height'),
+        (0xA07B2724, 57, top, 'video: + video area top'),
+        (0xA07B2728, 56, top, 'video: y of a video taller than the area'),
+        (0xA07B3090, 14, x(14), 'media status row: volume icon x'),
+        (0xA07B30B8, 14, x(14), 'media status row: x after the volume icon'),
+        (0xA07B32F0, 10, x(10), 'media time row: state icon x'),
+        (0xA07B32D4, 34, y(286) - y(252), 'media time row: centre the state icon on the row height'),
+        (0xA07B32E8, 252, y(252), 'media time row: + row top'),
+    ]
+    out += [
+        (0xA07B3374, 30, x(30), 'media time row (A07B3370 copy): elapsed time x1'),
+        (0xA07B3380, 94, x(94), 'media time row: elapsed time x2'),
+        (0xA07B338C, 256, y(256), 'media time row: y1'),
+        (0xA07B3398, 30, y(286) - y(256), 'media time row: y2 = y1 + height'),
+        (0xA07B33BC, 86, x(86), 'media time row: time without total, x1'),
+        (0xA07B33C8, 152, x(152), 'media time row: time without total, x2'),
+    ]
+    out += [(a, 26, y(82) - top, 'media status row: centre icons on the row height (56..82)')
+            for a in (0xA07B3094, 0xA07B30E4, 0xA07B3224, 0xA07B327C)]
+    out += [(a, 56, top, 'media status row: + row top') for a in (0xA07B30A0, 0xA07B30F0, 0xA07B3230, 0xA07B3288)]
+    out += [(a, 4, 2, 'media status row: gap between icons') for a in (0xA07B30E0, 0xA07B3220, 0xA07B328C)]
     return out
 
 

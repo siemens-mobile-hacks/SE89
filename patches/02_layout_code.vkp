@@ -166,6 +166,49 @@
 07F8F78: EF0060E2 830060E2 ; picture zoom: centre on the screen width: 239 -> 131
 07B4C78: F000A0E3 8400A0E3 ; picture viewer: picture area width: 240 -> 132
 07B4C80: C300A0E3 6200A0E3 ; picture viewer: picture area height: 195 -> 98
+07B291C: 402FA0E3 8A20A0E3 ; video: time row y1: 256 -> 138
+07B2944: 402FA0E3 8A20A0E3 ; video: time row y1: 256 -> 138
+07B2960: 402FA0E3 8A20A0E3 ; video: time row y1: 256 -> 138
+07B2928: 1E10A0E3 1010A0E3 ; video: elapsed time x1: 30 -> 16
+07B2924: 5E30A0E3 3430A0E3 ; video: elapsed time x2: 94 -> 52
+07B2950: 9B10A0E3 5510A0E3 ; video: total time x1: 155 -> 85
+07B294C: DB30A0E3 7830A0E3 ; video: total time x2: 219 -> 120
+07B296C: 5610A0E3 2F10A0E3 ; video: time without total, x1: 86 -> 47
+07B2968: 9830A0E3 5430A0E3 ; video: time without total, x2: 152 -> 84
+07B29D0: 0A10A0E3 0610A0E3 ; video: bar x1: 10 -> 6
+07B29CC: DB20A0E3 7820A0E3 ; video: bar y1: 219 -> 120
+07B29C8: E530A0E3 7E30A0E3 ; video: bar x2: 229 -> 126
+07B29C0: F430A0E3 8430A0E3 ; video: bar y2: 244 -> 132
+07B2A10: 3C20A0E3 2820A0E3 ; video: counter y1: 60 -> 40
+07B2A0C: E530A0E3 7E30A0E3 ; video: counter x2: 229 -> 126
+07B2A14: E51060E2 7E1060E2 ; video: counter x1 = x2 - width: 229 -> 126
+07B2A00: 5630A0E3 3530A0E3 ; video: counter y2: 86 -> 53
+07B2714: C20052E3 610052E3 ; video: height of the video area (56..250): 194 -> 97
+07B2718: C20062B2 610062B2 ; video: centre on the video area height: 194 -> 97
+07B2724: 390080B2 260080B2 ; video: + video area top: 57 -> 38
+07B2728: 3800A0A3 2600A0A3 ; video: y of a video taller than the area: 56 -> 38
+07B3090: 0E00A0E3 0800A0E3 ; media status row: volume icon x: 14 -> 8
+07B30B8: 0E6080E2 086080E2 ; media status row: x after the volume icon: 14 -> 8
+07B32F0: 0A00A0E3 0600A0E3 ; media time row: state icon x: 10 -> 6
+07B32D4: 221065E2 111065E2 ; media time row: centre the state icon on the row height: 34 -> 17
+07B32E8: FC1081E2 881081E2 ; media time row: + row top: 252 -> 136
+07B3374: 1E00A0E3 1000A0E3 ; media time row (A07B3370 copy): elapsed time x1: 30 -> 16
+07B3380: 5E00A0E3 3400A0E3 ; media time row: elapsed time x2: 94 -> 52
+07B338C: 405FA0E3 8A50A0E3 ; media time row: y1: 256 -> 138
+07B3398: 1E6085E2 0F6085E2 ; media time row: y2 = y1 + height: 30 -> 15
+07B33BC: 5600A0E3 2F00A0E3 ; media time row: time without total, x1: 86 -> 47
+07B33C8: 9800A0E3 5400A0E3 ; media time row: time without total, x2: 152 -> 84
+07B3094: 1A1061E2 0D1061E2 ; media status row: centre icons on the row height (56..82): 26 -> 13
+07B30E4: 1A0060E2 0D0060E2 ; media status row: centre icons on the row height (56..82): 26 -> 13
+07B3224: 1A0060E2 0D0060E2 ; media status row: centre icons on the row height (56..82): 26 -> 13
+07B327C: 1A1061E2 0D1061E2 ; media status row: centre icons on the row height (56..82): 26 -> 13
+07B30A0: 381081E2 261081E2 ; media status row: + row top: 56 -> 38
+07B30F0: 381080E2 261080E2 ; media status row: + row top: 56 -> 38
+07B3230: 381080E2 261080E2 ; media status row: + row top: 56 -> 38
+07B3288: 381081E2 261081E2 ; media status row: + row top: 56 -> 38
+07B30E0: 046086E2 026086E2 ; media status row: gap between icons: 4 -> 2
+07B3220: 046086E2 026086E2 ; media status row: gap between icons: 4 -> 2
+07B328C: 040086E2 020086E2 ; media status row: gap between icons: 4 -> 2
 073C574: F000A0E3 8400A0E3 ; picture viewer screen width 240 -> 132: it decodes the next picture at this size into a buffer allocated for the 132x176 screen (data abort on "down")
 073C57C: 500FA0E3 B000A0E3 ; picture viewer screen height 320 -> 176
 0CFBB24: 502FA0E3F010A0E3 B020A0E38410A0E3 ; image decode size 240x320 -> 132x176 (S68 A0C4A980)
@@ -196,6 +239,7 @@
 0C5E1D8: 0000000000000000EF0000003F010000 000000000000000083000000AF000000 ; screen RECT (S68 A0A2A4F8)
 0C5E1E8: 0000000038000000EF0000001F010000 00000000260000008300000099000000 ; main area RECT (S68 A0A2A508)
 0C5E1F8: 0000000020010000EF0000003F010000 000000009A00000083000000AF000000 ; softkey bar RECT (S68 A0A2A518)
+07B2B98: 1E010000 99000000 ; video: time row y2 (literal of A07B2918)
 087F258: 080000001200000004000000 080000000B00000001000000 ; Openwave font table: font 8 ascent/descent of the S68 font it shows
 087F26C: 090000001200000004000000 090000000B00000001000000 ; Openwave font table: font 9 ascent/descent of the S68 font it shows
 087F280: 0A0000001200000004000000 0A0000000B00000001000000 ; Openwave font table: font 10 ascent/descent of the S68 font it shows

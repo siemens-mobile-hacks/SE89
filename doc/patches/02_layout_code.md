@@ -292,6 +292,80 @@ The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded th
 | A07F8F78 | 239 | 131 | picture zoom: centre on the screen width |
 | A07B4C78 | 240 | 132 | picture viewer: picture area width |
 | A07B4C80 | 195 | 98 | picture viewer: picture area height |
+| A07B3090 | 14 | 8 | media status row: volume icon x |
+| A07B30B8 | 14 | 8 | media status row: x after the volume icon |
+| A07B32F0 | 10 | 6 | media time row: state icon x |
+| A07B32D4 | 34 | 17 | media time row: centre the state icon on the row height |
+| A07B32E8 | 252 | 136 | media time row: + row top |
+| A07B3374 | 30 | 16 | media time row (A07B3370 copy): elapsed time x1 |
+| A07B3380 | 94 | 52 | media time row: elapsed time x2 |
+| A07B338C | 256 | 138 | media time row: y1 |
+| A07B3398 | 30 | 15 | media time row: y2 = y1 + height |
+| A07B33BC | 86 | 47 | media time row: time without total, x1 |
+| A07B33C8 | 152 | 84 | media time row: time without total, x2 |
+| A07B3094 | 26 | 13 | media status row: centre icons on the row height (56..82) |
+| A07B30E4 | 26 | 13 | media status row: centre icons on the row height (56..82) |
+| A07B3224 | 26 | 13 | media status row: centre icons on the row height (56..82) |
+| A07B327C | 26 | 13 | media status row: centre icons on the row height (56..82) |
+| A07B30A0 | 56 | 38 | media status row: + row top |
+| A07B30F0 | 56 | 38 | media status row: + row top |
+| A07B3230 | 56 | 38 | media status row: + row top |
+| A07B3288 | 56 | 38 | media status row: + row top |
+| A07B30E0 | 4 | 2 | media status row: gap between icons |
+| A07B3220 | 4 | 2 | media status row: gap between icons |
+| A07B328C | 4 | 2 | media status row: gap between icons |
+| A07B2B98 | 286 | 153 | video: time row y2 (literal of A07B2918) |
+
+## Video playback (My stuff > Videos)
+
+mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time at y 256..286, the row above the EL71 softkey bar, and the video in y 56..250 of the main area. On the 176 px screen the time row was off the screen and the video was drawn 57 px down, over the softkey bar. S68 has no video files to compare with; the S75 media player has the same layout (counter row under the header, time row above the softkeys), so the EL71 values are mapped into the SE89 main area (x * 132 / 240, y 56..288 to 38..154). The progress bar between the times is a RECT table in 01_layout_rects. The status row icons (volume, play state; A07B3090..) and the state icon in the time row (A07B32A0) are placed at fixed EL71 x/y and are mapped the same way.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A07B291C | 256 | 138 | video: time row y1 |
+| A07B2944 | 256 | 138 | video: time row y1 |
+| A07B2960 | 256 | 138 | video: time row y1 |
+| A07B2928 | 30 | 16 | video: elapsed time x1 |
+| A07B2924 | 94 | 52 | video: elapsed time x2 |
+| A07B2950 | 155 | 85 | video: total time x1 |
+| A07B294C | 219 | 120 | video: total time x2 |
+| A07B296C | 86 | 47 | video: time without total, x1 |
+| A07B2968 | 152 | 84 | video: time without total, x2 |
+| A07B29D0 | 10 | 6 | video: bar x1 |
+| A07B29CC | 219 | 120 | video: bar y1 |
+| A07B29C8 | 229 | 126 | video: bar x2 |
+| A07B29C0 | 244 | 132 | video: bar y2 |
+| A07B2A10 | 60 | 40 | video: counter y1 |
+| A07B2A0C | 229 | 126 | video: counter x2 |
+| A07B2A14 | 229 | 126 | video: counter x1 = x2 - width |
+| A07B2A00 | 86 | 53 | video: counter y2 |
+| A07B2714 | 194 | 97 | video: height of the video area (56..250) |
+| A07B2718 | 194 | 97 | video: centre on the video area height |
+| A07B2724 | 57 | 38 | video: + video area top |
+| A07B2728 | 56 | 38 | video: y of a video taller than the area |
+| A07B3090 | 14 | 8 | media status row: volume icon x |
+| A07B30B8 | 14 | 8 | media status row: x after the volume icon |
+| A07B32F0 | 10 | 6 | media time row: state icon x |
+| A07B32D4 | 34 | 17 | media time row: centre the state icon on the row height |
+| A07B32E8 | 252 | 136 | media time row: + row top |
+| A07B3374 | 30 | 16 | media time row (A07B3370 copy): elapsed time x1 |
+| A07B3380 | 94 | 52 | media time row: elapsed time x2 |
+| A07B338C | 256 | 138 | media time row: y1 |
+| A07B3398 | 30 | 15 | media time row: y2 = y1 + height |
+| A07B33BC | 86 | 47 | media time row: time without total, x1 |
+| A07B33C8 | 152 | 84 | media time row: time without total, x2 |
+| A07B3094 | 26 | 13 | media status row: centre icons on the row height (56..82) |
+| A07B30E4 | 26 | 13 | media status row: centre icons on the row height (56..82) |
+| A07B3224 | 26 | 13 | media status row: centre icons on the row height (56..82) |
+| A07B327C | 26 | 13 | media status row: centre icons on the row height (56..82) |
+| A07B30A0 | 56 | 38 | media status row: + row top |
+| A07B30F0 | 56 | 38 | media status row: + row top |
+| A07B3230 | 56 | 38 | media status row: + row top |
+| A07B3288 | 56 | 38 | media status row: + row top |
+| A07B30E0 | 4 | 2 | media status row: gap between icons |
+| A07B3220 | 4 | 2 | media status row: gap between icons |
+| A07B328C | 4 | 2 | media status row: gap between icons |
+| A07B2B98 | 286 | 153 | video: time row y2 (literal of A07B2918) |
 
 ## GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs
 
