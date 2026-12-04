@@ -284,13 +284,61 @@ def insn_sites():
 def byte_sites():
     """(EL71 address, EL71 bytes, new bytes, comment)."""
     return [
+        # ARM code with the EL71 screen size: mov rX,#240 (E3A0x0F0) -> #132, mov rX,#320 (E3A0xF50) -> #176
+        (0xA073C574, 'f000a0e3', '8400a0e3', 'picture viewer screen width 240 -> 132: it decodes the next picture '
+         'at this size into a buffer allocated for the 132x176 screen (data abort on "down")'),
+        (0xA073C57C, '500fa0e3', 'b000a0e3', 'picture viewer screen height 320 -> 176'),
+        (0xA0CFBB24, '502fa0e3f010a0e3', 'b020a0e38410a0e3', 'image decode size 240x320 -> 132x176 (S68 A0C4A980)'),
+        (0xA0D060C8, '503fa0e3f020a0e3', 'b030a0e38420a0e3', 'image decode size 240x320 -> 132x176 (S68 A0C52308)'),
+        (0xA07A010C, '3800a0e3', '2600a0e3', 'picture viewer top (icon bar + header) 56 -> 38'),
+        (0xA07A0154, '2000a0e3', '1600a0e3', 'picture viewer softkey bar 32 -> 22'),
+        (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
     ]
 
 
+def arm_imm_sites():
+    """(EL71 address, value, new value, comment): ARM data-processing immediates (new value < 256)."""
+    ib, hdr, sk = 16, 22, 22
+    top, bot = ib + hdr, 176 - sk
+
+    def y(v):
+        return round(top + (v - 56) * (bot - top) / (288 - 56))
+
+    # picture viewer (My stuff > Pictures), EL71 screen 240x320 and main area 56..288
+    out = [(a, 240, 132, 'picture viewer: centre on the screen width') for a in
+           (0xA07B2248, 0xA07B22D4, 0xA07B2320, 0xA07B25B0, 0xA07B26DC, 0xA07B3D7C)]
+    out += [(a, 320, 176, 'picture viewer: centre on the screen height') for a in
+            (0xA07B2250, 0xA07B2354, 0xA07B26F4)]
+    out += [(a, 239, 131, 'picture viewer: rect x2 = screen width - 1') for a in
+            (0xA07B14A0, 0xA07B24E8, 0xA07B2508, 0xA07B2A4C, 0xA07B85B0, 0xA07B85F4, 0xA07B9F1C)]
+    out += [
+        (0xA07B250C, 56, top, 'picture viewer: rect y1 = main area top'),
+        (0xA07B9F20, 56, top, 'picture viewer: rect y1 = main area top'),
+        (0xA07B2504, 250, y(250), 'picture viewer: rect y2 in the main area'),
+        (0xA07B2A44, 250, y(250), 'picture viewer: rect y2 in the main area'),
+        (0xA07B2A50, 83, y(83), 'picture viewer: rect y1 in the main area'),
+        (0xA07B2744, 232, bot - top, 'picture viewer: centre on the main area height'),
+        (0xA07B2750, 56, top, 'picture viewer: + main area top'),
+        (0xA07B4C78, 240, 132, 'picture viewer: picture area width'),
+        (0xA07B4C80, 195, round(195 * (bot - top) / 232), 'picture viewer: picture area height'),
+    ]
+    return out
+
+
 def gen_insns(ref):
     lines = []
+    for addr, old, new, what in arm_imm_sites():
+        o = addr - 0xA0000000
+        w = int.from_bytes(ref[o:o + 4], 'little')
+        imm, rot = w & 0xFF, ((w >> 8) & 0xF) * 2
+        val = ((imm >> rot) | (imm << (32 - rot))) & 0xFFFFFFFF if rot else imm
+        if (w >> 25) & 7 != 1 or val != old or new > 255:
+            raise SystemExit(f'{addr:08X}: expected an ARM immediate {old}, found {w:08X}')
+        nw = (w & ~0xFFF) | new
+        lines.append(f'{o:07X}: {w.to_bytes(4, "little").hex().upper()} {nw.to_bytes(4, "little").hex().upper()}'
+                     f' ; {what}: {old} -> {new}')
     for addr, old, new, what in byte_sites():
         o = addr - 0xA0000000
         ob, nb = bytes.fromhex(old), bytes.fromhex(new)
