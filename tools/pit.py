@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Picture tables (PIT) of EL71v45 and S68v52, and an EL71 -> S68 picture mapping.
+"""Picture tables (PIT) of EL71v45 and of 132x176 SGOLD firmwares, and an EL71 -> other picture mapping.
 
-  pit.py map [--out tmp/pitmap.json] [--sheet tmp/pitmap.png]
+  pit.py map [--fw s68v52|s75v40] [--out tmp/pitmap.json] [--sheet tmp/pitmap.png] [--rows 0:200]
 
 EL71v45: RESOURCE module at A1B00000, table getter A1B00080; 12-byte entries {s16 w, s16 h,
-u32 type, u32 data}. S68v52: 8-byte entries {u8 w, u8 h, u8 type, u8 0, u32 data} at A19417EC.
+u32 type, u32 data}. S68v52 and S75v40: 8-byte entries {u8 w, u8 h, u8 type, u8 0, u32 data}
+(S68v52 at A19417EC, S75v40 at A19A17EC, see /workspace/sie-pit-extract).
 Both use the same type codes and compression (see /workspace/sie-pit-extract/README.md): bit 7 =
 compressed, low bits 1 = mono, 5 = RGB332, 8 = RGB565, 0xA = ARGB8888.
 
@@ -21,6 +22,11 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EL71_PIT, EL71_PIT_COUNT = 0xA1B01958, 0x6A5
 S68_PIT, S68_PIT_COUNT = 0xA19417EC, 1774
+# other firmware: (fullflash, PIT address, entry count)
+FIRMWARES = {
+    's68v52': (os.path.join(ROOT, 'S68v52_en.bin'), S68_PIT, S68_PIT_COUNT),
+    's75v40': ('/workspace/fullflashes/S75v40lg1.bin', 0xA19A17EC, 1756),
+}
 BPP = {5: 1, 8: 2, 0xA: 4}
 
 
@@ -43,12 +49,16 @@ def el71_pit(f):
     return out
 
 
-def s68_pit(f):
+def sgold_pit(f, addr, count):
     out = []
-    for i in range(S68_PIT_COUNT):
-        w, h, t, z, p = struct.unpack('<BBBBI', f.bytes(S68_PIT + 8 * i, 8))
+    for i in range(count):
+        w, h, t, z, p = struct.unpack('<BBBBI', f.bytes(addr + 8 * i, 8))
         out.append((w, h, t, p))
     return out
+
+
+def s68_pit(f):
+    return sgold_pit(f, S68_PIT, S68_PIT_COUNT)
 
 
 def data_size(f, w, h, t, p):
@@ -144,7 +154,8 @@ def similarity(E, S):
     """Matrix of picture similarity in [0, 1]: thumbnail distance and aspect ratio."""
     te = np.array([thumb(i) for i in E['img']])
     ts = np.array([thumb(i) for i in S['img']])
-    d = np.sqrt(((te[:, None, :] - ts[None, :, :]) ** 2).mean(axis=2))
+    d2 = (te ** 2).sum(1)[:, None] + (ts ** 2).sum(1)[None, :] - 2 * te @ ts.T
+    d = np.sqrt(np.maximum(d2, 0) / te.shape[1])
     sim = np.clip(1 - d * 2.5, 0, 1)
     ae = np.array([np.log(max(w, 1) / max(h, 1)) for w, h, t, p in E['pit']])
     as_ = np.array([np.log(max(w, 1) / max(h, 1)) for w, h, t, p in S['pit']])
@@ -201,7 +212,7 @@ def load(f, pit):
 
 
 def sheet(E, S, pairs, sim, path, rows=None):
-    """Side-by-side image of EL71 picture / S68 match for visual checking."""
+    """Side-by-side image of EL71 picture / matched picture for visual checking."""
     import subprocess
     rows = rows if rows is not None else sorted(pairs)
     cw, ch = 120, 60
@@ -225,24 +236,26 @@ def sheet(E, S, pairs, sim, path, rows=None):
     subprocess.run(['convert', '-size', f'{w}x{h}', '-depth', '8', 'rgb:-', path], input=rgb, check=True)
 
 
-def build_map():
+def build_map(fw='s68v52'):
+    path, addr, count = FIRMWARES[fw]
     el = Flash(os.path.join(ROOT, 'EL71v45.bin'))
-    s6 = Flash(os.path.join(ROOT, 'S68v52_en.bin'))
-    E, S = load(el, el71_pit(el)), load(s6, s68_pit(s6))
+    other = Flash(path)
+    E, S = load(el, el71_pit(el)), load(other, sgold_pit(other, addr, count))
     sim = similarity(E, S)
     pairs = align(sim)
-    return el, s6, E, S, sim, pairs
+    return el, other, E, S, sim, pairs
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=['map'])
+    ap.add_argument('--fw', default='s68v52', choices=FIRMWARES)
     ap.add_argument('--out', default=os.path.join(ROOT, 'tmp', 'pitmap.json'))
     ap.add_argument('--sheet')
     ap.add_argument('--rows', help='EL71 id range for --sheet, e.g. 0:200')
     a = ap.parse_args()
-    el, s6, E, S, sim, pairs = build_map()
-    out = {i: {'s68': j, 'sim': round(float(sim[i, j]), 3), 'el71': E['pit'][i][:2], 's68size': S['pit'][j][:2]}
+    el, s6, E, S, sim, pairs = build_map(a.fw)
+    out = {i: {a.fw: j, 'sim': round(float(sim[i, j]), 3), 'el71': E['pit'][i][:2], 'size': S['pit'][j][:2]}
            for i, j in sorted(pairs.items())}
     json.dump(out, open(a.out, 'w'), indent=0)
     good = sum(1 for v in out.values() if v['sim'] > 0.6)

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Generate patches/40_pictures.vkp: EL71 pictures sized for 132x176 (Phase 2B).
+"""Generate patches/40_pictures.vkp: pictures for 132x176 (Phase 2B).
 
-  gen_pics.py [--s68 MIN_SIM] [--preview DIR]
+  gen_pics.py [--icons s75v40,el71-scaled] [--preview DIR]
 
-Every EL71 picture is scaled by 132/240 (premultiplied Lanczos; 16 px high status icons by 16/24), or, with --s68, replaced by the
-S68v52 picture that tools/pit.py pairs with it when the similarity is at least MIN_SIM. The new
-pixel data is written over the EL71 picture data (A1B07068..A1FEBA46, only pictures live there),
-which is large enough because every new picture is smaller, and the PIT entries are pointed at it.
-Pictures keep their type (16 bpp RGB565 with 0xE000 transparent, 32 bpp ARGB, 1 bpp); 8 bpp ones
-become 16 bpp.
+Picture NNNN of the EL71 picture table (PIT) is taken from icons/<set>/NNNN.png, from the first set
+in --icons that has it (see tools/icons.py for the sets). A picture no set has is the EL71 picture
+scaled like el71-scaled. The new pixel data is written over the EL71 picture data
+(A1B07068..A1FEBA46, only pictures live there), which is large enough because every new picture is
+smaller, and the PIT entries are pointed at it.
+
+Encoding: an EL71 1 bpp picture stays 1 bpp, a 32 bpp ARGB one stays ARGB; the others become 16 bpp
+RGB565 (0xE000 transparent), or ARGB if the PNG has alpha other than 0 and 255.
 """
 import argparse
 import os
@@ -19,13 +21,11 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import icons  # noqa: E402
 import pit  # noqa: E402
 
 ROOT = pit.ROOT
-SCALE = 132 / 240
-# Status icons are 16 px high for the 24 px EL71 icon bar; they keep the icon bar ratio instead.
-SCALE_ICONBAR = 16 / 24
-AREA = (0xA1B07068, 0xA1FEBA46)
+AREA = icons.AREA
 
 
 def rle(pixels, bpp):
@@ -77,59 +77,59 @@ def encode(img, typ):
     return 0x88, rle(v.tobytes(), 2)
 
 
-def scale(img):
-    h, w = img.shape[:2]
-    f = SCALE_ICONBAR if h == 16 else SCALE
-    nw, nh = max(1, round(w * f)), max(1, round(h * f))
-    if (nw, nh) == (w, h):
-        return img
-    im = Image.fromarray(img, 'RGBA').convert('RGBa').resize((nw, nh), Image.Resampling.LANCZOS)
-    return np.array(im.convert('RGBA'))
+def pick_type(img, typ):
+    depth = typ & 0x7F
+    if depth in (1, 0xA):
+        return typ
+    a = img[..., 3]
+    return 0x8A if ((a > 0) & (a < 255)).any() else typ
+
+
+def load_png(path):
+    return np.array(Image.open(path).convert('RGBA'))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--s68', type=float, help='use the paired S68 picture at or above this similarity')
+    ap.add_argument('--icons', default='s75v40,el71-scaled', help='icon sets in icons/, first one wins')
     ap.add_argument('--preview', help='write the new pictures as PNGs here')
     a = ap.parse_args()
+    sets = [os.path.join(icons.ICONS, n) for n in a.icons.split(',')]
+    for d in sets:
+        if not os.path.isdir(d):
+            raise SystemExit(f'no icon set {d}')
     el = pit.Flash(os.path.join(ROOT, 'EL71v45.bin'))
     E = pit.el71_pit(el)
-    pairs, S, s6, sim = {}, None, None, None
-    if a.s68 is not None:
-        el, s6, Eall, Sall, sim, pairs = pit.build_map()
-        S = Sall['pit']
     blob = bytearray()
     entries = []
-    used_s68 = 0
+    used = {}
     for i, (w, h, t, p) in enumerate(E):
         if not AREA[0] <= p < AREA[1]:
             entries.append(None)
             continue
-        j = pairs.get(i)
-        if j is not None and sim[i, j] >= a.s68 and S[j][0] <= w and S[j][1] <= h:
-            sw, sh, st, sp = S[j]
-            data = s6.bytes(sp, pit.data_size(s6, sw, sh, st, sp))
-            nw, nh, nt = sw, sh, st
-            used_s68 += 1
-            img = pit.safe_decode(s6, sw, sh, st, sp)
+        src = next((d for d in sets if os.path.exists(os.path.join(d, f'{i:04d}.png'))), None)
+        if src:
+            img = load_png(os.path.join(src, f'{i:04d}.png'))
+            used[os.path.basename(src)] = used.get(os.path.basename(src), 0) + 1
         else:
             img = pit.safe_decode(el, w, h, t, p)
             if img is None:
                 entries.append(None)
                 continue
-            img = scale(img)
-            nh, nw = img.shape[:2]
-            nt, data = encode(img, t)
+            img = icons.scale(img)
+            used['scaled'] = used.get('scaled', 0) + 1
+        nh, nw = img.shape[:2]
+        nt, data = encode(img, pick_type(img, t))
         while len(blob) % 4:
             blob.append(0)
         entries.append((nw, nh, nt, AREA[0] + len(blob)))
         blob += data
-        if a.preview and img is not None:
+        if a.preview:
             os.makedirs(a.preview, exist_ok=True)
             Image.fromarray(img, 'RGBA').save(os.path.join(a.preview, f'{i:04d}.png'))
     if AREA[0] + len(blob) > AREA[1]:
         raise SystemExit(f'{len(blob)} bytes do not fit in {AREA[1] - AREA[0]}')
-    print(f'{len(blob)} bytes of picture data ({used_s68} from S68), '
+    print(f'{len(blob)} bytes of picture data, pictures from {used}, '
           f'{sum(1 for e in entries if e is None)} pictures kept')
 
     base = open(os.path.join(ROOT, 'ES89_initial.bin'), 'rb').read()
@@ -149,7 +149,7 @@ def main():
             lines.append(f'{ea:07X}: {old.hex().upper()} {new.hex().upper()} ; {i}: {E[i][0]}x{E[i][1]} -> '
                          f'{e[0]}x{e[1]}')
     path = os.path.join(ROOT, 'patches', '40_pictures.vkp')
-    text = [';EL71v45', ';ES89: pictures sized for 132x176', ';Generated by tools/gen_pics.py, do not edit by hand',
+    text = [';EL71v45', f';ES89: pictures for 132x176 (icon sets {a.icons})', ';Generated by tools/gen_pics.py, do not edit by hand',
             ''] + lines + ['']
     open(path, 'wb').write('\r\n'.join(text).encode('cp1251'))
     print(f'wrote {os.path.relpath(path, ROOT)}')
