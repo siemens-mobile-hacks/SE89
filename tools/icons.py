@@ -39,8 +39,9 @@ NAMES = {'el71': (0xA0CB395C, 266), 's75v40': (0xA0CEB330, 242)}
 RUN_SIM = 0.1
 GAP = 0.1
 ORDER_SIM = float(os.environ.get('ORDER_SIM', 0.05))
-# EL71 pictures whose automatic pair is wrong (checked on the icons.py sheet)
-EXCLUDE = {1545, 1546}
+# EL71 pictures whose automatic pair is wrong (checked on the icons.py sheet). 1610, 1637, 1641:
+# Time zones maps; S75 has another map, it must match the other EL71 maps and the city positions
+EXCLUDE = {1545, 1546, 1610, 1637, 1641}
 
 
 def el71():

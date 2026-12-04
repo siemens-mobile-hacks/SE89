@@ -104,6 +104,21 @@ SECTIONS = [
      'With the EL71 values, playing some files (Sounds\\Ringtones\\Barbershop - Ring Ring Ring.aac) took a '
      'data abort and the player hung.',
      [(0xA07B1408, 0xA07B1414), (0xA07B2714, 0xA07B2728), (0xA07B2900, 0xA07B2A3C), (0xA07B2B98, 0xA07B2B98), (0xA07B3090, 0xA07B33C8)]),
+    ('"Please wait" panel (romized Java com/siemens/mp/lcdui/PleaseWait)',
+     'Organiser > Time zones showed a Java IllegalArgumentException. Its "Please wait" panel appends a '
+     '58x154 icon box at y 6 (A02C175A), and Panel.append (A030D37C) throws when an item does not fit in '
+     'the panel: 6 + 154 is more than the 116 px SE89 main area. The icon box is 32x85 as in the feedback '
+     'dialog (theme icons are 55% of EL71), the text rows next to it start at x 40 (S68 popups) with an 82 px '
+     'wrap width, and the row positions and the 32 px row spacing are scaled by 0.55 (both variants, with '
+     'and without icon, A02C1B68). S68 has no PleaseWait class.',
+     [(0xA02C1742, 0xA02C1C77)]),
+    ('Time zones (romized Java com/siemens/mp/app/worldclock)',
+     'SE89 shows the EL71 240x130 world maps scaled to 132x72 (pictures 1606..1643, all from el71-scaled). '
+     'The cities are added with their position on the EL71 map (Zone, A02C5258), so the cross that marks '
+     'the selected city was drawn at the EL71 position; every x is scaled by 132/240 and every y by 72/130. '
+     'The city list starts at map height + 18 + 6 (A030DD05); S68 has + 18, and the extra 6 left a gap '
+     'under the UTC row and only one list row visible.',
+     [(0xA02C5258, 0xA02C5DEF), (0xA030DD05, 0xA030DD05)]),
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '

@@ -6,7 +6,7 @@ set that has it, and scales the EL71 picture for the rest. The default is `s75v4
 
 | set | what | made by |
 |---|---|---|
-| `s75v40` | S75v40 pictures (`/workspace/fullflashes/S75v40lg1.bin`) for 996 of the 1701 EL71 pictures; `sources.csv` lists the S75 picture of each and how it was paired | `tools/icons.py s75v40` |
+| `s75v40` | S75v40 pictures (`/workspace/fullflashes/S75v40lg1.bin`) for 993 of the 1701 EL71 pictures; `sources.csv` lists the S75 picture of each and how it was paired | `tools/icons.py s75v40` |
 | `el71-scaled` | every EL71 picture scaled by 132/240 (16 px status icons by 16/24): the pictures of the builds before the S75 set | `tools/icons.py el71-scaled` |
 
 Any RGBA PNG can be dropped into a set, or a new set made and put first in `--icons`, e.g.

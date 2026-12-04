@@ -309,7 +309,81 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ]
+    ] + please_wait_sites() + city_sites()
+
+
+def city_sites():
+    """com/siemens/mp/app/worldclock/Zone (romized Java): the cities' positions on the time zone map.
+
+    Each city is added with `cc name; push flag; push x; push y; invokevirtual 1086` (A02C5258,
+    2968 bytes), x/y on the EL71 240x130 map. SE89 shows the EL71 map scaled to 132x72, so the
+    cross was drawn at the EL71 position. The pushes are iconst_m1..5 (02..08), bipush or sipush and
+    are rewritten in place with the scaled values.
+    """
+    import re
+    d = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()
+    lo, n = 0xA02C5258, 2968
+    code = d[lo - 0xA0000000:lo - 0xA0000000 + n]
+    push = rb'([\x02-\x08]|\x10.|\x11..)'
+    out = []
+
+    def val(b):
+        return b[0] - 3 if len(b) == 1 else int.from_bytes(b[1:], 'big', signed=True)
+
+    def enc(b, v):
+        if len(b) == 1:
+            if not -1 <= v <= 5:
+                raise SystemExit(f'iconst {v}')
+            return bytes([3 + v])
+        return bytes([b[0]]) + v.to_bytes(len(b) - 1, 'big', signed=True)
+
+    for m in re.finditer(rb'\xcc..' + push + push + push + rb'\xe2\x10\x86', code, re.S):
+        for g, scale, what in ((2, 132 / 240, 'x'), (3, 72 / 130, 'y')):
+            b = m.group(g)
+            o, v = val(b), round(val(b) * scale)
+            if o != v:
+                out.append((lo + m.start(g), b.hex(), enc(b, v).hex(), f'Zone: city {what} {o} -> {v}'))
+    if len(out) < 300:
+        raise SystemExit(f'Zone: only {len(out)} city coordinates found')
+    return out
+
+
+def please_wait_sites():
+    """com/siemens/mp/lcdui/PleaseWait (romized Java): the icon box and text rows of the panel.
+
+    Panel.append(item, x, y, w, h) throws IllegalArgumentException when the item does not fit in
+    the panel, and the EL71 58x154 icon box at y 6 does not fit in the 116 px SE89 main area
+    (Organiser > Time zones). Sizes are scaled like the feedback dialog (55%), text at x 40 with
+    82 px wrap width as in S68 popups.
+    """
+    out = []
+
+    def bi(a, o, n, what):
+        out.append((a, f'10{o:02x}', f'10{n:02x}', f'PleaseWait: bipush {o} -> {n}, {what}'))
+
+    def si(a, o, n, what):
+        out.append((a, f'11{o:04x}', f'11{n:04x}', f'PleaseWait: sipush {o} -> {n}, {what}'))
+
+    bi(0xA02C1742, 58, 32, 'icon item width')
+    si(0xA02C1744, 154, 85, 'icon item height')
+    bi(0xA02C1750, 10, 5, 'icon x')
+    bi(0xA02C1752, 6, 3, 'icon y')
+    bi(0xA02C1754, 58, 32, 'icon box width')
+    si(0xA02C1756, 154, 85, 'icon box height')
+    for a in (0xA02C177D, 0xA02C1822, 0xA02C1890, 0xA02C18FE, 0xA02C1962, 0xA02C19BE, 0xA02C1A1A):
+        si(a, 148, 82, 'text wrap width')
+    for a, o, n in ((0xA02C1A60, 71, 39), (0xA02C1A66, 55, 30), (0xA02C1A6A, 32, 18), (0xA02C1A72, 39, 21),
+                    (0xA02C1A75, 71, 39), (0xA02C1A79, 103, 57)):
+        bi(a, o, n, 'text row y / row spacing (next to the icon)')
+    for a in (0xA02C1A8B, 0xA02C1A92, 0xA02C1AAD, 0xA02C1AB5, 0xA02C1AD0, 0xA02C1AD8):
+        bi(a, 78, 40, 'text x and width = panel width - x')
+    for a, o, n in ((0xA02C1BD9, 68, 37), (0xA02C1BE1, 32, 18), (0xA02C1C0B, 52, 29), (0xA02C1C13, 32, 18),
+                    (0xA02C1C1C, 32, 18), (0xA02C1C5D, 36, 20), (0xA02C1C65, 32, 18), (0xA02C1C6E, 32, 18),
+                    (0xA02C1C77, 32, 18)):
+        bi(a, o, n, 'text row y / row spacing (without icon)')
+    out.append((0xA030DD05, '1006', '1000', 'WorldMap (Time zones): list top = map height + 18 + 6 -> + 18 + 0 '
+                '(S68 A060B6D0: + 18)'))
+    return out
 
 
 def arm_imm_sites():
