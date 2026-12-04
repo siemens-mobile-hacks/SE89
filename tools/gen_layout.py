@@ -265,6 +265,11 @@ def data_sites(L):
 def insn_sites():
     """(EL71 address, EL71 halfword, new halfword, comment): Thumb instructions that are not imm8 ones."""
     return [
+        # el71v45_fixes_for_s68_hardware.vkp made the surface getpixel return at once (reading the
+        # 240x320 screen crashed); it then returns the surface address as the colour, which the list
+        # and header tickers copy as their background (olive 0x9D00 from A8EA9D00). The screen
+        # surface is 132x176 now, so the read is restored.
+        (0xA0A19204, 0x4770, 0x6983, 'surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)'),
         # Openwave dialog (A01913A0, S68 A0159D84): icon box and margins in 16.16, S68 values
         (0xA0191848, 0x053F, 0x04BF, 'Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)'),
         (0xA019185C, 0x2103, 0x2101, 'Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)'),
@@ -334,7 +339,7 @@ def main():
     ap.add_argument('--ib', type=int, default=16, help='icon bar height')
     a = ap.parse_args()
     L = layout(a.ib)
-    ref = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()
+    ref = open(os.path.join(ROOT, 'SE89_initial.bin'), 'rb').read()
     write_vkp('01_layout_rects.vkp', f'SE89: GUI RECTs for 132x176 (icon bar {a.ib}px)', gen_rects(ref, L))
     write_vkp('02_layout_code.vkp', f'SE89: hardcoded geometry in code for 132x176 (icon bar {a.ib}px)',
               gen_code(ref, L) + [''] + gen_insns(ref) + [''] + gen_data(ref, L))

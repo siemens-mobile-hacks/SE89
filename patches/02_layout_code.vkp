@@ -135,6 +135,7 @@
 05AB6FC: F022 8422 ; 240 -> 132: width (S68 A0252EBA: 0x84)
 
 03039FC: 0A101A101A 0A100E100E ; romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)
+0A19204: 7047 8369 ; surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)
 0191848: 3F05 BF04 ; Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)
 019185C: 0321 0121 ; Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)
 0191868: 1838 0838 ; Openwave dialog text width W - 24 -> W - 8
