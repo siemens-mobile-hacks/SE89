@@ -253,8 +253,11 @@ def data_sites(L):
          'STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150)'),
         (0xA0C42B68, [8], [11], 'list style (S68 A0A15468)'),
         (0xA0C42B78, [4, 6, 6, 6, 6, 6, 4, 4, 1, 0, 2, 0, 232, 1, 4, 10, 8, 10],
-         [3, 3, 3, 8, 6, 8, 2, 2, 1, 0, 1, 0, 130, 1, 4, 8, 6, 8],
-         'list style paddings and item width (S68 A0A15478), top margin is read at +0x30 by A095E7A4; '
+         [3, 3, 3, 8, 6, 8, 2, 2, 1, 0, 1, 0, 116, 1, 4, 8, 6, 8],
+         'list style paddings (S68 A0A15478), top margin is read at +0x30 by A095E7A4; +0x38 is the fixed '
+         'list height of menus with flag 0x8000 (A095B2F8, e.g. Vibration, Profiles > Change sett.): EL71 232 = '
+         'its main area 56..287, S68 130; SE89 main area 38..153 = 116, with 130 the gap between rows was '
+         'spread over 14 px too many and the last row ran under the softkeys; '
          'the last three are EL71-only right margins (+0x44/48/4C), S68 uses the left ones (+0x14/18/1C)'),
         (0xA0C42BC8, [4], [5], 'STD_GUI_DEFINITIONS substruct (S68 A0A154BC)'),
         (0xA0C42BF0, [4], [5], 'STD_GUI_DEFINITIONS substruct (S68 A0A154E4)'),
