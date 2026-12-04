@@ -117,6 +117,15 @@ def code_sites(L):
         (0xA05C234C, 0xF0, W, 'battery area alternative: full width'),
         (0xA05C235C, 0xB6, 93, 'battery picture x (S68 A026766A)'),
         (0xA05C2BDE, 0x13, 14, 'battery rect y2 (S68 A0267D40)'),
+        # middle icons (SMS sending, alarm, ...) spread between the network/GPRS icon and the battery;
+        # EL71 region 58..181 ran into the SE89 battery at 93 (S68 has no middle icons)
+        (0xA05C2A42, 0x7C, 50, 'icon bar middle icons: region width 124 -> 50 (42..92)'),
+        (0xA05C2A56, 0x3A, 42, 'icon bar middle icons: region x 58 -> 42, right of the network icon and GPRS label (7..40)'),
+        (0xA05C2A94, 0x3E, 42, 'icon bar middle icons: clear rect x1'),
+        (0xA05C2A96, 0xB4, 92, 'icon bar middle icons: clear rect x2, left of the battery at 93'),
+        (0xA05C2A8C, 0x13, 14, 'icon bar middle icons: clear rect y2 (as the battery)'),
+        (0xA05C2AAC, 0x13, 14, 'icon bar middle icons: icon rect y2'),
+        (0xA05C2AF2, 0x13, 14, 'icon bar middle icons: clear rect y2'),
         (0xA05C2BE6, 0xB6, 93, 'battery rect x (S68 A0267D48)'),
         (0xA05C2BE8, 0xE9, 127, 'battery rect x2 (S68 A0267D4A)'),
         (0xA05C2BF8, 0xB6, 93, 'battery picture x (S68 A0267D5A)'),

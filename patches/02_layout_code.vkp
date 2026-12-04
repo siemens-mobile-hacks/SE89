@@ -32,6 +32,13 @@
 05C234C: F022 8422 ; 240 -> 132: battery area alternative: full width
 05C235C: B620 5D20 ; 182 -> 93: battery picture x (S68 A026766A)
 05C2BDE: 1321 0E21 ; 19 -> 14: battery rect y2 (S68 A0267D40)
+05C2A42: 7C21 3221 ; 124 -> 50: icon bar middle icons: region width 124 -> 50 (42..92)
+05C2A56: 3A30 2A30 ; 58 -> 42: icon bar middle icons: region x 58 -> 42, right of the network icon and GPRS label (7..40)
+05C2A94: 3E21 2A21 ; 62 -> 42: icon bar middle icons: clear rect x1
+05C2A96: B423 5C23 ; 180 -> 92: icon bar middle icons: clear rect x2, left of the battery at 93
+05C2A8C: 1321 0E21 ; 19 -> 14: icon bar middle icons: clear rect y2 (as the battery)
+05C2AAC: 1323 0E23 ; 19 -> 14: icon bar middle icons: icon rect y2
+05C2AF2: 1321 0E21 ; 19 -> 14: icon bar middle icons: clear rect y2
 05C2BE6: B621 5D21 ; 182 -> 93: battery rect x (S68 A0267D48)
 05C2BE8: E923 7F23 ; 233 -> 127: battery rect x2 (S68 A0267D4A)
 05C2BF8: B620 5D20 ; 182 -> 93: battery picture x (S68 A0267D5A)

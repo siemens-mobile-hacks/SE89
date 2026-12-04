@@ -91,6 +91,20 @@ The battery is drawn at a fixed position at the right of the icon bar (EL71 52x1
 | A05C2BE8 | 233 | 127 | battery rect x2 (S68 A0267D4A) |
 | A05C2BF8 | 182 | 93 | battery picture x (S68 A0267D5A) |
 
+## Icon bar middle icons
+
+Status icons that appear while something is going on (the envelope while an SMS is sent, alarm, call divert, ...) are spread over a region between the network icon and the battery (A05C2A40): EL71 x 58, 124 px wide, cleared with a rect 62..180 and 20 px high. On SE89 that region ran into the battery at 93, so the sending envelope was drawn inside the battery. S68 has no middle icons; the region is now 42..92, right of the network icon and its GPRS label (7..40), with the 15 px bar height of the battery. Three 16 px icons fit; more would overlap each other.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A05C2A42 | 124 | 50 | icon bar middle icons: region width 124 -> 50 (42..92) |
+| A05C2A56 | 58 | 42 | icon bar middle icons: region x 58 -> 42, right of the network icon and GPRS label (7..40) |
+| A05C2A94 | 62 | 42 | icon bar middle icons: clear rect x1 |
+| A05C2A96 | 180 | 92 | icon bar middle icons: clear rect x2, left of the battery at 93 |
+| A05C2A8C | 19 | 14 | icon bar middle icons: clear rect y2 (as the battery) |
+| A05C2AAC | 19 | 14 | icon bar middle icons: icon rect y2 |
+| A05C2AF2 | 19 | 14 | icon bar middle icons: clear rect y2 |
+
 ## Idle screen
 
 Idle screen text rows (date, clock, operator name, info lines) and the info picture are placed with hardcoded widths and y values; mapped to the S68 idle rows, moved down by the icon bar.
