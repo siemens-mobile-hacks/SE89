@@ -1,14 +1,14 @@
-The goal of this project is to get EL71 firmware working on S68. The name for this new hybrid phone is ES89.
+The goal of this project is to get EL71 firmware working on S68. The name for this new hybrid phone is SE89.
 
 Untouched EL71v45 fullflash dump is in EL71v45.bin
-The first 3 patches created during previous attempts that make it not crash are in patches. A fullflash dump with these 3 patches applied in ES89_initial.bin.
+The first 3 patches created during previous attempts that make it not crash are in patches. A fullflash dump with these 3 patches applied in SE89_initial.bin.
 
 Now the size of EL71 screen is 240x320 and S68 is 132x176.
 We need to create more patches that fully adapt the UI to look well on the smaller screen. EL71 also has an icon bar.
 
 A dump of a clean S68 hardware is in S68v52.bin
 
-You can use Ghidra and pmb887x-emu to help with this work. Ghidra EL71.gzf has another dump loaded - EL71_2022-01-29_22-45-49.bin. Feel free to also create a patched version of that dump that turns it into ES89.
+You can use Ghidra and pmb887x-emu to help with this work. Ghidra EL71.gzf has another dump loaded - EL71_2022-01-29_22-45-49.bin. Feel free to also create a patched version of that dump that turns it into SE89.
 
 # Plan
 
@@ -19,7 +19,7 @@ Both screens are portrait: 240x320 (EL71) -> 132x176 (S68).
 
 - Every patch is a `.vkp` in `patches/`, same style as the existing ones (EL71v45 header,
   cp1251, flash-relative offsets, old/new bytes so it can be verified and undone).
-- New patches apply on top of `ES89_initial.bin`, in order, and are numbered (`01_...`, `02_...`).
+- New patches apply on top of `SE89_initial.bin`, in order, and are numbered (`01_...`, `02_...`).
 - Fullflash binaries and the Ghidra export are not committed (see `.gitignore`); builds are
   regenerated from the patches.
 - Testing is done in pmb887x-emu only: `--device=siemens-s68` with the built fullflash.
@@ -27,11 +27,11 @@ Both screens are portrait: 240x320 (EL71) -> 132x176 (S68).
 
 ## Phase 0: tooling
 
-1. `tools/` script to apply/verify/revert `.vkp` files and build `build/ES89.bin` from
-   `ES89_initial.bin` + the new patches (also usable on the 2022 EL71 dump).
+1. `tools/` script to apply/verify/revert `.vkp` files and build `build/SE89.bin` from
+   `SE89_initial.bin` + the new patches (also usable on the 2022 EL71 dump).
 2. Emulator harness: boot a fullflash on `siemens-s68`, send key sequences, save screenshots.
    A fixed set of key scripts walks the screens listed below so every build is compared the same way.
-3. Baseline screenshots of `ES89_initial.bin` (cut-off EL71 UI) and of `S68v52.bin` on the same
+3. Baseline screenshots of `SE89_initial.bin` (cut-off EL71 UI) and of `S68v52.bin` on the same
    screens, as the reference for what "looks well" means.
 
 ## Phase 1: find what controls the layout (Ghidra, `/es89/EL71` from EL71.gzf)
@@ -75,20 +75,20 @@ combination is kept.
 ## Phase 3: 2022 dump
 
 Apply the same patch set (including the 3 initial ones) to `EL71_2022-01-29_22-45-49.bin`
-to make an ES89 build from it, checking first that every patch's old bytes match.
+to make an SE89 build from it, checking first that every patch's old bytes match.
 
 # Tools
 
-- `tools/build.py [--base es89|el71|el71-2022] [--upto NN] [--only NN,..]`: copies the base fullflash
+- `tools/build.py [--base se89|el71|el71-2022] [--upto NN] [--only NN,..]`: copies the base fullflash
   and applies the patches with sieflasher (`/workspace/sieflasher`, `apply --file`, run without
   `--yes` and without a terminal so a patch whose old bytes do not match fails the build instead
-  of being force-written). Default output `build/ES89.bin`; `el71` and `el71-2022` apply the 3
-  initial patches first (`build/ES89_from_v45.bin` is byte-identical to `ES89_initial.bin`).
+  of being force-written). Default output `build/SE89.bin`; `el71` and `el71-2022` apply the 3
+  initial patches first (`build/SE89_from_v45.bin` is byte-identical to `SE89_initial.bin`).
 - `tools/emu.py`: headless pmb887x-emu (`build-fresh`) driven through the QEMU monitor; runs on a
   copy in `build/run/<name>/`. `start/stop/key/shot/mon`, and
   `capture <name> <flash> <script> <outdir> [--device D]` to boot, walk a screen script and save PNGs.
   Keys: `f1`/`f2` softkeys, `f3`/`f4` green/red, arrows, `kp_enter` joystick, digits.
-- `tools/scripts/el71.txt` (EL71 UI: stock EL71v45 on `siemens-el71`, ES89 builds on `siemens-s68`)
+- `tools/scripts/el71.txt` (EL71 UI: stock EL71v45 on `siemens-el71`, SE89 builds on `siemens-s68`)
   and `tools/scripts/s68.txt` (S68v52) walk the same 12 screens: idle, main menu, Messages, options
   popup, Create new, SMS editor, save dialog, dialer, Settings, Phone settings, Language, idle.
 - `tools/compare.sh <out.png> <dir>...`: one labelled row per screenshot set.
@@ -96,9 +96,9 @@ to make an ES89 build from it, checking first that every patch's old bytes match
   temporary files go to `tmp/`.
 
 Reference sets: `screenshots/el71v45_reference` (what the UI should contain),
-`screenshots/s68v52_reference` (how it should look at 132x176), `screenshots/es89_initial` (start).
+`screenshots/s68v52_reference` (how it should look at 132x176), `screenshots/se89_initial` (start).
 `S68v52_en.bin` is `S68v52.bin` switched to English in Phone settings and saved by the emulator
-(`--rw`), so the S68 reference has the same strings as the EL71. ES89 locks the keypad after a
+(`--rw`), so the S68 reference has the same strings as the EL71. SE89 locks the keypad after a
 while (the slider reads as closed on S68 hardware), so screen scripts run right after boot.
 
 # Status

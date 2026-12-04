@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build an ES89 fullflash with sieflasher.
+"""Build an SE89 fullflash with sieflasher.
 
-  build.py [--base es89|el71|el71-2022] [--out FILE] [--upto NN] [--only NN,NN...] [--theme T.sdt]
+  build.py [--base se89|el71|el71-2022] [--out FILE] [--upto NN] [--only NN,NN...] [--theme T.sdt]
 
-  es89 (default): ES89_initial.bin + patches/NN_*.vkp                 -> build/ES89.bin
-  el71:           EL71v45.bin + the 3 initial patches + NN_*.vkp       -> build/ES89_from_v45.bin
-  el71-2022:      EL71_2022-01-29_22-45-49.bin + the same              -> build/ES89_2022.bin
+  se89 (default): SE89_initial.bin + patches/NN_*.vkp                 -> build/SE89.bin
+  el71:           EL71v45.bin + the 3 initial patches + NN_*.vkp       -> build/SE89_from_v45.bin
+  el71-2022:      EL71_2022-01-29_22-45-49.bin + the same              -> build/SE89_2022.bin
 
 --theme boots the patched flash in the emulator with a memory card holding the theme (made with
 tools/make_theme.py), activates it with tools/scripts/activate_theme.txt and keeps the flash the
@@ -26,9 +26,9 @@ INITIAL = [
     'patches/el71v45_set_L2F50333T_instead_JBT6K71_by_default.vkp',
 ]
 BASES = {
-    'es89': ('ES89_initial.bin', [], 'build/ES89.bin'),
-    'el71': ('EL71v45.bin', INITIAL, 'build/ES89_from_v45.bin'),
-    'el71-2022': ('EL71_2022-01-29_22-45-49.bin', INITIAL, 'build/ES89_2022.bin'),
+    'se89': ('SE89_initial.bin', [], 'build/SE89.bin'),
+    'el71': ('EL71v45.bin', INITIAL, 'build/SE89_from_v45.bin'),
+    'el71-2022': ('EL71_2022-01-29_22-45-49.bin', INITIAL, 'build/SE89_2022.bin'),
 }
 
 
@@ -51,7 +51,7 @@ def activate_theme(flash, theme):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--base', default='es89', choices=BASES)
+    ap.add_argument('--base', default='se89', choices=BASES)
     ap.add_argument('--out')
     ap.add_argument('--upto', type=int)
     ap.add_argument('--only', help='comma-separated patch numbers')
@@ -83,7 +83,7 @@ def main():
     if a.theme:
         activate_theme(tmp, a.theme)
     os.replace(tmp, out)
-    for esn in (os.path.join(ROOT, src + '.esn'), os.path.join(ROOT, 'ES89.bin.esn')):
+    for esn in (os.path.join(ROOT, src + '.esn'), os.path.join(ROOT, 'SE89.bin.esn')):
         if os.path.exists(esn):
             shutil.copy(esn, out + '.esn')
             break

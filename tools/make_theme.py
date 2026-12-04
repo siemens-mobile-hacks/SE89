@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repack a 132x176 (S68/S75) .sdt theme so ES89 accepts it.
+"""Repack a 132x176 (S68/S75) .sdt theme so SE89 accepts it.
 
   make_theme.py <in.sdt> <out.sdt> [--ib 16]
 
@@ -9,7 +9,7 @@ made from the top of the headline image, icon-bar high. The firmware also needs
 patches/20_themes_132x176.vkp to accept the 132x176 resolution.
 
 The body and popup backgrounds fill the main area (EL71: 240x232 between the 56 px header and the
-32 px softkey bar). 132x176 themes have them 132x132; they are scaled to the ES89 main area
+32 px softkey bar). 132x176 themes have them 132x132; they are scaled to the SE89 main area
 height, 176 - softkey bar - header - icon bar, because the firmware centres popups on that size.
 """
 import argparse

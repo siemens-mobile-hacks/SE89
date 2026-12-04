@@ -1,4 +1,4 @@
-# Standard screen walk for EL71-UI firmwares (EL71v45 on siemens-el71, ES89 builds on siemens-s68).
+# Standard screen walk for EL71-UI firmwares (EL71v45 on siemens-el71, SE89 builds on siemens-s68).
 # Starts right after boot; finishes before the slider-closed keylock kicks in.
 sleep 25
 shot 01_idle

@@ -1,5 +1,5 @@
 ;EL71v45
-;ES89: accept 132x176 themes (.sdt) instead of 240x320
+;SE89: accept 132x176 themes (.sdt) instead of 240x320
 ;PphAE_Theme_CheckCompatibility (A074C084) only accepts themes whose "Resolution:" maps to 2
 ;("240x320 pixel", table at A087DF6C). Make it accept 1 ("132x176 pixel"), so S68/S75 themes
 ;can be activated. The theme must also list model EL71_2 in config.spc.

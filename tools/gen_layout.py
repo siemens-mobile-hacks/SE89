@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the ES89 layout patches (Phase 2A) from one set of layout parameters.
+"""Generate the SE89 layout patches (Phase 2A) from one set of layout parameters.
 
   gen_layout.py [--ib N]      writes patches/01_layout_rects.vkp ...
 
@@ -28,7 +28,7 @@ def layout(ib):
 
 
 def rect_map(L):
-    """EL71v45 RECT value -> ES89 value, for RECTs stored as 4 x int16 in data."""
+    """EL71v45 RECT value -> SE89 value, for RECTs stored as 4 x int16 in data."""
     return {
         (0, 24, 239, 55): (L['header'], 'header'),
         (0, 56, 239, 287): (L['main'], 'main area'),
@@ -100,7 +100,7 @@ def code_sites(L):
         (0xA05C39FA, 0x40, 0, ''),
         (0xA06702B6, 0xFF, H - SK, 'softkey bar top 0xFF+0x21 (S68 A02D34E0: 154)'),
         (0xA06702B8, 0x21, 0, ''),
-        (0xA05C231C, 0x13, 14, 'battery rect y2 (EL71 52x16 at 182,4; ES89 35x11, S68 A0267658)'),
+        (0xA05C231C, 0x13, 14, 'battery rect y2 (EL71 52x16 at 182,4; SE89 35x11, S68 A0267658)'),
         (0xA05C2334, 0xE9, 127, 'battery rect x2 (S68 A026765A: 0x80)'),
         (0xA05C2336, 0xB6, 93, 'battery x (S68 A026765C: 0x65)'),
         (0xA05C234C, 0xF0, W, 'battery area alternative: full width'),
@@ -335,8 +335,8 @@ def main():
     a = ap.parse_args()
     L = layout(a.ib)
     ref = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()
-    write_vkp('01_layout_rects.vkp', f'ES89: GUI RECTs for 132x176 (icon bar {a.ib}px)', gen_rects(ref, L))
-    write_vkp('02_layout_code.vkp', f'ES89: hardcoded geometry in code for 132x176 (icon bar {a.ib}px)',
+    write_vkp('01_layout_rects.vkp', f'SE89: GUI RECTs for 132x176 (icon bar {a.ib}px)', gen_rects(ref, L))
+    write_vkp('02_layout_code.vkp', f'SE89: hardcoded geometry in code for 132x176 (icon bar {a.ib}px)',
               gen_code(ref, L) + [''] + gen_insns(ref) + [''] + gen_data(ref, L))
 
 

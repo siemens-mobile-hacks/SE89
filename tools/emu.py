@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless pmb887x-emu driver for ES89.
+"""Headless pmb887x-emu driver for SE89.
 
   emu.py start <name> <fullflash> [--device D] [-- extra emulator args]
         boots a copy-on-run of <fullflash> in the background; state in build/run/<name>/
@@ -75,7 +75,7 @@ def start(name, flash, device='siemens-s68', extra=()):
     os.makedirs(d)
     copy = os.path.join(d, os.path.basename(flash))
     shutil.copy(flash, copy)
-    for esn in (flash + '.esn', os.path.join(ROOT, 'ES89.bin.esn')):
+    for esn in (flash + '.esn', os.path.join(ROOT, 'SE89.bin.esn')):
         if os.path.exists(esn):
             shutil.copy(esn, copy + '.esn')
             break
