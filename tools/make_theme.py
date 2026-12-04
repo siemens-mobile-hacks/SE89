@@ -11,6 +11,7 @@ patches/20_themes_132x176.vkp to accept the 132x176 resolution.
 The body and popup backgrounds fill the main area (EL71: 240x232 between the 56 px header and the
 32 px softkey bar). 132x176 themes have them 132x132; they are scaled to the SE89 main area
 height, 176 - softkey bar - header - icon bar, because the firmware centres popups on that size.
+The tab body background keeps its top 20 rows (the tab strip and its underline) unscaled.
 """
 import argparse
 import io
@@ -29,6 +30,7 @@ def main():
     ap.add_argument('--ib', type=int, default=16, help='icon bar height')
     ap.add_argument('--hdr', type=int, default=22, help='header height')
     ap.add_argument('--sk', type=int, default=22, help='softkey bar height')
+    ap.add_argument('--tab', type=int, default=20, help='tab strip height at the top of the tab body background')
     a = ap.parse_args()
 
     zin = zipfile.ZipFile(a.src)
@@ -47,10 +49,17 @@ def main():
     for res in ('background_picture_body_default', 'background_picture_body_tab',
                 'background_picture_feedback_popup', 'background_picture_options_popup'):
         m = re.search(rf'name="{res}"\s+src="([^"]+)"', cfg)
-        if m:
-            files[m.group(1)] = subprocess.run(
-                ['convert', 'png:-', '-resize', f'132x{main_h}!', 'png:-'],
-                input=files[m.group(1)], capture_output=True, check=True).stdout
+        if not m:
+            continue
+        if res == 'background_picture_body_tab':
+            # the tab strip and its underline are drawn into the top of the picture; scaling them
+            # would move the underline above the bottom of the 20 px tabs, so only the rest is scaled
+            cmd = ['convert', 'png:-', '(', '-clone', '0', '-crop', f'132x{a.tab}+0+0', '+repage', ')',
+                   '(', '-clone', '0', '-crop', f'132x10000+0+{a.tab}', '+repage',
+                   '-resize', f'132x{main_h - a.tab}!', ')', '-delete', '0', '-append', 'png:-']
+        else:
+            cmd = ['convert', 'png:-', '-resize', f'132x{main_h}!', 'png:-']
+        files[m.group(1)] = subprocess.run(cmd, input=files[m.group(1)], capture_output=True, check=True).stdout
     # 132x176 themes have no feedback icons; the firmware then uses the 58x154 EL71 defaults.
     for kind in ('hint', 'negative', 'positive', 'question', 'warning'):
         res = f'feedback_icon_{kind}'
