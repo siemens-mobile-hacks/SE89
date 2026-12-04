@@ -3,3 +3,5 @@
 build/
 tmp/
 screenshots/explore/
+themes/
+tools/__pycache__/

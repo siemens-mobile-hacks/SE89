@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Build an ES89 fullflash with sieflasher.
 
-  build.py [--base es89|el71|el71-2022] [--out FILE] [--upto NN] [--only NN,NN...]
+  build.py [--base es89|el71|el71-2022] [--out FILE] [--upto NN] [--only NN,NN...] [--theme T.sdt]
 
   es89 (default): ES89_initial.bin + patches/NN_*.vkp                 -> build/ES89.bin
   el71:           EL71v45.bin + the 3 initial patches + NN_*.vkp       -> build/ES89_from_v45.bin
   el71-2022:      EL71_2022-01-29_22-45-49.bin + the same              -> build/ES89_2022.bin
+
+--theme boots the patched flash in the emulator with a memory card holding the theme (made with
+tools/make_theme.py), activates it with tools/scripts/activate_theme.txt and keeps the flash the
+phone saved: the default EL71 theme is drawn for 240x320.
 """
 import argparse
 import glob
@@ -28,12 +32,30 @@ BASES = {
 }
 
 
+def activate_theme(flash, theme):
+    card = os.path.join(ROOT, 'tmp', 'build_card')
+    shutil.rmtree(card, ignore_errors=True)
+    os.makedirs(os.path.join(card, 'Themes'))
+    shutil.copy(theme, os.path.join(card, 'Themes'))
+    emu = [sys.executable, os.path.join(ROOT, 'tools', 'emu.py')]
+    name = 'build_theme'
+    subprocess.run(emu + ['start', name, flash, '--', '--sdcard', card, '--rw'], check=True, stdout=subprocess.DEVNULL)
+    try:
+        subprocess.run(emu + ['script', name, os.path.join(ROOT, 'tools', 'scripts', 'activate_theme.txt'),
+                              os.path.join(ROOT, 'tmp', 'build_theme_shots')], check=True, stdout=subprocess.DEVNULL)
+    finally:
+        subprocess.run(emu + ['stop', name], stdout=subprocess.DEVNULL)
+    shutil.copy(os.path.join(ROOT, 'build', 'run', name, os.path.basename(flash)), flash)
+    print(f'activated theme {os.path.basename(theme)}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--base', default='es89', choices=BASES)
     ap.add_argument('--out')
     ap.add_argument('--upto', type=int)
     ap.add_argument('--only', help='comma-separated patch numbers')
+    ap.add_argument('--theme', help='.sdt theme to activate in the built flash')
     a = ap.parse_args()
 
     src, initial, default_out = BASES[a.base]
@@ -58,6 +80,8 @@ def main():
             os.unlink(tmp)
             sys.exit(f'build failed at {os.path.relpath(p, ROOT)}')
         print(r.stdout.strip().split('\n')[-1])
+    if a.theme:
+        activate_theme(tmp, a.theme)
     os.replace(tmp, out)
     for esn in (os.path.join(ROOT, src + '.esn'), os.path.join(ROOT, 'ES89.bin.esn')):
         if os.path.exists(esn):

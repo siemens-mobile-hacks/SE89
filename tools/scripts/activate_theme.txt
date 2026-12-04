@@ -1,0 +1,15 @@
+# Activate the first theme on the SD card (Settings > Themes > card tab). Boot with --sdcard and --rw.
+sleep 26
+key kp_enter down down kp_enter
+sleep 1
+key right
+sleep 1
+key down kp_enter
+sleep 1
+key kp_enter
+sleep 2
+key kp_enter
+sleep 45
+key f4
+sleep 3
+shot theme_active
