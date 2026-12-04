@@ -173,12 +173,14 @@ Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68
 
 ## Feedback dialog icon box
 
-Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme icons are 55% of the EL71 ones (tools/make_theme.py), so the box is 32x85.
+Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme icons are 55% of the EL71 ones (tools/make_theme.py), so the box is 32x85. The text next to it starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 puts it at x 40, width 82.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
 | A0A2FA06 | 154 | 85 | feedback dialog icon box height 154 -> 85 (theme icons are 55% of the EL71 58x154) |
 | A0A2FA0A | 58 | 32 | feedback dialog icon box width 58 -> 32 |
+| A09606C6 | 78 | 40 | feedback dialog text x next to the icon box (S68 A08052B2) |
+| A09606C8 | 148 | 82 | feedback dialog text width (S68 A08052B4) |
 
 ## Openwave UI (messaging, browser)
 

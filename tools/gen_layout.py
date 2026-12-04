@@ -160,6 +160,8 @@ def code_sites(L):
         (0xA0A2EF02, 0x57, main[1] + 19, 'tab bar rect y2: main area top + 19 (S68 height 20)'),
         (0xA0A2FA06, 0x9A, 85, 'feedback dialog icon box height 154 -> 85 (theme icons are 55% of the EL71 58x154)'),
         (0xA0A2FA0A, 0x3A, 32, 'feedback dialog icon box width 58 -> 32'),
+        (0xA09606C6, 0x4E, 40, 'feedback dialog text x next to the icon box (S68 A08052B2)'),
+        (0xA09606C8, 0x94, 82, 'feedback dialog text width (S68 A08052B4)'),
         (0xA0A2D172, 0xFF, H, 'screen height 0xFF+0x41 (S68 A08924BC: 176)'),
         (0xA0A2D174, 0x41, 0, ''),
         (0xA0B2A378, 0xFF, main[3], 'editor main area y2 0xFF+0x20 (S68 A04DD57E: 153)'),

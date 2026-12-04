@@ -79,6 +79,8 @@
 0A2EF02: 5720 3920 ; 87 -> 57: tab bar rect y2: main area top + 19 (S68 height 20)
 0A2FA06: 9A22 5522 ; 154 -> 85: feedback dialog icon box height 154 -> 85 (theme icons are 55% of the EL71 58x154)
 0A2FA0A: 3A23 2023 ; 58 -> 32: feedback dialog icon box width 58 -> 32
+09606C6: 4E27 2827 ; 78 -> 40: feedback dialog text x next to the icon box (S68 A08052B2)
+09606C8: 9420 5220 ; 148 -> 82: feedback dialog text width (S68 A08052B4)
 0A2D172: FF23 B023 ; 255 -> 176: screen height 0xFF+0x41 (S68 A08924BC: 176)
 0A2D174: 4133 0033 ; 65 -> 0: 
 0B2A378: FF23 9923 ; 255 -> 153: editor main area y2 0xFF+0x20 (S68 A04DD57E: 153)

@@ -57,8 +57,10 @@ SECTIONS = [
      [(0xA0A2EEE6, 0xA0A2EF02)]),
     ('Feedback dialog icon box',
      'Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme '
-     'icons are 55% of the EL71 ones (tools/make_theme.py), so the box is 32x85.',
-     [(0xA0A2FA06, 0xA0A2FA0A)]),
+     'icons are 55% of the EL71 ones (tools/make_theme.py), so the box is 32x85. The text next to it '
+     'starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 '
+     'puts it at x 40, width 82.',
+     [(0xA0A2FA06, 0xA0A2FA0A), (0xA09606C6, 0xA09606C8)]),
     ('Openwave UI (messaging, browser)',
      'Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 fixed point. The '
      'font sizes are the S68 ones; the dialog padding, margins and icon box are the S68 values, so the '
