@@ -52,6 +52,7 @@ def rect_map(L):
         (96, 259, 153, 268): ((53, 140, 84, 144), 'video progress bar, top half'),
         (96, 269, 153, 278): ((53, 145, 84, 149), 'video progress bar, bottom half'),
         (14, 64, 226, 287): ((6, 42, 126, 153), 'number field (main area mapped)'),
+        (10, 66, 229, 287): (L['main'], 'Settings > Clock > Time/date view (A0893610; S68 A04132A4: its main area)'),
     }
 
 
