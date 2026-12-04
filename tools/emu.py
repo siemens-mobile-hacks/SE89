@@ -81,7 +81,21 @@ def start(name, flash, device='siemens-s68', extra=()):
             break
     sock_path = os.path.join(d, 'mon.sock')
     args = [EMU, '--device', device, '--fullflash', copy, '--headless',
-            '--qemu-monitor', f'unix:{sock_path},server=on,wait=off', *extra]
+            '--qemu-monitor', f'unix:{sock_path},server=on,wait=off']
+    # emulator options (start with --) go before '--', the rest is passed to QEMU after it
+    qemu, i = [], 0
+    while i < len(extra):
+        x = extra[i]
+        if x.startswith('--'):
+            args.append(x)
+            if i + 1 < len(extra) and not extra[i + 1].startswith('-'):
+                args.append(extra[i + 1])
+                i += 1
+        else:
+            qemu.append(x)
+        i += 1
+    if qemu:
+        args += ['--', *qemu]
     p = subprocess.Popen(args, stdout=open(os.path.join(d, 'emu.log'), 'w'), stderr=subprocess.STDOUT,
                          stdin=subprocess.DEVNULL, start_new_session=True)
     open(os.path.join(d, 'pid'), 'w').write(str(p.pid))
@@ -195,7 +209,9 @@ def main():
             stop(name)
             shutil.rmtree(rundir(name), ignore_errors=True)
     elif cmd == 'mon':
-        print(monitor(name, ' '.join(args)))
+        out = monitor(name, ' '.join(args))
+        print('\n'.join(l for l in out.replace('\r', '').split('\n')
+                        if l and '\x1b' not in l and not l.startswith('(qemu)')))
     else:
         sys.exit(__doc__)
 

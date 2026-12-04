@@ -1,0 +1,8 @@
+sleep 24
+shot 01_idle
+key kp_enter
+sleep 1
+shot 02_menu
+key kp_enter
+sleep 2
+shot 03_messages
