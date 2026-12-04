@@ -1,7 +1,7 @@
 /*
- * QEMU TCG plugin: log guest stores by virtual address range and/or stored value.
+ * QEMU TCG plugin: log guest stores (or, with loads=on, loads) by virtual address range and/or value.
  *
- *   -plugin memwatch.so[,lo=0xAD209BA8,hi=0xAD209BB8][,val=0x900000[,size=4]][,regs=on][,max=N][,out=log]
+ *   -plugin memwatch.so[,lo=0xAD209BA8,hi=0xAD209BB8][,val=0x900000[,size=4]][,regs=on][,loads=on][,max=N][,out=log]
  *
  * One line per store: vaddr size value pc; with regs=on also r0-r3 sp lr and 8 stack words.
  * Used instead of gdb watchpoints, which stall the pmb887x target, and instead of fixed heap
@@ -20,6 +20,7 @@ static uint64_t lo, hi = UINT64_MAX;
 static int64_t want = -1;
 static unsigned want_size;
 static bool regs;
+static bool loads;
 static long max_hits = 1000;
 static long hits;
 static FILE *out;
@@ -37,7 +38,7 @@ static uint32_t rd(int i)
 
 static void on_mem(unsigned int cpu, qemu_plugin_meminfo_t info, uint64_t vaddr, void *udata)
 {
-    if (!qemu_plugin_mem_is_store(info) || vaddr >= hi)
+    if (qemu_plugin_mem_is_store(info) == loads || vaddr >= hi)
         return;
     unsigned size = 1u << qemu_plugin_mem_size_shift(info);
     if (vaddr + size <= lo || (want_size && size != want_size))
@@ -76,7 +77,7 @@ static void on_tb(struct qemu_plugin_tb *tb, void *userdata)
         struct qemu_plugin_insn *insn = qemu_plugin_tb_get_insn(tb, i);
         uint64_t pc = qemu_plugin_insn_vaddr(insn);
         qemu_plugin_register_vcpu_mem_cb(insn, on_mem, regs ? QEMU_PLUGIN_CB_R_REGS : QEMU_PLUGIN_CB_NO_REGS,
-                                         QEMU_PLUGIN_MEM_W, (void *)(uintptr_t)pc);
+                                         loads ? QEMU_PLUGIN_MEM_R : QEMU_PLUGIN_MEM_W, (void *)(uintptr_t)pc);
     }
 }
 
@@ -115,6 +116,8 @@ QEMU_PLUGIN_EXPORT int qemu_plugin_install(qemu_plugin_id_t id, const qemu_info_
             want_size = strtoul(eq + 1, NULL, 0);
         else if (!strncmp(argv[i], "regs=", 5))
             regs = !strcmp(eq + 1, "on");
+        else if (!strncmp(argv[i], "loads=", 6))
+            loads = !strcmp(eq + 1, "on");
         else if (!strncmp(argv[i], "max=", 4))
             max_hits = strtol(eq + 1, NULL, 0);
         else if (!strncmp(argv[i], "out=", 4))
