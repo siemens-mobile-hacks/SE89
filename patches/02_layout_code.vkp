@@ -224,9 +224,10 @@
 07B2750: 380080E2 260080E2 ; picture viewer: + main area top: 56 -> 38
 07E69E4: F010A0E3 8410A0E3 ; picture zoom: screen width (the zoomed picture is copied into a screen-sized buffer: data abort on the centre key): 240 -> 132
 07E69EC: 501FA0E3 B010A0E3 ; picture zoom: screen height: 320 -> 176
-07E8790: EF1060E2 831060E2 ; picture zoom: right-aligned x = screen width - 1 - w: 239 -> 131
-07E8798: 3820A0E3 2620A0E3 ; picture zoom: y = main area top: 56 -> 38
-07F8F78: EF0060E2 830060E2 ; picture zoom: centre on the screen width: 239 -> 131
+07E8790: EF1060E2 831060E2 ; dictaphone recording dot (picture 0x624): right-aligned x = screen width - 1 - w: 239 -> 131
+07E8798: 3820A0E3 2620A0E3 ; dictaphone recording dot: y = main area top: 56 -> 38
+07F8F78: EF0060E2 830060E2 ; dictaphone reels animation (A08B91A8): centre on the screen width: 239 -> 131
+07F8F88: 6F20A0E3 3A20A0E3 ; dictaphone reels animation: y 111 -> 58 (S68 reels at 42 without the icon bar), above the label at 112: 111 -> 58
 07B4C78: F000A0E3 8400A0E3 ; picture viewer: picture area width: 240 -> 132
 07B4C80: C300A0E3 6200A0E3 ; picture viewer: picture area height: 195 -> 98
 07B291C: 402FA0E3 8A20A0E3 ; video: time row y1: 256 -> 138
@@ -238,7 +239,7 @@
 07B294C: DB30A0E3 7830A0E3 ; video: total time x2: 219 -> 120
 07B296C: 5610A0E3 2F10A0E3 ; video: time without total, x1: 86 -> 47
 07B2968: 9830A0E3 5430A0E3 ; video: time without total, x2: 152 -> 84
-07B29D0: 0A10A0E3 0610A0E3 ; video: bar x1: 10 -> 6
+07B29D0: 0A10A0E3 0610A0E3 ; video: bar / audio file name row x1: 10 -> 6
 07B29CC: DB20A0E3 7820A0E3 ; video: bar y1: 219 -> 120
 07B29C8: E530A0E3 7E30A0E3 ; video: bar x2: 229 -> 126
 07B29C0: F430A0E3 8430A0E3 ; video: bar y2: 244 -> 132
@@ -246,6 +247,8 @@
 07B2A0C: E530A0E3 7E30A0E3 ; video: counter x2: 229 -> 126
 07B2A14: E51060E2 7E1060E2 ; video: counter x1 = x2 - width: 229 -> 126
 07B2A00: 5630A0E3 3530A0E3 ; video: counter y2: 86 -> 53
+07B25BC: 80006AE2 3E006AE2 ; audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the status row and the file name row (120..132) as on S68: 128 -> 62
+07B25C8: 527080E2 387080E2 ; audio playback wave animation: area top: 82 -> 56
 07B2714: C20052E3 610052E3 ; video: height of the video area (56..250): 194 -> 97
 07B2718: C20062B2 610062B2 ; video: centre on the video area height: 194 -> 97
 07B2724: 390080B2 260080B2 ; video: + video area top: 57 -> 38
@@ -677,6 +680,11 @@
 08B47EC: A900A400DB00B300 5A005A0077006100 ; media player wait popup: right rect under the bar (169, 164, 219, 179) -> (90, 90, 119, 97)
 08B4808: 55001F007900BA00 290014004D004700 ; media player wait popup: hourglass animation (the picture is drawn 29 px below the rect top) (85, 31, 121, 186) -> (41, 20, 77, 71)
 08B4818: 05009500D600A400 0600490071005900 ; media player wait popup: progress bar (5, 149, 214, 164) -> (6, 73, 113, 89)
+08B4ED4: 0000C400EF00DE00 0000700083007F00 ; dictaphone: label (S68 A041A28C) (0, 196, 239, 222) -> (0, 112, 131, 127)
+08B4EFC: 0000F8003E001201 0000870020009600 ; dictaphone: elapsed time (S68 A041A2B4) (0, 248, 62, 274) -> (0, 135, 32, 150)
+08B4F18: B100F800EF001201 6300870083009600 ; dictaphone: total time (S68 A041A2D0) (177, 248, 239, 274) -> (99, 135, 131, 150)
+08B4F34: 00006200EF007C00 0000380083004700 ; dictaphone: status row (S68 A041A2EC) (0, 98, 239, 124) -> (0, 56, 131, 71)
+08B4F50: 4100FA00AE001401 2300850060009400 ; dictaphone: progress bar (S68 A041A308) (65, 250, 174, 276) -> (35, 133, 96, 148)
 085337C: 00003800EF001F01 0000260083009900 ; keypad locked message: main area (0, 56, 239, 287) -> (0, 38, 131, 153)
 08533E0: 3C005000EF008F00 2800360083005400 ; keypad locked message: "Keypad locked" text (60, 80, 239, 143) -> (40, 54, 131, 84)
 08533FC: 0000AD00EF001F01 0000640083009900 ; keypad locked message: "Press & hold '#' to release" text (0, 173, 239, 287) -> (0, 100, 131, 153)

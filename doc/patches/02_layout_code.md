@@ -311,9 +311,9 @@ The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded th
 | A07B2750 | 56 | 38 | picture viewer: + main area top |
 | A07E69E4 | 240 | 132 | picture zoom: screen width (the zoomed picture is copied into a screen-sized buffer: data abort on the centre key) |
 | A07E69EC | 320 | 176 | picture zoom: screen height |
-| A07E8790 | 239 | 131 | picture zoom: right-aligned x = screen width - 1 - w |
-| A07E8798 | 56 | 38 | picture zoom: y = main area top |
-| A07F8F78 | 239 | 131 | picture zoom: centre on the screen width |
+| A07E8790 | 239 | 131 | dictaphone recording dot (picture 0x624): right-aligned x = screen width - 1 - w |
+| A07E8798 | 56 | 38 | dictaphone recording dot: y = main area top |
+| A07F8F78 | 239 | 131 | dictaphone reels animation (A08B91A8): centre on the screen width |
 | A07B4C78 | 240 | 132 | picture viewer: picture area width |
 | A07B4C80 | 195 | 98 | picture viewer: picture area height |
 | A07B3090 | 14 | 8 | media status row: volume icon x |
@@ -356,7 +356,7 @@ mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time a
 | A07B294C | 219 | 120 | video: total time x2 |
 | A07B296C | 86 | 47 | video: time without total, x1 |
 | A07B2968 | 152 | 84 | video: time without total, x2 |
-| A07B29D0 | 10 | 6 | video: bar x1 |
+| A07B29D0 | 10 | 6 | video: bar / audio file name row x1 |
 | A07B29CC | 219 | 120 | video: bar y1 |
 | A07B29C8 | 229 | 126 | video: bar x2 |
 | A07B29C0 | 244 | 132 | video: bar y2 |
@@ -829,6 +829,21 @@ The audio and video players share the time row layout (A07B2848). While the tota
 |---|---|---|---|
 | A07B2990 | D40CD4E1 | 5A352DEA | media time row: bar check -> stub A12FFF00 (b) |
 | A12FFF00 | FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF | D40CD4E1010050E39D00D40501005003A4009405200090050000A013000050E3A3CAD21A0030A0E300308DE50020A0E30010A0E3A6CAD2EA | media time row: bar only when the total time is known |
+
+## Dictaphone and voice recording playback
+
+The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out its record screen from the template A08B4E40 with absolute EL71 rects: the label, the elapsed/total times and the progress bar were at y 196..276, below the screen, and the reels animation (A07F8F40, frames A08B91A8) is placed at a fixed y 111, over where they now are. The S68 template (A041A28C..) has the same items at y 112..150, which fall in the SE89 main area as they are; the reels are moved to y 58 (S68 42 + 16 for the icon bar). Playing a recording opens the media player without a track list: its wave animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and the time row; it is centred in 56..118 instead, between the status row and the name, as on S68.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A08B4ED4 | 0000c400ef00de00 | 0000700083007f00 | dictaphone: label (S68 A041A28C) (0, 196, 239, 222) -> (0, 112, 131, 127) |
+| A08B4EFC | 0000f8003e001201 | 0000870020009600 | dictaphone: elapsed time (S68 A041A2B4) (0, 248, 62, 274) -> (0, 135, 32, 150) |
+| A08B4F18 | b100f800ef001201 | 6300870083009600 | dictaphone: total time (S68 A041A2D0) (177, 248, 239, 274) -> (99, 135, 131, 150) |
+| A08B4F34 | 00006200ef007c00 | 0000380083004700 | dictaphone: status row (S68 A041A2EC) (0, 98, 239, 124) -> (0, 56, 131, 71) |
+| A08B4F50 | 4100fa00ae001401 | 2300850060009400 | dictaphone: progress bar (S68 A041A308) (65, 250, 174, 276) -> (35, 133, 96, 148) |
+| A07F8F88 | 111 | 58 | dictaphone reels animation: y 111 -> 58 (S68 reels at 42 without the icon bar), above the label at 112 |
+| A07B25BC | 128 | 62 | audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the status row and the file name row (120..132) as on S68 |
+| A07B25C8 | 82 | 56 | audio playback wave animation: area top |
 
 ## Calendar month, week and day views
 

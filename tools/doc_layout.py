@@ -89,7 +89,7 @@ SECTIONS = [
      'centring of the picture and its overlay icons on 240/320/232 are changed to SE89 values. Zoom (centre '
      'key) has its own 240x320 screen size (A07E69E4) and the same data abort.',
      [(0xA073C574, 0xA073C57C), (0xA0CFBB24, 0xA0CFBB24), (0xA0D060C8, 0xA0D060C8), (0xA07A010C, 0xA07A010C),
-      (0xA07A0154, 0xA07A0154), (0xA07B92E4, 0xA07B92E4), (0xA07B1420, 0xA07B2704), (0xA07B272C, 0xA07B28FF),
+      (0xA07A0154, 0xA07A0154), (0xA07B92E4, 0xA07B92E4), (0xA07B1420, 0xA07B25BB), (0xA07B25C9, 0xA07B2704), (0xA07B272C, 0xA07B28FF),
       (0xA07B2A40, 0xA07B9F20), (0xA07E69E4, 0xA07F8F78)]),
     ('Video playback (My stuff > Videos)',
      'mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time at y 256..286, the '
@@ -141,6 +141,16 @@ SECTIONS = [
      'block, unused by every patch) that also requires a known total, otherwise it sets an empty bar rect '
      'as the original code does when the bar is off.',
      [(0xA07B2990, 0xA07B2990), (0xA12FFF00, 0xA12FFF00)]),
+    ('Dictaphone and voice recording playback',
+     'The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out its record screen from '
+     'the template A08B4E40 with absolute EL71 rects: the label, the elapsed/total times and the progress '
+     'bar were at y 196..276, below the screen, and the reels animation (A07F8F40, frames A08B91A8) is '
+     'placed at a fixed y 111, over where they now are. The S68 template (A041A28C..) has the same items at '
+     'y 112..150, which fall in the SE89 main area as they are; the reels are moved to y 58 (S68 42 + 16 '
+     'for the icon bar). Playing a recording opens the media player without a track list: its wave '
+     'animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and '
+     'the time row; it is centred in 56..118 instead, between the status row and the name, as on S68.',
+     [(0xA08B4ED4, 0xA08B4F50), (0xA07F8F88, 0xA07F8F88), (0xA07B25BC, 0xA07B25C8)]),
     ('Calendar month, week and day views',
      'The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew '
      'the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and '

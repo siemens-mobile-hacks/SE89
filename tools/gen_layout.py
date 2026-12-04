@@ -381,7 +381,7 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + media_wait_sites() + keylock_sites() + screensaver_sites() + media_bar_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites()
 
 
 def media_wait_sites():
@@ -400,6 +400,23 @@ def media_wait_sites():
              (0xA08B4818, (5, 149, 214, 164), (6, 73, 113, 89), 'progress bar')]
     return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
              f'media player wait popup: {w} {o} -> {n}') for a, o, n, w in rects]
+
+
+def dictaphone_sites():
+    """Dictaphone / sound recorder screen (template A08B4E40, absolute EL71 rects; S68 A041A28C..).
+
+    The label ("New recording"), the elapsed and total times and the progress bar were at EL71 y 196..276,
+    below the screen. S68 puts them at y 112..150 with its main area starting at 22; those values already
+    fall in the SE89 main area (38..153), so the S68 rects are used unchanged.
+    """
+    import struct
+    rects = [(0xA08B4ED4, (0, 196, 239, 222), (0, 112, 131, 127), 'label (S68 A041A28C)'),
+             (0xA08B4EFC, (0, 248, 62, 274), (0, 135, 32, 150), 'elapsed time (S68 A041A2B4)'),
+             (0xA08B4F18, (177, 248, 239, 274), (99, 135, 131, 150), 'total time (S68 A041A2D0)'),
+             (0xA08B4F34, (0, 98, 239, 124), (0, 56, 131, 71), 'status row (S68 A041A2EC)'),
+             (0xA08B4F50, (65, 250, 174, 276), (35, 133, 96, 148), 'progress bar (S68 A041A308)')]
+    return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
+             f'dictaphone: {w} {o} -> {n}') for a, o, n, w in rects]
 
 
 def keylock_sites():
@@ -581,9 +598,11 @@ def arm_imm_sites():
         (0xA07E69E4, 240, 132, 'picture zoom: screen width (the zoomed picture is copied into a screen-sized '
                                'buffer: data abort on the centre key)'),
         (0xA07E69EC, 320, 176, 'picture zoom: screen height'),
-        (0xA07E8790, 239, 131, 'picture zoom: right-aligned x = screen width - 1 - w'),
-        (0xA07E8798, 56, top, 'picture zoom: y = main area top'),
-        (0xA07F8F78, 239, 131, 'picture zoom: centre on the screen width'),
+        (0xA07E8790, 239, 131, 'dictaphone recording dot (picture 0x624): right-aligned x = screen width - 1 - w'),
+        (0xA07E8798, 56, top, 'dictaphone recording dot: y = main area top'),
+        (0xA07F8F78, 239, 131, 'dictaphone reels animation (A08B91A8): centre on the screen width'),
+        (0xA07F8F88, 0x6F, 42 + 16, 'dictaphone reels animation: y 111 -> 58 (S68 reels at 42 without the icon bar), '
+         'above the label at 112'),
         (0xA07B4C78, 240, 132, 'picture viewer: picture area width'),
         (0xA07B4C80, 195, round(195 * (bot - top) / 232), 'picture viewer: picture area height'),
     ]
@@ -601,7 +620,7 @@ def arm_imm_sites():
         (0xA07B294C, 219, x(219), 'video: total time x2'),
         (0xA07B296C, 86, x(86), 'video: time without total, x1'),
         (0xA07B2968, 152, x(152), 'video: time without total, x2'),
-        (0xA07B29D0, 10, x(10), 'video: bar x1'),
+        (0xA07B29D0, 10, x(10), 'video: bar / audio file name row x1'),
         (0xA07B29CC, 219, y(219), 'video: bar y1'),
         (0xA07B29C8, 229, x(229), 'video: bar x2'),
         (0xA07B29C0, 244, y(244), 'video: bar y2'),
@@ -609,6 +628,9 @@ def arm_imm_sites():
         (0xA07B2A0C, 229, x(229), 'video: counter x2'),
         (0xA07B2A14, 229, x(229), 'video: counter x1 = x2 - width'),
         (0xA07B2A00, 86, y(86), 'video: counter y2'),
+        (0xA07B25BC, 0x80, 62, 'audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the '
+         'status row and the file name row (120..132) as on S68'),
+        (0xA07B25C8, 0x52, 56, 'audio playback wave animation: area top'),
         (0xA07B2714, 194, y(250) - top, 'video: height of the video area (56..250)'),
         (0xA07B2718, 194, y(250) - top, 'video: centre on the video area height'),
         (0xA07B2724, 57, top, 'video: + video area top'),
