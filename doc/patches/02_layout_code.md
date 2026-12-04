@@ -859,6 +859,15 @@ The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out it
 | A07B25BC | 128 | 62 | audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the status row and the file name row (120..132) as on S68 |
 | A07B25C8 | 82 | 56 | audio playback wave animation: area top |
 
+## Symbol table of the native editor
+
+The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) lays its grid out from the popup rect: top = y1 + 34, which in EL71 skips the 32 px popup title, and each cell is the row pitch less 3 px. In SE89 the rect y1 (58) is already below the title, so the 5 rows got 41 px between y 92 and 133 and each glyph was cut to 4 px. The grid starts at y1 + 1 and a cell is the 15 px pitch less 1, so the glyphs are whole. The grid is 8 columns wide in the 120 px popup (S68: 10 across the full screen width).
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0A25A8A | 34 | 1 | symbol table (* in a native editor): grid top = popup rect y1 + 34 (EL71, skips its 32 px title; S68 A088AED6: 19); the SE89 rect y1 58 is below the title, so with 34 the 5 rows had 41 px and were cut to 4 px each |
+| A0A25B26 | 3 | 1 | symbol table: cell y2 = top + row pitch - 3 -> - 1, the 15 px SE89 rows (S68 16) otherwise cut the glyphs at 12 px |
+
 ## Calendar month, week and day views
 
 The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's.

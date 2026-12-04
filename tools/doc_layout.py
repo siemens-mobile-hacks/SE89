@@ -163,6 +163,14 @@ SECTIONS = [
      'animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and '
      'the time row; it is centred in 56..118 instead, between the status row and the name, as on S68.',
      [(0xA08B4ED4, 0xA08B4F50), (0xA07F8F88, 0xA07F8F88), (0xA07B25BC, 0xA07B25C8)]),
+    ('Symbol table of the native editor',
+     'The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) lays its grid out from '
+     'the popup rect: top = y1 + 34, which in EL71 skips the 32 px popup title, and each cell is the row '
+     'pitch less 3 px. In SE89 the rect y1 (58) is already below the title, so the 5 rows got 41 px between '
+     'y 92 and 133 and each glyph was cut to 4 px. The grid starts at y1 + 1 and a cell is the 15 px pitch '
+     'less 1, so the glyphs are whole. The grid is 8 columns wide in the 120 px popup (S68: 10 across the '
+     'full screen width).',
+     [(0xA0A25A8A, 0xA0A25A8A), (0xA0A25B26, 0xA0A25B26)]),
     ('Calendar month, week and day views',
      'The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew '
      'the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and '

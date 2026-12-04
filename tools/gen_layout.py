@@ -176,6 +176,11 @@ def code_sites(L):
          '(PIT 1320..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup)'),
         (0xA0A2FA0A, 0x3A, 32, 'feedback dialog icon box width 58 -> 32'),
         (0xA09606C6, 0x4E, 40, 'feedback dialog text x next to the icon box (S68 A08052B2)'),
+        (0xA0A25A8A, 0x22, 1, 'symbol table (* in a native editor): grid top = popup rect y1 + 34 (EL71, skips its '
+         '32 px title; S68 A088AED6: 19); the SE89 rect y1 58 is below the title, so with 34 the 5 rows had '
+         '41 px and were cut to 4 px each'),
+        (0xA0A25B26, 3, 1, 'symbol table: cell y2 = top + row pitch - 3 -> - 1, the 15 px SE89 rows (S68 16) '
+         'otherwise cut the glyphs at 12 px'),
         (0xA09606C8, 0x94, 82, 'feedback dialog text width (S68 A08052B4)'),
         (0xA09607CC, 0x0E, 8, 'popup without icon box (progress, wait): text x (S68 A08053AA)'),
         (0xA09607CE, 0xD4, 116, 'popup without icon box: text width 212 (S68 A08053AC)'),
