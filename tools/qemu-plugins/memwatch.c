@@ -1,9 +1,9 @@
 /*
  * QEMU TCG plugin: log guest stores (or, with loads=on, loads) by virtual address range and/or value.
  *
- *   -plugin memwatch.so[,lo=0xAD209BA8,hi=0xAD209BB8][,val=0x900000[,size=4]][,regs=on][,loads=on][,max=N][,out=log]
+ *   -plugin memwatch.so[,lo=0xAD209BA8,hi=0xAD209BB8][,val=0x900000[,size=4]][,pc=ADDR][,regs=on[,stack=N]][,loads=on][,max=N][,out=log]
  *
- * One line per store: vaddr size value pc; with regs=on also r0-r3 sp lr and 8 stack words.
+ * One line per store: vaddr size value pc; with regs=on also r0-r3 sp lr and N (default 8) stack words.
  * Used instead of gdb watchpoints, which stall the pmb887x target, and instead of fixed heap
  * addresses, which change between boots.
  */
@@ -22,6 +22,8 @@ static unsigned want_size;
 static bool regs;
 static bool loads;
 static long max_hits = 1000;
+static int stack_words = 8;
+static uint64_t only_pc;
 static long hits;
 static FILE *out;
 static struct qemu_plugin_register *reg[16];
@@ -61,8 +63,8 @@ static void on_mem(unsigned int cpu, qemu_plugin_meminfo_t info, uint64_t vaddr,
         uint32_t sp = rd(13);
         fprintf(out, " r0=%08x r1=%08x r2=%08x r3=%08x sp=%08x lr=%08x stack:", rd(0), rd(1), rd(2), rd(3), sp, rd(14));
         GByteArray *b = g_byte_array_new();
-        if (qemu_plugin_read_memory_vaddr(sp, b, 32))
-            for (int i = 0; i < 8; i++)
+        if (qemu_plugin_read_memory_vaddr(sp, b, 4 * stack_words))
+            for (int i = 0; i < stack_words; i++)
                 fprintf(out, " %08x", ((uint32_t *)b->data)[i]);
         g_byte_array_free(b, TRUE);
     }
@@ -76,6 +78,8 @@ static void on_tb(struct qemu_plugin_tb *tb, void *userdata)
     for (size_t i = 0; i < n; i++) {
         struct qemu_plugin_insn *insn = qemu_plugin_tb_get_insn(tb, i);
         uint64_t pc = qemu_plugin_insn_vaddr(insn);
+        if (only_pc && pc != only_pc)
+            continue;
         qemu_plugin_register_vcpu_mem_cb(insn, on_mem, regs ? QEMU_PLUGIN_CB_R_REGS : QEMU_PLUGIN_CB_NO_REGS,
                                          loads ? QEMU_PLUGIN_MEM_R : QEMU_PLUGIN_MEM_W, (void *)(uintptr_t)pc);
     }
@@ -120,11 +124,15 @@ QEMU_PLUGIN_EXPORT int qemu_plugin_install(qemu_plugin_id_t id, const qemu_info_
             loads = !strcmp(eq + 1, "on");
         else if (!strncmp(argv[i], "max=", 4))
             max_hits = strtol(eq + 1, NULL, 0);
+        else if (!strncmp(argv[i], "pc=", 3))
+            only_pc = strtoull(eq + 1, NULL, 0);
+        else if (!strncmp(argv[i], "stack=", 6))
+            stack_words = atoi(eq + 1);
         else if (!strncmp(argv[i], "out=", 4))
             path = eq + 1;
     }
     out = path ? fopen(path, "w") : stderr;
-    if (!out || hi <= lo || (lo == 0 && hi == UINT64_MAX && want < 0)) {
+    if (!out || hi <= lo || (lo == 0 && hi == UINT64_MAX && want < 0 && !only_pc)) {
         fprintf(stderr, "memwatch: need an address range or val=, and a writable out=\n");
         return -1;
     }

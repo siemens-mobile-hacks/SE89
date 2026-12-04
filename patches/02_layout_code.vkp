@@ -20,6 +20,76 @@
 0A2BE14: EF23 8323 ; 239 -> 131: all-zero RECT default x2 (EL71 only)
 0A2BE16: FF22 AF22 ; 255 -> 175: all-zero RECT default y2: 0xFF+0x40
 0A2BE18: 4032 0032 ; 64 -> 0: 
+05AB6F6: FF23 B023 ; 255 -> 176: screen height 0xFF+0x41 (S68 A0252EB8: 176)
+05AB6F8: 4133 0033 ; 65 -> 0: 
+05C39F8: FF20 AF20 ; 255 -> 175: screen y2 0xFF+0x40 (S68 A02D533A: 175)
+05C39FA: 4030 0030 ; 64 -> 0: 
+06702B6: FF25 9A25 ; 255 -> 154: softkey bar top 0xFF+0x21 (S68 A02D34E0: 154)
+06702B8: 2135 0035 ; 33 -> 0: 
+06D7C4E: E130 0930 ; 225 -> 9: editor text surface stride 0xFF+0xE1 bytes (S68 A0470E7A: 0xFF+9)
+06D7CF2: E136 0936 ; 225 -> 9: editor text surface stride, reset (S68 A0470F1C: 0xFF+9)
+06D9AB6: FF21 8621 ; 255 -> 134: input field: threshold and bottom y1 0xFF+1 (S68 A0472E52: 0x86)
+06D9AB8: 0131 0031 ; 1 -> 0: 
+06D9ABA: E523 7D23 ; 229 -> 125: input field x2 (S68 A0472E50)
+06D9AC0: 5A22 3A22 ; 90 -> 58: input field at top: y2 (S68 A0472E56: 0x2A, below the icon bar)
+06D9ACA: 3922 2722 ; 57 -> 39: input field at top: y1 (S68 A0472E60: 0x17, below the icon bar)
+06D9ADC: 0A21 0621 ; 10 -> 6: input field x1 (S68 A0472E70)
+06D9ACE: FF22 9922 ; 255 -> 153: main area y2 0xFF+0x20 (S68 A0472E64: 153)
+06D9AD0: 2032 0032 ; 32 -> 0: 
+071053A: FF21 AF21 ; 255 -> 175: screen y2 0xFF+0x40 (S68 A032FEBA: 175)
+071053C: 4031 0031 ; 64 -> 0: 
+0A2D172: FF23 B023 ; 255 -> 176: screen height 0xFF+0x41 (S68 A08924BC: 176)
+0A2D174: 4133 0033 ; 65 -> 0: 
+0B2A378: FF23 9923 ; 255 -> 153: editor main area y2 0xFF+0x20 (S68 A04DD57E: 153)
+0B2A37A: 2033 0033 ; 32 -> 0: 
+08DC09A: F021 8421 ; 240 -> 132: main LCD layer (screen buffer) width (S68 A07A6940: 0x84)
+08DC0A2: FF22 B022 ; 255 -> 176: main LCD layer height 0xFF+0x41 (S68 A07A6946: 0xB0)
+08DC0A4: 4132 0032 ; 65 -> 0: 
+05C25A6: 1721 0F21 ; 23 -> 15: icon bar RECT y2 (S68 A02677AE)
+05C25B0: EF23 8323 ; 239 -> 131: icon bar RECT x2 (S68 A02677B8)
+0639AE0: EF23 8323 ; 239 -> 131: RECT x2 (S68 A02A2BE4)
+0790A5C: FF21 9921 ; 255 -> 153: main area bottom 0xFF+0x20 (S68 A037392A: 0x99)
+0790A5E: 2031 0031 ; 32 -> 0: 
+0790A68: EF23 8323 ; 239 -> 131: RECT x2 (S68 A0373932)
+0A863CC: FF23 9923 ; 255 -> 153: main area RECT y2 0xFF+0x20 (S68 A04C5D8C: 0x99)
+0A863CE: 2033 0033 ; 32 -> 0: 
+0A863D0: 3821 2621 ; 56 -> 38: main area RECT y1 (S68 A04C5D88)
+0A863D4: EF22 8322 ; 239 -> 131: main area RECT x2 (S68 A04C5D8E)
+0B28758: EB21 7B21 ; 235 -> 123: editor line y (S68 A04DC8A4, bottom-anchored like S68)
+0B2875C: EB23 7B23 ; 235 -> 123: editor line y (S68 A04DC8A8)
+0B2875E: EF22 8322 ; 239 -> 131: editor line x2 (S68 A04DC8AA)
+0B2889E: 7A23 3E23 ; 122 -> 62: editor (S68 A04DC9E8)
+0B288A2: 7F20 4320 ; 127 -> 67: editor (S68 A04DC9EC)
+0B288A6: 1622 0D22 ; 22 -> 13: editor (S68 A04DC9F0)
+0B288AA: EF23 8323 ; 239 -> 131: editor RECT x2 (S68 A04DC9F4)
+0B28C48: FF23 9923 ; 255 -> 153: editor main area RECT y2 0xFF+0x20 (S68 A04DE310: 0x99)
+0B28C4A: 2033 0033 ; 32 -> 0: 
+0B28C4C: 3821 2621 ; 56 -> 38: editor main area RECT y1 (S68 A04DE30C)
+0B28C50: EF22 8322 ; 239 -> 131: editor main area RECT x2 (S68 A04DE312)
+0B28FAC: 1E32 1032 ; 30 -> 16: editor row height (S68 A04DF066)
+0B28FAE: 3821 2621 ; 56 -> 38: editor main area y1 (S68 A04DF068)
+0B291F6: 3833 2633 ; 56 -> 38: editor main area y1 (S68 A04DF2B0)
+0B29238: 3830 2630 ; 56 -> 38: editor main area y1 (S68 A04DF2F2)
+0B2932A: FF23 9923 ; 255 -> 153: editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99)
+0B2932C: 2033 0033 ; 32 -> 0: 
+0B2932E: 3821 2621 ; 56 -> 38: editor main area RECT y1 (S68 A04DF3E4)
+0B29332: EF22 8322 ; 239 -> 131: editor main area RECT x2 (S68 A04DF3EA)
+0B294EA: 3833 2633 ; 56 -> 38: editor main area y1 (S68 A04DF5A4)
+0B29A4E: 3821 2621 ; 56 -> 38: editor main area y1 (S68 A04DCC52)
+09A2F9A: FF22 AF22 ; 255 -> 175: right edge line y2 0xFF+0x40 (S68 A0494DDA: 0xAF)
+09A2F9C: 4032 0032 ; 64 -> 0: 
+09A2FA0: EF23 8323 ; 239 -> 131: right edge line x2 (S68 A0494DDE)
+09A2FA2: EF21 8321 ; 239 -> 131: right edge line x1 (S68 A0494DE0)
+09A3076: EF21 8321 ; 239 -> 131: centering width (S68 A0494EB2)
+09A3176: EF21 8321 ; 239 -> 131: centering width (S68 A0494FAE)
+06714A4: EF28 8328 ; 239 -> 131: clamp x2: cmp (S68 A02D46B6)
+06714A8: EF20 8320 ; 239 -> 131: clamp x2: mov (S68 A02D46BA)
+0670338: 3825 2625 ; 56 -> 38: main area y1 (S68 A02D354A)
+0670EBE: DC2F 782F ; 220 -> 120: width 220: cmp (S68 A02D409E: 120)
+0670EC2: DC20 7820 ; 220 -> 120: width 220: mov (S68 A02D40A2: 120)
+05C6102: DC22 7822 ; 220 -> 120: width 220 (S68 A0269372: 120)
+07C08FC: 3737 2537 ; 55 -> 37: header bottom (S68 A04D6088: 0x15)
+0A33320: 0320 0820 ; 3 -> 8: list icon column = min(row width / 3, icon width): the icon width is 26 from the EL71 Java menu code (S68 Java: 14), so cap it at width / 8 = 14 for a 115 px row
 0A2D066: F022 8422 ; 240 -> 132: width - x (S68 A08923AE: 0x84)
 0A2D14C: F021 8421 ; 240 -> 132: width for alignment (S68 A0892494: 0x84)
 05AB6FC: F022 8422 ; 240 -> 132: width (S68 A0252EBA: 0x84)
