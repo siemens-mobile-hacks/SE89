@@ -17,6 +17,11 @@ SE89 patches:
   `tools/doc_layout.py`; run it after changing `tools/gen_layout.py`)
 - [20_themes_132x176](20_themes_132x176.md): accept 132x176 themes
 - [45_openwave](45_openwave.md): Openwave skin, skin variables, tab size
-- [50_flexmenu](50_flexmenu.md): main menu icon positions
+
+Files for the phone's filesystem are not patches (a file's place in the flash moves whenever the
+filesystem is written); they are in `ffs/`, laid out by drive (`ffs/Config` is `2:\`), and
+documented in [doc/files](../files/):
+
+- [flexmenu.properties](../files/flexmenu.md): main menu icon positions, `2:\japp\FlexMenu\`
 
 When a patch changes, its file here changes with it.

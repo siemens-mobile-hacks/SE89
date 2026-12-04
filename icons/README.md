@@ -14,7 +14,8 @@ Any RGBA PNG can be dropped into a set, or a new set made and put first in `--ic
 data is written over the EL71 picture data, and the screens are laid out for that size).
 `tools/icons.py sheet SET --rows A:B` draws a set's pictures next to the scaled EL71 ones.
 
-After changing a set: `tools/gen_pics.py` and `tools/gen_flexmenu.py` (the main menu selection is
+After changing a set: `tools/gen_pics.py` and `tools/gen_flexmenu.py` (writes
+`ffs/Config/japp/FlexMenu/flexmenu.properties`; the main menu selection is
 centred using the sizes of pictures 873 and 886), then `tools/build.py`.
 
 The main menu pictures (873..950: unselected icons, selected animation frames, header icons) are

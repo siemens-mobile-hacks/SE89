@@ -7,6 +7,10 @@
   el71:           EL71v45.bin + the 3 initial patches + NN_*.vkp       -> build/SE89_from_v45.bin
   el71-2022:      EL71_2022-01-29_22-45-49.bin + the same              -> build/SE89_2022.bin
 
+Then every file under ffs/ is copied into the flash's filesystem (tools/ffs.mjs; ffs/Config/x is
+2:\\x on the phone). These are files, not patches: where a file sits in the flash changes whenever the
+filesystem is written. --no-ffs leaves them out.
+
 --theme boots the patched flash in the emulator with a memory card holding the theme (made with
 tools/make_theme.py), activates it with tools/scripts/activate_theme.txt and keeps the flash the
 phone saved: the default EL71 theme is drawn for 240x320.
@@ -56,6 +60,7 @@ def main():
     ap.add_argument('--upto', type=int)
     ap.add_argument('--only', help='comma-separated patch numbers')
     ap.add_argument('--theme', help='.sdt theme to activate in the built flash')
+    ap.add_argument('--no-ffs', action='store_true', help='do not copy ffs/ into the flash')
     a = ap.parse_args()
 
     src, initial, default_out = BASES[a.base]
@@ -80,6 +85,14 @@ def main():
             os.unlink(tmp)
             sys.exit(f'build failed at {os.path.relpath(p, ROOT)}')
         print(r.stdout.strip().split('\n')[-1])
+    if not a.no_ffs and os.path.isdir(os.path.join(ROOT, 'ffs')):
+        r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'ffs.mjs'), 'install', tmp, os.path.join(ROOT, 'ffs')],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.stdout.write(r.stdout + r.stderr)
+            os.unlink(tmp)
+            sys.exit('build failed copying ffs/')
+        print(r.stdout.strip())
     if a.theme:
         activate_theme(tmp, a.theme)
     os.replace(tmp, out)
