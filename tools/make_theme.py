@@ -7,6 +7,10 @@ The EL71 firmware refuses a theme unless config.spc lists model EL71_2 and has t
 statusbar_standard / statusbar_fullscreen resources, which 132x176 themes do not have. They are
 made from the top of the headline image, icon-bar high. The firmware also needs
 patches/20_themes_132x176.vkp to accept the 132x176 resolution.
+
+The body and popup backgrounds fill the main area (EL71: 240x232 between the 56 px header and the
+32 px softkey bar). 132x176 themes have them 132x132; they are scaled to the ES89 main area
+height, 176 - softkey bar - header - icon bar, because the firmware centres popups on that size.
 """
 import argparse
 import io
@@ -20,6 +24,8 @@ def main():
     ap.add_argument('src')
     ap.add_argument('dst')
     ap.add_argument('--ib', type=int, default=16, help='icon bar height')
+    ap.add_argument('--hdr', type=int, default=22, help='header height')
+    ap.add_argument('--sk', type=int, default=22, help='softkey bar height')
     a = ap.parse_args()
 
     zin = zipfile.ZipFile(a.src)
@@ -34,6 +40,14 @@ def main():
         if f'name="{res}"' not in cfg:
             cfg = cfg.replace('</format>', f'\t<res name="{res}"\tsrc="{res}.png"/>\n</format>')
             files[f'{res}.png'] = bar
+    main_h = 176 - a.sk - a.hdr - a.ib
+    for res in ('background_picture_body_default', 'background_picture_body_tab',
+                'background_picture_feedback_popup', 'background_picture_options_popup'):
+        m = re.search(rf'name="{res}"\s+src="([^"]+)"', cfg)
+        if m:
+            files[m.group(1)] = subprocess.run(
+                ['convert', 'png:-', '-resize', f'132x{main_h}!', 'png:-'],
+                input=files[m.group(1)], capture_output=True, check=True).stdout
     files['config.spc'] = cfg.encode('utf-8')
 
     buf = io.BytesIO()

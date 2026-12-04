@@ -26,6 +26,22 @@
 05C39FA: 4030 0030 ; 64 -> 0: 
 06702B6: FF25 9A25 ; 255 -> 154: softkey bar top 0xFF+0x21 (S68 A02D34E0: 154)
 06702B8: 2135 0035 ; 33 -> 0: 
+0670C7A: F023 8323 ; 240 -> 131: idle text row width (S68 A02D3E62)
+0670E04: F023 8323 ; 240 -> 131: idle text row width
+0670ECC: 0A31 0631 ; 10 -> 6: idle info picture x: rect x + (w - pic w) / 2
+0670ED0: 0A21 0621 ; 10 -> 6: 
+0670ED2: DC27 7827 ; 220 -> 120: idle info picture max width (S68 A02D40B0)
+0670ED4: 602A 362A ; 96 -> 54: idle info picture max height (S68 A02D40B2)
+0670ED8: 6020 3620 ; 96 -> 54: 
+0670EE8: 6022 3622 ; 96 -> 54: 
+0670EE2: 3C30 2430 ; 60 -> 36: idle info picture y
+0670EE6: 3C20 2420 ; 60 -> 36: 
+095E8BE: 1822 1022 ; 24 -> 16: GUI regions: icon bar height and header y (S68 A0803816: 0x16)
+095E8CA: 2027 1627 ; 32 -> 22: GUI regions: header and softkey bar height
+095E8D0: 3822 2622 ; 56 -> 38: GUI regions: main area y
+095E8D4: E822 7422 ; 232 -> 116: GUI regions: main area height
+095E8D8: FF22 9A22 ; 255 -> 154: GUI regions: softkey bar y 0xFF+0x21 (S68 A0803828: 0x9A)
+095E8DA: 2132 0032 ; 33 -> 0: 
 06D7C4E: E130 0930 ; 225 -> 9: editor text surface stride 0xFF+0xE1 bytes (S68 A0470E7A: 0xFF+9)
 06D7CF2: E136 0936 ; 225 -> 9: editor text surface stride, reset (S68 A0470F1C: 0xFF+9)
 06D9AB6: FF21 8621 ; 255 -> 134: input field: threshold and bottom y1 0xFF+1 (S68 A0472E52: 0x86)
@@ -107,3 +123,24 @@
 0C5E1D8: 0000000000000000EF0000003F010000 000000000000000083000000AF000000 ; screen RECT (S68 A0A2A4F8)
 0C5E1E8: 0000000038000000EF0000001F010000 00000000260000008300000099000000 ; main area RECT (S68 A0A2A508)
 0C5E1F8: 0000000020010000EF0000003F010000 000000009A00000083000000AF000000 ; softkey bar RECT (S68 A0A2A518)
+0852BDC: 1D000000 13000000 ; idle text row y 29 (S68 rows 27/99/117/135 at A03F66EC)
+0852BF8: BF000000 64000000 ; idle text row y 191 (S68 rows 27/99/117/135 at A03F66EC)
+0852C14: DF000000 76000000 ; idle text row y 223 (S68 rows 27/99/117/135 at A03F66EC)
+0852C30: FF000000 88000000 ; idle text row y 255 (S68 rows 27/99/117/135 at A03F66EC)
+0852C4C: 3F000000 25000000 ; idle text row y 63 (S68 rows 27/99/117/135 at A03F66EC)
+0852DE8: 1D000000 13000000 ; idle text row y 29 (S68 rows 27/99/117/135 at A03F66EC)
+0852E04: 3F000000 25000000 ; idle text row y 63 (S68 rows 27/99/117/135 at A03F66EC)
+0852E20: BF000000 64000000 ; idle text row y 191 (S68 rows 27/99/117/135 at A03F66EC)
+0852E3C: DF000000 76000000 ; idle text row y 223 (S68 rows 27/99/117/135 at A03F66EC)
+0852E58: FF000000 88000000 ; idle text row y 255 (S68 rows 27/99/117/135 at A03F66EC)
+0830830: 1D000000 13000000 ; idle row y 29 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830840: 3F000000 26000000 ; idle row y 63 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830850: 5F000000 38000000 ; idle row y 95 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830860: 9C000000 48000000 ; idle row y 156 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830870: DF000000 6E000000 ; idle row y 223 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830880: FF000000 80000000 ; idle row y 255 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830890: 1D000000 13000000 ; idle row y 29 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+08308A0: 3F000000 26000000 ; idle row y 63 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+08308B0: 9C000000 48000000 ; idle row y 156 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+08308C0: DF000000 6E000000 ; idle row y 223 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+08308D0: FF000000 80000000 ; idle row y 255 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)

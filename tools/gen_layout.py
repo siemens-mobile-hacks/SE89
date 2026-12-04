@@ -38,6 +38,9 @@ def rect_map(L):
         (0, 1, 239, 287): ((0, 1, W - 1, H - SK - 1), 'screen above softkeys, y+1'),
         (0, 32, 239, 319): ((0, 32, W - 1, H - 1), 'S68: same'),
         (0, 78, 239, 287): ((0, L['main'][1] + 22, W - 1, H - SK - 1), 'main area below one row'),
+        (6, 29, 233, 50): ((3, L['iconbar'][3] + 4, W - 4, L['iconbar'][3] + 19), 'idle/dial date and clock row'),
+        (10, 95, 230, 185): ((6, L['iconbar'][3] + 41, W - 7, L['iconbar'][3] + 93),
+                             'idle info area (S68 6,45,126,96)'),
     }
 
 
@@ -97,6 +100,22 @@ def code_sites(L):
         (0xA05C39FA, 0x40, 0, ''),
         (0xA06702B6, 0xFF, H - SK, 'softkey bar top 0xFF+0x21 (S68 A02D34E0: 154)'),
         (0xA06702B8, 0x21, 0, ''),
+        (0xA0670C7A, 0xF0, 0x83, 'idle text row width (S68 A02D3E62)'),
+        (0xA0670E04, 0xF0, 0x83, 'idle text row width'),
+        (0xA0670ECC, 0x0A, 6, 'idle info picture x: rect x + (w - pic w) / 2'),
+        (0xA0670ED0, 0x0A, 6, ''),
+        (0xA0670ED2, 0xDC, 0x78, 'idle info picture max width (S68 A02D40B0)'),
+        (0xA0670ED4, 0x60, 0x36, 'idle info picture max height (S68 A02D40B2)'),
+        (0xA0670ED8, 0x60, 0x36, ''),
+        (0xA0670EE8, 0x60, 0x36, ''),
+        (0xA0670EE2, 0x3C, ib[3] + 21, 'idle info picture y'),
+        (0xA0670EE6, 0x3C, ib[3] + 21, ''),
+        (0xA095E8BE, 0x18, ib[3] + 1, 'GUI regions: icon bar height and header y (S68 A0803816: 0x16)'),
+        (0xA095E8CA, 0x20, hdr[3] - hdr[1] + 1, 'GUI regions: header and softkey bar height'),
+        (0xA095E8D0, 0x38, main[1], 'GUI regions: main area y'),
+        (0xA095E8D4, 0xE8, main[3] - main[1] + 1, 'GUI regions: main area height'),
+        (0xA095E8D8, 0xFF, main[3] + 1, 'GUI regions: softkey bar y 0xFF+0x21 (S68 A0803828: 0x9A)'),
+        (0xA095E8DA, 0x21, 0, ''),
         (0xA06D7C4E, 0xE1, 2 * W - 0xFF, 'editor text surface stride 0xFF+0xE1 bytes (S68 A0470E7A: 0xFF+9)'),
         (0xA06D7CF2, 0xE1, 2 * W - 0xFF, 'editor text surface stride, reset (S68 A0470F1C: 0xFF+9)'),
         (0xA06D9AB6, 0xFF, 0x86, 'input field: threshold and bottom y1 0xFF+1 (S68 A0472E52: 0x86)'),
@@ -168,6 +187,14 @@ def code_sites(L):
     ]
 
 
+EL71_IDLE = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()[0x852B00:0x852F00]
+EL71_IDLE = bytes(0x852B00) + EL71_IDLE
+
+
+EL71_ROWS = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()[0x830830:0x8308E0]
+IDLE_ROWS = {29: 11, 63: 30, 95: 48, 156: 64, 223: 102, 255: 120}
+
+
 def data_sites(L):
     """(EL71 address, EL71 int32 values, new int32 values, comment)."""
     ib = L['iconbar'][3] + 1
@@ -194,7 +221,14 @@ def data_sites(L):
         (0xA0C5E1D8, [0, 0, 239, 319], list(L['full']), 'screen RECT (S68 A0A2A4F8)'),
         (0xA0C5E1E8, [0, 56, 239, 287], list(L['main']), 'main area RECT (S68 A0A2A508)'),
         (0xA0C5E1F8, [0, 288, 239, 319], [0, H - SK, W - 1, H - 1], 'softkey bar RECT (S68 A0A2A518)'),
-    ]
+    ] + [(a, [y], [ny], f'idle text row y {y} (S68 rows 27/99/117/135 at A03F66EC)')
+         for t in (0xA0852BD8, 0xA0852DE4) for i in range(5)
+         for a in [t + 4 + 28 * i]
+         for y in [int.from_bytes(EL71_IDLE[a - 0xA0000000:a - 0xA0000000 + 4], 'little')]
+         for ny in [{29: ib + 3, 63: ib + 21, 191: ib + 84, 223: ib + 102, 255: ib + 120}[y]]] + [
+        (a, [y], [IDLE_ROWS[y] + ib - 8], f'idle row y {y} {{y, font, colours}} (S68 rows 11/30/48/64/102/120 at A03F7BD4)')
+        for a in list(range(0xA0830830, 0xA08308E0, 16))
+        for y in [int.from_bytes(EL71_ROWS[a - 0xA0830830:a - 0xA0830830 + 4], 'little')]]
 
 
 def gen_data(ref, L):
