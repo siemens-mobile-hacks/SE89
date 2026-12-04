@@ -26,6 +26,15 @@
 05C39FA: 4030 0030 ; 64 -> 0: 
 06702B6: FF25 9A25 ; 255 -> 154: softkey bar top 0xFF+0x21 (S68 A02D34E0: 154)
 06702B8: 2135 0035 ; 33 -> 0: 
+05C231C: 1326 0E26 ; 19 -> 14: battery rect y2 (EL71 52x16 at 182,4; ES89 35x11, S68 A0267658)
+05C2334: E922 7F22 ; 233 -> 127: battery rect x2 (S68 A026765A: 0x80)
+05C2336: B620 5D20 ; 182 -> 93: battery x (S68 A026765C: 0x65)
+05C234C: F022 8422 ; 240 -> 132: battery area alternative: full width
+05C235C: B620 5D20 ; 182 -> 93: battery picture x (S68 A026766A)
+05C2BDE: 1321 0E21 ; 19 -> 14: battery rect y2 (S68 A0267D40)
+05C2BE6: B621 5D21 ; 182 -> 93: battery rect x (S68 A0267D48)
+05C2BE8: E923 7F23 ; 233 -> 127: battery rect x2 (S68 A0267D4A)
+05C2BF8: B620 5D20 ; 182 -> 93: battery picture x (S68 A0267D5A)
 0670C7A: F023 8323 ; 240 -> 131: idle text row width (S68 A02D3E62)
 0670E04: F023 8323 ; 240 -> 131: idle text row width
 0670ECC: 0A31 0631 ; 10 -> 6: idle info picture x: rect x + (w - pic w) / 2

@@ -3,7 +3,7 @@
 
   gen_pics.py [--s68 MIN_SIM] [--preview DIR]
 
-Every EL71 picture is scaled by 132/240 (premultiplied Lanczos), or, with --s68, replaced by the
+Every EL71 picture is scaled by 132/240 (premultiplied Lanczos; 16 px high status icons by 16/24), or, with --s68, replaced by the
 S68v52 picture that tools/pit.py pairs with it when the similarity is at least MIN_SIM. The new
 pixel data is written over the EL71 picture data (A1B07068..A1FEBA46, only pictures live there),
 which is large enough because every new picture is smaller, and the PIT entries are pointed at it.
@@ -23,6 +23,8 @@ import pit  # noqa: E402
 
 ROOT = pit.ROOT
 SCALE = 132 / 240
+# Status icons are 16 px high for the 24 px EL71 icon bar; they keep the icon bar ratio instead.
+SCALE_ICONBAR = 16 / 24
 AREA = (0xA1B07068, 0xA1FEBA46)
 
 
@@ -77,7 +79,8 @@ def encode(img, typ):
 
 def scale(img):
     h, w = img.shape[:2]
-    nw, nh = max(1, round(w * SCALE)), max(1, round(h * SCALE))
+    f = SCALE_ICONBAR if h == 16 else SCALE
+    nw, nh = max(1, round(w * f)), max(1, round(h * f))
     if (nw, nh) == (w, h):
         return img
     im = Image.fromarray(img, 'RGBA').convert('RGBa').resize((nw, nh), Image.Resampling.LANCZOS)
