@@ -187,6 +187,68 @@ def code_sites(L):
         (0xA0A863CE, 0x20, 0, ''),
         (0xA0A863D0, 0x38, main[1], 'main area RECT y1 (S68 A04C5D88)'),
         (0xA0A863D4, 0xEF, W - 1, 'main area RECT x2 (S68 A04C5D8E)'),
+        # calendar day/week view (same code as S68 at EL71 - 0x64CDFC): x from S68, y = S68 + 16
+        (0xA0B29D10, 0xEF, 0x83, 'calendar day view x (S68 A04DCF14)'),
+        (0xA0B29DA0, 0xC6, 0x6D, 'calendar day view x (S68 A04DCFA4)'),
+        (0xA0B29E66, 0xC6, 0x6D, 'calendar day view x (S68 A04DD06A)'),
+        (0xA0B29EA6, 0x28, 0x15, 'calendar day view x (S68 A04DD0AA)'),
+        (0xA0B29EB8, 0xEE, 0x82, 'calendar day view x (S68 A04DD0BC)'),
+        (0xA0B2A176, 0xED, 0x81, 'calendar day view x (S68 A04DD37A)'),
+        (0xA0B2A178, 0x28, 0x15, 'calendar day view x (S68 A04DD37C)'),
+        (0xA0B2A1A4, 0xED, 0x81, 'calendar day view x (S68 A04DD3A8)'),
+        (0xA0B2A1A6, 0x28, 0x15, 'calendar day view x (S68 A04DD3AA)'),
+        (0xA0B2A1BE, 0xEE, 0x82, 'calendar day view x (S68 A04DD3C2)'),
+        (0xA0B2A1C0, 0x24, 0x11, 'calendar day view x (S68 A04DD3C4)'),
+        (0xA0B2A1D6, 0xEE, 0x82, 'calendar day view x (S68 A04DD3DA)'),
+        (0xA0B2A1D8, 0x24, 0x11, 'calendar day view x (S68 A04DD3DC)'),
+        (0xA0B2A1F6, 0xEF, 0x83, 'calendar day view x (S68 A04DD3FA)'),
+        (0xA0B2A20A, 0xEE, 0x82, 'calendar day view x (S68 A04DD40E)'),
+        (0xA0B2A37E, 0xEF, 0x83, 'calendar day view x (S68 A04DD582)'),
+        (0xA0B2A470, 0x27, 0x14, 'calendar day view x (S68 A04DD674)'),
+        (0xA0B2A212, 0x38, 0x16 + 16, 'calendar day view y (S68 A04DD416: 0x16)'),
+        (0xA0B2A222, 0x38, 0x16 + 16, 'calendar day view y (S68 A04DD426: 0x16)'),
+        (0xA0B2A2DC, 0x39, 0x17 + 16, 'calendar day view y (S68 A04DD4E0: 0x17)'),
+        (0xA0B2A340, 0x3A, 0x18 + 16, 'calendar day view y (S68 A04DD544: 0x18)'),
+        (0xA0B29A74, 0xE7, main[3] - main[1], 'calendar day view: hour rows = area height 231 (56..287) / font height'),
+        (0xA0B2A7CE, 0xE7, main[3] - main[1], 'calendar day view: hour rows on refresh (as A0B29A74)'),
+        (0xA0B2A7DC, 0x38, main[1], 'calendar day view: first row y on refresh (A0B29A4E is overwritten here)'),
+        # calendar week view (S68 at EL71 - 0x649F46): x from S68, y = S68 + 16; font ids 8/0xB stay EL71
+        (0xA0B28FAC, 0x1E, 0x10, 'calendar week view x (S68 A04DF066)'),
+        (0xA0B290A6, 0xEE, 0x82, 'calendar week view x (S68 A04DF160)'),
+        (0xA0B290A8, 0x1A, 0x0F, 'calendar week view x (S68 A04DF162)'),
+        (0xA0B290DE, 0x19, 0x0E, 'calendar week view x (S68 A04DF198)'),
+        (0xA0B2913E, 0xEE, 0x82, 'calendar week view x (S68 A04DF1F8)'),
+        (0xA0B29140, 0x1A, 0x0F, 'calendar week view x (S68 A04DF1FA)'),
+        (0xA0B29214, 0x1D, 0x0F, 'calendar week view x (S68 A04DF2CE)'),
+        (0xA0B29252, 0x1E, 0x10, 'calendar week view x (S68 A04DF30C)'),
+        (0xA0B292CC, 0x1D, 0x0F, 'calendar week view x (S68 A04DF386)'),
+        (0xA0B294CE, 0x1A, 0x0F, 'calendar week view x (S68 A04DF588)'),
+        (0xA0B294FE, 0x1E, 0x10, 'calendar week view x (S68 A04DF5B8)'),
+        (0xA0B28FAE, 0x38, 0x16 + 16, 'calendar week view y (S68 A04DF068: 0x16)'),
+        (0xA0B2920C, 0x3A, 0x18 + 16, 'calendar week view y (S68 A04DF2C6: 0x18)'),
+        (0xA0B2925A, 0x3A, 0x18 + 16, 'calendar week view y (S68 A04DF314: 0x18)'),
+        (0xA0B294FA, 0x3A, 0x18 + 16, 'calendar week view y (S68 A04DF5B4: 0x18)'),
+        (0xA0B28F64, 0x1E, 0x10, 'calendar week view: column pitch 30 -> 16 (S68 lsls #4)'),
+        (0xA0B28F68, 0x1A, 0x0F, 'calendar week view: column x origin 26 -> 15'),
+        (0xA0B291B8, 0x1E, 0x10, 'calendar week view: column pitch'),
+        (0xA0B291C2, 0x1A, 0x0F, 'calendar week view: column x origin'),
+        (0xA0B294CA, 0x1E, 0x10, 'calendar week view: day header column pitch'),
+        (0xA0B2B120, 0x3A, 0x18 + 16, 'calendar week view: grid top = 2 font rows + 58 (S68 A04DE5DC: 0x18)'),
+        (0xA0B2B130, 0xEA, 0x7A + 16, 'calendar week view: grid bottom for the row count (S68 A04DE5EA: 0x7A)'),
+        (0xA0B2B178, 0x3A, 0x18 + 16, 'calendar week view: grid top on refresh (S68 A04DE634)'),
+        (0xA0B2B188, 0xEA, 0x7A + 16, 'calendar week view: grid bottom on refresh (S68 A04DE642)'),
+        # calendar month grid (S68 A04C5B76.., y + 16 for the icon bar)
+        (0xA0A861B2, 0x1E, 0x10, 'calendar day names: column pitch 30 -> 16 (S68 lsls #4)'),
+        (0xA0A861BA, 0x52, 0x22 + 16, 'calendar day names: y2 (S68 A04C5B76 0x22)'),
+        (0xA0A861C6, 0x3C, 0x21, 'calendar day names: x2 = x + 33 (S68 A04C5B82)'),
+        (0xA0A861C8, 0x1E, 0x11, 'calendar day names: x1 = x + 17 (S68 A04C5B84)'),
+        (0xA0A861CA, 0x39, 0x17 + 16, 'calendar day names: y1 (S68 A04C5B86 0x17)'),
+        (0xA0A862B2, 0x1B, 0x12, 'calendar week number: y2 = row y + 18 (S68 A04C5C6E)'),
+        (0xA0A862BA, 0x1E, 0x11, 'calendar week number: x2 (S68 A04C5C76)'),
+        (0xA0A862F8, 0x18, 0x0F, 'calendar cell: row pitch 24 -> 15 (S68 A04C5CB6: r*16-r)'),
+        (0xA0A862FA, 0x1E, 0x10, 'calendar cell: column pitch 30 -> 16 (S68 lsls #4)'),
+        (0xA0A86304, 0x52, 0x22 + 16, 'calendar cell: grid top (S68 A04C5CC0 0x22)'),
+        (0xA0A86306, 0x1C, 0x0F, 'calendar cell: grid left (S68 A04C5CBE)'),
         (0xA0B28758, 0xEB, 0x7B, 'editor line y (S68 A04DC8A4, bottom-anchored like S68)'),
         (0xA0B2875C, 0xEB, 0x7B, 'editor line y (S68 A04DC8A8)'),
         (0xA0B2875E, 0xEF, W - 1, 'editor line x2 (S68 A04DC8AA)'),
@@ -319,7 +381,7 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + please_wait_sites() + city_sites() + media_wait_sites() + keylock_sites() + screensaver_sites() + media_bar_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + media_wait_sites() + keylock_sites() + screensaver_sites() + media_bar_sites()
 
 
 def media_wait_sites():
@@ -434,6 +496,24 @@ def city_sites():
                 out.append((lo + m.start(g), b.hex(), enc(b, v).hex(), f'Zone: city {what} {o} -> {v}'))
     if len(out) < 300:
         raise SystemExit(f'Zone: only {len(out)} city coordinates found')
+    return out
+
+
+def calendar_table_sites():
+    """Calendar month view table A0C6C600 (S68 A0545740): column x bytes, cell size, header and week rows."""
+    import struct
+    rows_old = [(0, 82 + 24 * i, 239, 105 + 24 * i) for i in range(6)]
+    rows_new = [(0, 34 + 15 * i + 16, 131, 48 + 15 * i + 16) for i in range(6)]
+    out = [
+        (0xA0C6C600, bytes([30, 60, 90, 120, 150, 180, 210, 0]).hex(), bytes([17, 33, 49, 65, 81, 97, 113, 0]).hex(),
+         'calendar: column x (S68 A0545740)'),
+        (0xA0C6C608, struct.pack('<4h', 0, 0, 30, 24).hex(), struct.pack('<4h', 0, 0, 16, 15).hex(),
+         'calendar: cell size (S68)'),
+        (0xA0C6C628, struct.pack('<4h', 0, 24, 239, 55).hex(), struct.pack('<4h', 0, 16, 131, 37).hex(),
+         'calendar: header rect (S68 0,0,131,21 + 16)'),
+    ]
+    out += [(0xA0C6C658 + 8 * i, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
+             f'calendar: week row {i + 1} (S68 + 16)') for i, (o, n) in enumerate(zip(rows_old, rows_new))]
     return out
 
 

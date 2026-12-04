@@ -135,6 +135,26 @@ The editor keeps its own text surface (stride 2 * width bytes), input field and 
 | A06D9AD0 | 32 | 0 |  |
 | A0B2A378 | 255 | 153 | editor main area y2 0xFF+0x20 (S68 A04DD57E: 153) |
 | A0B2A37A | 32 | 0 |  |
+| A0B28FAC | 30 | 16 | calendar week view x (S68 A04DF066) |
+| A0B290A6 | 238 | 130 | calendar week view x (S68 A04DF160) |
+| A0B290A8 | 26 | 15 | calendar week view x (S68 A04DF162) |
+| A0B290DE | 25 | 14 | calendar week view x (S68 A04DF198) |
+| A0B2913E | 238 | 130 | calendar week view x (S68 A04DF1F8) |
+| A0B29140 | 26 | 15 | calendar week view x (S68 A04DF1FA) |
+| A0B29214 | 29 | 15 | calendar week view x (S68 A04DF2CE) |
+| A0B29252 | 30 | 16 | calendar week view x (S68 A04DF30C) |
+| A0B292CC | 29 | 15 | calendar week view x (S68 A04DF386) |
+| A0B294CE | 26 | 15 | calendar week view x (S68 A04DF588) |
+| A0B294FE | 30 | 16 | calendar week view x (S68 A04DF5B8) |
+| A0B28FAE | 56 | 38 | calendar week view y (S68 A04DF068: 0x16) |
+| A0B2920C | 58 | 40 | calendar week view y (S68 A04DF2C6: 0x18) |
+| A0B2925A | 58 | 40 | calendar week view y (S68 A04DF314: 0x18) |
+| A0B294FA | 58 | 40 | calendar week view y (S68 A04DF5B4: 0x18) |
+| A0B28F64 | 30 | 16 | calendar week view: column pitch 30 -> 16 (S68 lsls #4) |
+| A0B28F68 | 26 | 15 | calendar week view: column x origin 26 -> 15 |
+| A0B291B8 | 30 | 16 | calendar week view: column pitch |
+| A0B291C2 | 26 | 15 | calendar week view: column x origin |
+| A0B294CA | 30 | 16 | calendar week view: day header column pitch |
 | A0B28758 | 235 | 123 | editor line y (S68 A04DC8A4, bottom-anchored like S68) |
 | A0B2875C | 235 | 123 | editor line y (S68 A04DC8A8) |
 | A0B2875E | 239 | 131 | editor line x2 (S68 A04DC8AA) |
@@ -809,6 +829,92 @@ The audio and video players share the time row layout (A07B2848). While the tota
 |---|---|---|---|
 | A07B2990 | D40CD4E1 | 5A352DEA | media time row: bar check -> stub A12FFF00 (b) |
 | A12FFF00 | FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF | D40CD4E1010050E39D00D40501005003A4009405200090050000A013000050E3A3CAD21A0030A0E300308DE50020A0E30010A0E3A6CAD2EA | media time row: bar only when the total time is known |
+
+## Calendar month, week and day views
+
+The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0B2A378 | 255 | 153 | editor main area y2 0xFF+0x20 (S68 A04DD57E: 153) |
+| A0B2A37A | 32 | 0 |  |
+| A0B29D10 | 239 | 131 | calendar day view x (S68 A04DCF14) |
+| A0B29DA0 | 198 | 109 | calendar day view x (S68 A04DCFA4) |
+| A0B29E66 | 198 | 109 | calendar day view x (S68 A04DD06A) |
+| A0B29EA6 | 40 | 21 | calendar day view x (S68 A04DD0AA) |
+| A0B29EB8 | 238 | 130 | calendar day view x (S68 A04DD0BC) |
+| A0B2A176 | 237 | 129 | calendar day view x (S68 A04DD37A) |
+| A0B2A178 | 40 | 21 | calendar day view x (S68 A04DD37C) |
+| A0B2A1A4 | 237 | 129 | calendar day view x (S68 A04DD3A8) |
+| A0B2A1A6 | 40 | 21 | calendar day view x (S68 A04DD3AA) |
+| A0B2A1BE | 238 | 130 | calendar day view x (S68 A04DD3C2) |
+| A0B2A1C0 | 36 | 17 | calendar day view x (S68 A04DD3C4) |
+| A0B2A1D6 | 238 | 130 | calendar day view x (S68 A04DD3DA) |
+| A0B2A1D8 | 36 | 17 | calendar day view x (S68 A04DD3DC) |
+| A0B2A1F6 | 239 | 131 | calendar day view x (S68 A04DD3FA) |
+| A0B2A20A | 238 | 130 | calendar day view x (S68 A04DD40E) |
+| A0B2A37E | 239 | 131 | calendar day view x (S68 A04DD582) |
+| A0B2A470 | 39 | 20 | calendar day view x (S68 A04DD674) |
+| A0B2A212 | 56 | 38 | calendar day view y (S68 A04DD416: 0x16) |
+| A0B2A222 | 56 | 38 | calendar day view y (S68 A04DD426: 0x16) |
+| A0B2A2DC | 57 | 39 | calendar day view y (S68 A04DD4E0: 0x17) |
+| A0B2A340 | 58 | 40 | calendar day view y (S68 A04DD544: 0x18) |
+| A0B29A74 | 231 | 115 | calendar day view: hour rows = area height 231 (56..287) / font height |
+| A0B2A7CE | 231 | 115 | calendar day view: hour rows on refresh (as A0B29A74) |
+| A0B2A7DC | 56 | 38 | calendar day view: first row y on refresh (A0B29A4E is overwritten here) |
+| A0B28FAC | 30 | 16 | calendar week view x (S68 A04DF066) |
+| A0B290A6 | 238 | 130 | calendar week view x (S68 A04DF160) |
+| A0B290A8 | 26 | 15 | calendar week view x (S68 A04DF162) |
+| A0B290DE | 25 | 14 | calendar week view x (S68 A04DF198) |
+| A0B2913E | 238 | 130 | calendar week view x (S68 A04DF1F8) |
+| A0B29140 | 26 | 15 | calendar week view x (S68 A04DF1FA) |
+| A0B29214 | 29 | 15 | calendar week view x (S68 A04DF2CE) |
+| A0B29252 | 30 | 16 | calendar week view x (S68 A04DF30C) |
+| A0B292CC | 29 | 15 | calendar week view x (S68 A04DF386) |
+| A0B294CE | 26 | 15 | calendar week view x (S68 A04DF588) |
+| A0B294FE | 30 | 16 | calendar week view x (S68 A04DF5B8) |
+| A0B28FAE | 56 | 38 | calendar week view y (S68 A04DF068: 0x16) |
+| A0B2920C | 58 | 40 | calendar week view y (S68 A04DF2C6: 0x18) |
+| A0B2925A | 58 | 40 | calendar week view y (S68 A04DF314: 0x18) |
+| A0B294FA | 58 | 40 | calendar week view y (S68 A04DF5B4: 0x18) |
+| A0B28F64 | 30 | 16 | calendar week view: column pitch 30 -> 16 (S68 lsls #4) |
+| A0B28F68 | 26 | 15 | calendar week view: column x origin 26 -> 15 |
+| A0B291B8 | 30 | 16 | calendar week view: column pitch |
+| A0B291C2 | 26 | 15 | calendar week view: column x origin |
+| A0B294CA | 30 | 16 | calendar week view: day header column pitch |
+| A0B2B120 | 58 | 40 | calendar week view: grid top = 2 font rows + 58 (S68 A04DE5DC: 0x18) |
+| A0B2B130 | 234 | 138 | calendar week view: grid bottom for the row count (S68 A04DE5EA: 0x7A) |
+| A0B2B178 | 58 | 40 | calendar week view: grid top on refresh (S68 A04DE634) |
+| A0B2B188 | 234 | 138 | calendar week view: grid bottom on refresh (S68 A04DE642) |
+| A0A861B2 | 30 | 16 | calendar day names: column pitch 30 -> 16 (S68 lsls #4) |
+| A0A861BA | 82 | 50 | calendar day names: y2 (S68 A04C5B76 0x22) |
+| A0A861C6 | 60 | 33 | calendar day names: x2 = x + 33 (S68 A04C5B82) |
+| A0A861C8 | 30 | 17 | calendar day names: x1 = x + 17 (S68 A04C5B84) |
+| A0A861CA | 57 | 39 | calendar day names: y1 (S68 A04C5B86 0x17) |
+| A0A862B2 | 27 | 18 | calendar week number: y2 = row y + 18 (S68 A04C5C6E) |
+| A0A862BA | 30 | 17 | calendar week number: x2 (S68 A04C5C76) |
+| A0A862F8 | 24 | 15 | calendar cell: row pitch 24 -> 15 (S68 A04C5CB6: r*16-r) |
+| A0A862FA | 30 | 16 | calendar cell: column pitch 30 -> 16 (S68 lsls #4) |
+| A0A86304 | 82 | 50 | calendar cell: grid top (S68 A04C5CC0 0x22) |
+| A0A86306 | 28 | 15 | calendar cell: grid left (S68 A04C5CBE) |
+| A0B28FAC | 30 | 16 | editor row height (S68 A04DF066) |
+| A0B28FAE | 56 | 38 | editor main area y1 (S68 A04DF068) |
+| A0B291F6 | 56 | 38 | editor main area y1 (S68 A04DF2B0) |
+| A0B29238 | 56 | 38 | editor main area y1 (S68 A04DF2F2) |
+| A0B2932A | 255 | 153 | editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99) |
+| A0B2932C | 32 | 0 |  |
+| A0B2932E | 56 | 38 | editor main area RECT y1 (S68 A04DF3E4) |
+| A0B29332 | 239 | 131 | editor main area RECT x2 (S68 A04DF3EA) |
+| A0B294EA | 56 | 38 | editor main area y1 (S68 A04DF5A4) |
+| A0C6C600 | 1e3c5a7896b4d200 | 1121314151617100 | calendar: column x (S68 A0545740) |
+| A0C6C608 | 000000001e001800 | 0000000010000f00 | calendar: cell size (S68) |
+| A0C6C628 | 00001800ef003700 | 0000100083002500 | calendar: header rect (S68 0,0,131,21 + 16) |
+| A0C6C658 | 00005200ef006900 | 0000320083004000 | calendar: week row 1 (S68 + 16) |
+| A0C6C660 | 00006a00ef008100 | 0000410083004f00 | calendar: week row 2 (S68 + 16) |
+| A0C6C668 | 00008200ef009900 | 0000500083005e00 | calendar: week row 3 (S68 + 16) |
+| A0C6C670 | 00009a00ef00b100 | 00005f0083006d00 | calendar: week row 4 (S68 + 16) |
+| A0C6C678 | 0000b200ef00c900 | 00006e0083007c00 | calendar: week row 5 (S68 + 16) |
+| A0C6C680 | 0000ca00ef00e100 | 00007d0083008b00 | calendar: week row 6 (S68 + 16) |
 
 ## Screensaver
 

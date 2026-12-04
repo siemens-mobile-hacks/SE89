@@ -141,6 +141,18 @@ SECTIONS = [
      'block, unused by every patch) that also requires a known total, otherwise it sets an empty bar rect '
      'as the original code does when the bar is off.',
      [(0xA07B2990, 0xA07B2990), (0xA12FFF00, 0xA12FFF00)]),
+    ('Calendar month, week and day views',
+     'The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew '
+     'the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and '
+     'the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x '
+     'bytes, cell size, header rect, six week rows) and the cell, day name and week number '
+     'immediates; x values are S68\'s, y values S68 + 16 because the icon bar takes 16 px above the '
+     'header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) '
+     'and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. '
+     'The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh '
+     'copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71\'s.',
+     [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A74, 0xA0B2A7DC),
+      (0xA0B2B120, 0xA0B2B188)]),
     ('Screensaver',
      'The picture screensaver is centred in an EL71 area (0,0,240,286) from templates A08784B8.., so the '
      '132x176 theme picture was drawn at 54,55 and mostly off the screen; the area is the whole screen as '
