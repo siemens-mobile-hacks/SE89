@@ -41,6 +41,13 @@ def rect_map(L):
         (6, 29, 233, 50): ((3, L['iconbar'][3] + 4, W - 4, L['iconbar'][3] + 19), 'idle/dial date and clock row'),
         (10, 95, 230, 185): ((6, L['iconbar'][3] + 41, W - 7, L['iconbar'][3] + 93),
                              'idle info area (S68 6,45,126,96)'),
+        # dialer number field, one RECT per number of lines (S68 A03F6328: same values, bottom of the main area)
+        (14, 150, 226, 287): ((6, 77, 126, 153), 'dialer number field, 1 line (S68 6,77,126,153)'),
+        (14, 127, 226, 287): ((6, 64, 126, 153), 'dialer number field, 2 lines (S68 6,64,126,153)'),
+        (14, 104, 226, 287): ((6, 51, 126, 153), 'dialer number field, 3 lines (S68 6,51,126,153)'),
+        (14, 81, 226, 287): ((6, 38, 126, 153), 'dialer number field, 4 lines (S68 6,38,126,153)'),
+        (14, 88, 226, 287): ((6, 54, 126, 153), 'number field (main area mapped)'),
+        (14, 64, 226, 287): ((6, 42, 126, 153), 'number field (main area mapped)'),
     }
 
 
