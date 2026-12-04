@@ -126,6 +126,12 @@ SECTIONS = [
      'popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); '
      'the hourglass picture is drawn 29 px below its rect top, so the rect starts higher.',
      [(0xA08B47B4, 0xA08B4820)]),
+    ('"Keypad locked" message',
+     'The message is built from templates (A0853278.., A0853478.., A0C426B4) with absolute EL71 rects: the '
+     'key picture in (10,45,239,319), "Keypad locked" from x 60 (cut at the right edge), the hint from y 173 '
+     '(drawn over the key). Placed as on S68: key at the left of the main area, "Keypad locked" right of it, '
+     'the hint centred under them.',
+     [(0xA0853278, 0xA08534EC), (0xA0C426B4, 0xA0C426D0)]),
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '

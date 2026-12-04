@@ -774,11 +774,31 @@ The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with childre
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A08B47B4 | 05000500d6008100 | 0300030074002800 | media player wait popup: text (5, 5, 214, 129) -> (3, 3, 116, 40) |
-| A08B47D0 | 0300a4003500b300 | 020052001d005800 | media player wait popup: left rect under the bar (3, 164, 53, 179) -> (2, 82, 29, 88) |
-| A08B47EC | a900a400db00b300 | 5a00520077005800 | media player wait popup: right rect under the bar (169, 164, 219, 179) -> (90, 82, 119, 88) |
-| A08B4808 | 55001f007900ba00 | 29000d004d004000 | media player wait popup: hourglass animation (the picture is drawn 29 px below the rect top) (85, 31, 121, 186) -> (41, 13, 77, 64) |
-| A08B4818 | 05009500d600a400 | 0600420071005000 | media player wait popup: progress bar (5, 149, 214, 164) -> (6, 66, 113, 80) |
+| A08B47B4 | 05000500d6008100 | 0300080074002d00 | media player wait popup: text (5, 5, 214, 129) -> (3, 8, 116, 45) |
+| A08B47D0 | 0300a4003500b300 | 02005a001d006100 | media player wait popup: left rect under the bar (3, 164, 53, 179) -> (2, 90, 29, 97) |
+| A08B47EC | a900a400db00b300 | 5a005a0077006100 | media player wait popup: right rect under the bar (169, 164, 219, 179) -> (90, 90, 119, 97) |
+| A08B4808 | 55001f007900ba00 | 290014004d004700 | media player wait popup: hourglass animation (the picture is drawn 29 px below the rect top) (85, 31, 121, 186) -> (41, 20, 77, 71) |
+| A08B4818 | 05009500d600a400 | 0600490071005900 | media player wait popup: progress bar (5, 149, 214, 164) -> (6, 73, 113, 89) |
+
+## "Keypad locked" message
+
+The message is built from templates (A0853278.., A0853478.., A0C426B4) with absolute EL71 rects: the key picture in (10,45,239,319), "Keypad locked" from x 60 (cut at the right edge), the hint from y 173 (drawn over the key). Placed as on S68: key at the left of the main area, "Keypad locked" right of it, the hint centred under them.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A085337C | 00003800ef001f01 | 0000260083009900 | keypad locked message: main area (0, 56, 239, 287) -> (0, 38, 131, 153) |
+| A08533E0 | 3c005000ef008f00 | 2800360083005400 | keypad locked message: "Keypad locked" text (60, 80, 239, 143) -> (40, 54, 131, 84) |
+| A08533FC | 0000ad00ef001f01 | 0000640083009900 | keypad locked message: "Press & hold '#' to release" text (0, 173, 239, 287) -> (0, 100, 131, 153) |
+| A0853298 | 0a002d00ef003f01 | 0a001f0083009900 | keypad locked message: key picture (drawn 3, 23 px into the rect) (10, 45, 239, 319) -> (10, 31, 131, 153) |
+| A08532EC | 0a002d00ef003f01 | 0a001f0083009900 | keypad locked message: key picture, second template (10, 45, 239, 319) -> (10, 31, 131, 153) |
+| A0853278 | 50009f00ef003f01 | 2c005a0083009900 | keypad locked message: text under the key (80, 159, 239, 319) -> (44, 90, 131, 153) |
+| A08532CC | 50009f00ef003f01 | 2c005a0083009900 | keypad locked message: text under the key, second template (80, 159, 239, 319) -> (44, 90, 131, 153) |
+| A0853498 | 0a002d00ef003f01 | 0a001f0083009900 | keypad locked message: key picture, third template (10, 45, 239, 319) -> (10, 31, 131, 153) |
+| A08534EC | 0a002d00ef003f01 | 0a001f0083009900 | keypad locked message: key picture, fourth template (10, 45, 239, 319) -> (10, 31, 131, 153) |
+| A0853478 | 50009f00ef003f01 | 2c005a0083009900 | keypad locked message: text under the key, third template (80, 159, 239, 319) -> (44, 90, 131, 153) |
+| A08534CC | 50009f00ef003f01 | 2c005a0083009900 | keypad locked message: text under the key, fourth template (80, 159, 239, 319) -> (44, 90, 131, 153) |
+| A0C426B4 | 3c005000ef008f00 | 2800360083005400 | keypad locked message: "Keypad locked" text, second template (60, 80, 239, 143) -> (40, 54, 131, 84) |
+| A0C426D0 | 0000ad00ef001f01 | 0000640083009900 | keypad locked message: hint text, second template (0, 173, 239, 287) -> (0, 100, 131, 153) |
 
 ## GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs
 
@@ -788,7 +808,7 @@ The firmware's table of GUI metrics: margins, popup RECTs, list style paddings a
 |---|---|---|---|
 | A0C429AC | 6,3,4,2000,6,4 | 4,2,4,2000,8,4 | STD_GUI_DEFINITIONS margins (S68 A0A152D4) |
 | A0C429CC | 10,60,229,283 | 6,58,125,133 | STD_GUI_DEFINITIONS popup RECT (S68 6,42,125,133; top moved below icon bar) |
-| A0C429DC | 10,71,229,240 | 6,46,125,136 | STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 90 so the media player wait popup fits as on S75) |
+| A0C429DC | 10,71,229,240 | 6,46,125,144 | STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 98 so the media player wait popup fits as on S75) |
 | A0C429EC | 0,60,239,283 | 0,41,131,150 | STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150) |
 | A0C42B68 | 8 | 11 | list style (S68 A0A15468) |
 | A0C42B78 | 4,6,6,6,6,6,4,4,1,0,2,0,232,1,4,10,8,10 | 3,3,3,8,6,8,2,2,1,0,1,0,130,1,4,8,6,8 | list style paddings and item width (S68 A0A15478), top margin is read at +0x30 by A095E7A4; the last three are EL71-only right margins (+0x44/48/4C), S68 uses the left ones (+0x14/18/1C) |

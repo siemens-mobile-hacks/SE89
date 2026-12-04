@@ -247,8 +247,8 @@ def data_sites(L):
          'STD_GUI_DEFINITIONS margins (S68 A0A152D4)'),
         (0xA0C429CC, [10, 60, 229, 283], [6, 42 + ib, 125, 133],
          'STD_GUI_DEFINITIONS popup RECT (S68 6,42,125,133; top moved below icon bar)'),
-        (0xA0C429DC, [10, 71, 229, 240], [6, 30 + ib, 125, 136],
-         'STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 90 so the media player wait popup fits as on S75)'),
+        (0xA0C429DC, [10, 71, 229, 240], [6, 30 + ib, 125, 144],
+         'STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 98 so the media player wait popup fits as on S75)'),
         (0xA0C429EC, [0, 60, 239, 283], [0, 25 + ib, 131, 150],
          'STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150)'),
         (0xA0C42B68, [8], [11], 'list style (S68 A0A15468)'),
@@ -313,25 +313,50 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + please_wait_sites() + city_sites() + media_wait_sites()
+    ] + please_wait_sites() + city_sites() + media_wait_sites() + keylock_sites()
 
 
 def media_wait_sites():
     """The media player's "Refreshing database" popup (template A08B47B8, children relative to the popup).
 
     EL71 lays it out in its 219x169 small popup: text (5,5,214,129), hourglass animation
-    (85,31,121,186), progress bar (5,149,214,164) and two rects under it. In the 119x90 SE89 popup the
+    (85,31,121,186), progress bar (5,149,214,164) and two rects under it. In the 119x98 SE89 popup the
     hourglass was right-aligned and the progress bar below the popup. Laid out as on S75: text at the
     top, the hourglass centred under it, the progress bar near the bottom.
     """
     import struct
-    rects = [(0xA08B47B4, (5, 5, 214, 129), (3, 3, 116, 40), 'text'),
-             (0xA08B47D0, (3, 164, 53, 179), (2, 82, 29, 88), 'left rect under the bar'),
-             (0xA08B47EC, (169, 164, 219, 179), (90, 82, 119, 88), 'right rect under the bar'),
-             (0xA08B4808, (85, 31, 121, 186), (41, 13, 77, 64), 'hourglass animation (the picture is drawn 29 px below the rect top)'),
-             (0xA08B4818, (5, 149, 214, 164), (6, 66, 113, 80), 'progress bar')]
+    rects = [(0xA08B47B4, (5, 5, 214, 129), (3, 8, 116, 45), 'text'),
+             (0xA08B47D0, (3, 164, 53, 179), (2, 90, 29, 97), 'left rect under the bar'),
+             (0xA08B47EC, (169, 164, 219, 179), (90, 90, 119, 97), 'right rect under the bar'),
+             (0xA08B4808, (85, 31, 121, 186), (41, 20, 77, 71), 'hourglass animation (the picture is drawn 29 px below the rect top)'),
+             (0xA08B4818, (5, 149, 214, 164), (6, 73, 113, 89), 'progress bar')]
     return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
              f'media player wait popup: {w} {o} -> {n}') for a, o, n, w in rects]
+
+
+def keylock_sites():
+    """The "Keypad locked" message (template A0853370), absolute EL71 rects.
+
+    The texts were at EL71 positions: "Keypad locked" from x 60 (cut at the right edge), "Press & hold
+    '#' to release" from y 173. Placed as on S68: "Keypad locked" right of the key picture, the hint
+    centred under it, in the SE89 main area.
+    """
+    import struct
+    rects = [(0xA085337C, (0, 56, 239, 287), (0, 38, 131, 153), 'main area'),
+             (0xA08533E0, (60, 80, 239, 143), (40, 54, 131, 84), '"Keypad locked" text'),
+             (0xA08533FC, (0, 173, 239, 287), (0, 100, 131, 153), '"Press & hold \'#\' to release" text'),
+             (0xA0853298, (10, 45, 239, 319), (10, 31, 131, 153), 'key picture (drawn 3, 23 px into the rect)'),
+             (0xA08532EC, (10, 45, 239, 319), (10, 31, 131, 153), 'key picture, second template'),
+             (0xA0853278, (80, 159, 239, 319), (44, 90, 131, 153), 'text under the key'),
+             (0xA08532CC, (80, 159, 239, 319), (44, 90, 131, 153), 'text under the key, second template'),
+             (0xA0853498, (10, 45, 239, 319), (10, 31, 131, 153), 'key picture, third template'),
+             (0xA08534EC, (10, 45, 239, 319), (10, 31, 131, 153), 'key picture, fourth template'),
+             (0xA0853478, (80, 159, 239, 319), (44, 90, 131, 153), 'text under the key, third template'),
+             (0xA08534CC, (80, 159, 239, 319), (44, 90, 131, 153), 'text under the key, fourth template'),
+             (0xA0C426B4, (60, 80, 239, 143), (40, 54, 131, 84), '"Keypad locked" text, second template'),
+             (0xA0C426D0, (0, 173, 239, 287), (0, 100, 131, 153), 'hint text, second template')]
+    return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
+             f'keypad locked message: {w} {o} -> {n}') for a, o, n, w in rects]
 
 
 def city_sites():
