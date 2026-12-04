@@ -65,7 +65,11 @@ SECTIONS = [
      [(0xA0A2EEE6, 0xA0A2EF02)]),
     ('Feedback dialog icon box',
      'Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme '
-     'icons are 55% of the EL71 ones (tools/make_theme.py), so the box is 32x85. The text next to it '
+     'icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1320..1327) '
+     '26x87 or 32x85. The dialog content is at least as high as the box and the icon, and the popup has a '
+     '58 px content area (popup RECT 58..133 less an 18 px top row), so with 85 the content scrolled '
+     '(Stopwatch "Save changes?"; S68: box 24x80 in a 16 px taller popup). The box is 32x52 and '
+     'tools/gen_pics.py cuts the built-in icons to the 52 rows around the picture. The text next to it '
      'starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 '
      'puts it at x 40, width 82. Popups without the icon box use x 14, width 212 and a 14 px margin; S68 8, 116 and 10.',
      [(0xA0A2FA06, 0xA0A2FA0A), (0xA09606C6, 0xA09606C8), (0xA09607CC, 0xA09609A6)]),

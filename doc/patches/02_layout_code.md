@@ -207,11 +207,11 @@ Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68
 
 ## Feedback dialog icon box
 
-Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme icons are 55% of the EL71 ones (tools/make_theme.py), so the box is 32x85. The text next to it starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 puts it at x 40, width 82. Popups without the icon box use x 14, width 212 and a 14 px margin; S68 8, 116 and 10.
+Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1320..1327) 26x87 or 32x85. The dialog content is at least as high as the box and the icon, and the popup has a 58 px content area (popup RECT 58..133 less an 18 px top row), so with 85 the content scrolled (Stopwatch "Save changes?"; S68: box 24x80 in a 16 px taller popup). The box is 32x52 and tools/gen_pics.py cuts the built-in icons to the 52 rows around the picture. The text next to it starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 puts it at x 40, width 82. Popups without the icon box use x 14, width 212 and a 14 px margin; S68 8, 116 and 10.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A0A2FA06 | 154 | 85 | feedback dialog icon box height 154 -> 85 (theme icons are 55% of the EL71 58x154) |
+| A0A2FA06 | 154 | 52 | feedback dialog icon box height 154 -> 52: the dialog content is at least this high and scrolled in the 58 px content area of the popup (Stopwatch "Save changes?"); the icons (PIT 1320..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup) |
 | A0A2FA0A | 58 | 32 | feedback dialog icon box width 58 -> 32 |
 | A09606C6 | 78 | 40 | feedback dialog text x next to the icon box (S68 A08052B2) |
 | A09606C8 | 148 | 82 | feedback dialog text width (S68 A08052B4) |
@@ -973,7 +973,7 @@ The firmware's table of GUI metrics: margins, popup RECTs, list style paddings a
 | A0C42BC8 | 4 | 5 | STD_GUI_DEFINITIONS substruct (S68 A0A154BC) |
 | A0C42BF0 | 4 | 5 | STD_GUI_DEFINITIONS substruct (S68 A0A154E4) |
 | A0C42C28 | 6 | 3 | STD_GUI_DEFINITIONS (S68 A0A1551C) |
-| A0C42C2C | 26,107,26,26,0,3,32,107,26,1,0,220,32,72 | 15,57,14,12,1,4,22,58,16,1,0,120,19,72 | STD_GUI_DEFINITIONS bar metrics, softkey bar height at +0x18 (S68 A0A15520) |
+| A0C42C2C | 26,107,26,26,0,3,32,107,26,1,0,220,32,72 | 15,57,14,14,1,4,22,58,16,1,0,120,19,72 | STD_GUI_DEFINITIONS bar metrics, softkey bar height at +0x18 (S68 A0A15520); +0xC is the width of the centre softkey slot (A0A347B2, x = (W - w) / 2): S68 12, but the SE89 centre icons are 14x14 (EL71 26x26 scaled) and the text renderer drops an icon that does not fit (A095583C), so it is 14 |
 | A0C5E1D8 | 0,0,239,319 | 0,0,131,175 | screen RECT (S68 A0A2A4F8) |
 | A0C5E1E8 | 0,56,239,287 | 0,38,131,153 | main area RECT (S68 A0A2A508) |
 | A0C5E1F8 | 0,288,239,319 | 0,154,131,175 | softkey bar RECT (S68 A0A2A518) |

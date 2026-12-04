@@ -171,7 +171,9 @@ def code_sites(L):
         (0xA0A2EEFA, 0x38, main[1], 'tab bar rect y: main area top'),
         (0xA0A2EEFE, 0xDD, 0x75, 'tab bar rect x2 221 -> 117 (S68 A08940F8)'),
         (0xA0A2EF02, 0x57, main[1] + 19, 'tab bar rect y2: main area top + 19 (S68 height 20)'),
-        (0xA0A2FA06, 0x9A, 85, 'feedback dialog icon box height 154 -> 85 (theme icons are 55% of the EL71 58x154)'),
+        (0xA0A2FA06, 0x9A, 52, 'feedback dialog icon box height 154 -> 52: the dialog content is at least this '
+         'high and scrolled in the 58 px content area of the popup (Stopwatch "Save changes?"); the icons '
+         '(PIT 1320..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup)'),
         (0xA0A2FA0A, 0x3A, 32, 'feedback dialog icon box width 58 -> 32'),
         (0xA09606C6, 0x4E, 40, 'feedback dialog text x next to the icon box (S68 A08052B2)'),
         (0xA09606C8, 0x94, 82, 'feedback dialog text width (S68 A08052B4)'),
@@ -334,8 +336,10 @@ def data_sites(L):
         (0xA0C42BF0, [4], [5], 'STD_GUI_DEFINITIONS substruct (S68 A0A154E4)'),
         (0xA0C42C28, [6], [3], 'STD_GUI_DEFINITIONS (S68 A0A1551C)'),
         (0xA0C42C2C, [26, 107, 26, 26, 0, 3, 32, 107, 26, 1, 0, 220, 32, 72],
-         [15, 57, 14, 12, 1, 4, SK, 58, 16, 1, 0, 120, 19, 72],
-         'STD_GUI_DEFINITIONS bar metrics, softkey bar height at +0x18 (S68 A0A15520)'),
+         [15, 57, 14, 14, 1, 4, SK, 58, 16, 1, 0, 120, 19, 72],
+         'STD_GUI_DEFINITIONS bar metrics, softkey bar height at +0x18 (S68 A0A15520); +0xC is the width of '
+         'the centre softkey slot (A0A347B2, x = (W - w) / 2): S68 12, but the SE89 centre icons are 14x14 '
+         '(EL71 26x26 scaled) and the text renderer drops an icon that does not fit (A095583C), so it is 14'),
         (0xA0C5E1D8, [0, 0, 239, 319], list(L['full']), 'screen RECT (S68 A0A2A4F8)'),
         (0xA0C5E1E8, [0, 56, 239, 287], list(L['main']), 'main area RECT (S68 A0A2A508)'),
         (0xA0C5E1F8, [0, 288, 239, 319], [0, H - SK, W - 1, H - 1], 'softkey bar RECT (S68 A0A2A518)'),

@@ -85,6 +85,22 @@ def pick_type(img, typ):
     return 0x8A if ((a > 0) & (a < 255)).any() else typ
 
 
+# Feedback dialog icons (information, question, warning, ...; 26x87 or 32x85 with the picture in the
+# middle 48 rows): the dialog content is as high as the icon, and with 85 rows it scrolled in the
+# 58 px content area of the SE89 popup (Stopwatch "Save changes?"). They are cut to FEEDBACK_H rows
+# around the picture; the icon box (02_layout_code A0A2FA06) has the same height.
+FEEDBACK = range(1320, 1328)
+FEEDBACK_H = 52
+
+
+def crop_rows(img, h):
+    rows = np.nonzero(img[..., 3].max(1))[0]
+    if len(rows) == 0 or img.shape[0] <= h:
+        return img
+    top = max(0, min(img.shape[0] - h, (rows[0] + rows[-1] + 1 - h) // 2))
+    return img[top:top + h]
+
+
 def load_png(path):
     return np.array(Image.open(path).convert('RGBA'))
 
@@ -118,6 +134,8 @@ def main():
                 continue
             img = icons.scale(img)
             used['scaled'] = used.get('scaled', 0) + 1
+        if i in FEEDBACK:
+            img = crop_rows(img, FEEDBACK_H)
         nh, nw = img.shape[:2]
         nt, data = encode(img, pick_type(img, t))
         while len(blob) % 4:
