@@ -100,7 +100,9 @@ SECTIONS = [
      '(x * 132 / 240, y 56..288 to 38..154). The progress bar between the times is a RECT table in '
      '01_layout_rects. The status row icons (volume, play state; A07B3090..) and the state icon in the time '
      'row (A07B32A0) are placed at fixed EL71 x/y and are mapped the same way. The track list of the music '
-     'player has an explicit y 83 and height 168 (A07B1408), which put its rows over the time row.',
+     'player has an explicit y 83 and height 168 (A07B1408), which put its rows over the time row. '
+     'With the EL71 values, playing some files (Sounds\\Ringtones\\Barbershop - Ring Ring Ring.aac) took a '
+     'data abort and the player hung.',
      [(0xA07B1408, 0xA07B1414), (0xA07B2714, 0xA07B2728), (0xA07B2900, 0xA07B2A3C), (0xA07B2B98, 0xA07B2B98), (0xA07B3090, 0xA07B33C8)]),
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
