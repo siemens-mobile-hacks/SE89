@@ -144,6 +144,13 @@ def code_sites(L):
         (0xA06D9AD0, 0x20, 0, ''),
         (0xA071053A, 0xFF, H - 1, 'screen y2 0xFF+0x40 (S68 A032FEBA: 175)'),
         (0xA071053C, 0x40, 0, ''),
+        (0xA0A2EEE6, 0x20, 0x14, 'tab bar height 32 -> 20 (S68 A08940DA)'),
+        (0xA0A2EEEE, 0x12, 0x0E, 'tab bar x 18 -> 14 (S68 A08940E2)'),
+        (0xA0A2EEF0, 0xCC, 0x68, 'tab bar width 204 -> 104 (S68 A08940E4)'),
+        (0xA0A2EEF2, 0x38, main[1], 'tab bar y: main area top'),
+        (0xA0A2EEFA, 0x38, main[1], 'tab bar rect y: main area top'),
+        (0xA0A2EEFE, 0xDD, 0x75, 'tab bar rect x2 221 -> 117 (S68 A08940F8)'),
+        (0xA0A2EF02, 0x57, main[1] + 19, 'tab bar rect y2: main area top + 19 (S68 height 20)'),
         (0xA0A2FA06, 0x9A, 85, 'feedback dialog icon box height 154 -> 85 (theme icons are 55% of the EL71 58x154)'),
         (0xA0A2FA0A, 0x3A, 32, 'feedback dialog icon box width 58 -> 32'),
         (0xA0A2D172, 0xFF, H, 'screen height 0xFF+0x41 (S68 A08924BC: 176)'),
@@ -197,8 +204,6 @@ def code_sites(L):
         (0xA0670EC2, 0xDC, 0x78, 'width 220: mov (S68 A02D40A2: 120)'),
         (0xA05C6102, 0xDC, 0x78, 'width 220 (S68 A0269372: 120)'),
         (0xA07C08FC, 0x37, hdr[3], 'header bottom (S68 A04D6088: 0x15)'),
-        (0xA0A33320, 3, 8, 'list icon column = min(row width / 3, icon width): the icon width is 26 from the '
-                           'EL71 Java menu code (S68 Java: 14), so cap it at width / 8 = 14 for a 115 px row'),
         (0xA0A2D066, 0xF0, W, 'width - x (S68 A08923AE: 0x84)'),
         (0xA0A2D14C, 0xF0, W, 'width for alignment (S68 A0892494: 0x84)'),
         (0xA05AB6FC, 0xF0, W, 'width (S68 A0252EBA: 0x84)'),
@@ -271,8 +276,22 @@ def insn_sites():
     ]
 
 
+def byte_sites():
+    """(EL71 address, EL71 bytes, new bytes, comment)."""
+    return [
+        (0xA03039FC, '0a101a101a', '0a100e100e',
+         'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
+    ]
+
+
 def gen_insns(ref):
     lines = []
+    for addr, old, new, what in byte_sites():
+        o = addr - 0xA0000000
+        ob, nb = bytes.fromhex(old), bytes.fromhex(new)
+        if ref[o:o + len(ob)] != ob:
+            raise SystemExit(f'{addr:08X}: expected {old}, found {ref[o:o + len(ob)].hex()}')
+        lines.append(f'{o:07X}: {ob.hex().upper()} {nb.hex().upper()} ; {what}')
     for addr, old, new, what in insn_sites():
         o = addr - 0xA0000000
         h = ref[o] | ref[o + 1] << 8

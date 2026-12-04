@@ -18,6 +18,35 @@ EL71_TABLE = (0xA08AD0C8, 79)
 S68_TABLE = (0xA0781264, 78)
 EL71_SKIN = (0xA0232858, 15083)
 S68_SKIN = (0xA0FEFF4C, 15012)
+# skin variables set by A0765D40 (S68 A04AB734) from a string pool: EL71 string address -> S68 value.
+# The dialog frame keeps the EL71 values: with the S68 ones (66/65) the frame parts cover the dialog icon.
+SKIN_VARS = [
+    (0xA087F656, '$menuheight', '32', '18'),
+    (0xA087F659, '$menuheight_2lines', '64', '36'),
+    (0xA087F65C, '$dialogparm1', '120', '120'),
+    (0xA087F660, '$dialogparm2', '119', '119'),
+    (0xA087F664, '$dialogparm3', '115', '115'),
+    (0xA087F668, '$dialogparm4', '116', '116'),
+    (0xA087F66C, '$dialogtlxy', '0 0', '0 0'),
+    (0xA087F674, '$dialogtopxy', '120 0', '120 0'),
+    (0xA087F67C, '$dialogtrxy', '121 0', '121 0'),
+    (0xA087F684, '$dialogrxy', '120 116', '120 116'),
+    (0xA087F68C, '$dialogbrxy', '120 117', '120 117'),
+    (0xA087F694, '$dialogbxy', '119 116', '119 116'),
+    (0xA087F69C, '$dialogblxy', '0 116', '0 116'),
+    (0xA087F6A4, '$dialoglxy', '0 115', '0 115'),
+    (0xA087F6AC, '$menutxtbl', '25', '14'),
+    (0xA087F6AF, '$bmmenuimgbl', '29', '17'),
+    (0xA087F6B2, '$menuimgbl', '27', '15'),
+    (0xA087F6B5, '$selcapwidth', '4', '59'),
+    (0xA087F6B9, '$selcapxy', '228 0', '61 0'),
+    (0xA087F6C1, '$selmidwidth', '224', '2'),
+    (0xA087F6C5, '$selmidxy', '4 0', '59 0'),
+    (0xA087F6CD, '$protxty', '16', '12'),
+    (0xA087F6D0, '$proacth', '26', '15'),
+]
+# skin variables set with %d from an imm8 (movs r2, #imm): address, name, EL71, S68 (A04ABDEA, A04ABE08)
+SKIN_INTS = [(0xA07663AE, '$tabheight', 0x20, 0x14), (0xA07663CC, '$tabwidth', 0x28, 0x14)]
 
 
 def table(d, start, n):
@@ -74,6 +103,23 @@ def main():
         raise SystemExit('unexpected EL71 skin')
     lines += ['', f';op-uiskin at {EL71_SKIN[0]:08X}: the S68v52 skin ({S68_SKIN[0]:08X}), padded with spaces']
     lines += diff_lines(base, EL71_SKIN[0], skin + b' ' * (EL71_SKIN[1] - len(skin)))
+
+    lines += ['', ';Skin variables (string pool used by A0765D40), S68 values']
+    starts = sorted(a for a, *_ in SKIN_VARS) + [0xA087F6D3]
+    for addr, name, old, new in SKIN_VARS:
+        o = addr - 0xA0000000
+        room = starts[starts.index(addr) + 1] - addr
+        cur = base[o:o + room]
+        if cur.split(b'\0')[0] != old.encode() or len(new) + 1 > room:
+            raise SystemExit(f'{name}: {cur!r} / {new!r} in {room}')
+        nb = new.encode().ljust(room, b'\0')
+        if nb != cur:
+            lines.append(f'{o:07X}: {cur.hex().upper()} {nb.hex().upper()} ; {name} {old} -> {new}')
+    for addr, name, old, new in SKIN_INTS:
+        o = addr - 0xA0000000
+        if base[o] != old or base[o + 1] != 0x22:
+            raise SystemExit(f'{name}: unexpected code at {addr:08X}')
+        lines.append(f'{o:07X}: {old:02X} {new:02X} ; {name} {old} -> {new}')
 
     path = os.path.join(ROOT, 'patches', '45_openwave.vkp')
     text = [';EL71v45', ';ES89: S68v52 Openwave skin and pictures (132x176)',

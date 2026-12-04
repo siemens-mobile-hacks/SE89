@@ -1,0 +1,68 @@
+# Main menu tour for ES89 builds (siemens-s68): every main menu entry, the call list and the message lists.
+# The main menu opens with Messages (centre of the 3x4 grid) selected; red key returns to idle.
+sleep 25
+key f3
+sleep 2
+shot 01_calls
+key f4
+sleep 1
+key kp_enter up left kp_enter
+sleep 3
+shot 02_contacts
+key f4
+sleep 1
+key kp_enter up kp_enter
+sleep 3
+shot 03_menu_up
+key f4
+sleep 1
+key kp_enter up right kp_enter
+sleep 3
+shot 04_internet
+key f4
+sleep 2
+key kp_enter left kp_enter
+sleep 4
+shot 05_camera
+key f4
+sleep 2
+key kp_enter right kp_enter
+sleep 3
+shot 06_organizer
+key f4
+sleep 1
+key kp_enter down left kp_enter
+sleep 3
+shot 07_fun
+key f4
+sleep 1
+key kp_enter down kp_enter
+sleep 3
+shot 08_media
+key f4
+sleep 1
+key kp_enter down right kp_enter
+sleep 3
+shot 09_alarm
+key f4
+sleep 1
+key kp_enter down down left kp_enter
+sleep 3
+shot 10_favourites
+key f4
+sleep 1
+key kp_enter down down kp_enter
+sleep 3
+shot 11_mystuff
+key f4
+sleep 1
+key kp_enter kp_enter down kp_enter
+sleep 3
+shot 12_inbox
+key f4
+sleep 1
+key kp_enter kp_enter down down kp_enter
+sleep 3
+shot 13_draft
+key f4
+sleep 1

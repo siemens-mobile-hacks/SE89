@@ -70,6 +70,13 @@
 06D9AD0: 2032 0032 ; 32 -> 0: 
 071053A: FF21 AF21 ; 255 -> 175: screen y2 0xFF+0x40 (S68 A032FEBA: 175)
 071053C: 4031 0031 ; 64 -> 0: 
+0A2EEE6: 2022 1422 ; 32 -> 20: tab bar height 32 -> 20 (S68 A08940DA)
+0A2EEEE: 1221 0E21 ; 18 -> 14: tab bar x 18 -> 14 (S68 A08940E2)
+0A2EEF0: CC23 6823 ; 204 -> 104: tab bar width 204 -> 104 (S68 A08940E4)
+0A2EEF2: 3822 2622 ; 56 -> 38: tab bar y: main area top
+0A2EEFA: 3820 2620 ; 56 -> 38: tab bar rect y: main area top
+0A2EEFE: DD20 7520 ; 221 -> 117: tab bar rect x2 221 -> 117 (S68 A08940F8)
+0A2EF02: 5720 3920 ; 87 -> 57: tab bar rect y2: main area top + 19 (S68 height 20)
 0A2FA06: 9A22 5522 ; 154 -> 85: feedback dialog icon box height 154 -> 85 (theme icons are 55% of the EL71 58x154)
 0A2FA0A: 3A23 2023 ; 58 -> 32: feedback dialog icon box width 58 -> 32
 0A2D172: FF23 B023 ; 255 -> 176: screen height 0xFF+0x41 (S68 A08924BC: 176)
@@ -123,11 +130,11 @@
 0670EC2: DC20 7820 ; 220 -> 120: width 220: mov (S68 A02D40A2: 120)
 05C6102: DC22 7822 ; 220 -> 120: width 220 (S68 A0269372: 120)
 07C08FC: 3737 2537 ; 55 -> 37: header bottom (S68 A04D6088: 0x15)
-0A33320: 0320 0820 ; 3 -> 8: list icon column = min(row width / 3, icon width): the icon width is 26 from the EL71 Java menu code (S68 Java: 14), so cap it at width / 8 = 14 for a 115 px row
 0A2D066: F022 8422 ; 240 -> 132: width - x (S68 A08923AE: 0x84)
 0A2D14C: F021 8421 ; 240 -> 132: width for alignment (S68 A0892494: 0x84)
 05AB6FC: F022 8422 ; 240 -> 132: width (S68 A0252EBA: 0x84)
 
+03039FC: 0A101A101A 0A100E100E ; romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)
 0191848: 3F05 BF04 ; Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)
 019185C: 0321 0121 ; Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)
 0191868: 1838 0838 ; Openwave dialog text width W - 24 -> W - 8
