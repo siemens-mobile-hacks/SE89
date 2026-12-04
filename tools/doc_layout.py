@@ -89,7 +89,7 @@ SECTIONS = [
      'centring of the picture and its overlay icons on 240/320/232 are changed to SE89 values. Zoom (centre '
      'key) has its own 240x320 screen size (A07E69E4) and the same data abort.',
      [(0xA073C574, 0xA073C57C), (0xA0CFBB24, 0xA0CFBB24), (0xA0D060C8, 0xA0D060C8), (0xA07A010C, 0xA07A010C),
-      (0xA07A0154, 0xA07A0154), (0xA07B92E4, 0xA07B92E4), (0xA07B14A0, 0xA07B2704), (0xA07B272C, 0xA07B28FF),
+      (0xA07A0154, 0xA07A0154), (0xA07B92E4, 0xA07B92E4), (0xA07B1420, 0xA07B2704), (0xA07B272C, 0xA07B28FF),
       (0xA07B2A40, 0xA07B9F20), (0xA07E69E4, 0xA07F8F78)]),
     ('Video playback (My stuff > Videos)',
      'mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time at y 256..286, the '
@@ -99,8 +99,9 @@ SECTIONS = [
      'header, time row above the softkeys), so the EL71 values are mapped into the SE89 main area '
      '(x * 132 / 240, y 56..288 to 38..154). The progress bar between the times is a RECT table in '
      '01_layout_rects. The status row icons (volume, play state; A07B3090..) and the state icon in the time '
-     'row (A07B32A0) are placed at fixed EL71 x/y and are mapped the same way.',
-     [(0xA07B2714, 0xA07B2728), (0xA07B2900, 0xA07B2A3C), (0xA07B2B98, 0xA07B2B98), (0xA07B3090, 0xA07B33C8)]),
+     'row (A07B32A0) are placed at fixed EL71 x/y and are mapped the same way. The track list of the music '
+     'player has an explicit y 83 and height 168 (A07B1408), which put its rows over the time row.',
+     [(0xA07B1408, 0xA07B1414), (0xA07B2714, 0xA07B2728), (0xA07B2900, 0xA07B2A3C), (0xA07B2B98, 0xA07B2B98), (0xA07B3090, 0xA07B33C8)]),
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '

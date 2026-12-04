@@ -318,7 +318,7 @@ The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded th
 
 ## Video playback (My stuff > Videos)
 
-mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time at y 256..286, the row above the EL71 softkey bar, and the video in y 56..250 of the main area. On the 176 px screen the time row was off the screen and the video was drawn 57 px down, over the softkey bar. S68 has no video files to compare with; the S75 media player has the same layout (counter row under the header, time row above the softkeys), so the EL71 values are mapped into the SE89 main area (x * 132 / 240, y 56..288 to 38..154). The progress bar between the times is a RECT table in 01_layout_rects. The status row icons (volume, play state; A07B3090..) and the state icon in the time row (A07B32A0) are placed at fixed EL71 x/y and are mapped the same way.
+mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time at y 256..286, the row above the EL71 softkey bar, and the video in y 56..250 of the main area. On the 176 px screen the time row was off the screen and the video was drawn 57 px down, over the softkey bar. S68 has no video files to compare with; the S75 media player has the same layout (counter row under the header, time row above the softkeys), so the EL71 values are mapped into the SE89 main area (x * 132 / 240, y 56..288 to 38..154). The progress bar between the times is a RECT table in 01_layout_rects. The status row icons (volume, play state; A07B3090..) and the state icon in the time row (A07B32A0) are placed at fixed EL71 x/y and are mapped the same way. The track list of the music player has an explicit y 83 and height 168 (A07B1408), which put its rows over the time row.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -354,6 +354,8 @@ mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time a
 | A07B3398 | 30 | 15 | media time row: y2 = y1 + height |
 | A07B33BC | 86 | 47 | media time row: time without total, x1 |
 | A07B33C8 | 152 | 84 | media time row: time without total, x2 |
+| A07B1414 | 83 | 52 | media list: explicit y (list area 83..250) |
+| A07B1408 | 168 | 84 | media list: explicit height |
 | A07B3094 | 26 | 13 | media status row: centre icons on the row height (56..82) |
 | A07B30E4 | 26 | 13 | media status row: centre icons on the row height (56..82) |
 | A07B3224 | 26 | 13 | media status row: centre icons on the row height (56..82) |

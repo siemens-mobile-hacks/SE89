@@ -384,6 +384,10 @@ def arm_imm_sites():
         (0xA07B33BC, 86, x(86), 'media time row: time without total, x1'),
         (0xA07B33C8, 152, x(152), 'media time row: time without total, x2'),
     ]
+    out += [
+        (0xA07B1414, 83, y(83), 'media list: explicit y (list area 83..250)'),
+        (0xA07B1408, 168, y(250) - y(83) + 1, 'media list: explicit height'),
+    ]
     out += [(a, 26, y(82) - top, 'media status row: centre icons on the row height (56..82)')
             for a in (0xA07B3094, 0xA07B30E4, 0xA07B3224, 0xA07B327C)]
     out += [(a, 56, top, 'media status row: + row top') for a in (0xA07B30A0, 0xA07B30F0, 0xA07B3230, 0xA07B3288)]

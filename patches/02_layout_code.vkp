@@ -198,6 +198,8 @@
 07B3398: 1E6085E2 0F6085E2 ; media time row: y2 = y1 + height: 30 -> 15
 07B33BC: 5600A0E3 2F00A0E3 ; media time row: time without total, x1: 86 -> 47
 07B33C8: 9800A0E3 5400A0E3 ; media time row: time without total, x2: 152 -> 84
+07B1414: 5320A0E3 3420A0E3 ; media list: explicit y (list area 83..250): 83 -> 52
+07B1408: A830A0E3 5430A0E3 ; media list: explicit height: 168 -> 84
 07B3094: 1A1061E2 0D1061E2 ; media status row: centre icons on the row height (56..82): 26 -> 13
 07B30E4: 1A0060E2 0D0060E2 ; media status row: centre icons on the row height (56..82): 26 -> 13
 07B3224: 1A0060E2 0D0060E2 ; media status row: centre icons on the row height (56..82): 26 -> 13
