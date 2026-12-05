@@ -400,6 +400,16 @@ SECTIONS = [
      [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A4E, 0xA0B2A7DC),
       (0xA0B28758, 0xA0B2875E), (0xA0B28C48, 0xA0B28C50),
       (0xA0B2B120, 0xA0B2B188), (0xA0B2B564, 0xA0B2B8B2), (0xA0C88F70, 0xA0C88F70)]),
+    ('Java DateField widget (Extras > Date calculator)',
+     'The romized Java DateField (com/siemens/mp/ui/widgets/DateField) is a native widget around a date '
+     'editor (A0BA1xxx, S68 A09A7xxx). Its size method (A0BA2008, S68 A09A809C) is the one function of the '
+     'widget that differs from S68: EL71 makes the widget the larger of the date text and the label width '
+     '+ 16 px wide and font height + 20 px high and places it by the item layout, so on SE89 the date of the '
+     'Date calculator sat at the left (x 10) and the From:/Until: rows were 33 px apart. S68 takes the whole '
+     'available width (the editor centres the date in it: x 34 on S68 and S75) and font height + 4. The EL71 '
+     'function now stores the available width (the pushed r2) and font height + 4. The Java code of the Date '
+     'calculator is the same as S68\'s apart from constant pool indices.',
+     [(0xA0BA2072, 0xA0BA2084)]),
     ('Calendar month view: entries of the selected day',
      'Under the month grid S68 lists the selected day (A04DC8B4): a holiday row if the day has one, then '
      'the entries as "start-end description", 14 px rows from y 124 below the line at 123, at most 2 rows. '

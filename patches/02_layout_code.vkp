@@ -236,6 +236,8 @@
 0B2B7E4: 1230 0A30 ; 18 -> 10: calendar week view bars: all-day/overflow mark x = x0 + 10 (S68 A04DECA2)
 0B2B834: 0927 0527 ; 9 -> 5: calendar week view bars: all-day/overflow mark width (S68 A04DECF2)
 0B2B8B2: 1E30 1030 ; 30 -> 16: calendar week view bars: day pitch 30 -> 16 (S68 A04DED72)
+0BA2076: 1031 0031 ; 16 -> 0: Java DateField widget: width + 16 -> + 0 (the available width, see insn_sites)
+0BA2084: 1430 0430 ; 20 -> 4: Java DateField widget: height = font height + 20 -> + 4 (S68 A09A80B6)
 0A861B2: 1E23 1023 ; 30 -> 16: calendar day names: column pitch 30 -> 16 (S68 lsls #4)
 0A861BA: 5221 3221 ; 82 -> 50: calendar day names: y2 (S68 A04C5B76 0x22)
 0A861C6: 3C33 2133 ; 60 -> 33: calendar day names: x2 = x + 33 (S68 A04C5B82)
@@ -921,6 +923,8 @@
 076A496: C000 0000 ; ... lsls r0,r0,#3 -> #0 ...
 076A49A: 4118 011C ; ... adds r1,r0,r1 -> adds r1,r0,#0 (S68 keeps the layer width: 5 columns)
 00B37AC: 1818 181C ; Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> adds r0,r3,#0 (S68 A00B1B54: 4 rows)
+0BA2072: 0699 0B99 ; Java DateField widget: width from the text width ([sp,#0x18]) -> the available width (pushed r2, [sp,#0x2C]): ldr r1,[sp,#0x18] -> ldr r1,[sp,#0x2C]
+0BA207C: 00DD 00E0 ; Java DateField widget: ble -> b, no max with the label width + 16
 0B287C8: AA1C 6A1C ; calendar holiday row: text y = top + 2 -> + 1: adds r2,r5,#1 (S68 A04DC912)
 09A3822: 0022 201C ; task detail: adds r0,r4,#0 ...
 09A3824: 0092 3030 ; ... adds r0,#0x30: due date

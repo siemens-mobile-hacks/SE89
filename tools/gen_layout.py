@@ -382,6 +382,9 @@ def code_sites(L):
         (0xA0B2B7E4, 0x12, 0x0A, 'calendar week view bars: all-day/overflow mark x = x0 + 10 (S68 A04DECA2)'),
         (0xA0B2B834, 9, 5, 'calendar week view bars: all-day/overflow mark width (S68 A04DECF2)'),
         (0xA0B2B8B2, 0x1E, 0x10, 'calendar week view bars: day pitch 30 -> 16 (S68 A04DED72)'),
+        # Java DateField widget size (A0BA2008, S68 A09A809C), see insn_sites
+        (0xA0BA2076, 0x10, 0, 'Java DateField widget: width + 16 -> + 0 (the available width, see insn_sites)'),
+        (0xA0BA2084, 0x14, 4, 'Java DateField widget: height = font height + 20 -> + 4 (S68 A09A80B6)'),
         # calendar month grid (S68 A04C5B76.., y + 16 for the icon bar)
         (0xA0A861B2, 0x1E, 0x10, 'calendar day names: column pitch 30 -> 16 (S68 lsls #4)'),
         (0xA0A861BA, 0x52, 0x22 + 16, 'calendar day names: y2 (S68 A04C5B76 0x22)'),
@@ -691,6 +694,12 @@ def insn_sites():
         (0xA076A49A, 0x1841, 0x1C01, '... adds r1,r0,r1 -> adds r1,r0,#0 (S68 keeps the layer width: 5 columns)'),
         (0xA00B37AC, 0x1818, 0x1C18, 'Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> '
          'adds r0,r3,#0 (S68 A00B1B54: 4 rows)'),
+        # Java DateField widget size (A0BA2008): EL71 makes it max(text, label) width + 16 wide and lets the
+        # item layout place it at the left; S68 A09A809C takes the available width (r2) and the editor
+        # centres the date in it
+        (0xA0BA2072, 0x9906, 0x990B, 'Java DateField widget: width from the text width ([sp,#0x18]) -> the '
+         'available width (pushed r2, [sp,#0x2C]): ldr r1,[sp,#0x18] -> ldr r1,[sp,#0x2C]'),
+        (0xA0BA207C, 0xDD00, 0xE000, 'Java DateField widget: ble -> b, no max with the label width + 16'),
         (0xA0B287C8, 0x1CAA, 0x1C6A, 'calendar holiday row: text y = top + 2 -> + 1: adds r2,r5,#1 (S68 A04DC912)'),
         # organiser detail of a task with a due date (A09A3762): the date went to item 4 and the time to
         # item 5, two rows. S68/S75 need 129 px for the task's six rows, SE89 has 114, so the date and time

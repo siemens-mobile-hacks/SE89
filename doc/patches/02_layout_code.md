@@ -1193,6 +1193,17 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0C6C680 | 0000ca00ef00e100 | 00007d0083008b00 | calendar: week row 6 (S68 + 16) |
 | A0C88F70 | 425,429,432,435,437,440,444 | 4682,4683,4684,4685,4686,4687,4688 | calendar week view day names (A0B29470, only user): the 1-letter ones of the month view -> the S68 week view ones (S68 A0783E1C, same ids in EL71: "Mo Tue We Thu Fri Sat Sun" in English) |
 
+## Java DateField widget (Extras > Date calculator)
+
+The romized Java DateField (com/siemens/mp/ui/widgets/DateField) is a native widget around a date editor (A0BA1xxx, S68 A09A7xxx). Its size method (A0BA2008, S68 A09A809C) is the one function of the widget that differs from S68: EL71 makes the widget the larger of the date text and the label width + 16 px wide and font height + 20 px high and places it by the item layout, so on SE89 the date of the Date calculator sat at the left (x 10) and the From:/Until: rows were 33 px apart. S68 takes the whole available width (the editor centres the date in it: x 34 on S68 and S75) and font height + 4. The EL71 function now stores the available width (the pushed r2) and font height + 4. The Java code of the Date calculator is the same as S68's apart from constant pool indices.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0BA2076 | 16 | 0 | Java DateField widget: width + 16 -> + 0 (the available width, see insn_sites) |
+| A0BA2084 | 20 | 4 | Java DateField widget: height = font height + 20 -> + 4 (S68 A09A80B6) |
+| A0BA2072 | 9906 | 990B | Java DateField widget: width from the text width ([sp,#0x18]) -> the available width (pushed r2, [sp,#0x2C]): ldr r1,[sp,#0x18] -> ldr r1,[sp,#0x2C] |
+| A0BA207C | DD00 | E000 | Java DateField widget: ble -> b, no max with the label width + 16 |
+
 ## Calendar month view: entries of the selected day
 
 Under the month grid S68 lists the selected day (A04DC8B4): a holiday row if the day has one, then the entries as "start-end description", 14 px rows from y 124 below the line at 123, at most 2 rows. S75 does the same. EL71 (A0B28768) has the same code with its 240x320 values: rows from y 236, which is below the SE89 screen, so the space under the grid stayed empty. x values are S68's, y values S68 + 16; the SE89 main area ends where S68's does, so below the line at 139 there is room for one row (140..153) and the list shows at most one row (the holiday row, or the first entry). The row height is S68's 14 px, so the first row starts right under the line (S68 leaves 1 px). Font ids stay EL71's as in the grid.
