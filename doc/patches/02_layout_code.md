@@ -285,7 +285,7 @@ Information, warning and question popups reserve a 58x154 box for the theme icon
 
 ## Openwave UI (messaging, browser)
 
-Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 fixed point. The font sizes are the S68 ones; the dialog padding, margins and icon box are the S68 values, so the text is not pushed to x 71 by a 58 px icon box. The font table ascents/descents are raised so ascent + descent is the height of the S68 font, otherwise the top row of glyphs was cut. S68 does not set the dialog text width (no call to A01992F4); EL71 sets the screen width - 24 and SE89 the screen width - 12 for dialogs with an icon: with - 8 the text ran to x 129 and Internet > Bookmarks > Delete wrapped "Are you sure you / wish to delete?" in 2 lines, S68 and S75 in 3 ("Are you sure / you wish to / delete?", lines up to x 122). - 9 already wraps like S68; - 12 is the 4 px the S68 lines stay inside, and "Delete all" wraps the same with - 8 .. - 13.
+Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 fixed point. The font sizes are the S68 ones; the dialog padding, margins and icon box are the S68 values, so the text is not pushed to x 71 by a 58 px icon box. The font table ascents/descents are raised so ascent + descent is the height of the S68 font, otherwise the top row of glyphs was cut. S68 does not set the dialog text width (no call to A01992F4); EL71 sets the screen width - 24 and SE89 the screen width - 10 for dialogs with an icon: with - 8 the text ran to x 129 and Internet > Bookmarks > Delete wrapped "Are you sure you / wish to delete?" in 2 lines, S68 and S75 in 3 ("Are you sure / you wish to / delete?", lines up to x 122); - 9 already wraps it like S68. With - 12 the SMS editor query "Save unfinished message to drafts?" took 4 lines, because "Save unfinished" (x 31..125 on S68) did not fit; S68 shows it in 3. - 9 .. - 11 give the S68 breaks of both, - 10 is the middle; "Delete all" wraps the same with - 8 .. - 13.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -295,7 +295,7 @@ Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 f
 | A0764E72 | 44 | 22 | Openwave font size table fill (S68 A04AA8E6) |
 | A0191848 | 053F | 04BF | Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C) |
 | A019185C | 2103 | 2101 | Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding) |
-| A0191868 | 3818 | 380C | Openwave dialog text width W - 24 -> W - 12 (S68 sets none; with W - 8 "Are you sure you" fit on one line up to x 129, S68 wraps it before "you") |
+| A0191868 | 3818 | 380A | Openwave dialog text width W - 24 -> W - 10 (S68 sets none; with W - 8 "Are you sure you" fit on one line up to x 129, S68 wraps it before "you"; with W - 12 "Save unfinished" did not fit, S68 has it on one line up to x 125) |
 | A0191872 | 201D | 200D | Openwave dialog icon box width 58.0 -> 26.0 (S68 A015A248) |
 | A0191878 | 204D | 2057 | Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ... |
 | A019187A | 0440 | 0400 | ... lsls #17 -> #16 |

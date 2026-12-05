@@ -950,7 +950,7 @@
 076B7F8: D204 5204 ; browser Setup > Protocol parameters: $(icborderhorizontal) 8.0 -> 2.0 (S68 A04B113A)
 0191848: 3F05 BF04 ; Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)
 019185C: 0321 0121 ; Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)
-0191868: 1838 0C38 ; Openwave dialog text width W - 24 -> W - 12 (S68 sets none; with W - 8 "Are you sure you" fit on one line up to x 129, S68 wraps it before "you")
+0191868: 1838 0A38 ; Openwave dialog text width W - 24 -> W - 10 (S68 sets none; with W - 8 "Are you sure you" fit on one line up to x 129, S68 wraps it before "you"; with W - 12 "Save unfinished" did not fit, S68 has it on one line up to x 125)
 0191872: 1D20 0D20 ; Openwave dialog icon box width 58.0 -> 26.0 (S68 A015A248)
 0191878: 4D20 5720 ; Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ...
 019187A: 4004 0004 ; ... lsls #17 -> #16

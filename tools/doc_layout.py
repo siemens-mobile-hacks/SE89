@@ -128,10 +128,12 @@ SECTIONS = [
      'text is not pushed to x 71 by a 58 px icon box. The font table ascents/descents are raised so '
      'ascent + descent is the height of the S68 font, otherwise the top row of glyphs was cut. S68 does '
      'not set the dialog text width (no call to A01992F4); EL71 sets the screen width - 24 and SE89 the '
-     'screen width - 12 for dialogs with an icon: with - 8 the text ran to x 129 and Internet > Bookmarks > '
+     'screen width - 10 for dialogs with an icon: with - 8 the text ran to x 129 and Internet > Bookmarks > '
      'Delete wrapped "Are you sure you / wish to delete?" in 2 lines, S68 and S75 in 3 ("Are you sure / '
-     'you wish to / delete?", lines up to x 122). - 9 already wraps like S68; - 12 is the 4 px the S68 '
-     'lines stay inside, and "Delete all" wraps the same with - 8 .. - 13.',
+     'you wish to / delete?", lines up to x 122); - 9 already wraps it like S68. With - 12 the SMS editor '
+     'query "Save unfinished message to drafts?" took 4 lines, because "Save unfinished" (x 31..125 on '
+     'S68) did not fit; S68 shows it in 3. - 9 .. - 11 give the S68 breaks of both, - 10 is the middle; '
+     '"Delete all" wraps the same with - 8 .. - 13.',
      [(0xA0764E04, 0xA0764E72), (0xA0191848, 0xA01918A2), (0xA087F258, 0xA087F258 + 20 * 12)]),
     ('Openwave symbol picker (SMS editor)',
      'The symbols that * opens in the Openwave editors (SMS, MMS) are a grid picker (A00B3726, S68 '
