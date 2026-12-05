@@ -65,6 +65,12 @@ body and popups. The built-in "Standard" theme (`2:\Default`, ColorControls.col)
 Shots: `screenshots/se89_progress_track.png` (Siemens Mobile recorder and refresh popup, DeepBlue
 recorder and refresh popup).
 
+**Disabled menu items, colour 7.** EL71 draws disabled menu items (Contacts > Options > Create
+msg...: E-mail, Inst. messaging) in theme colour 7, as S68 and S75 do. In S68's Siemens Mobile it is
+pink (232,178,178), so SE89 Siemens Mobile shows them pink, and so does S68 with the same theme
+active (`screenshots/se89_disabled_items.png`: SE89, S68 with Siemens Mobile, S68 with its built-in
+"Standard" theme, which has grey there). The colour is the theme's and is not changed.
+
 The theme the phone starts with, "Standard" in Settings > Themes, is not one of these files: it is
 the set of pictures in `2:\Default`, converted the same way (`doc/files/builtin_theme.md`).
 
