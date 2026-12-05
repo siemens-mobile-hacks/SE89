@@ -29,10 +29,32 @@ picture. These are graphics (widget sheet, 26x87 dialog icons instead of 58x154)
 | $selcapwidth, $selcapxy | 4, 228 0 | 59, 61 0 | selection bar end caps in the S68 sheet |
 | $selmidwidth, $selmidxy | 224, 4 0 | 2, 59 0 | selection bar middle part in the S68 sheet |
 | $protxty, $proacth | 16, 26 | 12, 15 | progress bar text y and height (S68) |
-| $dialog* (parm1-4, frame part positions) | EL71 | EL71 | kept: with the S68 values (66/65) the frame parts cover the dialog icon |
+| $dialogparm1..4 | 120, 119, 115, 116 | 66, 65, 58, 58 | dialog frame part sizes, see below |
+| $dialogtopxy, trxy, rxy, brxy, bxy, blxy, lxy | 120 0, 121 0, 120 116, 120 117, 119 116, 0 116, 0 115 | 66 0, 67 0, 66 58, 66 58, 65 58, 0 58, 0 57 | dialog frame part positions, see below |
+
+**Dialog frame.** Every Openwave dialog and popup (Options menus, "Message has been saved", "Delete
+message?") is framed with 9 parts cut from the theme popup picture (skin bitmaps 1/2/6). EL71 cuts its
+240x232 pictures at x 120 and y 115/116, S68 its 132x132 ones at x 66 and y 65/66. The SE89 theme
+pictures are 132x116 (`tools/make_theme.py` scales them to the main area), so they are cut at x 66 and
+y 58: the left parts are 66 wide, the right ones 65, the top and bottom ones 58 high. With the EL71
+values the left parts were 120 px wide and the bottom ones were taken from below the picture, so the
+popups showed the screen behind them on the left and a 9 px strip of the picture at x 120..128, and
+the frame lines of the feedback dialogs stopped at x 120.
 
 Each value is written into its slot of the string pool (zero-padded); a value must fit before the
 next string.
+
+## Softkey popup (A0241ABC)
+
+The Options popups (SMS/MMS/E-mail editor, MMS recipient field, Draft and other message lists,
+browser Bookmarks) are described by a `softkey-popup` XML document. EL71: `width='240' height='232'`,
+`valign='bottom'`, plain title font, title spacer 6. It is replaced by the S68v52 one (A0FFEF28:
+`width='128'`, `valign='center'`, bold title, spacer 4) with the height of the SE89 main area, 116
+instead of 132, padded with spaces. **Why:** the menu inside the popup was laid out 240 px wide, so the
+selection bar ran past the right edge of the screen and the scrollbar (at the right end of the menu)
+was never visible. With 128 the menu is as wide as on S68: selection bar up to x 122, scrollbar at x
+129..131. The popup height is limited by the Openwave area (y 38..153 with the header band fix in
+`02_layout_code.vkp`), which gives 5 rows of 18 px under the 19 px title.
 
 ## Tab size (code, `movs r2,#imm` before a `%d` format)
 
