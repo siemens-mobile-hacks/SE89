@@ -70,16 +70,22 @@ MANUAL.update({449: 498, 453: 502, 455: 504, 480: 529, 481: 530, 482: 531, 484: 
 MANUAL.update({1472 + k: 1516 + k for k in range(7)})
 # Contacts: header (302; S75 342 is a phone, S68 342 a book), number/e-mail type icons ("Phone private"
 # 335/349 and the rest) and the list/form/detail tab icons (Groups 370 was orange mush). EL71 304..379
-# are S75 343..418 in the same order (offset 39), 303 (two heads and a card), 305 (house) and 345
-# (green dot) have no S75 picture; S75 417/418 (378/379, copy arrows) are 18 px wide, the EL71 slot 16.
+# are S75 343..418 in the same order (offset 39), 303 (two heads and a card) and 345 (green dot) have
+# no S75 picture (icons/drawn); S75 417/418 (378/379, copy arrows) are 18 px wide, the EL71 slot 16
+# (narrowed in icons/drawn). 305 (house) is below.
 # Checked on sheets against the S68 shots (same ids as S75 here).
 MANUAL.update({302: 342, **{i: i + 39 for i in [304, *range(306, 315), *range(316, 345), *range(347, 359),
                                                 362, 367, *range(370, 375), 377]}})
 # Idle Inbox (f1) tab icons 1674/1676/1677, unit converter categories 1680..1687 and their neighbours:
-# EL71 1644..1692 are S75 1699..1747 (offset 55; S68 + 18). 1664/1666 (alarm/reminder) are left out,
-# S75 1701 (1646) is 18 px wide.
+# EL71 1644..1692 are S75 1699..1747 (offset 55; S68 + 18). 1664/1666 are below; S75 1701 (1646) is
+# 18 px wide (narrowed in icons/drawn).
 MANUAL.update({i: i + 55 for i in [1649, 1654, 1658, 1660, 1667, 1673, 1674, 1676, 1677, 1680, 1681,
                                    1682, 1684, 1686, 1687]})
+# Pairs found through tables of picture ids that both firmwares have, with the neighbours mapped: the
+# reminder/event type icons (EL71 A0810E04, S75 A0661604, S68 A051E900: alarm 1664 -> 1719 alarm
+# clock with "!", task 1666 -> 1721 list with "!") and the contact field type icons (EL71 A0C63E1C
+# and A119FE8C, S75 A0C9FC38 and A0901F40): 305 (house, "private") -> 344, the S75 casual person.
+MANUAL.update({1664: 1719, 1666: 1721, 305: 344})
 # Softkey and tab icons, offset 42 (S68 + 18): centre softkey "change" 1242 (faint EL71 arrows), pause/
 # play/record/... softkeys 1249..1256, Online status tabs 1228..1232, Media player header 1156 and tabs
 # 1161..1164. 773 and 837 are the same picture as 1232 (Online status tab 3).
@@ -370,6 +376,35 @@ def part(src, x0, y0, x1, y1, dst, dx, dy):
     sub[p[..., 3] > 0] = p[p[..., 3] > 0]
 
 
+def narrow(img, w):
+    """Drop the empty columns, then the columns most like their left neighbour, until w wide."""
+    img = img[:, [x for x in range(img.shape[1]) if img[:, x, 3].any()]]
+    while img.shape[1] > w:
+        d = [np.abs(img[:, x].astype(int) - img[:, x - 1].astype(int)).sum() for x in range(1, img.shape[1])]
+        img = np.delete(img, 1 + int(np.argmin(d)), 1)
+    return img
+
+
+def green_dot(size=14):
+    """A green disc with a dark outline and centre, light at the top left."""
+    img = np.zeros((size, size, 4), np.uint8)
+    c = (size - 1) / 2
+    for y in range(size):
+        for x in range(size):
+            r = ((x - c) ** 2 + (y - c) ** 2) ** 0.5
+            if r > 5.0:
+                continue
+            if r > 4.0:
+                col = (16, 64, 8)
+            elif r <= 1.6:
+                col = (8, 32, 0)
+            else:
+                k = min(1, max(0, 0.5 + (x + y - 2 * c) / 10))
+                col = tuple(int(u * (1 - k) + v * k) for u, v in zip((208, 252, 112), (96, 168, 16)))
+            img[y, x] = (*col, 255)
+    return img
+
+
 def make_drawn():
     path, addr, count = pit.FIRMWARES['s75v40']
     fs = pit.Flash(path)
@@ -393,6 +428,18 @@ def make_drawn():
     pics[517] = img
     # 598 (vibration alert): S75 589 is 18 px wide with 3 empty columns; 15 px fit the 16 px EL71 slot
     pics[598] = s75(589)[:, 1:16].copy()
+    # 378/379 (copy arrows) and 1646 (ball and clock): the S75 pictures (417, 418, 1701) are 18 px wide,
+    # the EL71 slots 16
+    pics[378], pics[379], pics[1646] = narrow(s75(417), 16), narrow(s75(418), 16), narrow(s75(1701), 16)
+    # 303 (two heads and a card; header picture, 18x14 as the S75 headers): two S75 411 heads and the
+    # list of S75 413
+    img = np.zeros((14, 18, 4), np.uint8)
+    part(s75(411), 0, 2, 8, 10, img, 0, 0)
+    part(s75(411), 0, 2, 9, 13, img, 4, 3)
+    part(s75(413), 7, 2, 14, 12, img, 11, 2)
+    pics[303] = img
+    # 345 (green dot, Online status): 14x14 as the S75 status pictures, lit from the top left
+    pics[345] = green_dot()
     out = os.path.join(ICONS, 'drawn')
     os.makedirs(out, exist_ok=True)
     for i, img in pics.items():

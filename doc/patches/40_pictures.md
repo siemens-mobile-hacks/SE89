@@ -9,8 +9,8 @@ this page describes where the data goes and the erased tail.
 | 1B00000..1B01957 | resource header ("RE", "EL71", "RESOURCE"...), not touched |
 | 1B01958..1B06913 | picture table (PIT): 0x6A5 = 1701 entries `{s16 w, s16 h, u32 type, u32 data}`; every entry is pointed at its new data |
 | 1B06914..1B07067 | tables after the PIT (pointers into this range and picture numbers, no picture data), not touched |
-| 1B07068..1CB30DA | new picture data, packed from the start of the area, each picture 4-aligned (1753203 bytes) |
-| 1CB30DB..1FEBA45 | rest of the EL71 picture data, erased to FF (3377515 bytes) |
+| 1B07068..1CB3366 | new picture data, packed from the start of the area, each picture 4-aligned (1753855 bytes) |
+| 1CB3367..1FEBA45 | rest of the EL71 picture data, erased to FF (3376863 bytes) |
 
 The addresses are for the current output; `gen_pics.py` prints them and rewrites them here and in
 [free_space](../free_space.md) on every run. The erase always starts right
@@ -27,7 +27,7 @@ picture in the area would be kept, because the erase would destroy it.
 
 **Erase:** the old EL71 data after the new data is set to FF, in records of 1024 bytes (sieflasher
 has no record length limit). With the FF after the area this gives one free block,
-1CB30DB..1FFFFFF (3.3 MB, see [free_space](../free_space.md)). A later patch that puts data there
+1CB3367..1FFFFFF (3.3 MB, see [free_space](../free_space.md)). A later patch that puts data there
 writes over FF.
 
 ## Checks

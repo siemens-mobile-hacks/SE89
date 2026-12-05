@@ -8,7 +8,7 @@ inclusive. Update this file when a patch takes or frees space.
 |---|---|---|---|---|---|
 | 12FA094 | 15BFFFF | 2908012 (2.77 MB) | FF in `SE89_initial.bin` and in EL71v45 | FF run between the end of firmware data (12FA093) and the language pack (15C0000); load trace (below) saw only the SIM strings | **12FFF00..12FFF37** media time row stub (`02_layout_code`, ARM code); **15BFE00..15BFECF** SIM tab strings (`55_sim_tab_strings`) |
 | 19AF718 | 1AFFFFF | 1378536 (1.31 MB) | 19AF718..19F6F4F: EL71 font data, **erased to FF** by `30_fonts_s68` (`tools/gen_fonts.py`), 292920 bytes; 19F6F50..1AFFFFF: FF in EL71v45, the unused end of the language pack before the picture resources at 1B00000 | static: the fonts are reached only through the language pack header (A15C001C/A15C0020), no pointer into the old data; load traces (below) | none |
-| 1CB30DB | 1FFFFFF | 3460901 (3.30 MB) | 1CB30DB..1FEBA45: EL71 picture data, **erased to FF** by `40_pictures` (`tools/gen_pics.py`), 3377515 bytes; 1FEBA46..1FFFFFF: FF in EL71v45 | static: every PIT entry points at new data, no word outside the PIT equals an EL71 picture address; load traces (below) | none |
+| 1CB3367 | 1FFFFFF | 3460249 (3.30 MB) | 1CB3367..1FEBA45: EL71 picture data, **erased to FF** by `40_pictures` (`tools/gen_pics.py`), 3376863 bytes; 1FEBA46..1FFFFFF: FF in EL71v45 | static: every PIT entry points at new data, no word outside the PIT equals an EL71 picture address; load traces (below) | none |
 
 Free ranges in use, so subtract them before using the first range: 12FA094..12FFEFF (24172 bytes),
 12FFF38..15BFDFF (2883272 bytes), 15BFED0..15BFFFF (304 bytes).
@@ -18,7 +18,7 @@ Free ranges in use, so subtract them before using the first range: 12FA094..12FF
 - **19AF718** is where the converted fonts end. `tools/gen_fonts.py` packs them from 19348C4 over
   the EL71 fonts and erases the rest of the old font data, so the start of the free block moves
   with the fonts. It prints the boundary; [30_fonts_s68](patches/30_fonts_s68.md).
-- **1CB30DB** is where the new pictures end. `tools/gen_pics.py` packs them from 1B07068 over the
+- **1CB3367** is where the new pictures end. `tools/gen_pics.py` packs them from 1B07068 over the
   EL71 pictures and erases the rest of the area up to 1FEBA45, so a picture change moves the start
   of the free block (bigger pictures take from it). It prints the boundary and fails if the data
   does not fit; [40_pictures](patches/40_pictures.md).
