@@ -16,7 +16,7 @@ the pictures between two anchors are aligned with pit.align() on the thumbnail s
 is kept if it is named, has similarity >= --min-sim, or has similarity >= RUN_SIM and its neighbours
 are paired with the neighbouring S75 pictures (a run of at least 3). Between two kept pairs, as
 many EL71 as S75 pictures left unpaired are paired in order ('order'). EXCLUDE lists wrong pairs
-found by looking at the sheet. The rest keeps the scaled EL71 picture.
+found by looking at the sheet, MANUAL adds pairs it misses. The rest keeps the scaled EL71 picture.
 """
 import argparse
 import csv
@@ -48,6 +48,9 @@ EXCLUDE = {1545, 1546, 1610, 1637, 1641}
 # (1348, T9 Pinyin), then EL71 1308..1315 are S75 1348..1355.
 MANUAL = {**{i: i + 42 for i in range(1261, 1306)}, 1306: 1348, 1307: 1348,
           **{i: i + 40 for i in range(1308, 1316)}}
+# My stuff folders (EL71 flat art, S75 3D art: low similarity): 1033 folder in two-line lists, S75 open
+# folder; 951 My stuff header folder, S75 header folder.
+MANUAL.update({1033: 1063, 951: 983})
 
 
 def el71():

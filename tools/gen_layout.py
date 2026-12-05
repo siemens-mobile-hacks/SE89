@@ -447,6 +447,14 @@ def insn_sites():
         (0xA00B379C, 0x0509, 0x0409, '... lsls #20 -> #16: the 8 x 15 + 6 px grid centred in 132'),
         (0xA00B37AC, 0x1818, 0x1C18, 'Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> '
          'adds r0,r3,#0 (S68 A00B1B54: 4 rows)'),
+        # tab bar layout A0B037D2: no "more tabs" tiles (tab items -2/-1, a tile without an icon)
+        (0xA0B0389E, 0xDD10, 0xE010, 'tab bar: first tab scrolled away: ble -> b, no left "more" tile'),
+        (0xA0B03976, 0x9A01, 0x9A03, 'tab bar overflow: hide tabs from the first one that does not fit '
+         '([sp,#0xC]), not from the "more" tile slot ([sp,#4])'),
+        (0xA0B0398E, 0x2101, 0x2100, 'tab bar overflow: right "more" tile stays hidden'),
+        (0xA0B03994, 0x9901, 0x9903, 'tab bar overflow: last visible tab = first one that does not fit - 1'),
+        (0xA0B0399A, 0x6A7D, 0xE7D9, 'tab bar overflow: b A0B03950, content width stays the end of the '
+         'last tab (not the "more" tile)'),
     ]
 
 

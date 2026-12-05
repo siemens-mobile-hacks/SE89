@@ -71,6 +71,15 @@ SECTIONS = [
      'Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68 size 104x20 at '
      'x 14, at the top of the main area.',
      [(0xA0A2EEE6, 0xA0A2EF02)]),
+    ('Tab bar overflow ("more" tiles)',
+     'When a tab bar has more tabs than fit, the EL71 layout (A0B037D2) puts a "more" tile (tab items '
+     '-2 and -1: the theme tile without an icon) at the side where tabs are scrolled away, in the slot '
+     'of a tab. My stuff has six tabs (My stuff, MultiMediaCard, 0:\\, 1:\\, 2:\\, 4:\\) and the 104 px '
+     'bar fits five 20 px tiles, so it showed four tabs and an empty fifth tile (EL71 does the same at '
+     '240x320). S68 and S75 have no such tile. The "more" tiles are never shown now: the bar shows five '
+     'tabs and scrolls by whole tabs to keep the selected one visible. Tab bars that fit (Contacts) do '
+     'not change.',
+     [(0xA0B0389E, 0xA0B0399A)]),
     ('Feedback dialog icon box',
      'Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme '
      'icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1320..1327) '
