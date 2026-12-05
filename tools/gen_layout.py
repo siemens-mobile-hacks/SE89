@@ -744,7 +744,7 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + capacity_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites()
 
 
 def stopwatch_sites():
@@ -917,6 +917,36 @@ def media_bar_sites():
     return [
         (0xA07B2990, 'D40CD4E1', '5A352DEA', 'media time row: bar check -> stub A12FFF00 (b)'),
         (0xA12FFF00, 'FF' * (len(stub) // 2), stub, 'media time row: bar only when the total time is known'),
+    ]
+
+
+def capacity_sites():
+    """Messages folder Capacity (Inbox/Draft/Sent/Outbox, SMS and e-mail tab): 14 px line pitch.
+
+    The text view A0D81064 builds its text with variant 1 (A0D80BBC) for the folders, 2..4 for the
+    archive and the templates. Fonts 4/5 are 15 px high and the view adds no gap, so the 8 SMS tab lines
+    took 120 px of the 116 px main area and scrolled. A line-gap code E029 with the value FFFF (-1) at
+    the start of the text makes every following line 1 px closer (the value stays until the next code).
+    The dispatch A0D8108E..A0D810F5 now loads r0/r1 once before the compares, which leaves room for
+    variant 1 to call a Thumb stub at A12FFF40 through a literal; the stub appends E029, FFFF
+    (wsAppendChar A0500C81) and then calls A0D80BBD:
+
+        A0D8108E: adds r1,r4,#0; adds r0,r5,#0; cmp r7,#1..#4 -> v1/v2/v3, bl A0D80956 (variant 4)
+        A0D810D8: v1: ldr r3,=A12FFF41; blx r3; b A0D810A6
+                  v2: bl A0D80A84; b A0D810A6   v3: bl A0D809EC; b A0D810A6
+        A12FFF40: push {r0,r1,r4,lr}; r4 = ws; wsAppendChar(ws,E029); wsAppendChar(ws,FFFF)
+                  pop {r0,r1}; blx A0D80BBD; pop {r4,pc}
+    """
+    stub = ('13B50C1C201C0549054B9847201C0549034B984703BC044B984710BD'
+            '29E00000810C50A0FFFF0000BD0BD8A0')
+    return [
+        (0xA0D8108E, '012F22D0022F25D0032F28D0042F03D1211C281CFFF758FC',
+         '211C281C012F20D0022F21D0032F22D0042F01D1FFF758FC',
+         'capacity view: r0/r1 set once before the variant compares'),
+        (0xA0D810D8, '211C281CFFF76EFDE1E7211C281CFFF7CDFCDCE7211C281CFFF77CFCD7E7',
+         '044B9847E3E7FFF7D1FCE0E7FFF782FCDDE7C04641FF2FA1C046C046C046',
+         'capacity view: variant 1 (folders) through the stub A12FFF40'),
+        (0xA12FFF40, 'FF' * (len(stub) // 2), stub, 'capacity view: line gap -1 (E029 FFFF) before the folder text'),
     ]
 
 

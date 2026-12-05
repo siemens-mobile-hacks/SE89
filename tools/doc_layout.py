@@ -337,6 +337,20 @@ SECTIONS = [
      'doc/free_space.md) that also requires a known total, otherwise it sets an empty bar rect '
      'as the original code does when the bar is off.',
      [(0xA07B2990, 0xA07B2990), (0xA12FFF00, 0xA12FFF00)]),
+    ('Messages: Capacity at a 14 px line pitch',
+     'Messages > Inbox (also Draft, Sent, Outbox) > Capacity is a text view (A0D81064) with labels in '
+     'font 4 and values in font 5, both 15 px high, and no line gap, as on S68. The SMS tab has 8 lines, '
+     '120 px, but the main area is 116 px, so the view scrolled by one line and showed a scrollbar. The '
+     'user chose a 14 px pitch for this screen only: each line keeps its 13 px of text and one of its two '
+     'blank rows. The text gets the line-gap code E029 with the value FFFF (-1) at its start; the text '
+     'layout keeps that gap for the following lines, so all 8 lines fit (the last ends at y 149) and the '
+     'scrollbar goes. The view builds its text in one of four variants: 1 (A0D80BBC) for the folders, '
+     'SMS or e-mail tab, 2..4 for the message archive, text templates and MMS templates. Only variant 1 '
+     'gets the code: the variant compares (A0D8108E) now set r0/r1 once, which leaves room for variant 1 '
+     '(A0D810D8) to call a 14-instruction Thumb stub at A12FFF40 (free flash, see doc/free_space.md) through '
+     'a literal (A0D810EC); the stub appends E029 and FFFF to the text and then calls A0D80BBC. Variants '
+     '2..4 keep the 15 px pitch.',
+     [(0xA0D8108E, 0xA0D810D8), (0xA12FFF40, 0xA12FFF40)]),
     ('Dictaphone and voice recording playback',
      'The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out its record screen from '
      'the template A08B4E40 with absolute EL71 rects: the label, the elapsed/total times and the progress '

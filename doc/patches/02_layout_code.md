@@ -1036,6 +1036,16 @@ The audio and video players share the time row layout (A07B2848). While the tota
 | A07B2990 | D40CD4E1 | 5A352DEA | media time row: bar check -> stub A12FFF00 (b) |
 | A12FFF00 | FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF | D40CD4E1010050E39D00D40501005003A4009405200090050000A013000050E3A3CAD21A0030A0E300308DE50020A0E30010A0E3A6CAD2EA | media time row: bar only when the total time is known |
 
+## Messages: Capacity at a 14 px line pitch
+
+Messages > Inbox (also Draft, Sent, Outbox) > Capacity is a text view (A0D81064) with labels in font 4 and values in font 5, both 15 px high, and no line gap, as on S68. The SMS tab has 8 lines, 120 px, but the main area is 116 px, so the view scrolled by one line and showed a scrollbar. The user chose a 14 px pitch for this screen only: each line keeps its 13 px of text and one of its two blank rows. The text gets the line-gap code E029 with the value FFFF (-1) at its start; the text layout keeps that gap for the following lines, so all 8 lines fit (the last ends at y 149) and the scrollbar goes. The view builds its text in one of four variants: 1 (A0D80BBC) for the folders, SMS or e-mail tab, 2..4 for the message archive, text templates and MMS templates. Only variant 1 gets the code: the variant compares (A0D8108E) now set r0/r1 once, which leaves room for variant 1 (A0D810D8) to call a 14-instruction Thumb stub at A12FFF40 (free flash, see doc/free_space.md) through a literal (A0D810EC); the stub appends E029 and FFFF to the text and then calls A0D80BBC. Variants 2..4 keep the 15 px pitch.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0D8108E | 012F22D0022F25D0032F28D0042F03D1211C281CFFF758FC | 211C281C012F20D0022F21D0032F22D0042F01D1FFF758FC | capacity view: r0/r1 set once before the variant compares |
+| A0D810D8 | 211C281CFFF76EFDE1E7211C281CFFF7CDFCDCE7211C281CFFF77CFCD7E7 | 044B9847E3E7FFF7D1FCE0E7FFF782FCDDE7C04641FF2FA1C046C046C046 | capacity view: variant 1 (folders) through the stub A12FFF40 |
+| A12FFF40 | FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF | 13B50C1C201C0549054B9847201C0549034B984703BC044B984710BD29E00000810C50A0FFFF0000BD0BD8A0 | capacity view: line gap -1 (E029 FFFF) before the folder text |
+
 ## Dictaphone and voice recording playback
 
 The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out its record screen from the template A08B4E40 with absolute EL71 rects: the label, the elapsed/total times and the progress bar were at y 196..276, below the screen, and the reels animation (A07F8F40, frames A08B91A8) is placed at a fixed y 111, over where they now are. The S68 template (A041A28C..) has the same items at y 112..150, which fall in the SE89 main area as they are; the reels are moved to y 58 (S68 42 + 16 for the icon bar). Playing a recording opens the media player without a track list: its wave animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and the time row; it is centred in 56..118 instead, between the status row and the name, as on S68.
