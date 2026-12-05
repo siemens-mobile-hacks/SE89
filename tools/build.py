@@ -16,10 +16,12 @@ ffs/ is copied into it (tools/ffs.mjs; ffs/Config/x is 2:\\x on the phone). Thes
 patches: where a file sits in the flash changes whenever the filesystem is written. The themes in
 ffs/Data/Themes are made first by tools/gen_themes.py. --no-ffs leaves all of this out.
 
---theme boots the patched flash in the emulator, activates the theme from its phone-memory copy
-(0:\\Themes, so it must be one of the files ffs/Data/Themes installs) with
-tools/scripts/activate_theme.txt and keeps the flash the phone saved: the default EL71 theme is drawn
-for 240x320. A theme activated from a memory card that is then gone stays listed twice in Settings >
+Without --theme the built-in "Standard" theme (2:\\Default, shrunk to 132x176 by
+tools/gen_builtin_theme.py) is active: that is the SE89 default.
+
+--theme (optional) boots the patched flash in the emulator, activates the theme from its phone-memory
+copy (0:\\Themes, so it must be one of the files ffs/Data/Themes installs) with
+tools/scripts/activate_theme.txt and keeps the flash the phone saved. A theme activated from a memory card that is then gone stays listed twice in Settings >
 Themes, and the active entry cannot be previewed.
 """
 import argparse

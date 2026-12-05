@@ -18,15 +18,19 @@ copies from older runs could otherwise be installed). The three other themes can
 
 **Why:** SE89 only accepts 132x176 themes (`doc/patches/20_themes_132x176.md`). The EL71 default
 theme DeepBlue (1.3 MB, 240x320) that SE89_initial.bin keeps in `0:\Themes` cannot be previewed or
-activated ("File corrupt. Operation failed!"). SE89 ships S68's Siemens Mobile, converted, which the
-build activates, and a 132x176 version of DeepBlue, the EL71 theme. Butterflies, Grid and Sunset
+activated ("File corrupt. Operation failed!"). SE89 ships S68's Siemens Mobile, converted, and a
+132x176 version of DeepBlue, the EL71 theme. Butterflies, Grid and Sunset
 (2.4 MB together) are left out because drive 0: is small: after the build My stuff > Options >
 Drive info shows 5.72 MB free of 17.57 MB (3.26 MB with all five themes installed). Activating a
 theme copies its pictures to
 `0:\ActiveTheme\Slot0` (and its wallpaper, animations and sounds to `0:\Pictures` and `0:\Sounds`), so
 the active theme does not depend on the .sdt file: deleting DeepBlue.sdt changes nothing else.
 
-**The active theme after the build.** `build.py --theme "ffs/Data/Themes/SE89 Siemens Mobile.sdt"`
+**The active theme after the build** is the built-in "Standard" theme (EL71's own look, shrunk to
+132x176, [builtin_theme](builtin_theme.md)): user decision 2026-12-05. A plain `build.py` leaves it
+active, and the SE89 themes are in Settings > Themes to choose from.
+
+**Activating another theme in the build (optional).** `build.py --theme "ffs/Data/Themes/SE89 Siemens Mobile.sdt"`
 boots the built flash once and activates the theme from its phone-memory copy,
 `0:\Themes\SE89 Siemens Mobile.sdt`, with `tools/scripts/activate_theme.txt`: Settings > Themes,
 which on a new flash lists "Standard" (active) first and then the files of `0:\Themes` by name, the
