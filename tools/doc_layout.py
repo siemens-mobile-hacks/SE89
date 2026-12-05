@@ -243,6 +243,19 @@ SECTIONS = [
      'data abort and the player hung.',
      [(0xA07B1408, 0xA07B1414), (0xA07B2714, 0xA07B2728), (0xA07B2900, 0xA07B298F), (0xA07B2991, 0xA07B2A3C),
       (0xA07B2B98, 0xA07B2B98), (0xA07B3090, 0xA07B33C8)]),
+    ('Stopwatch (romized Java com/siemens/mp/app/stopwatch)',
+     'Extras > Stopwatch is the S75 Java app (the bytecode is the same apart from constant pool indices) '
+     'except for the counter font: a static helper (A02C5158) returns Font.getFont(64, BOLD, MEDIUM) for the '
+     'counter, where S75 has getFont(64, PLAIN, LARGE). The JVM maps Java fonts to native fonts the same way '
+     'on SE89, S68 and S75 (A0B8E490, table A0C5C3D8 +0x8C: MEDIUM 4/5, LARGE 0/1), so SE89 drew the counter '
+     'in native font 5 (15 px bold) and S75 in font 0 (23 px). The case now asks for LARGE PLAIN; the S75 '
+     'code is one byte longer, so the case returns the font directly. The constructor centres the split '
+     'list below the 34 px counter area in the canvas height, which includes the 22 px header: '
+     'rows = (h - 34) / 15 - 1, y = 34 + (h - 34 - 15 * rows) / 2, height 15 * (rows - 1). With S75 h 154 '
+     'this is y 41 with 6 rows; SE89 h is 138 (the 16 px icon bar), which gave y 48 (a 14 px gap under the '
+     'line, S75 7 px) and 4 rows. Without the - 1 SE89 gets y 41 and 5 rows that end at the softkeys. The '
+     'scrollbar (x 129..131) and the row text (x 14..118) are where S75 has them.',
+     [(0xA02C4EC0, 0xA02C4EC0), (0xA02C517C, 0xA02C517C)]),
     ('"Please wait" panel (romized Java com/siemens/mp/lcdui/PleaseWait)',
      'Organiser > Time zones showed a Java IllegalArgumentException. Its "Please wait" panel appends a '
      '58x154 icon box at y 6 (A02C175A), and Panel.append (A030D37C) throws when an item does not fit in '

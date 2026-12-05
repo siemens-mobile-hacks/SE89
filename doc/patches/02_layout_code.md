@@ -567,6 +567,15 @@ mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time a
 | A07B328C | 4 | 2 | media status row: gap between icons |
 | A07B2B98 | 286 | 153 | video: time row y2 (literal of A07B2918) |
 
+## Stopwatch (romized Java com/siemens/mp/app/stopwatch)
+
+Extras > Stopwatch is the S75 Java app (the bytecode is the same apart from constant pool indices) except for the counter font: a static helper (A02C5158) returns Font.getFont(64, BOLD, MEDIUM) for the counter, where S75 has getFont(64, PLAIN, LARGE). The JVM maps Java fonts to native fonts the same way on SE89, S68 and S75 (A0B8E490, table A0C5C3D8 +0x8C: MEDIUM 4/5, LARGE 0/1), so SE89 drew the counter in native font 5 (15 px bold) and S75 in font 0 (23 px). The case now asks for LARGE PLAIN; the S75 code is one byte longer, so the case returns the font directly. The constructor centres the split list below the 34 px counter area in the canvas height, which includes the 22 px header: rows = (h - 34) / 15 - 1, y = 34 + (h - 34 - 15 * rows) / 2, height 15 * (rows - 1). With S75 h 154 this is y 41 with 6 rows; SE89 h is 138 (the 16 px icon bar), which gave y 48 (a 14 px gap under the line, S75 7 px) and 4 rows. Without the - 1 SE89 gets y 41 and 5 rows that end at the softkeys. The scrollbar (x 129..131) and the row text (x 14..118) are where S75 has them.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A02C517C | 10400403b83c644ca7000b | 1040031010b83c64b00000 | StopwatchCanvas font helper case 0 (counter): getFont(64, 1, 0) -> getFont(64, 0, 16) (S75 A0738AAC), areturn in place of astore_1 + goto, 2 nops |
+| A02C4EC0 | 04 | 03 | StopwatchCanvas constructor: split rows = (h - 34) / 15 - 1 -> - 0, list at y 41 with 5 rows (S75 7 rows at y 41 in a 16 px taller canvas) |
+
 ## "Please wait" panel (romized Java com/siemens/mp/lcdui/PleaseWait)
 
 Organiser > Time zones showed a Java IllegalArgumentException. Its "Please wait" panel appends a 58x154 icon box at y 6 (A02C175A), and Panel.append (A030D37C) throws when an item does not fit in the panel: 6 + 154 is more than the 116 px SE89 main area. The icon box is 32x85 as in the feedback dialog (theme icons are 55% of EL71), the text rows next to it start at x 40 (S68 popups) with an 82 px wrap width, and the row positions and the 32 px row spacing are scaled by 0.55 (both variants, with and without icon, A02C1B68). S68 has no PleaseWait class.

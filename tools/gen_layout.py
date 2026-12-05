@@ -682,7 +682,31 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites() + progress_bar_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites()
+
+
+def stopwatch_sites():
+    """Stopwatch (romized Java com/siemens/mp/app/stopwatch/StopwatchCanvas, Extras > Stopwatch).
+
+    The code is the S75 one (A0738xxx, constant pool indices aside) except for the counter font. A static
+    helper (A02C5158) makes the fonts: case 0 (the counter) Font.getFont(64, BOLD, MEDIUM), native font 5,
+    where S75 A0738AAC has getFont(64, PLAIN, LARGE), native font 0. The Java font mapping (A0B8E490 and
+    its table at A0C5C3D8 +0x8C) is the same as on S68/S75. The S75 case is one byte longer (bipush 16), so
+    the case returns the font directly (areturn) instead of astore + goto to the shared aload/areturn.
+
+    The constructor (A02C4EA0) centres the split list in canvas height - 34 (the counter area):
+    rows = (h - 34) / 15 - 1, y = 34 + (h - 34 - rows * 15) / 2, list height (rows - 1) * 15. The canvas
+    height h includes the 22 px header: S75 154 gives 7 rows, y 41, 6 rows shown; SE89 138 (16 px icon bar)
+    gave 5 rows, y 48 (a 14 px gap under the line) and 4 rows shown over 60 px of the 82 px below the
+    line. Without the - 1 SE89 gets 6 rows, y 41 (the S75 gap) and 5 rows that end at the softkeys.
+    """
+    return [
+        (0xA02C517C, '10400403b83c644ca7000b', '1040031010b83c64b00000',
+         'StopwatchCanvas font helper case 0 (counter): getFont(64, 1, 0) -> getFont(64, 0, 16) (S75 A0738AAC), '
+         'areturn in place of astore_1 + goto, 2 nops'),
+        (0xA02C4EC0, '04', '03', 'StopwatchCanvas constructor: split rows = (h - 34) / 15 - 1 -> - 0, list at y 41 '
+         'with 5 rows (S75 7 rows at y 41 in a 16 px taller canvas)'),
+    ]
 
 
 def progress_bar_sites():

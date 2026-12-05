@@ -866,6 +866,8 @@
 0375A10: 14 00 ; memory assistant tabs: line under the tabs, second tab selected: x f2d + f29 + 20 -> + 0 20 -> 0
 0375B7E: 0A 01 ; memory assistant tabs: list top f1c (23) + 10 -> + 1: 24 px under the screen top as S75 (A07D053F: f1b) 10 -> 1
 0897EA0: 0D006700E0008000 07004A007A005800 ; progress popup bar template RECT (13, 103, 224, 128) -> (7, 74, 122, 88) (S68 A0416A14 7,58,122,72 + icon bar)
+02C517C: 10400403B83C644CA7000B 1040031010B83C64B00000 ; StopwatchCanvas font helper case 0 (counter): getFont(64, 1, 0) -> getFont(64, 0, 16) (S75 A0738AAC), areturn in place of astore_1 + goto, 2 nops
+02C4EC0: 04 03 ; StopwatchCanvas constructor: split rows = (h - 34) / 15 - 1 -> - 0, list at y 41 with 5 rows (S75 7 rows at y 41 in a 16 px taller canvas)
 0A19204: 7047 8369 ; surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)
 05C2A44: 0001 4143 ; icon bar middle icons: lsls r0,r0,#4 -> muls r1,r0 (r1 = 14n)
 05C2A46: 091A 4439 ; icon bar middle icons: subs r1,r1,r0 -> subs r1,#68
