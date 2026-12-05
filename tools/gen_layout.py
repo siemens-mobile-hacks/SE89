@@ -310,8 +310,6 @@ def code_sites(L):
         (0xA0A25988, 3, 2, 'symbol table: scrollbar x = x2 - 3 -> - 2 (S68 A088ADD4)'),
         (0xA0A2DE7C, 4, 3, 'A0A2DDxx view: content x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A0893080)'),
         (0xA0A2DEC4, 4, 3, 'A0A2DDxx view: scrollbar x = x2 - 4 -> - 3 (S68 A08930C8)'),
-        (0xA0B0007C, 4, 3, 'scrolling text screen (A0AFF434): text width = w - 4 -> - 3 next to its scrollbar '
-         '(S68 A0930B2A)'),
         (0xA0B0051E, 3, 2, 'scrolling text screen: scrollbar x = x2 - 3 -> - 2 (S68 A0930FBC)'),
         # Openwave symbol picker (* in the SMS editor; grid picker A00B3726, S68 A00B1ADA)
         (0xA00B3D76, 0x0D, 0x0F, 'Openwave symbol picker cell width 26.0 -> 15.0 (S68 A00B2106) ...'),
@@ -769,7 +767,42 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + capacity_sites() + dialer_wallpaper_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + capacity_sites() + dialer_wallpaper_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites() + popup_text_inset_sites()
+
+
+def popup_text_inset_sites():
+    """Scrolling text popups (Java permission prompts): text inside x 6..125 as on S68.
+
+    The scrolling text GUI (redraw A0AFF434) takes its text x from A0B0003A (rect x1, or the
+    STD_GUI_DEFINITIONS +0x34 margin when x1 is 0) and its text width from A0B00056 (x2 - x1, 3 less
+    next to the scrollbar, less the margin when x1 is 0). Popups without a header get the small popup
+    RECT, which spans the screen width (0,56,131,135, see GUI definitions), so the Java permission prompts
+    wrapped their lines in x 2..131 and the bold path line ran over x 1..130, over the frame lines of
+    the DeepBlue popup picture at x 4 and 127. S68 shows them in its popup RECT 6,42,125,133: text in
+    x 6..125. Both functions now call a Thumb stub in free flash at A12FFE7C through a literal; the
+    stub reads the GUI rect (A0A2BF5A) and, for a rect that starts at x 0 and at the small popup RECT
+    top, uses x 6..x2 - 6 (S68's 6..125); everything else is computed as before. Full-screen text
+    pages (Identity no., Inst. message welcome text) start at the main area top and keep x 0:
+
+        A12FFE7C R(gui, rect): A0A2BF5A(gui, rect); if (!x1 && y1 == STD_GUI_DEFINITIONS small y1)
+                 { x1 = 6; x2 -= 6 }
+        A12FFEA6 M(gui): R; return x1 ? x1 : A09602BE()           ; replaces A0B0003A
+        A12FFEC0 W(gui): m = M(gui); R; w = x2 - x1; if [[gui]+8]: w -= 3   ; scrollbar (S68 A0930B2A)
+                 if (!x1) w -= m; return w                        ; replaces A0B00056
+        A0B0003A, A0B00056: push {r7,lr}; ldr r3,=M|1 / W|1; blx r3; pop {r7,pc}; nop; literal
+    """
+    stub = ('10B50C1C1C4B9847208800280CD11B484068002808D040696188884204D106202080A0880638A08010BD10B582B0'
+            '6946FFF7E6FF68460088002801D1104B984702B010BD70B582B0041CFFF7EEFF051C201C6946FFF7D4FF6946'
+            '0023CA5E0423C85E801A23689B68002B00D00338002A00D1401B02B070BD5BBFA2A07C4DE9A8BF0296A0')
+    tramp = '80B5014B984780BDC046'
+    return [
+        (0xA0B0003A, '8CB569462BF78CFF00AB18880028', tramp + 'A7FE2FA1',
+         'scrolling text x (A0B0003A) -> stub A12FFEA6 (popup inset)'),
+        (0xA0B00056, 'BCB5041CFFF7EEFF051C201C6946', tramp + 'C1FE2FA1',
+         'scrolling text width (A0B00056) -> stub A12FFEC0 (popup inset, - 3 next to the scrollbar)'),
+        (0xA12FFE7C, 'FF' * (len(stub) // 2), stub,
+         'scrolling text popups at the small popup RECT top: text in x 6..x2 - 6 (S68 popup RECT 6..125)'),
+    ]
 
 
 def stopwatch_sites():
