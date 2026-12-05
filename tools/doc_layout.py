@@ -214,12 +214,25 @@ SECTIONS = [
      'and without icon, A02C1B68). S68 has no PleaseWait class.',
      [(0xA02C1742, 0xA02C1C77)]),
     ('Time zones (romized Java com/siemens/mp/app/worldclock)',
-     'SE89 shows the EL71 240x130 world maps scaled to 132x72 (pictures 1606..1643, all from el71-scaled). '
-     'The cities are added with their position on the EL71 map (Zone, A02C5258), so the cross that marks '
-     'the selected city was drawn at the EL71 position; every x is scaled by 132/240 and every y by 72/130. '
-     'The city list starts at map height + 18 + 6 (A030DD05); S68 has + 18, and the extra 6 left a gap '
-     'under the UTC row and only one list row visible.',
-     [(0xA02C5258, 0xA02C5DEF), (0xA030DD05, 0xA030DD05)]),
+     'The Java app is the S68 one with EL71 art: the zone x values (WorldClockCore zone list) are in S68 map '
+     'units in both firmwares. WorldMap draws the map at the canvas top, scrolled so that the zone is at x 63, '
+     'the zone overlay (clipped to the middle of the screen) and the cross of the selected city, then the UTC '
+     'row (zone offset and time) and the city list (ListManager, rows of the small font height, the same code as '
+     'S68) from map height + 18 to the canvas bottom. SE89 had the EL71 240x130 map scaled to 132x72 with the '
+     'cities on EL71 positions, a 24 px white UTC band that covered the top 6 px of the list (only the selected '
+     'row and half of the one above were readable), the list top at map height + 24 (A030DD05) and the 10x10 '
+     'EL71 cross. Now: the S75/S68 144x71 maps (pictures 1606..1643, icons.py MANUAL), the S68 city positions '
+     '(Zone, A02C5258; two iconst x 4/5 where S68 has 6 stay 5), the S68 7x7 cross (clinit pixel array '
+     'A030DA66), the overlay clip x at width / 4 as on S68, the UTC row 71..89 with the text centred at y 75 '
+     '(fixed values: the map picture is 71 px high) and the list from y 89, as on S68 16 px lower. '
+     'The title is "Time zones" padded with spaces up to the time (A030B07C), measured against the canvas width '
+     'minus the header icon picture width and a margin string, which came out at about 2 spaces more than the '
+     'room right of the SE89 header icon: no space was added and the time ran into the title. The room is now '
+     'width - 24, which with the margin is at most the 104 px from the title x 28 to the screen edge; "Time zones '
+     '05:21" (106 px in the header font) does not fit, so the title is shortened with "..." ("Time zo... 05:21"), '
+     'as S75 does in 12 h mode. S68 has room for both because it draws the time in a smaller font.',
+     [(0xA02C5258, 0xA02C5DEF), (0xA030A982, 0xA030AB1E), (0xA030B135, 0xA030B135), (0xA030DA66, 0xA030DCAF),
+      (0xA030DD05, 0xA030DD05)]),
     ('Media player "Refreshing database" popup',
      'The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with children from a template at '
      'A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar '

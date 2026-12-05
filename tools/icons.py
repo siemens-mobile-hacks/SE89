@@ -42,9 +42,8 @@ NAMES = {'el71': (0xA0CB395C, 266), 's75v40': (0xA0CEB330, 242)}
 RUN_SIM = 0.1
 GAP = 0.1
 ORDER_SIM = float(os.environ.get('ORDER_SIM', 0.05))
-# EL71 pictures whose automatic pair is wrong (checked on the icons.py sheet). 1610, 1637, 1641:
-# Time zones maps; S75 has another map, it must match the other EL71 maps and the city positions
-EXCLUDE = {1545, 1546, 1610, 1637, 1641}
+# EL71 pictures whose automatic pair is wrong (checked on the icons.py sheet).
+EXCLUDE = {1545, 1546}
 # Pairs the similarity cannot find because the art differs: the editor input mode indicators (pen/T9 +
 # Abc/abc/123/...), the 'next character' arrows and the character counter bars. EL71 1261..1305 are S75
 # 1303..1347 in the same order; EL71 1306/1307 (T9 Pinyin simplified/traditional) have one S75 picture
@@ -68,6 +67,11 @@ MANUAL.update({449: 498, 453: 502, 455: 504, 480: 529, 481: 530, 482: 531, 484: 
 # Ring volume screen (Settings > Ringtones > Volume): muted, levels 1..5, crescendo. EL71 a speaker
 # over level bars, S75 (and S68 1534..1540) a note box filled to the level over a 0..5 scale.
 MANUAL.update({1472 + k: 1516 + k for k in range(7)})
+# Time zones (romized Java worldclock): world map 1606 and the 37 zone overlays 1607..1643, EL71
+# 240x130 art. S75 (= S68 1679..1716) has the 144x71 map the zone x values in the Java code are made
+# for. Zone k (WorldClockCore zone list order) loads EL71 1607 + k and S68 1680 + k (seen in a PIT
+# load trace while stepping through the zones), so the pictures pair in order.
+MANUAL.update({1606 + k: 1661 + k for k in range(38)})
 
 # Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
 # Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479

@@ -577,7 +577,7 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites()
 
 
 def media_wait_sites():
@@ -681,36 +681,101 @@ def media_bar_sites():
 def city_sites():
     """com/siemens/mp/app/worldclock/Zone (romized Java): the cities' positions on the time zone map.
 
-    Each city is added with `cc name; push flag; push x; push y; invokevirtual 1086` (A02C5258,
-    2968 bytes), x/y on the EL71 240x130 map. SE89 shows the EL71 map scaled to 132x72, so the
-    cross was drawn at the EL71 position. The pushes are iconst_m1..5 (02..08), bipush or sipush and
-    are rewritten in place with the scaled values.
+    Each city is added with `cc name; push flag; push x; push y; invokevirtual` (EL71 A02C5258, 2968
+    bytes; S68 A05E51C4, 2908 bytes), x/y of the cross on the map. EL71 has them on its 240x130 map;
+    SE89 shows the S68/S75 144x71 map, so they take the S68 values. Both firmwares add the same 174
+    cities in the same order. The pushes are iconst_m1..5 (02..08), bipush or sipush and are rewritten
+    in place. Where the S68 value does not fit the EL71 push (iconst x 4/5 -> S68 6, iconst_m1 -> S68 -2)
+    the nearest value that fits is used. One S68 city has y 4349 (EL71 y 78, A02C5A99), a cross below the
+    map: it gets 42, the EL71 y on the S68 scale (S68 y = 0.56 * EL71 y - 1.5 for the other cities).
     """
     import re
-    d = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()
-    lo, n = 0xA02C5258, 2968
-    code = d[lo - 0xA0000000:lo - 0xA0000000 + n]
     push = rb'([\x02-\x08]|\x10.|\x11..)'
-    out = []
+
+    def cities(fn, lo, n, inv):
+        d = open(os.path.join(ROOT, fn), 'rb').read()
+        code = d[lo - 0xA0000000:lo - 0xA0000000 + n]
+        return lo, list(re.finditer(rb'\xcc..' + push + push + push + rb'\xe2' + inv, code, re.S))
 
     def val(b):
         return b[0] - 3 if len(b) == 1 else int.from_bytes(b[1:], 'big', signed=True)
 
     def enc(b, v):
         if len(b) == 1:
-            if not -1 <= v <= 5:
-                raise SystemExit(f'iconst {v}')
-            return bytes([3 + v])
-        return bytes([b[0]]) + v.to_bytes(len(b) - 1, 'big', signed=True)
+            return bytes([3 + max(-1, min(5, v))])
+        return bytes([b[0]]) + max(-128, min(127, v)).to_bytes(len(b) - 1, 'big', signed=True)
 
-    for m in re.finditer(rb'\xcc..' + push + push + push + rb'\xe2\x10\x86', code, re.S):
-        for g, scale, what in ((2, 132 / 240, 'x'), (3, 72 / 130, 'y')):
-            b = m.group(g)
-            o, v = val(b), round(val(b) * scale)
-            if o != v:
-                out.append((lo + m.start(g), b.hex(), enc(b, v).hex(), f'Zone: city {what} {o} -> {v}'))
-    if len(out) < 300:
-        raise SystemExit(f'Zone: only {len(out)} city coordinates found')
+    lo, E = cities('EL71v45.bin', 0xA02C5258, 2968, rb'\x10\x86')
+    _, S = cities('S68v52_en.bin', 0xA05E51C4, 2908, rb'\x2d\x01')
+    if len(E) != 174 or len(S) != 174:
+        raise SystemExit(f'Zone: {len(E)} EL71 / {len(S)} S68 cities')
+    out = []
+    for me, ms in zip(E, S):
+        for g, what in ((2, 'x'), (3, 'y')):
+            b = me.group(g)
+            o, v = val(b), val(ms.group(g))
+            if what == 'y' and v > 71:
+                v = round(0.56 * o - 1.5)
+            nb = enc(b, v)
+            if nb != b:
+                out.append((lo + me.start(g), b.hex(), nb.hex(), f'Zone: city {what} {o} -> {val(nb)} (S68 {v})'))
+    return out
+
+
+CROSS = ('..###..',
+         '..#W#..',
+         '###W###',
+         '#WWWWW#',
+         '###W###',
+         '..#W#..',
+         '..###..')
+
+
+def worldmap_sites():
+    """com/siemens/mp/app/worldclock/WorldMap (romized Java): Time zones screen.
+
+    The map (picture 1606, now the S75 144x71 one) is drawn at the canvas top, scrolled so that the
+    zone (x in S68 map units in both firmwares) is at x 63, then the zone overlay, clipped to
+    x w/5..w/5+w/2 (S68 w/4). Under it the UTC row (zone offset and time), then the city list
+    (ListManager, rows of the small font height) from map height + 18 to the canvas bottom.
+    """
+    out = [(0xA030DD05, '1006', '1000', 'WorldMap clinit: list top = map height + 18 + 6 -> + 18 + 0 '
+            '(S68 A060B6D0: + 18)')]
+    # paint (A030A954; S68 A0604970)
+    out += [
+        (0xA030A982, 'b2117e', '11004b', 'WorldMap paint: UTC row text y = map height (getstatic) -> 75 = '
+         '71 + (18 - 12) / 2 + 1, the text centred in the 18 px row (S68 A060499E computes it)'),
+        (0xA030A9B2, '1506', '1047', 'WorldMap paint: UTC row white band y = text y -> 71 (map bottom)'),
+        (0xA030A9BA, '100c', '1009', 'WorldMap paint: UTC row band height (y + 12) - (y - 12) = 24 -> 18, '
+         'to the list top (it covered 6 px of the list)'),
+        (0xA030A9BF, '100c', '1009', 'WorldMap paint: UTC row band height, second term 12 -> 9'),
+        (0xA030AB1E, '08', '07', 'WorldMap paint: zone overlay clip x = width / 5 -> width / 4 (S68 A0604B5A)'),
+    ]
+    # clinit: the 10x10 cross marker (int[100] -> Image.createRGBImage) -> the S68 7x7 one
+    code = bytearray()
+    for i, ch in enumerate(''.join(CROSS)):
+        if ch == '.':
+            continue
+        code += b'\x59' + (bytes([3 + i]) if i <= 5 else bytes([0x10, i]))
+        code += b'\x02' if ch == 'W' else b'\xcc\x0d\x24'
+        code += b'\x4f'
+    a0, a1 = 0xA030DA6A, 0xA030DCA0
+    d = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()
+    old = d[a0 - 0xA0000000:a1 - 0xA0000000]
+    goto = a1 - (a0 + len(code))
+    code += bytes([0xA7]) + goto.to_bytes(2, 'big', signed=True)
+    code += bytes(len(old) - len(code))
+    out += [
+        (0xA030DA66, '1064', '1031', 'WorldMap clinit: cross pixels int[100] -> int[49] (S68 A060B73C)'),
+        (a0, old.hex(), code.hex(), 'WorldMap clinit: cross pixels, the S68 7x7 cross (0 = transparent, '
+         '-1 white, cc 0d24 black), then goto putstatic; the rest nop'),
+        (0xA030DCAF, '100a100a', '10071007', 'WorldMap clinit: createRGBImage(cross, 10, 10) -> 7, 7'),
+    ]
+    # title + time (A030B07C): the title is padded with spaces to put the time at the right
+    out.append((0xA030B135, 'b2115de20d44', '101800000000',
+                'WorldMap title: room for title and time = width - header icon picture width -> width - 24; '
+                'less the margin string the code adds (5..8 px) this is the 104 px right of the SE89 header '
+                'icon (title x 28), so the time does not run into the title'))
     return out
 
 
@@ -765,8 +830,6 @@ def please_wait_sites():
                     (0xA02C1C1C, 32, 18), (0xA02C1C5D, 36, 20), (0xA02C1C65, 32, 18), (0xA02C1C6E, 32, 18),
                     (0xA02C1C77, 32, 18)):
         bi(a, o, n, 'text row y / row spacing (without icon)')
-    out.append((0xA030DD05, '1006', '1000', 'WorldMap (Time zones): list top = map height + 18 + 6 -> + 18 + 0 '
-                '(S68 A060B6D0: + 18)'))
     return out
 
 
