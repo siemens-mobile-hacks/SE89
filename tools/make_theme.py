@@ -15,7 +15,9 @@ The tab body background keeps its top 20 rows (the tab strip and its underline) 
 popup background its top 21 rows (the title strip and its line, POPUP_TITLE).
 The feedback popup background is not scaled but cut to that height in the middle: its frame (98 rows
 on S68/S75) sits between empty rows, and scaled it was too short for five lines of text. If the cut
-rows are not empty (transparent or one colour) it is scaled like the others.
+rows are not empty (transparent or one colour) it is scaled like the others. Its transparent margins
+are then filled with the colour inside the frame (feedback_panel), so that message, query and wait
+popups cover the main area as on S68 instead of showing strips of the screen behind them.
 
 A 240x320 theme ("Resolution: 240x320 pixel") is converted first (from_240x320): every picture is
 redrawn at the size the S75 themes use, or at the main area size for the body and popup backgrounds.
@@ -272,6 +274,27 @@ def popup_feedback(im, h, rows=98):
     return out
 
 
+def feedback_panel(data, size):
+    """The feedback popup picture with the empty rows and columns around its frame filled with the
+    median colour inside the frame, so that the popup covers the whole main area as on S68.
+
+    The firmware draws the picture centred on the popup, over the main area, and shows the screen
+    behind it through the transparent pixels: there the 9 rows above and below the frame cut the
+    rows of the screen behind in half. Pictures without such margins, or of another size, are kept.
+    """
+    im = load(data)
+    box = im.getchannel('A').getbbox()
+    if im.size != size or not box or box == (0, 0) + im.size:
+        return data
+    # 4 px inside the box: past the frame lines
+    inner = im.crop((box[0] + 4, box[1] + 4, box[2] - 4, box[3] - 4))
+    px = sorted((p[:3] for p in inner.getdata() if p[3] == 255), key=sum)
+    if not px:
+        return data
+    panel = Image.new('RGBA', im.size, px[len(px) // 2] + (255,))
+    return png(Image.alpha_composite(panel, im))
+
+
 def gif(data, size):
     """Every frame scaled (coalesced first, so each is whole), then optimised again into partial frames."""
     return subprocess.run(['convert', 'gif:-', '-coalesce', '-filter', 'Lanczos', '-resize', f'{size[0]}x{size[1]}!',
@@ -419,6 +442,9 @@ def convert(data, flash, ib=16, hdr=22, sk=22, tab=20):
         else:
             cmd = ['convert', 'png:-', '-resize', f'132x{main_h}!', *PNG_OUT]
         files[m.group(1)] = subprocess.run(cmd, input=files[m.group(1)], capture_output=True, check=True).stdout
+    m = re.search(r'name="background_picture_feedback_popup"\s+src="([^"]+)"', cfg)
+    if m:
+        files[m.group(1)] = feedback_panel(files[m.group(1)], (W, main_h))
     # 132x176 themes have no feedback icons; the firmware then uses the 58x154 EL71 defaults.
     for kind in ('hint', 'negative', 'positive', 'question', 'warning'):
         res = f'feedback_icon_{kind}'
