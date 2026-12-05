@@ -134,6 +134,9 @@
 00B3D76: 0D22 0F22 ; 13 -> 15: Openwave symbol picker cell width 26.0 -> 15.0 (S68 A00B2106) ...
 00B3D7C: 0F22 0922 ; 15 -> 9: Openwave symbol picker cell height 30.0 -> 18.0 (9 << 17, S68 A00B210C)
 00B379A: 0121 0321 ; 1 -> 3: Openwave symbol picker x 16.0 -> 3.0 ...
+076A688: 0130 0030 ; 1 -> 0: Openwave emoticon picker icon x in the cell = offset from the emoticon set + 1 -> + 0 (S68 A04AFFD4: no add)
+076A68E: 0530 0030 ; 5 -> 0: Openwave emoticon picker icon y in the cell = offset from the emoticon set + 5 -> + 0
+076A452: 0123 0023 ; 1 -> 0: Openwave emoticon picker top = layer middle - (2 rows + 16.0) -> - 2 rows (S68 A04AFDCA: no 16.0)
 09606C8: 9420 5220 ; 148 -> 82: feedback dialog text width (S68 A08052B4)
 09607CC: 0E27 0827 ; 14 -> 8: popup without icon box (progress, wait): text x (S68 A08053AA)
 09607CE: D425 7425 ; 212 -> 116: popup without icon box: text width 212 (S68 A08053AC)
@@ -801,6 +804,16 @@
 00B3D78: 5204 1204 ; ... lsls #17 -> #16 (S68 A00B2108)
 00B3786: 1B05 9B04 ; Openwave symbol picker top = layer middle - (2 rows + 16.0) -> + 4.0 (lsls #20 -> #18, S68 A00B1B3A)
 00B379C: 0905 0904 ; ... lsls #20 -> #16: the 8 x 15 + 6 px grid centred in 132
+076A7B8: 0D22 026E ; Openwave emoticon picker cell width 26.0 -> the one of the emoticon set: movs r2,#13 -> ldr r2,[r0,#0x60] ...
+076A7BA: 5204 1204 ; ... lsls r2,r2,#17 -> #16 (S68 A04B00FA)
+076A7BE: 0F22 426E ; Openwave emoticon picker cell height 30.0 -> the one of the emoticon set: movs r2,#15 -> ldr r2,[r0,#0x64] ...
+076A7C0: 5204 1204 ; ... lsls r2,r2,#17 -> #16 (S68 A04B00FC)
+076A468: 0121 616A ; Openwave emoticon picker x 16.0 -> layer x: movs r1,#1 -> ldr r1,[r4,#0x24] ...
+076A46A: 0905 0900 ; ... lsls r1,r1,#20 -> #0 (S68 A04AFDD6 does not move the grid)
+076A47A: 1818 181C ; Openwave emoticon picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> adds r0,r3,#0 (S68 A04AFDE0: 4 rows)
+076A48C: 0098 E06A ; Openwave emoticon picker width 8 cells + 6.0 -> layer width: ldr r0,[sp] -> ldr r0,[r4,#0x2c] ...
+076A496: C000 0000 ; ... lsls r0,r0,#3 -> #0 ...
+076A49A: 4118 011C ; ... adds r1,r0,r1 -> adds r1,r0,#0 (S68 keeps the layer width: 5 columns)
 00B37AC: 1818 181C ; Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> adds r0,r3,#0 (S68 A00B1B54: 4 rows)
 0B0389E: 10DD 10E0 ; tab bar: first tab scrolled away: ble -> b, no left "more" tile
 0B03976: 019A 039A ; tab bar overflow: hide tabs from the first one that does not fit ([sp,#0xC]), not from the "more" tile slot ([sp,#4])

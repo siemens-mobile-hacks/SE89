@@ -54,6 +54,41 @@ EL71_SKPOPUP = 0xA0241ABC
 S68_SKPOPUP = 0xA0FFEF28
 SKPOPUP_SIZE = (b"width='128' height='132'", b"width='128' height='116'")
 SKIN_INTS = [(0xA07663AE, '$tabheight', 0x20, 0x14), (0xA07663CC, '$tabwidth', 0x28, 0x14)]
+# Openwave XML documents (NUL-terminated) that S68v52 has with only the geometry changed: EL71 address,
+# S68 address, root element, where it is shown. Each is replaced by the S68 one, padded with spaces.
+XML_DOCS = [
+    (0xA021A13C, 0xA0FD7E4C, b'<drafts ', 'Messages > Draft list'),
+    (0xA022336C, 0xA0FE0E70, b'<saved ', 'Messages > Archive (saved) list'),
+    (0xA0225BB4, 0xA0FE36B4, b'<outbox ', 'Messages > Outbox list'),
+    (0xA022F59C, 0xA0FECDB4, b'<sent ', 'Messages > Sent list'),
+    (0xA02373B8, 0xA0FF4A64, b'<inbox ', 'Messages > Inbox list'),
+    (0xA0221BE8, 0xA0FDF904, b'<phrases-menu ', 'Messages > Templates > Text modules list'),
+    (0xA0222CC4, 0xA0FE08D4, b'<layer ', 'settings menu with Reorder'),
+    (0xA023DFE0, 0xA0FFB630, b'<layer ', 'settings menu'),
+    (0xA0228AD0, 0xA0FE6578, b'<compose-composer ', 'message editor (item menu)'),
+    (0xA022B9FC, 0xA0FE9380, b'<compose-composer ', 'message editor (item menu)'),
+    (0xA02421B8, 0xA0FFF624, b'<compose-composer ', 'message editor (item menu)'),
+    (0xA022E0EC, 0xA0FEB9BC, b'<mixedView ', 'e-mail viewer with attachments'),
+    (0xA0231E1C, 0xA0FEF630, b'<view ', 'folder menu'),
+    (0xA02402A0, 0xA0FFD7E4, b'<view ', 'MMS player (slides) attachment menu'),
+    (0xA0245F30, 0xA100334C, b'<compose-attachments ', 'e-mail editor attachments'),
+    (0xA0246C48, 0xA1003FAC, b'<view ', 'folder menu with tabs'),
+    (0xA0220F18, 0xA0FDEC34, b'<textViewer ', 'text viewer (separator bar 25 -> 13)'),
+    (0xA0247894, 0xA1004AD8, b'<smsView ', 'SMS viewer (separator bar 25 -> 13)'),
+    (0xA023ABD8, 0xA0FF8280, b'<layer ', 'MMS viewer header (row spacer -18 -> -8)'),
+    (0xA023FAEC, 0xA0FFD030, b'<editurl-app ', 'browser Enter address (margin 8 -> 4)'),
+    (0xA019CA64, 0xA0162EA0, b'<upshowurl-app', 'browser Show URL (text height 23 -> 15)'),
+    (0xA019CD45, 0xA0163181, b'<upshowtxt-app', 'browser text dialog (text height 23 -> 15)'),
+    (0xA0883C8E, 0xA0541C46, b'<upbrowsersetup-app', 'browser settings (text height 26 -> 15)'),
+    (0xA0885200, 0xA05431B8, b'<upprotocolsetup-app', 'browser protocol settings (text height 26 -> 15)'),
+    (0xA08B660F, 0xA0785757, b'<wml', 'browser sie:team-page (picture 240x234 -> 130x130)'),
+    # menu item templates that A0765D40 sets as skin variables (literal pool A0765C70, S68 A04AB688)
+    (0xA087FB94, 0xA053D94C, b'<box ', 'default menu item template, text rows (A0765B02)'),
+    (0xA0880230, 0xA053DEDC, b'<box ', 'default menu item template, icon and text rows (A0765B16)'),
+]
+# team.svg of sie:team-page: {u32 id, u32 RAM, u32 length, u32 address} entry, EL71 and S68 (no NUL)
+EL71_SVG = (0xA07C4CD0, 0xA08991A4, 0x25D8)
+S68_SVG = (0xA0774D50, 0x25BF)
 
 
 def table(d, start, n):
@@ -122,6 +157,28 @@ def main():
         raise SystemExit('unexpected EL71 softkey-popup')
     lines += ['', f';softkey-popup at {EL71_SKPOPUP:08X}: the S68v52 one ({S68_SKPOPUP:08X}), 128x116, padded with spaces']
     lines += diff_lines(base, EL71_SKPOPUP, sk + b' ' * (len(old) - len(sk)))
+
+    lines += ['', ';XML documents: the S68v52 ones (same content, 132x176 geometry), padded with spaces']
+    for ea, sa, root, what in XML_DOCS:
+        o = sa - 0xA0000000
+        new = s68[o:s68.index(b'\0', o)]
+        o = ea - 0xA0000000
+        old = base[o:base.index(b'\0', o)]
+        if root not in new[:200] or root not in old[:200] or len(new) > len(old):
+            raise SystemExit(f'unexpected XML document at {ea:08X} / {sa:08X}')
+        lines.append(f';{ea:08X} ({sa:08X}): {what}')
+        lines += diff_lines(base, ea, new + b' ' * (len(old) - len(new)))
+
+    entry, addr, n = EL71_SVG
+    o = addr - 0xA0000000
+    new = s68[S68_SVG[0] - 0xA0000000:][:S68_SVG[1]]
+    if (struct.unpack_from('<I', base, entry + 8 - 0xA0000000) != (n,) or not base[o:o + n].endswith(b'</svg>')
+            or not new.endswith(b'</svg>') or b'width="240" height="234"' not in base[o:o + 300]):
+        raise SystemExit('unexpected team.svg')
+    lines += ['', f';team.svg at {addr:08X} (sie:team-page): the S68v52 one ({S68_SVG[0]:08X}, 130x130), '
+              'and its length in the file entry']
+    lines += diff_lines(base, addr, new)
+    lines += diff_lines(base, entry + 8, struct.pack('<I', S68_SVG[1]))
 
     lines += ['', ';Skin variables (string pool used by A0765D40), S68 values']
     starts = sorted(a for a, *_ in SKIN_VARS) + [0xA087F6D3]

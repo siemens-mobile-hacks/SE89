@@ -323,6 +323,26 @@ The symbols that * opens in the Openwave editors (SMS, MMS) are a grid picker (A
 | A00B379C | 0509 | 0409 | ... lsls #20 -> #16: the 8 x 15 + 6 px grid centred in 132 |
 | A00B37AC | 1818 | 1C18 | Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> adds r0,r3,#0 (S68 A00B1B54: 4 rows) |
 
+## Openwave emoticon picker (SMS/MMS editor)
+
+Options > Emoticons in the Openwave editors opens a second grid picker (layout A076A3F4, cell size A076A7B4; S68 A04AFD6C/A04B00F6) built like the symbol picker: cells of 26x30, 5 rows high, 8 cells wide at x 16 and the top 2 rows + 16 above the middle of the content layer; the icons are drawn at the offset given by the emoticon set + (1, 5). On SE89 its first row was above the content area and the 214 px grid was cut at the right edge. S68 takes the cell size and the icon offset from the emoticon set (A076A64C reads them into the picker, 24x20 on screen) without adding anything, puts the top 2 rows above the middle, makes it 4 rows + 6 high and keeps the layer x and width, which gives 5 columns starting at x 4. The same is done here (the second position and size calls of the layout now set the values the layer already has).
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A076A688 | 1 | 0 | Openwave emoticon picker icon x in the cell = offset from the emoticon set + 1 -> + 0 (S68 A04AFFD4: no add) |
+| A076A68E | 5 | 0 | Openwave emoticon picker icon y in the cell = offset from the emoticon set + 5 -> + 0 |
+| A076A452 | 1 | 0 | Openwave emoticon picker top = layer middle - (2 rows + 16.0) -> - 2 rows (S68 A04AFDCA: no 16.0) |
+| A076A7B8 | 220D | 6E02 | Openwave emoticon picker cell width 26.0 -> the one of the emoticon set: movs r2,#13 -> ldr r2,[r0,#0x60] ... |
+| A076A7BA | 0452 | 0412 | ... lsls r2,r2,#17 -> #16 (S68 A04B00FA) |
+| A076A7BE | 220F | 6E42 | Openwave emoticon picker cell height 30.0 -> the one of the emoticon set: movs r2,#15 -> ldr r2,[r0,#0x64] ... |
+| A076A7C0 | 0452 | 0412 | ... lsls r2,r2,#17 -> #16 (S68 A04B00FC) |
+| A076A468 | 2101 | 6A61 | Openwave emoticon picker x 16.0 -> layer x: movs r1,#1 -> ldr r1,[r4,#0x24] ... |
+| A076A46A | 0509 | 0009 | ... lsls r1,r1,#20 -> #0 (S68 A04AFDD6 does not move the grid) |
+| A076A47A | 1818 | 1C18 | Openwave emoticon picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> adds r0,r3,#0 (S68 A04AFDE0: 4 rows) |
+| A076A48C | 9800 | 6AE0 | Openwave emoticon picker width 8 cells + 6.0 -> layer width: ldr r0,[sp] -> ldr r0,[r4,#0x2c] ... |
+| A076A496 | 00C0 | 0000 | ... lsls r0,r0,#3 -> #0 ... |
+| A076A49A | 1841 | 1C01 | ... adds r1,r0,r1 -> adds r1,r0,#0 (S68 keeps the layer width: 5 columns) |
+
 ## Openwave content area below the header
 
 The Openwave host keeps the display geometry it gives Openwave (context 0xd, set at A06D7C1E, A06D7CB0 and A06D7D16): the content starts at y0 = the 24 px EL71 icon bar, or with a title at title height + 23, and the page height subtracts the 24 px again (A06D460A). The host also draws the theme header picture for Openwave screens at y 24 (A06D8F00). With the 22 px header the content (lists, editors, tabs, popups) started at y 45 and a second header picture left its bottom line at y 43..44: an empty 8 px band and a double line under the header in the SMS/MMS editors, message lists and settings, templates and the browser. S68 has 0 and title height - 1 there (no icon bar); SE89 adds its 16 px icon bar instead of 24, so the content starts at y 37/38 right below the header.

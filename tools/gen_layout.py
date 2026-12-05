@@ -236,6 +236,12 @@ def code_sites(L):
         (0xA00B3D76, 0x0D, 0x0F, 'Openwave symbol picker cell width 26.0 -> 15.0 (S68 A00B2106) ...'),
         (0xA00B3D7C, 0x0F, 9, 'Openwave symbol picker cell height 30.0 -> 18.0 (9 << 17, S68 A00B210C)'),
         (0xA00B379A, 1, 3, 'Openwave symbol picker x 16.0 -> 3.0 ...'),
+        # Openwave emoticon picker (SMS/MMS editor Options > Emoticons; A076A3F4, S68 A04AFD6C)
+        (0xA076A688, 1, 0, 'Openwave emoticon picker icon x in the cell = offset from the emoticon set + 1 -> + 0 '
+         '(S68 A04AFFD4: no add)'),
+        (0xA076A68E, 5, 0, 'Openwave emoticon picker icon y in the cell = offset from the emoticon set + 5 -> + 0'),
+        (0xA076A452, 1, 0, 'Openwave emoticon picker top = layer middle - (2 rows + 16.0) -> - 2 rows '
+         '(S68 A04AFDCA: no 16.0)'),
         (0xA09606C8, 0x94, 82, 'feedback dialog text width (S68 A08052B4)'),
         (0xA09607CC, 0x0E, 8, 'popup without icon box (progress, wait): text x (S68 A08053AA)'),
         (0xA09607CE, 0xD4, 116, 'popup without icon box: text width 212 (S68 A08053AC)'),
@@ -507,6 +513,20 @@ def insn_sites():
         (0xA00B3786, 0x051B, 0x049B, 'Openwave symbol picker top = layer middle - (2 rows + 16.0) -> + 4.0 '
          '(lsls #20 -> #18, S68 A00B1B3A)'),
         (0xA00B379C, 0x0509, 0x0409, '... lsls #20 -> #16: the 8 x 15 + 6 px grid centred in 132'),
+        (0xA076A7B8, 0x220D, 0x6E02, 'Openwave emoticon picker cell width 26.0 -> the one of the emoticon set: '
+         'movs r2,#13 -> ldr r2,[r0,#0x60] ...'),
+        (0xA076A7BA, 0x0452, 0x0412, '... lsls r2,r2,#17 -> #16 (S68 A04B00FA)'),
+        (0xA076A7BE, 0x220F, 0x6E42, 'Openwave emoticon picker cell height 30.0 -> the one of the emoticon set: '
+         'movs r2,#15 -> ldr r2,[r0,#0x64] ...'),
+        (0xA076A7C0, 0x0452, 0x0412, '... lsls r2,r2,#17 -> #16 (S68 A04B00FC)'),
+        (0xA076A468, 0x2101, 0x6A61, 'Openwave emoticon picker x 16.0 -> layer x: movs r1,#1 -> ldr r1,[r4,#0x24] ...'),
+        (0xA076A46A, 0x0509, 0x0009, '... lsls r1,r1,#20 -> #0 (S68 A04AFDD6 does not move the grid)'),
+        (0xA076A47A, 0x1818, 0x1C18, 'Openwave emoticon picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> '
+         'adds r0,r3,#0 (S68 A04AFDE0: 4 rows)'),
+        (0xA076A48C, 0x9800, 0x6AE0, 'Openwave emoticon picker width 8 cells + 6.0 -> layer width: ldr r0,[sp] -> '
+         'ldr r0,[r4,#0x2c] ...'),
+        (0xA076A496, 0x00C0, 0x0000, '... lsls r0,r0,#3 -> #0 ...'),
+        (0xA076A49A, 0x1841, 0x1C01, '... adds r1,r0,r1 -> adds r1,r0,#0 (S68 keeps the layer width: 5 columns)'),
         (0xA00B37AC, 0x1818, 0x1C18, 'Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> '
          'adds r0,r3,#0 (S68 A00B1B54: 4 rows)'),
         # tab bar layout A0B037D2: no "more tabs" tiles (tab items -2/-1, a tile without an icon)

@@ -114,6 +114,17 @@ SECTIONS = [
      'not move or size the grid horizontally). As on S68/S75 the grid is 8x4 and scrolls row by row to '
      'the last symbol.',
      [(0xA00B3D76, 0xA00B3D7C), (0xA00B3786, 0xA00B3786), (0xA00B379A, 0xA00B379C), (0xA00B37AC, 0xA00B37AC)]),
+    ('Openwave emoticon picker (SMS/MMS editor)',
+     'Options > Emoticons in the Openwave editors opens a second grid picker (layout A076A3F4, cell size '
+     'A076A7B4; S68 A04AFD6C/A04B00F6) built like the symbol picker: cells of 26x30, 5 rows high, 8 cells '
+     'wide at x 16 and the top 2 rows + 16 above the middle of the content layer; the icons are drawn at '
+     'the offset given by the emoticon set + (1, 5). On SE89 its first row was above the content area '
+     'and the 214 px grid was cut at the right edge. S68 takes the cell size and the icon offset from the '
+     'emoticon set (A076A64C reads them into the picker, 24x20 on screen) without adding anything, puts '
+     'the top 2 rows above the middle, makes it 4 rows + 6 high and keeps the layer x and width, which '
+     'gives 5 columns starting at x 4. The same is done here (the second position and size calls of the '
+     'layout now set the values the layer already has).',
+     [(0xA076A7B8, 0xA076A7C0), (0xA076A688, 0xA076A68E), (0xA076A452, 0xA076A452), (0xA076A468, 0xA076A49A)]),
     ('Openwave content area below the header',
      'The Openwave host keeps the display geometry it gives Openwave (context 0xd, set at A06D7C1E, '
      'A06D7CB0 and A06D7D16): the content starts at y0 = the 24 px EL71 icon bar, or with a title at '
