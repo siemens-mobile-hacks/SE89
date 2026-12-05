@@ -96,7 +96,15 @@ def rect_at(L):
     # (dialer_wallpaper_sites).
     band = ((6, ib + 4, W - 7, ib + 19), 'in-call/keypad locked date and clock row: S68 x, y inside '
             'the header band these screens draw')
-    return {a: band for a in (0x8529B8, 0x853418, 0xC426EC)}
+    out = {a: band for a in (0x8529B8, 0x853418, 0xC426EC)}
+    # the call screen animations (outgoing, incoming, active call: cc_incall_dl at A0852A04.., the second
+    # call GUI at A0852C98..) share the idle info area RECT. The pictures (121x50) are drawn at its top, so
+    # at y 56 the big phone of some frames reached y 105, over the number row at y 100 (A0852BF8, A0852E20;
+    # S68 99). S68 A03F6544: 6,45,126,96, its number row 99; SE89 takes it one row lower, as the text rows.
+    call = ((6, 46, 126, 97), 'call screen animation area: S68 6,45,126,96 (A03F6544) + 1 like the call '
+            'text rows, ends above the number row (y 100)')
+    out.update({a: call for a in (0x852A04, 0x852A60, 0x852ABC, 0x852C98, 0x852CF4, 0x852D50)})
+    return out
 
 
 def gen_rects(ref, L):

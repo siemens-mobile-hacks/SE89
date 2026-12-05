@@ -15,7 +15,8 @@ layout RECTs and replaces each copy with the SE89 one:
 | 0,0,239,319 | 0,0,131,175 | full screen | 7 |
 | 6,29,233,50 | 6,26,125,41 | idle date/clock row (A0853FC0): digits at x 8..124, y 27..36 as on S68; also A08533B8 (Countdown layout) and the dialer (`cc_dial_dl`, 2), which draws it over the wallpaper as S68 (02_layout_code "Dialer over the wallpaper") | 4 |
 | 6,29,233,50 | 6,19,125,34 | in-call (`cc_incall_dl`) and keypad locked (A0853418, A0C426EC) date/clock row: S68 x, y inside the white header band these screens draw (at the idle y the digits ran over its bottom line) | 3 |
-| 10,95,230,185 | 6,56,125,108 | idle info area (S68 6,45,126,96 moved down) | 8 |
+| 10,95,230,185 | 6,56,125,108 | idle info area (S68 6,45,126,96 moved down) | 2 |
+| 10,95,230,185 | 6,46,126,97 | call screen animation area (outgoing, incoming and active call: `cc_incall_dl` A0852A04/A60/ABC and the call GUI after it, A0852C98/CF4/D50). The 121x50 animation pictures are drawn at the area top; with the idle area (y 56) the big phone of some frames reached y 105 and covered the top of the number (text row y 100, A0852BF8). S68 A03F6544: 6,45,126,96 with its number row at 99; SE89 takes it one row lower, as the call text rows, so the pictures end at y 95 | 6 |
 | 0,1,239,287 | 0,1,131,153 | screen above the softkey bar, y+1 | 2 |
 | 0,32,239,319 | 0,32,131,175 | same as S68 | 2 |
 | 0,78,239,287 | 0,60,131,153 | main area below one row | 2 |
