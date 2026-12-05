@@ -285,7 +285,7 @@ Information, warning and question popups reserve a 58x154 box for the theme icon
 
 ## Openwave UI (messaging, browser)
 
-Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 fixed point. The font sizes are the S68 ones; the dialog padding, margins and icon box are the S68 values, so the text is not pushed to x 71 by a 58 px icon box. The font table ascents/descents are raised so ascent + descent is the height of the S68 font, otherwise the top row of glyphs was cut.
+Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 fixed point. The font sizes are the S68 ones; the dialog padding, margins and icon box are the S68 values, so the text is not pushed to x 71 by a 58 px icon box. The font table ascents/descents are raised so ascent + descent is the height of the S68 font, otherwise the top row of glyphs was cut. S68 does not set the dialog text width (no call to A01992F4); EL71 sets the screen width - 24 and SE89 the screen width - 12 for dialogs with an icon: with - 8 the text ran to x 129 and Internet > Bookmarks > Delete wrapped "Are you sure you / wish to delete?" in 2 lines, S68 and S75 in 3 ("Are you sure / you wish to / delete?", lines up to x 122). - 9 already wraps like S68; - 12 is the 4 px the S68 lines stay inside, and "Delete all" wraps the same with - 8 .. - 13.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -295,7 +295,7 @@ Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 f
 | A0764E72 | 44 | 22 | Openwave font size table fill (S68 A04AA8E6) |
 | A0191848 | 053F | 04BF | Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C) |
 | A019185C | 2103 | 2101 | Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding) |
-| A0191868 | 3818 | 3808 | Openwave dialog text width W - 24 -> W - 8 |
+| A0191868 | 3818 | 380C | Openwave dialog text width W - 24 -> W - 12 (S68 sets none; with W - 8 "Are you sure you" fit on one line up to x 129, S68 wraps it before "you") |
 | A0191872 | 201D | 200D | Openwave dialog icon box width 58.0 -> 26.0 (S68 A015A248) |
 | A0191878 | 204D | 2057 | Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ... |
 | A019187A | 0440 | 0400 | ... lsls #17 -> #16 |
@@ -1034,14 +1034,24 @@ The audio and video players share the time row layout (A07B2848). While the tota
 | A07B2990 | D40CD4E1 | 5A352DEA | media time row: bar check -> stub A12FFF00 (b) |
 | A12FFF00 | FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF | D40CD4E1010050E39D00D40501005003A4009405200090050000A013000050E3A3CAD21A0030A0E300308DE50020A0E30010A0E3A6CAD2EA | media time row: bar only when the total time is known |
 
-## Dialer over the wallpaper
+## Messages: Capacity at a 14 px line pitch
 
-S68 and S75 draw the dialer over the wallpaper: the date and clock row (white, at the idle place) right under the icon bar, then the number. EL71 GUIs paint their regions with the theme pictures (A095F972), and a GUI without a header item gets the headline picture in the header region (A095F378, picture slot 1). The dialer has no header item, so on SE89 its date row sat in a white band with the header line under it, over a white body. The idle avoids this with A095FF0E, which cuts the wallpaper into pictures for the icon bar, header, main area and softkey regions of a GUI (+0x5C, +0x64, +0x6C, +0x74) that the region drawing uses instead of the theme. The dialer ghook (A066569A) case 1 (opening) now calls an ARM stub at A12FFF40 (free flash, see doc/free_space.md): it does what case 1 did (SetCpuClockHi, A0665202), then, if there is a wallpaper (GetCanvasBufferPicPtr(0), not the placeholder A05C5F80 checks for), calls A095FF0E for the dialer GUI and for its number edit GUI ([gui+0x90]), which paints the same regions after it. The icon bar picture is freed again, so the icon bar keeps the theme picture as on the other SE89 screens: the icon bar picture is one global that every GUI sets when it draws, and the idle under the dialer redraws on the minute and sets its own 1x1 placeholder, which turned a wallpaper icon bar white until the dialer redrew. The pictures are freed with the GUI (A095E92A). The date row RECT is the idle one (01_layout_rects).
+Messages > Inbox (also Draft, Sent, Outbox) > Capacity is a text view (A0D81064) with labels in font 4 and values in font 5, both 15 px high, and no line gap, as on S68. The SMS tab has 8 lines, 120 px, but the main area is 116 px, so the view scrolled by one line and showed a scrollbar. The user chose a 14 px pitch for this screen only: each line keeps its 13 px of text and one of its two blank rows. The text gets the line-gap code E029 with the value FFFF (-1) at its start; the text layout keeps that gap for the following lines, so all 8 lines fit (the last ends at y 149) and the scrollbar goes. The view builds its text in one of four variants: 1 (A0D80BBC) for the folders, SMS or e-mail tab, 2..4 for the message archive, text templates and MMS templates. Only variant 1 gets the code: the variant compares (A0D8108E) now set r0/r1 once, which leaves room for variant 1 (A0D810D8) to call a 14-instruction Thumb stub at A12FFF40 (free flash, see doc/free_space.md) through a literal (A0D810EC); the stub appends E029 and FFFF to the text and then calls A0D80BBC. Variants 2..4 keep the 15 px pitch.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A06656BC | 0120bff710ee201cfff79dfd | 014b201c984701e040ff2fa1 | dialer ghook case 1: movs r0,#1; blx SetCpuClockHi; adds r0,r4,#0; bl A0665202 -> ldr r3,=A12FFF40; adds r0,r4,#0; blx r3; b +4 (literal) |
-| A12FFF40 | FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF | 70402DE90040A0E10100A0E3E394CCEB0400A0E1A994CDFB0000A0E30718CBFA000050E30800001A0000A0E3FD17CBFA0050B0E10400000A0460A0E1030000EB906094E5000056E30000001B7080BDE810402DE90510A0E10600A0E1560AD4EB5C4096E5000054E30600000A080094E5000050E31B65E41B0400A0E11965E4EB0000A0E35C0086E51080BDE8 | dialer: wallpaper as the region pictures of the dialer GUIs |
+| A0D8108E | 012F22D0022F25D0032F28D0042F03D1211C281CFFF758FC | 211C281C012F20D0022F21D0032F22D0042F01D1FFF758FC | capacity view: r0/r1 set once before the variant compares |
+| A0D810D8 | 211C281CFFF76EFDE1E7211C281CFFF7CDFCDCE7211C281CFFF77CFCD7E7 | 044B9847E3E7FFF7D1FCE0E7FFF782FCDDE7C04641FF2FA1C046C046C046 | capacity view: variant 1 (folders) through the stub A12FFF40 |
+| A12FFF40 | FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF | 13B50C1C201C0549054B9847201C0549034B984703BC044B984710BD29E00000810C50A0FFFF0000BD0BD8A0 | capacity view: line gap -1 (E029 FFFF) before the folder text |
+
+## Dialer over the wallpaper
+
+S68 and S75 draw the dialer over the wallpaper: the date and clock row (white, at the idle place) right under the icon bar, then the number. EL71 GUIs paint their regions with the theme pictures (A095F972), and a GUI without a header item gets the headline picture in the header region (A095F378, picture slot 1). The dialer has no header item, so on SE89 its date row sat in a white band with the header line under it, over a white body. The idle avoids this with A095FF0E, which cuts the wallpaper into pictures for the icon bar, header, main area and softkey regions of a GUI (+0x5C, +0x64, +0x6C, +0x74) that the region drawing uses instead of the theme. The dialer ghook (A066569A) case 1 (opening) now calls an ARM stub at A12FFF70 (free flash, see doc/free_space.md): it does what case 1 did (SetCpuClockHi, A0665202), then, if there is a wallpaper (GetCanvasBufferPicPtr(0), not the placeholder A05C5F80 checks for), calls A095FF0E for the dialer GUI and for its number edit GUI ([gui+0x90]), which paints the same regions after it. The icon bar picture is freed again, so the icon bar keeps the theme picture as on the other SE89 screens: the icon bar picture is one global that every GUI sets when it draws, and the idle under the dialer redraws on the minute and sets its own 1x1 placeholder, which turned a wallpaper icon bar white until the dialer redrew. The pictures are freed with the GUI (A095E92A). The date row RECT is the idle one (01_layout_rects).
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A06656BC | 0120bff710ee201cfff79dfd | 014b201c984701e070ff2fa1 | dialer ghook case 1: movs r0,#1; blx SetCpuClockHi; adds r0,r4,#0; bl A0665202 -> ldr r3,=A12FFF70; adds r0,r4,#0; blx r3; b +4 (literal) |
+| A12FFF70 | FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF | 70402DE90040A0E10100A0E3D794CCEB0400A0E19D94CDFB0000A0E3FB17CBFA000050E30800001A0000A0E3F117CBFA0050B0E10400000A0460A0E1030000EB906094E5000056E30000001B7080BDE810402DE90510A0E10600A0E14A0AD4EB5C4096E5000054E30600000A080094E5000050E30F65E41B0400A0E10D65E4EB0000A0E35C0086E51080BDE8 | dialer: wallpaper as the region pictures of the dialer GUIs |
 
 ## Dictaphone and voice recording playback
 
@@ -1102,7 +1112,7 @@ One scrollbar widget (draw A0A34400, S68 A0899594: the same code) is shared by m
 
 ## Calendar month, week and day views
 
-The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's. The month and week views draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at S68's 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views start their rows at its top; these were EL71 56..287 and are 38..153.
+The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's. The month and week views draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at S68's 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views start their rows at its top; these were EL71 56..287 and are 38..153. The week view entry bars (A0B2B560, S68 A04DEA1C) kept the EL71 day x 27 + 30 d, 29 px wide, so they were drawn from x 27 on and the bars of Thursday to Sunday off screen; they take the S68 16 + 16 d, 15 px wide, with the mark for more entries than fit at x + 10, 5 px wide. The week view day names (table A0C88F70) were the 1-letter month view ones; they are the ids of the S68 week view table (A0783E1C), which EL71 has with the same meaning ("Mo Tue We Thu Fri Sat Sun"; S68: "Mo Tu We Th Fri Sat Su").
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -1156,6 +1166,13 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0B2B130 | 234 | 138 | calendar week view: grid bottom for the row count (S68 A04DE5EA: 0x7A) |
 | A0B2B178 | 58 | 40 | calendar week view: grid top on refresh (S68 A04DE634) |
 | A0B2B188 | 234 | 138 | calendar week view: grid bottom on refresh (S68 A04DE642) |
+| A0B2B564 | 27 | 16 | calendar week view bars: first day x0 (S68 A04DEA20) |
+| A0B2B5CE | 28 | 14 | calendar week view bars: x2 = x0 + 14 (S68 A04DEA8C) |
+| A0B2B640 | 29 | 15 | calendar week view bars: width 15 / overlapping entries (S68 A04DEAFE) |
+| A0B2B768 | 29 | 15 | calendar week view bars: width 15 / overlapping entries (S68 A04DEC26) |
+| A0B2B7E4 | 18 | 10 | calendar week view bars: all-day/overflow mark x = x0 + 10 (S68 A04DECA2) |
+| A0B2B834 | 9 | 5 | calendar week view bars: all-day/overflow mark width (S68 A04DECF2) |
+| A0B2B8B2 | 30 | 16 | calendar week view bars: day pitch 30 -> 16 (S68 A04DED72) |
 | A0A861B2 | 30 | 16 | calendar day names: column pitch 30 -> 16 (S68 lsls #4) |
 | A0A861BA | 82 | 50 | calendar day names: y2 (S68 A04C5B76 0x22) |
 | A0A861C6 | 60 | 33 | calendar day names: x2 = x + 33 (S68 A04C5B82) |
@@ -1191,6 +1208,18 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0C6C670 | 00009a00ef00b100 | 00005f0083006d00 | calendar: week row 4 (S68 + 16) |
 | A0C6C678 | 0000b200ef00c900 | 00006e0083007c00 | calendar: week row 5 (S68 + 16) |
 | A0C6C680 | 0000ca00ef00e100 | 00007d0083008b00 | calendar: week row 6 (S68 + 16) |
+| A0C88F70 | 425,429,432,435,437,440,444 | 4682,4683,4684,4685,4686,4687,4688 | calendar week view day names (A0B29470, only user): the 1-letter ones of the month view -> the S68 week view ones (S68 A0783E1C, same ids in EL71: "Mo Tue We Thu Fri Sat Sun" in English) |
+
+## Java DateField widget (Extras > Date calculator)
+
+The romized Java DateField (com/siemens/mp/ui/widgets/DateField) is a native widget around a date editor (A0BA1xxx, S68 A09A7xxx). Its size method (A0BA2008, S68 A09A809C) is the one function of the widget that differs from S68: EL71 makes the widget the larger of the date text and the label width + 16 px wide and font height + 20 px high and places it by the item layout, so on SE89 the date of the Date calculator sat at the left (x 10) and the From:/Until: rows were 33 px apart. S68 takes the whole available width (the editor centres the date in it: x 34 on S68 and S75) and font height + 4. The EL71 function now stores the available width (the pushed r2) and font height + 4. The Java code of the Date calculator is the same as S68's apart from constant pool indices.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0BA2076 | 16 | 0 | Java DateField widget: width + 16 -> + 0 (the available width, see insn_sites) |
+| A0BA2084 | 20 | 4 | Java DateField widget: height = font height + 20 -> + 4 (S68 A09A80B6) |
+| A0BA2072 | 9906 | 990B | Java DateField widget: width from the text width ([sp,#0x18]) -> the available width (pushed r2, [sp,#0x2C]): ldr r1,[sp,#0x18] -> ldr r1,[sp,#0x2C] |
+| A0BA207C | DD00 | E000 | Java DateField widget: ble -> b, no max with the label width + 16 |
 
 ## Calendar month view: entries of the selected day
 
@@ -1337,6 +1366,16 @@ Activating a theme shows a "Please wait..." popup with a progress bar item built
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
 | A0897EA0 | 0d006700e0008000 | 07004a007a005800 | progress popup bar template RECT (13, 103, 224, 128) -> (7, 74, 122, 88) (S68 A0416A14 7,58,122,72 + icon bar) |
+
+## Progress bar widget (Java download "Connecting...", Java Gauge)
+
+The Java download screen (My stuff > Games > game > Options > Update, or a .jad whose jar is on a server; built by A0AD1DE0) is a list of four items with a 10 px gap: the name/vendor/size text, the time text, a progress bar widget (A0B0073E, class A0C7A190) and the "0 %" text. The widget asks for an item height of 32 (size hint A0B00BFE) and draws the bar 3 px inside it (A0B00A0A), a 26 px bar. The texts sat where S75 has them (+16 for the icon bar), but the tall bar pushed "0 %" to y 145, half under the softkeys, and the screen scrolled. S68 (A0931726, A09314DA) and S75 (A0AD06E2) have an item height of 14 and a 2 px inset, a 10 px bar; SE89 takes those values. The bar is now at y 114..123 and "0 %" at y 127 (S75 98..107 and 111, + 16), with no scrollbar. S68 fails a download at once in the emulator ("Network connection lost during download"); S75 stays on "Connecting..." as SE89 does, so S75 is the reference. The empty bar is drawn in a near-white colour as on S68 and S75; on the white body of the SE89 Siemens Mobile theme it does not show (it does on SE89 Grid). The Java Gauge in a Form uses the same widget and was 8 px; it is now 10 px as on S68.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0B00C78 | 32 | 14 | progress bar widget (A0B0073E) item height 32 -> 14 (S68 A0931726, S75 A0AD06E2: 14) |
+| A0B00A3A | 3 | 2 | progress bar widget: bar y2 = item y2 - 3 -> - 2 (S68 A09314DE) |
+| A0B00A3C | 3 | 2 | progress bar widget: bar y1 = item y1 + 3 -> + 2 (S68 A09314DA) |
 
 ## "Send..." menu (My stuff > file > Options > Send...)
 

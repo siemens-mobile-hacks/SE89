@@ -117,6 +117,12 @@ MANUAL.update({92: 112})
 # 6 frames (5..9 growing waves, 10 none); EL71 5/6 get the S75 double-wave frames S68 shows (7, 8).
 MANUAL.update({3: 3, 5: 7, 6: 8, 7: 10})
 
+# Phone identity (*#06#, Settings > Phone settings > Phone identity): header icon 1497 (EL71 "ID" +
+# phone, S75 1541 phone with "i"), tab icons 1501 (Identity no., "ID" + phone) and 1500 (Device check,
+# phone with a red arrow). EL71 1494..1502 are S75 1538..1546 (offset 44); S68 and S75 draw 1541,
+# 1545 and 1544 on these screens (found in their shots), 1498/1499 (tabs 2, 3) were paired already.
+MANUAL.update({1497: 1541, 1500: 1544, 1501: 1545})
+
 # Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
 # Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479
 # and S68 509..530 are in the same order.

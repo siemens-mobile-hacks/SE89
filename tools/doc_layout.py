@@ -126,7 +126,12 @@ SECTIONS = [
      'Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 fixed point. The '
      'font sizes are the S68 ones; the dialog padding, margins and icon box are the S68 values, so the '
      'text is not pushed to x 71 by a 58 px icon box. The font table ascents/descents are raised so '
-     'ascent + descent is the height of the S68 font, otherwise the top row of glyphs was cut.',
+     'ascent + descent is the height of the S68 font, otherwise the top row of glyphs was cut. S68 does '
+     'not set the dialog text width (no call to A01992F4); EL71 sets the screen width - 24 and SE89 the '
+     'screen width - 12 for dialogs with an icon: with - 8 the text ran to x 129 and Internet > Bookmarks > '
+     'Delete wrapped "Are you sure you / wish to delete?" in 2 lines, S68 and S75 in 3 ("Are you sure / '
+     'you wish to / delete?", lines up to x 122). - 9 already wraps like S68; - 12 is the 4 px the S68 '
+     'lines stay inside, and "Delete all" wraps the same with - 8 .. - 13.',
      [(0xA0764E04, 0xA0764E72), (0xA0191848, 0xA01918A2), (0xA087F258, 0xA087F258 + 20 * 12)]),
     ('Openwave symbol picker (SMS editor)',
      'The symbols that * opens in the Openwave editors (SMS, MMS) are a grid picker (A00B3726, S68 '
@@ -332,6 +337,20 @@ SECTIONS = [
      'doc/free_space.md) that also requires a known total, otherwise it sets an empty bar rect '
      'as the original code does when the bar is off.',
      [(0xA07B2990, 0xA07B2990), (0xA12FFF00, 0xA12FFF00)]),
+    ('Messages: Capacity at a 14 px line pitch',
+     'Messages > Inbox (also Draft, Sent, Outbox) > Capacity is a text view (A0D81064) with labels in '
+     'font 4 and values in font 5, both 15 px high, and no line gap, as on S68. The SMS tab has 8 lines, '
+     '120 px, but the main area is 116 px, so the view scrolled by one line and showed a scrollbar. The '
+     'user chose a 14 px pitch for this screen only: each line keeps its 13 px of text and one of its two '
+     'blank rows. The text gets the line-gap code E029 with the value FFFF (-1) at its start; the text '
+     'layout keeps that gap for the following lines, so all 8 lines fit (the last ends at y 149) and the '
+     'scrollbar goes. The view builds its text in one of four variants: 1 (A0D80BBC) for the folders, '
+     'SMS or e-mail tab, 2..4 for the message archive, text templates and MMS templates. Only variant 1 '
+     'gets the code: the variant compares (A0D8108E) now set r0/r1 once, which leaves room for variant 1 '
+     '(A0D810D8) to call a 14-instruction Thumb stub at A12FFF40 (free flash, see doc/free_space.md) through '
+     'a literal (A0D810EC); the stub appends E029 and FFFF to the text and then calls A0D80BBC. Variants '
+     '2..4 keep the 15 px pitch.',
+     [(0xA0D8108E, 0xA0D810D8), (0xA12FFF40, 0xA12FFF40)]),
     ('Dialer over the wallpaper',
      'S68 and S75 draw the dialer over the wallpaper: the date and clock row (white, at the idle place) '
      'right under the icon bar, then the number. EL71 GUIs paint their regions with the theme pictures '
@@ -340,7 +359,7 @@ SECTIONS = [
      'band with the header line under it, over a white body. The idle avoids this with A095FF0E, which cuts '
      'the wallpaper into pictures for the icon bar, header, main area and softkey regions of a GUI (+0x5C, '
      '+0x64, +0x6C, +0x74) that the region drawing uses instead of the theme. The dialer ghook (A066569A) '
-     'case 1 (opening) now calls an ARM stub at A12FFF40 (free flash, see doc/free_space.md): it does what '
+     'case 1 (opening) now calls an ARM stub at A12FFF70 (free flash, see doc/free_space.md): it does what '
      'case 1 did (SetCpuClockHi, A0665202), then, if there is a wallpaper (GetCanvasBufferPicPtr(0), not '
      'the placeholder A05C5F80 checks for), calls A095FF0E for the dialer GUI and for its number edit GUI '
      '([gui+0x90]), which paints the same regions after it. The icon bar picture is freed again, so the '
@@ -348,7 +367,7 @@ SECTIONS = [
      'that every GUI sets when it draws, and the idle under the dialer redraws on the minute and sets its '
      'own 1x1 placeholder, which turned a wallpaper icon bar white until the dialer redrew. The pictures are '
      'freed with the GUI (A095E92A). The date row RECT is the idle one (01_layout_rects).',
-     [(0xA06656BC, 0xA06656BC), (0xA12FFF40, 0xA12FFF40)]),
+     [(0xA06656BC, 0xA06656BC), (0xA12FFF70, 0xA12FFF70)]),
     ('Dictaphone and voice recording playback',
      'The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out its record screen from '
      'the template A08B4E40 with absolute EL71 rects: the label, the elapsed/total times and the progress '
@@ -407,10 +426,26 @@ SECTIONS = [
      'S68\'s 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, '
      'and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. '
      'The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views '
-     'start their rows at its top; these were EL71 56..287 and are 38..153.',
+     'start their rows at its top; these were EL71 56..287 and are 38..153. '
+     'The week view entry bars (A0B2B560, S68 A04DEA1C) kept the EL71 day x 27 + 30 d, 29 px wide, so '
+     'they were drawn from x 27 on and the bars of Thursday to Sunday off screen; they take the S68 16 + 16 d, '
+     '15 px wide, with the mark for more entries than fit at x + 10, 5 px wide. The week view day names '
+     '(table A0C88F70) were the 1-letter month view ones; they are the ids of the S68 week view table '
+     '(A0783E1C), which EL71 has with the same meaning ("Mo Tue We Thu Fri Sat Sun"; S68: "Mo Tu We Th Fri Sat '
+     'Su").',
      [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A4E, 0xA0B2A7DC),
       (0xA0B28758, 0xA0B2875E), (0xA0B28C48, 0xA0B28C50),
-      (0xA0B2B120, 0xA0B2B188)]),
+      (0xA0B2B120, 0xA0B2B188), (0xA0B2B564, 0xA0B2B8B2), (0xA0C88F70, 0xA0C88F70)]),
+    ('Java DateField widget (Extras > Date calculator)',
+     'The romized Java DateField (com/siemens/mp/ui/widgets/DateField) is a native widget around a date '
+     'editor (A0BA1xxx, S68 A09A7xxx). Its size method (A0BA2008, S68 A09A809C) is the one function of the '
+     'widget that differs from S68: EL71 makes the widget the larger of the date text and the label width '
+     '+ 16 px wide and font height + 20 px high and places it by the item layout, so on SE89 the date of the '
+     'Date calculator sat at the left (x 10) and the From:/Until: rows were 33 px apart. S68 takes the whole '
+     'available width (the editor centres the date in it: x 34 on S68 and S75) and font height + 4. The EL71 '
+     'function now stores the available width (the pushed r2) and font height + 4. The Java code of the Date '
+     'calculator is the same as S68\'s apart from constant pool indices.',
+     [(0xA0BA2072, 0xA0BA2084)]),
     ('Calendar month view: entries of the selected day',
      'Under the month grid S68 lists the selected day (A04DC8B4): a holiday row if the day has one, then '
      'the entries as "start-end description", 14 px rows from y 124 below the line at 123, at most 2 rows. '
@@ -488,6 +523,20 @@ SECTIONS = [
      'the size). The bar now fills from the left as on S68, centred in the popup body (y 97..111; S68 89..103 '
      'with its taller body).',
      [(0xA0897EA0, 0xA0897EA0)]),
+    ('Progress bar widget (Java download "Connecting...", Java Gauge)',
+     'The Java download screen (My stuff > Games > game > Options > Update, or a .jad whose jar is on a '
+     'server; built by A0AD1DE0) is a list of four items with a 10 px gap: the name/vendor/size text, the '
+     'time text, a progress bar widget (A0B0073E, class A0C7A190) and the "0 %" text. The widget asks for '
+     'an item height of 32 (size hint A0B00BFE) and draws the bar 3 px inside it (A0B00A0A), a 26 px bar. '
+     'The texts sat where S75 has them (+16 for the icon bar), but the tall bar pushed "0 %" to y 145, '
+     'half under the softkeys, and the screen scrolled. S68 (A0931726, A09314DA) and S75 (A0AD06E2) have '
+     'an item height of 14 and a 2 px inset, a 10 px bar; SE89 takes those values. The bar is now at '
+     'y 114..123 and "0 %" at y 127 (S75 98..107 and 111, + 16), with no scrollbar. S68 fails a download '
+     'at once in the emulator ("Network connection lost during download"); S75 stays on "Connecting..." '
+     'as SE89 does, so S75 is the reference. The empty bar is drawn in a near-white colour as on S68 and '
+     'S75; on the white body of the SE89 Siemens Mobile theme it does not show (it does on SE89 Grid). '
+     'The Java Gauge in a Form uses the same widget and was 8 px; it is now 10 px as on S68.',
+     [(0xA0B00A3A, 0xA0B00A3C), (0xA0B00C78, 0xA0B00C78)]),
     ('"Send..." menu (My stuff > file > Options > Send...)',
      'The send menu (MENU_DESC A087A14C, built by A071E050) gives each of its 14 items (the code hides the ones '
      'that do not apply) the icon array A0C425D4 and has the menu flag 0x1. The rows then reserve an icon '

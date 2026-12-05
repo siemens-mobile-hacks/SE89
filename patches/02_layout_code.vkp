@@ -259,6 +259,15 @@
 0B2B130: EA22 8A22 ; 234 -> 138: calendar week view: grid bottom for the row count (S68 A04DE5EA: 0x7A)
 0B2B178: 3A30 2830 ; 58 -> 40: calendar week view: grid top on refresh (S68 A04DE634)
 0B2B188: EA22 8A22 ; 234 -> 138: calendar week view: grid bottom on refresh (S68 A04DE642)
+0B2B564: 1B20 1020 ; 27 -> 16: calendar week view bars: first day x0 (S68 A04DEA20)
+0B2B5CE: 1C32 0E32 ; 28 -> 14: calendar week view bars: x2 = x0 + 14 (S68 A04DEA8C)
+0B2B640: 1D21 0F21 ; 29 -> 15: calendar week view bars: width 15 / overlapping entries (S68 A04DEAFE)
+0B2B768: 1D21 0F21 ; 29 -> 15: calendar week view bars: width 15 / overlapping entries (S68 A04DEC26)
+0B2B7E4: 1230 0A30 ; 18 -> 10: calendar week view bars: all-day/overflow mark x = x0 + 10 (S68 A04DECA2)
+0B2B834: 0927 0527 ; 9 -> 5: calendar week view bars: all-day/overflow mark width (S68 A04DECF2)
+0B2B8B2: 1E30 1030 ; 30 -> 16: calendar week view bars: day pitch 30 -> 16 (S68 A04DED72)
+0BA2076: 1031 0031 ; 16 -> 0: Java DateField widget: width + 16 -> + 0 (the available width, see insn_sites)
+0BA2084: 1430 0430 ; 20 -> 4: Java DateField widget: height = font height + 20 -> + 4 (S68 A09A80B6)
 0A861B2: 1E23 1023 ; 30 -> 16: calendar day names: column pitch 30 -> 16 (S68 lsls #4)
 0A861BA: 5221 3221 ; 82 -> 50: calendar day names: y2 (S68 A04C5B76 0x22)
 0A861C6: 3C33 2133 ; 60 -> 33: calendar day names: x2 = x + 33 (S68 A04C5B82)
@@ -364,6 +373,9 @@
 0790B48: 1B20 0F20 ; 27 -> 15: keys test: keypad column pitch 27 -> 15 px (S68 A0373A0A: col * 16 - col)
 0A24240: 3220 3020 ; 50 -> 48: input mode indicator of date fields: "Fn" -> calendar (S68 A088969C: 0x30)
 0A2424A: 3320 3120 ; 51 -> 49: input mode indicator of time fields: "Fn" lock -> clock (S68 A08896A6: 0x31)
+0B00C78: 2020 0E20 ; 32 -> 14: progress bar widget (A0B0073E) item height 32 -> 14 (S68 A0931726, S75 A0AD06E2: 14)
+0B00A3A: 033F 023F ; 3 -> 2: progress bar widget: bar y2 = item y2 - 3 -> - 2 (S68 A09314DE)
+0B00A3C: 0332 0232 ; 3 -> 2: progress bar widget: bar y1 = item y1 + 3 -> + 2 (S68 A09314DA)
 
 07B2248: F01068E2 841068E2 ; picture viewer: centre on the screen width: 240 -> 132
 07B22D4: F00060E2 840060E2 ; picture viewer: centre on the screen width: 240 -> 132
@@ -883,8 +895,11 @@
 0878594: 10002301F0003F01 0A00A1008400AF00 ; screensaver: operator name right of the icon (16, 291, 240, 319) -> (10, 161, 132, 175)
 07B2990: D40CD4E1 5A352DEA ; media time row: bar check -> stub A12FFF00 (b)
 12FFF00: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF D40CD4E1010050E39D00D40501005003A4009405200090050000A013000050E3A3CAD21A0030A0E300308DE50020A0E30010A0E3A6CAD2EA ; media time row: bar only when the total time is known
-06656BC: 0120BFF710EE201CFFF79DFD 014B201C984701E040FF2FA1 ; dialer ghook case 1: movs r0,#1; blx SetCpuClockHi; adds r0,r4,#0; bl A0665202 -> ldr r3,=A12FFF40; adds r0,r4,#0; blx r3; b +4 (literal)
-12FFF40: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF 70402DE90040A0E10100A0E3E394CCEB0400A0E1A994CDFB0000A0E30718CBFA000050E30800001A0000A0E3FD17CBFA0050B0E10400000A0460A0E1030000EB906094E5000056E30000001B7080BDE810402DE90510A0E10600A0E1560AD4EB5C4096E5000054E30600000A080094E5000050E31B65E41B0400A0E11965E4EB0000A0E35C0086E51080BDE8 ; dialer: wallpaper as the region pictures of the dialer GUIs
+0D8108E: 012F22D0022F25D0032F28D0042F03D1211C281CFFF758FC 211C281C012F20D0022F21D0032F22D0042F01D1FFF758FC ; capacity view: r0/r1 set once before the variant compares
+0D810D8: 211C281CFFF76EFDE1E7211C281CFFF7CDFCDCE7211C281CFFF77CFCD7E7 044B9847E3E7FFF7D1FCE0E7FFF782FCDDE7C04641FF2FA1C046C046C046 ; capacity view: variant 1 (folders) through the stub A12FFF40
+12FFF40: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF 13B50C1C201C0549054B9847201C0549034B984703BC044B984710BD29E00000810C50A0FFFF0000BD0BD8A0 ; capacity view: line gap -1 (E029 FFFF) before the folder text
+06656BC: 0120BFF710EE201CFFF79DFD 014B201C984701E070FF2FA1 ; dialer ghook case 1: movs r0,#1; blx SetCpuClockHi; adds r0,r4,#0; bl A0665202 -> ldr r3,=A12FFF70; adds r0,r4,#0; blx r3; b +4 (literal)
+12FFF70: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF 70402DE90040A0E10100A0E3D794CCEB0400A0E19D94CDFB0000A0E3FB17CBFA000050E30800001A0000A0E3F117CBFA0050B0E10400000A0460A0E1030000EB906094E5000056E30000001B7080BDE810402DE90510A0E10600A0E14A0AD4EB5C4096E5000054E30600000A080094E5000050E30F65E41B0400A0E10D65E4EB0000A0E35C0086E51080BDE8 ; dialer: wallpaper as the region pictures of the dialer GUIs
 02C3006: 19 14 ; memory assistant tabs: cell height f28 (bipush) 25 -> 20
 02C300C: 19 14 ; memory assistant tabs: cell width f29 (bipush) 25 -> 20
 037590F: 06 04 ; memory assistant tabs: cell fill y - 3 -> y - 1 (iconst_3 -> iconst_1) 6 -> 4
@@ -933,7 +948,7 @@
 076B7F8: D204 5204 ; browser Setup > Protocol parameters: $(icborderhorizontal) 8.0 -> 2.0 (S68 A04B113A)
 0191848: 3F05 BF04 ; Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)
 019185C: 0321 0121 ; Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)
-0191868: 1838 0838 ; Openwave dialog text width W - 24 -> W - 8
+0191868: 1838 0C38 ; Openwave dialog text width W - 24 -> W - 12 (S68 sets none; with W - 8 "Are you sure you" fit on one line up to x 129, S68 wraps it before "you")
 0191872: 1D20 0D20 ; Openwave dialog icon box width 58.0 -> 26.0 (S68 A015A248)
 0191878: 4D20 5720 ; Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ...
 019187A: 4004 0004 ; ... lsls #17 -> #16
@@ -952,6 +967,8 @@
 076A496: C000 0000 ; ... lsls r0,r0,#3 -> #0 ...
 076A49A: 4118 011C ; ... adds r1,r0,r1 -> adds r1,r0,#0 (S68 keeps the layer width: 5 columns)
 00B37AC: 1818 181C ; Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> adds r0,r3,#0 (S68 A00B1B54: 4 rows)
+0BA2072: 0699 0B99 ; Java DateField widget: width from the text width ([sp,#0x18]) -> the available width (pushed r2, [sp,#0x2C]): ldr r1,[sp,#0x18] -> ldr r1,[sp,#0x2C]
+0BA207C: 00DD 00E0 ; Java DateField widget: ble -> b, no max with the label width + 16
 0B287C8: AA1C 6A1C ; calendar holiday row: text y = top + 2 -> + 1: adds r2,r5,#1 (S68 A04DC912)
 09A3822: 0022 201C ; task detail: adds r0,r4,#0 ...
 09A3824: 0092 3030 ; ... adds r0,#0x30: due date
@@ -975,6 +992,7 @@
 0C42A00: 00000000 02000000 ; STD_GUI_DEFINITIONS +0x34: left text margin of the scrolling text screen (A0AFF434) when its rect starts at x 0 (getter A09602BE, read by A0B0003A); S68 A0A15318 (+0x24, getter A0804EB2): 2
 0C42A28: 23000000 16000000 ; menu search field (config A0C42A14 +0x14): text canvas x = field x + 35 -> + 22, the search text glyphs start at x 29 as on S68/S75 (A0A2EC40)
 0C42B68: 08000000 0B000000 ; list style (S68 A0A15468)
+0C88F70: A9010000AD010000B0010000B3010000B5010000B8010000BC010000 4A1200004B1200004C1200004D1200004E1200004F12000050120000 ; calendar week view day names (A0B29470, only user): the 1-letter ones of the month view -> the S68 week view ones (S68 A0783E1C, same ids in EL71: "Mo Tue We Thu Fri Sat Sun" in English)
 0C42B78: 040000000600000006000000060000000600000006000000040000000400000001000000000000000200000000000000E800000001000000040000000A000000080000000A000000 030000000300000003000000080000000600000008000000020000000200000001000000000000000100000000000000740000000100000004000000080000000600000008000000 ; list style paddings (S68 A0A15478), top margin is read at +0x30 by A095E7A4; +0x38 is the fixed list height of menus with flag 0x8000 (A095B2F8, e.g. Vibration, Profiles > Change sett.): EL71 232 = its main area 56..287, S68 130; SE89 main area 38..153 = 116, with 130 the gap between rows was spread over 14 px too many and the last row ran under the softkeys; the last three are EL71-only right margins (+0x44/48/4C), S68 uses the left ones (+0x14/18/1C)
 0C42BC8: 04000000 05000000 ; STD_GUI_DEFINITIONS substruct (S68 A0A154BC)
 0C42BF0: 04000000 05000000 ; STD_GUI_DEFINITIONS substruct (S68 A0A154E4)

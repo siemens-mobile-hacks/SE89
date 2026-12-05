@@ -395,6 +395,18 @@ def code_sites(L):
         (0xA0B2B130, 0xEA, 0x7A + 16, 'calendar week view: grid bottom for the row count (S68 A04DE5EA: 0x7A)'),
         (0xA0B2B178, 0x3A, 0x18 + 16, 'calendar week view: grid top on refresh (S68 A04DE634)'),
         (0xA0B2B188, 0xEA, 0x7A + 16, 'calendar week view: grid bottom on refresh (S68 A04DE642)'),
+        # calendar week view entry bars (A0B2B560, S68 A04DEA1C): day d at x0 = 27 + 30 d put today's bar
+        # off screen (Saturday x 177)
+        (0xA0B2B564, 0x1B, 0x10, 'calendar week view bars: first day x0 (S68 A04DEA20)'),
+        (0xA0B2B5CE, 0x1C, 0x0E, 'calendar week view bars: x2 = x0 + 14 (S68 A04DEA8C)'),
+        (0xA0B2B640, 0x1D, 0x0F, 'calendar week view bars: width 15 / overlapping entries (S68 A04DEAFE)'),
+        (0xA0B2B768, 0x1D, 0x0F, 'calendar week view bars: width 15 / overlapping entries (S68 A04DEC26)'),
+        (0xA0B2B7E4, 0x12, 0x0A, 'calendar week view bars: all-day/overflow mark x = x0 + 10 (S68 A04DECA2)'),
+        (0xA0B2B834, 9, 5, 'calendar week view bars: all-day/overflow mark width (S68 A04DECF2)'),
+        (0xA0B2B8B2, 0x1E, 0x10, 'calendar week view bars: day pitch 30 -> 16 (S68 A04DED72)'),
+        # Java DateField widget size (A0BA2008, S68 A09A809C), see insn_sites
+        (0xA0BA2076, 0x10, 0, 'Java DateField widget: width + 16 -> + 0 (the available width, see insn_sites)'),
+        (0xA0BA2084, 0x14, 4, 'Java DateField widget: height = font height + 20 -> + 4 (S68 A09A80B6)'),
         # calendar month grid (S68 A04C5B76.., y + 16 for the icon bar)
         (0xA0A861B2, 0x1E, 0x10, 'calendar day names: column pitch 30 -> 16 (S68 lsls #4)'),
         (0xA0A861BA, 0x52, 0x22 + 16, 'calendar day names: y2 (S68 A04C5B76 0x22)'),
@@ -514,6 +526,10 @@ def code_sites(L):
         (0xA0790B48, 27, 15, 'keys test: keypad column pitch 27 -> 15 px (S68 A0373A0A: col * 16 - col)'),
         (0xA0A24240, 0x32, 0x30, 'input mode indicator of date fields: "Fn" -> calendar (S68 A088969C: 0x30)'),
         (0xA0A2424A, 0x33, 0x31, 'input mode indicator of time fields: "Fn" lock -> clock (S68 A08896A6: 0x31)'),
+        (0xA0B00C78, 0x20, 0x0E, 'progress bar widget (A0B0073E) item height 32 -> 14 '
+         '(S68 A0931726, S75 A0AD06E2: 14)'),
+        (0xA0B00A3A, 3, 2, 'progress bar widget: bar y2 = item y2 - 3 -> - 2 (S68 A09314DE)'),
+        (0xA0B00A3C, 3, 2, 'progress bar widget: bar y1 = item y1 + 3 -> + 2 (S68 A09314DA)'),
     ]
 
 
@@ -583,6 +599,9 @@ def data_sites(L):
          'menu search field (config A0C42A14 +0x14): text canvas x = field x + 35 -> + 22, the search text '
          'glyphs start at x 29 as on S68/S75 (A0A2EC40)'),
         (0xA0C42B68, [8], [11], 'list style (S68 A0A15468)'),
+        (0xA0C88F70, [0x1A9, 0x1AD, 0x1B0, 0x1B3, 0x1B5, 0x1B8, 0x1BC], list(range(0x124A, 0x1251)),
+         'calendar week view day names (A0B29470, only user): the 1-letter ones of the month view -> the '
+         'S68 week view ones (S68 A0783E1C, same ids in EL71: "Mo Tue We Thu Fri Sat Sun" in English)'),
         (0xA0C42B78, [4, 6, 6, 6, 6, 6, 4, 4, 1, 0, 2, 0, 232, 1, 4, 10, 8, 10],
          [3, 3, 3, 8, 6, 8, 2, 2, 1, 0, 1, 0, 116, 1, 4, 8, 6, 8],
          'list style paddings (S68 A0A15478), top margin is read at +0x30 by A095E7A4; +0x38 is the fixed '
@@ -679,7 +698,8 @@ def insn_sites():
          '(S68 A04B113A)'),
         (0xA0191848, 0x053F, 0x04BF, 'Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)'),
         (0xA019185C, 0x2103, 0x2101, 'Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)'),
-        (0xA0191868, 0x3818, 0x3808, 'Openwave dialog text width W - 24 -> W - 8'),
+        (0xA0191868, 0x3818, 0x380C, 'Openwave dialog text width W - 24 -> W - 12 (S68 sets none; with W - 8 '
+         '"Are you sure you" fit on one line up to x 129, S68 wraps it before "you")'),
         (0xA0191872, 0x201D, 0x200D, 'Openwave dialog icon box width 58.0 -> 26.0 (S68 A015A248)'),
         (0xA0191878, 0x204D, 0x2057, 'Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ...'),
         (0xA019187A, 0x0440, 0x0400, '... lsls #17 -> #16'),
@@ -704,6 +724,12 @@ def insn_sites():
         (0xA076A49A, 0x1841, 0x1C01, '... adds r1,r0,r1 -> adds r1,r0,#0 (S68 keeps the layer width: 5 columns)'),
         (0xA00B37AC, 0x1818, 0x1C18, 'Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> '
          'adds r0,r3,#0 (S68 A00B1B54: 4 rows)'),
+        # Java DateField widget size (A0BA2008): EL71 makes it max(text, label) width + 16 wide and lets the
+        # item layout place it at the left; S68 A09A809C takes the available width (r2) and the editor
+        # centres the date in it
+        (0xA0BA2072, 0x9906, 0x990B, 'Java DateField widget: width from the text width ([sp,#0x18]) -> the '
+         'available width (pushed r2, [sp,#0x2C]): ldr r1,[sp,#0x18] -> ldr r1,[sp,#0x2C]'),
+        (0xA0BA207C, 0xDD00, 0xE000, 'Java DateField widget: ble -> b, no max with the label width + 16'),
         (0xA0B287C8, 0x1CAA, 0x1C6A, 'calendar holiday row: text y = top + 2 -> + 1: adds r2,r5,#1 (S68 A04DC912)'),
         # organiser detail of a task with a due date (A09A3762): the date went to item 4 and the time to
         # item 5, two rows. S68/S75 need 129 px for the task's six rows, SE89 has 114, so the date and time
@@ -743,7 +769,7 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + dialer_wallpaper_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + capacity_sites() + dialer_wallpaper_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites()
 
 
 def stopwatch_sites():
@@ -926,6 +952,36 @@ def media_bar_sites():
     ]
 
 
+def capacity_sites():
+    """Messages folder Capacity (Inbox/Draft/Sent/Outbox, SMS and e-mail tab): 14 px line pitch.
+
+    The text view A0D81064 builds its text with variant 1 (A0D80BBC) for the folders, 2..4 for the
+    archive and the templates. Fonts 4/5 are 15 px high and the view adds no gap, so the 8 SMS tab lines
+    took 120 px of the 116 px main area and scrolled. A line-gap code E029 with the value FFFF (-1) at
+    the start of the text makes every following line 1 px closer (the value stays until the next code).
+    The dispatch A0D8108E..A0D810F5 now loads r0/r1 once before the compares, which leaves room for
+    variant 1 to call a Thumb stub at A12FFF40 through a literal; the stub appends E029, FFFF
+    (wsAppendChar A0500C81) and then calls A0D80BBD:
+
+        A0D8108E: adds r1,r4,#0; adds r0,r5,#0; cmp r7,#1..#4 -> v1/v2/v3, bl A0D80956 (variant 4)
+        A0D810D8: v1: ldr r3,=A12FFF41; blx r3; b A0D810A6
+                  v2: bl A0D80A84; b A0D810A6   v3: bl A0D809EC; b A0D810A6
+        A12FFF40: push {r0,r1,r4,lr}; r4 = ws; wsAppendChar(ws,E029); wsAppendChar(ws,FFFF)
+                  pop {r0,r1}; blx A0D80BBD; pop {r4,pc}
+    """
+    stub = ('13B50C1C201C0549054B9847201C0549034B984703BC044B984710BD'
+            '29E00000810C50A0FFFF0000BD0BD8A0')
+    return [
+        (0xA0D8108E, '012F22D0022F25D0032F28D0042F03D1211C281CFFF758FC',
+         '211C281C012F20D0022F21D0032F22D0042F01D1FFF758FC',
+         'capacity view: r0/r1 set once before the variant compares'),
+        (0xA0D810D8, '211C281CFFF76EFDE1E7211C281CFFF7CDFCDCE7211C281CFFF77CFCD7E7',
+         '044B9847E3E7FFF7D1FCE0E7FFF782FCDDE7C04641FF2FA1C046C046C046',
+         'capacity view: variant 1 (folders) through the stub A12FFF40'),
+        (0xA12FFF40, 'FF' * (len(stub) // 2), stub, 'capacity view: line gap -1 (E029 FFFF) before the folder text'),
+    ]
+
+
 def dialer_wallpaper_sites():
     """Dialer: the wallpaper behind the date row and the number, as on S68/S75.
 
@@ -935,7 +991,7 @@ def dialer_wallpaper_sites():
     wallpaper. A095FF0E (the idle uses it) cuts a picture into per-region pictures of a GUI (+0x5C
     icon bar, +0x64 header, +0x6C main area, +0x74 softkey bar), which the region drawing prefers to
     the theme. The dialer ghook (A066569A) case 1 (open) now calls an ARM stub in free flash at
-    A12FFF40 with the GUI in r0:
+    A12FFF70 with the GUI in r0:
 
         SetCpuClockHi(1); A0665202(gui)                 ; what case 1 did
         if (!A05C5F80(0) && (pic = GetCanvasBufferPicPtr(0)))   ; a wallpaper, not the placeholder
@@ -947,15 +1003,15 @@ def dialer_wallpaper_sites():
     icon bar picture (a global) to its own 1x1 placeholder, which turned a wallpaper icon bar white
     until the dialer redrew.
     """
-    stub = ('70402DE90040A0E10100A0E3E394CCEB0400A0E1A994CDFB0000A0E30718CBFA000050E30800001A0000A0E3'
-            'FD17CBFA0050B0E10400000A0460A0E1030000EB906094E5000056E30000001B7080BDE810402DE90510A0E1'
-            '0600A0E1560AD4EB5C4096E5000054E30600000A080094E5000050E31B65E41B0400A0E11965E4EB0000A0E3'
+    stub = ('70402DE90040A0E10100A0E3D794CCEB0400A0E19D94CDFB0000A0E3FB17CBFA000050E30800001A0000A0E3'
+            'F117CBFA0050B0E10400000A0460A0E1030000EB906094E5000056E30000001B7080BDE810402DE90510A0E1'
+            '0600A0E14A0AD4EB5C4096E5000054E30600000A080094E5000050E30F65E41B0400A0E10D65E4EB0000A0E3'
             '5C0086E51080BDE8')
     return [
-        (0xA06656BC, '0120bff710ee201cfff79dfd', '014b201c984701e040ff2fa1',
+        (0xA06656BC, '0120bff710ee201cfff79dfd', '014b201c984701e070ff2fa1',
          'dialer ghook case 1: movs r0,#1; blx SetCpuClockHi; adds r0,r4,#0; bl A0665202 -> '
-         'ldr r3,=A12FFF40; adds r0,r4,#0; blx r3; b +4 (literal)'),
-        (0xA12FFF40, 'FF' * (len(stub) // 2), stub, 'dialer: wallpaper as the region pictures of the dialer GUIs'),
+         'ldr r3,=A12FFF70; adds r0,r4,#0; blx r3; b +4 (literal)'),
+        (0xA12FFF70, 'FF' * (len(stub) // 2), stub, 'dialer: wallpaper as the region pictures of the dialer GUIs'),
     ]
 
 

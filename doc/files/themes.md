@@ -1,26 +1,45 @@
 # Themes in phone memory, and DeepBlue removed
 
-Files: `ffs/Data/Themes/SE89 <name>.sdt` for Siemens Mobile, Butterflies, Grid, Sunset and
-DeepBlue, made by `tools/gen_themes.py`; `ffs/delete.txt`, which lists `/Data/Themes/DeepBlue.sdt`.
+Files: `ffs/Data/Themes/SE89 Siemens Mobile.sdt` and `ffs/Data/Themes/SE89 DeepBlue.sdt`, made by
+`tools/gen_themes.py`; `ffs/delete.txt`, which lists `/Data/Themes/DeepBlue.sdt`. `gen_themes.py`
+also makes `build/themes/SE89 Butterflies.sdt`, `SE89 Grid.sdt` and `SE89 Sunset.sdt`, which are not
+installed.
 
 **Where they go:** `0:\Themes\` on the phone (drive 0: is the Data drive, FFS_0), shown in
-My stuff > Themes. Delete `0:\Themes\DeepBlue.sdt` there and copy the five .sdt files in with a file
+My stuff > Themes. Delete `0:\Themes\DeepBlue.sdt` there and copy the two .sdt files in with a file
 manager or OBEX. `tools/build.py` does both for `build/SE89.bin` (`--no-ffs` leaves them out): it runs
 `gen_themes.py`, then `tools/ffs.mjs install`, which first deletes the files `ffs/delete.txt` lists
 (one path per line, `#` comments; a path the flash does not have is skipped, as on the EL71 2022
 flash) and then writes every file under `ffs/Data`, `ffs/Cache` and `ffs/Config`. They are files and
 not patches because a file's place in the flash changes whenever the filesystem is written.
+`gen_themes.py` deletes any other .sdt in `ffs/Data/Themes` (the .sdt files are not in git, so
+copies from older runs could otherwise be installed). The three other themes can be copied to
+`0:\Themes` or to a memory card's `Themes` folder by hand.
 
 **Why:** SE89 only accepts 132x176 themes (`doc/patches/20_themes_132x176.md`). The EL71 default
 theme DeepBlue (1.3 MB, 240x320) that SE89_initial.bin keeps in `0:\Themes` cannot be previewed or
-activated ("File corrupt. Operation failed!"). S68 ships its four themes in phone memory, so SE89
-ships those, converted, plus a 132x176 version of DeepBlue. Activating a theme copies its pictures to
+activated ("File corrupt. Operation failed!"). SE89 ships S68's Siemens Mobile, converted, which the
+build activates, and a 132x176 version of DeepBlue, the EL71 theme. Butterflies, Grid and Sunset
+(2.4 MB together) are left out because drive 0: is small: after the build My stuff > Options >
+Drive info shows 5.72 MB free of 17.57 MB (3.26 MB with all five themes installed). Activating a
+theme copies its pictures to
 `0:\ActiveTheme\Slot0` (and its wallpaper, animations and sounds to `0:\Pictures` and `0:\Sounds`), so
-the active theme does not depend on the .sdt file: deleting DeepBlue.sdt changes nothing else, and
-`build.py --theme` activates a theme from the emulated memory card as before.
+the active theme does not depend on the .sdt file: deleting DeepBlue.sdt changes nothing else.
 
-**Not in git, made at build time:** the .sdt files (3.7 MB together) are made from the fullflashes the
-build already needs, like `build/SE89.bin`, and are listed in `.gitignore`:
+**The active theme after the build.** `build.py --theme "ffs/Data/Themes/SE89 Siemens Mobile.sdt"`
+boots the built flash once and activates the theme from its phone-memory copy,
+`0:\Themes\SE89 Siemens Mobile.sdt`, with `tools/scripts/activate_theme.txt`: Settings > Themes,
+which on a new flash lists "Standard" (active) first and then the files of `0:\Themes` by name, the
+theme, Preview, Activate. The theme must be one of the files in `ffs/Data/Themes`. The phone
+remembers the file the theme was activated from: build.py used to activate it from an emulated
+memory card that was gone afterwards, and Settings > Themes then listed "SE89 Siemens Mobile" twice
+(the file and the active entry, with "Standard" below a separator) and the active entry could not be
+previewed ("Please wait", then back to the list) until another theme was activated. Now the list
+has one entry per theme, the active one previews, stays active after a reboot and switching to
+another theme and back works (checked on a new build).
+
+**Not in git, made at build time:** the .sdt files (1.3 MB shipped, 2.4 MB in `build/themes`) are made
+from the fullflashes the build already needs, like `build/SE89.bin`, and are listed in `.gitignore`:
 
 | theme | source | conversion |
 |---|---|---|
@@ -31,8 +50,27 @@ build already needs, like `build/SE89.bin`, and are listed in `.gitignore`:
 `tools/make_theme.py` reaches the next build without a step to forget. The theme title (shown in
 "Activate theme?") stays the original one, the file name has "SE89 " in front. The S68 themes are
 the same as the copies in `themes/` used for testing so far, except that the feedback popup keeps its
-98-row frame (cut, not scaled; `themes/` predates that) and colour 21 of SkinScheme.col keeps its S68
+98-row frame (cut, not scaled; `themes/` predates that) with its empty margins filled (see
+`doc/patches/20_themes_132x176.md`, "Feedback popup margins") and colour 21 of SkinScheme.col keeps its S68
 value (see `doc/patches/20_themes_132x176.md`: the firmware does not read it).
+
+**Progress bar track, colour 38.** The progress bar widget at A0A33C06 (Dictat.machine recorder and
+playback screens, the Media player "Refreshing database" popup, the Java download "Connecting..."
+screen, whose widget class A0C7A190 draws it through A0A33C46) draws its empty part in theme
+colour 38 (it also reads 34, 39 and 40). The S68 themes have it white or near-white (Siemens Mobile
+and Butterflies 255,254,254, Grid 247,255,235, Sunset 241,240,240), so on their white body and popup
+the bar was invisible. `make_theme.py` (`progress_track`) sets a colour 38 whose red, green and blue
+are all 230 or more to light grey 214,214,214 (alpha kept) and rewrites the CRC of SkinScheme.col
+(CRC32 of the text after the `Data` line). DeepBlue keeps its black, which stands out on its blue
+body and popups. The built-in "Standard" theme (`2:\Default`, ColorControls.col) is not changed.
+Shots: `screenshots/se89_progress_track.png` (Siemens Mobile recorder, refresh popup and Java
+"Connecting...", then the same on DeepBlue).
+
+**Disabled menu items, colour 7.** EL71 draws disabled menu items (Contacts > Options > Create
+msg...: E-mail, Inst. messaging) in theme colour 7, as S68 and S75 do. In S68's Siemens Mobile it is
+pink (232,178,178), so SE89 Siemens Mobile shows them pink, and so does S68 with the same theme
+active (`screenshots/se89_disabled_items.png`: SE89, S68 with Siemens Mobile, S68 with its built-in
+"Standard" theme, which has grey there). The colour is the theme's and is not changed.
 
 The theme the phone starts with, "Standard" in Settings > Themes, is not one of these files: it is
 the set of pictures in `2:\Default`, converted the same way (`doc/files/builtin_theme.md`).
@@ -58,7 +96,7 @@ Every picture gets the size the S75 themes use, the backgrounds the size of the 
 | thumbnail | 58x58 | 36x36 | scaled |
 | preview animation | 128x128 | 64x64 | every frame scaled |
 | switch on/off, net search, screensaver | 240x320 | 132x176 | every frame scaled |
-| wait / PIN animation | 44x145, 58x154 | 24x80, 30x80 | fit into the 32x80 icon box of the wait popup (the PIN screen was not checked) |
+| wait / PIN animation | 44x145, 58x154 | 24x80, 30x80 | fit into the 32x80 icon box of the wait popup (the PIN screen was not checked); DeepBlue's wait animation is a cyan-framed box with a few rising bubbles, on EL71 as well (`screenshots/se89_deepblue_wait_vs_el71.png`) |
 | feedback icons | (EL71 defaults) | 32x85 | EL71 defaults from the flash at 55 %, as for the S68 themes |
 
 **Icon bar.** The firmware draws the icon bar from the top 16 rows of a headline picture
