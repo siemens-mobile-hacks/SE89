@@ -386,8 +386,15 @@ SECTIONS = [
      'as on S68. The wave frames (Options > Show animat.; PIT 1108..1116, list A08978CC) are all S75 124x68 '
      'pictures (tools/icons.py MANUAL), which fill that area. The player (A07B2540) places the animation and '
      'repaints its background over one rect of the first frame\'s size: with seven frames scaled EL71 121x50 '
-     'and two S75 124x68 ones, the taller frames left their lower rows (y 112..123) on the screen.',
-     [(0xA08B4ED4, 0xA08B4F50), (0xA07F8F88, 0xA07F8F88), (0xA07B25BC, 0xA07B25C8)]),
+     'and two S75 124x68 ones, the taller frames left their lower rows (y 112..123) on the screen. '
+     'The player has three more animations (A07B3B2C sets the mode, the frame count and the first frame\'s '
+     'size): mode 2, online media (rtsp: streaming), 1119..1121 (A08978F4); mode 3, 1127..1129 and picture 1 '
+     '(A0897904); mode 4, 1122..1126 (A0897918). No caller sets mode 3 or 4. Their frames are all S75 '
+     '101x36 pictures now (they mixed scaled EL71 121x50 and S75 101x36 ones). The 4th frame of mode 3 was '
+     'picture 1, a 7x16 red X (EL71 too); it is 1126, phone and server without an arrow, as the other frames '
+     'of that list show them.',
+     [(0xA08B4ED4, 0xA08B4F50), (0xA07F8F88, 0xA07F8F88), (0xA07B25BC, 0xA07B25C8),
+      (0xA0897910, 0xA0897910)]),
     ('PIN and phone code entry',
      'The code entry (Settings > Security > PIN codes, phone code) draws four balls and the prompt from '
      'RECTs {s16 x, y, x2, y2} in data: the area at A08530E4 (EL71 9,89,239,319) and the prompt next to '

@@ -111,6 +111,14 @@ MANUAL.update({1318: 1358, 1319: 1360, 1320: 1363, 1321: 1365, 1322: 1366, 1323:
 # scaled EL71 121x50: the player places and clears the animation with one size, so the 68 px frames left
 # their lower rows on the screen. The EL71 frames take S75 frames spread over the whole S75 animation.
 MANUAL.update({1108 + k: 1138 + round(k * 14 / 8) for k in range(9)})
+# Its other modes (A07B3B2C sets the mode, the frame count and the size of the first frame): 2 = online
+# media (rtsp: streaming, set by MediaCSM_UpdateWidgetAndLoad), frames 1119..1121 (A08978F4), a circle
+# filling between phone and server; 3 = 1127..1129 + picture 1 (A0897904), a streak moving to the server;
+# 4 = 1122..1126 (A0897918), an arrow shrinking to nothing. No caller sets 3 or 4. Six were paired
+# by run (1128 with a S75 mode 4 frame), five stayed scaled EL71 121x50 next to S75 101x36 ones.
+# S75 (and S68 + 18) have the same animations with more frames: 1155..1160, 1168..1171, 1161..1167.
+MANUAL.update({1119: 1156, 1120: 1158, 1121: 1160, 1127: 1168, 1128: 1169, 1129: 1170,
+               1122: 1161, 1123: 1162, 1124: 1164, 1125: 1165, 1126: 1167})
 # Icon bar status icons without an S75 picture of their own: divert on both lines (483, "2+1") gets the
 # plain divert picture; media play/pause (518/519) the S75 softkey play/pause; the message transfer
 # icons 520..522 (envelope, arrow in/both/out) the S75 mailbox with the same arrows (S75 565..567 sit

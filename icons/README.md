@@ -6,7 +6,7 @@ set that has it, and scales the EL71 picture for the rest. The default is `s75v4
 
 | set | what | made by |
 |---|---|---|
-| `s75v40` | S75v40 pictures (`/workspace/fullflashes/S75v40lg1.bin`) for 1337 of the 1701 EL71 pictures; `sources.csv` lists the S75 picture of each and how it was paired | `tools/icons.py s75v40` |
+| `s75v40` | S75v40 pictures (`/workspace/fullflashes/S75v40lg1.bin`) for 1342 of the 1701 EL71 pictures; `sources.csv` lists the S75 picture of each and how it was paired | `tools/icons.py s75v40` |
 | `drawn` | pictures S68/S75 have none for, drawn in the S75 style from S75 parts: icon bar status icons 485 (phone with vibration waves), 516 (data import), 517 (divert to voice mail), the 303 header (two heads and a list) and 345 (Online status green dot); and S75 pictures narrowed to the 16 px EL71 slot: 598 (S75 589 without its empty columns), 378/379 (copy arrows, S75 417/418) and 1646 (S75 1701); and the S68 book for the Contacts header 302 (S68 342; S75 342 is a phone) | `tools/icons.py drawn` |
 | `el71-scaled` | every EL71 picture scaled by 132/240 (16 px status icons by 16/24): the pictures of the builds before the S75 set | `tools/icons.py el71-scaled` |
 

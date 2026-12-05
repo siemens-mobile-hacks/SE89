@@ -658,6 +658,8 @@ def data_sites(L):
          '6,40,126,91, y + icon bar'),
         (0xA0878658, [190], [90 + ib], 'alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90)'),
         (0xA0878674, [220], [120 + ib], 'alarm clock ringing: alarm time text row y (S68 A0409554: 120)'),
+        (0xA0897910, [1], [1126], 'media player animation mode 3 (list A0897904): 4th frame picture 1 (a 7x16 '
+         'red X) -> 1126, phone and server without an arrow, 101x36 like the other frames'),
         (0xA071070C, [0x43780000], [0x43240000],
          'analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the '
          '53 px dial; hour hand 0.6 of it)'),

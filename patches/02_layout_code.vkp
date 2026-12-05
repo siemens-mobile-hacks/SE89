@@ -1030,6 +1030,7 @@
 08785F8: 0A006400E600BE00 060038007E006B00 ; alarm clock ringing: animation RECT {x, y, x2, y2} as int16, EL71 10,100,230,190; S68 A04094D8: 6,40,126,91, y + icon bar
 0878658: BE000000 6A000000 ; alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90)
 0878674: DC000000 88000000 ; alarm clock ringing: alarm time text row y (S68 A0409554: 120)
+0897910: 01000000 66040000 ; media player animation mode 3 (list A0897904): 4th frame picture 1 (a 7x16 red X) -> 1126, phone and server without an arrow, 101x36 like the other frames
 071070C: 00007843 00002443 ; analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it)
 087A164: 49000000 48000000 ; Send... menu: MENU_DESC flags 0x49 -> 0x48 (S68 A0409AF0)
 087A1A4: D425C4A0 00000000 ; Send... menu item 0: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
