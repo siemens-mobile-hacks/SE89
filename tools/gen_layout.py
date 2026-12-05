@@ -289,7 +289,7 @@ def code_sites(L):
         (0xA0A2EF02, 0x57, main[1] + 19, 'tab bar rect y2: main area top + 19 (S68 height 20)'),
         (0xA0A2FA06, 0x9A, 52, 'feedback dialog icon box height 154 -> 52: the dialog content is at least this '
          'high and scrolled in the 58 px content area of the popup (Stopwatch "Save changes?"); the icons '
-         '(PIT 1320..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup)'),
+         '(PIT 1316, 1317, 1324..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup)'),
         (0xA0A2FA0A, 0x3A, 32, 'feedback dialog icon box width 58 -> 32'),
         (0xA09606C6, 0x4E, 40, 'feedback dialog text x next to the icon box (S68 A08052B2)'),
         (0xA0A25A8A, 0x22, 19, 'symbol table (* in a native editor): grid top = popup rect y1 + 34, which skips '
@@ -1266,9 +1266,9 @@ def arm_imm_sites():
         (0xA07B2A0C, 229, x(229), 'video: counter x2'),
         (0xA07B2A14, 229, x(229), 'video: counter x1 = x2 - width'),
         (0xA07B2A00, 86, y(86), 'video: counter y2'),
-        (0xA07B25BC, 0x80, 62, 'audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the '
-         'status row and the file name row (120..132) as on S68'),
-        (0xA07B25C8, 0x52, 56, 'audio playback wave animation: area top'),
+        (0xA07B25BC, 0x80, 120 - (y(82) + 1), 'audio playback wave animation: y = (128 - h) / 2 + 82, centred in '
+         '52..119 between the status row (38..51) and the file name row (120..132) as on S68; the 124x68 frames fill it'),
+        (0xA07B25C8, 0x52, y(82) + 1, 'audio playback wave animation: area top under the status row'),
         (0xA07B2714, 194, y(250) - top, 'video: height of the video area (56..250)'),
         (0xA07B2718, 194, y(250) - top, 'video: centre on the video area height'),
         (0xA07B2724, 57, top, 'video: + video area top'),

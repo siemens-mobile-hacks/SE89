@@ -270,11 +270,11 @@ Settings > Phone settings > Memory assist. is a romized Java screen that draws i
 
 ## Feedback dialog icon box
 
-Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1320..1327) 26x87 or 32x85. The dialog content is at least as high as the box and the icon, and the popup has a 58 px content area (popup RECT 58..133 less an 18 px top row), so with 85 the content scrolled (Stopwatch "Save changes?"; S68: box 24x80 in a 16 px taller popup). The box is 32x52 and tools/gen_pics.py cuts the built-in icons to the 52 rows around the picture. The text next to it starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 puts it at x 40, width 82. Popups without the icon box use x 14, width 212 and a 14 px margin; S68 8, 116 and 10.
+Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1316, 1317, 1324..1327) 26x87 or 32x85. The dialog content is at least as high as the box and the icon, and the popup has a 58 px content area (popup RECT 58..133 less an 18 px top row), so with 85 the content scrolled (Stopwatch "Save changes?"; S68: box 24x80 in a 16 px taller popup). The box is 32x52 and tools/gen_pics.py cuts the built-in icons to the 52 rows around the picture. The text next to it starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 puts it at x 40, width 82. Popups without the icon box use x 14, width 212 and a 14 px margin; S68 8, 116 and 10.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A0A2FA06 | 154 | 52 | feedback dialog icon box height 154 -> 52: the dialog content is at least this high and scrolled in the 58 px content area of the popup (Stopwatch "Save changes?"); the icons (PIT 1320..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup) |
+| A0A2FA06 | 154 | 52 | feedback dialog icon box height 154 -> 52: the dialog content is at least this high and scrolled in the 58 px content area of the popup (Stopwatch "Save changes?"); the icons (PIT 1316, 1317, 1324..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup) |
 | A0A2FA0A | 58 | 32 | feedback dialog icon box width 58 -> 32 |
 | A09606C6 | 78 | 40 | feedback dialog text x next to the icon box (S68 A08052B2) |
 | A09606C8 | 148 | 82 | feedback dialog text width (S68 A08052B4) |
@@ -979,7 +979,7 @@ The Java app is the S68 one with EL71 art: the zone x values (WorldClockCore zon
 
 ## Media player "Refreshing database" popup
 
-The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with children from a template at A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar at y 149. In the SE89 popup the hourglass was against the right edge and the progress bar under the popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); the hourglass picture is drawn 29 px below its rect top, so the rect starts higher. The positions are relative to the popup, which is now 0,56 (the inside of the theme popup frame, see GUI definitions) instead of 6,46, so they are -6 and +10 more than in that layout and the children stay where they were on the screen (the text 2 px lower, at the popup top).
+The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with children from a template at A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar at y 149. In the SE89 popup the hourglass was against the right edge and the progress bar under the popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); the hourglass picture is drawn 29 px below its rect top, so the rect starts higher. The positions are relative to the popup, which is now 0,56 (the inside of the theme popup frame, see GUI definitions) instead of 6,46, so they are -6 and +10 more than in that layout and the children stay where they were on the screen (the text 2 px lower, at the popup top). The hourglass frames are PIT 1318..1323 (list A08B4898), drawn at the rect top: all six are S75 26x87 pictures with the glass at rows 29..50 (tools/icons.py MANUAL, as S68/S75 draw theirs). Before, two were scaled EL71 art and four were cut to 52 rows around their own picture, so the glass sat 11..29 px below the rect top and jumped between frames.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -1055,7 +1055,7 @@ S68 and S75 draw the dialer over the wallpaper: the date and clock row (white, a
 
 ## Dictaphone and voice recording playback
 
-The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out its record screen from the template A08B4E40 with absolute EL71 rects: the label, the elapsed/total times and the progress bar were at y 196..276, below the screen, and the reels animation (A07F8F40, frames A08B91A8) is placed at a fixed y 111, over where they now are. The S68 template (A041A28C..) has the same items at y 112..150, which fall in the SE89 main area as they are; the reels are moved to y 58 (S68 42 + 16 for the icon bar). Playing a recording opens the media player without a track list: its wave animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and the time row; it is centred in 56..118 instead, between the status row and the name, as on S68.
+The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out its record screen from the template A08B4E40 with absolute EL71 rects: the label, the elapsed/total times and the progress bar were at y 196..276, below the screen, and the reels animation (A07F8F40, frames A08B91A8) is placed at a fixed y 111, over where they now are. The S68 template (A041A28C..) has the same items at y 112..150, which fall in the SE89 main area as they are; the reels are moved to y 58 (S68 42 + 16 for the icon bar). Playing a recording opens the media player without a track list: its wave animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and the time row; it is centred in 52..119 instead, between the status row (38..51) and the name (120..132), as on S68. The wave frames (Options > Show animat.; PIT 1108..1116, list A08978CC) are all S75 124x68 pictures (tools/icons.py MANUAL), which fill that area. The player (A07B2540) places the animation and repaints its background over one rect of the first frame's size: with seven frames scaled EL71 121x50 and two S75 124x68 ones, the taller frames left their lower rows (y 112..123) on the screen.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -1065,8 +1065,8 @@ The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out it
 | A08B4F34 | 00006200ef007c00 | 0000380083004700 | dictaphone: status row (S68 A041A2EC) (0, 98, 239, 124) -> (0, 56, 131, 71) |
 | A08B4F50 | 4100fa00ae001401 | 2300850060009400 | dictaphone: progress bar (S68 A041A308) (65, 250, 174, 276) -> (35, 133, 96, 148) |
 | A07F8F88 | 111 | 58 | dictaphone reels animation: y 111 -> 58 (S68 reels at 42 without the icon bar), above the label at 112 |
-| A07B25BC | 128 | 62 | audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the status row and the file name row (120..132) as on S68 |
-| A07B25C8 | 82 | 56 | audio playback wave animation: area top |
+| A07B25BC | 128 | 68 | audio playback wave animation: y = (128 - h) / 2 + 82, centred in 52..119 between the status row (38..51) and the file name row (120..132) as on S68; the 124x68 frames fill it |
+| A07B25C8 | 82 | 52 | audio playback wave animation: area top under the status row |
 
 ## PIN and phone code entry
 

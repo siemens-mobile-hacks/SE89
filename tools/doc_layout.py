@@ -114,7 +114,7 @@ SECTIONS = [
      [(0xA02C3006, 0xA02C300C), (0xA037590F, 0xA0375B7E)]),
     ('Feedback dialog icon box',
      'Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme '
-     'icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1320..1327) '
+     'icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1316, 1317, 1324..1327) '
      '26x87 or 32x85. The dialog content is at least as high as the box and the icon, and the popup has a '
      '58 px content area (popup RECT 58..133 less an 18 px top row), so with 85 the content scrolled '
      '(Stopwatch "Save changes?"; S68: box 24x80 in a 16 px taller popup). The box is 32x52 and '
@@ -310,7 +310,11 @@ SECTIONS = [
      'the hourglass picture is drawn 29 px below its rect top, so the rect starts higher. The positions are '
      'relative to the popup, which is now 0,56 (the inside of the theme popup frame, see GUI definitions) '
      'instead of 6,46, so they are -6 and +10 more than in that layout and the children stay where they were '
-     'on the screen (the text 2 px lower, at the popup top).',
+     'on the screen (the text 2 px lower, at the popup top). The hourglass frames are PIT 1318..1323 (list '
+     'A08B4898), drawn at the rect top: all six are S75 26x87 pictures with the glass at rows 29..50 '
+     '(tools/icons.py MANUAL, as S68/S75 draw theirs). Before, two were scaled EL71 art and four were cut to '
+     '52 rows around their own picture, so the glass sat 11..29 px below the rect top and jumped between '
+     'frames.',
      [(0xA08B47B4, 0xA08B4820)]),
     ('Wait popup icon box',
      'Icon popups built by A0A2F94A take their icon box {w, h} from +0x120 of a popup style. In all nine '
@@ -376,7 +380,11 @@ SECTIONS = [
      'y 112..150, which fall in the SE89 main area as they are; the reels are moved to y 58 (S68 42 + 16 '
      'for the icon bar). Playing a recording opens the media player without a track list: its wave '
      'animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and '
-     'the time row; it is centred in 56..118 instead, between the status row and the name, as on S68.',
+     'the time row; it is centred in 52..119 instead, between the status row (38..51) and the name (120..132), '
+     'as on S68. The wave frames (Options > Show animat.; PIT 1108..1116, list A08978CC) are all S75 124x68 '
+     'pictures (tools/icons.py MANUAL), which fill that area. The player (A07B2540) places the animation and '
+     'repaints its background over one rect of the first frame\'s size: with seven frames scaled EL71 121x50 '
+     'and two S75 124x68 ones, the taller frames left their lower rows (y 112..123) on the screen.',
      [(0xA08B4ED4, 0xA08B4F50), (0xA07F8F88, 0xA07F8F88), (0xA07B25BC, 0xA07B25C8)]),
     ('PIN and phone code entry',
      'The code entry (Settings > Security > PIN codes, phone code) draws four balls and the prompt from '

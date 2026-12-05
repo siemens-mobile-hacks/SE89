@@ -13,7 +13,7 @@ puts data there and gives FF as the old bytes needs the optional patch applied f
 |---|---|---|---|---|---|
 | 12FA094 | 15BFFFF | 2908012 (2.77 MB) | FF in `SE89_initial.bin` and in EL71v45 | FF run between the end of firmware data (12FA093) and the language pack (15C0000); load trace (below) saw only the SIM strings | **12FFE7C..12FFEFF** scrolling text popup inset stub (`02_layout_code`, Thumb code); **12FFF00..12FFF37** media time row stub (`02_layout_code`, ARM code); **12FFF40..12FFF6B** Messages capacity line-gap stub (`02_layout_code`, Thumb code); **12FFF70..12FFFFB** dialer wallpaper stub (`02_layout_code`, ARM code); **15BFE00..15BFECF** SIM tab strings (`55_sim_tab_strings`) |
 | 19AF718 | 1AFFFFF | 1378536 (1.31 MB) | 19AF718..19F6F4F: EL71 font data left unused by `30_fonts_s68`, **erased to FF** by the optional `90_optional_erase_free_space` (fonts section, `tools/gen_fonts.py`), 292920 bytes; 19F6F50..1AFFFFF: FF in EL71v45, the unused end of the language pack before the picture resources at 1B00000 | static: the fonts are reached only through the language pack header (A15C001C/A15C0020), no pointer into the old data; load traces (below) | none |
-| 1CB3343 | 1FFFFFF | 3460285 (3.30 MB) | 1CB3343..1FEBA45: EL71 picture data left unused by `40_pictures`, **erased to FF** by the optional `90_optional_erase_free_space` (pictures section, `tools/gen_pics.py`), 3376899 bytes; 1FEBA46..1FFFFFF: FF in EL71v45 | static: every PIT entry points at new data, no word outside the PIT equals an EL71 picture address; load traces (below) | none |
+| 1CBB9C3 | 1FFFFFF | 3425853 (3.27 MB) | 1CBB9C3..1FEBA45: EL71 picture data left unused by `40_pictures`, **erased to FF** by the optional `90_optional_erase_free_space` (pictures section, `tools/gen_pics.py`), 3342467 bytes; 1FEBA46..1FFFFFF: FF in EL71v45 | static: every PIT entry points at new data, no word outside the PIT equals an EL71 picture address; load traces (below) | none |
 
 Free ranges in use, so subtract them before using the first range: 12FA094..12FFE7B (24040 bytes),
 12FFF38..12FFF3F (8 bytes), 12FFF6C..12FFF6F (4 bytes), 12FFFFC..15BFDFF (2883076 bytes), 15BFED0..15BFFFF (304 bytes).
@@ -23,7 +23,7 @@ Free ranges in use, so subtract them before using the first range: 12FA094..12FF
 - **19AF718** is where the converted fonts end. `tools/gen_fonts.py` packs them from 19348C4 over
   the EL71 fonts and leaves the rest of the old font data unused (the optional patch erases it), so the start of the free block moves
   with the fonts. It prints the boundary; [30_fonts_s68](patches/30_fonts_s68.md).
-- **1CB3343** is where the new pictures end. `tools/gen_pics.py` packs them from 1B07068 over the
+- **1CBB9C3** is where the new pictures end. `tools/gen_pics.py` packs them from 1B07068 over the
   EL71 pictures and leaves the rest of the area up to 1FEBA45 unused (the optional patch erases it), so a picture change moves the start
   of the free block (bigger pictures take from it). It prints the boundary and fails if the data
   does not fit; [40_pictures](patches/40_pictures.md).
