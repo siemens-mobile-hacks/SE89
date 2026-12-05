@@ -1,26 +1,34 @@
 # Themes in phone memory, and DeepBlue removed
 
-Files: `ffs/Data/Themes/SE89 <name>.sdt` for Siemens Mobile, Butterflies, Grid, Sunset and
-DeepBlue, made by `tools/gen_themes.py`; `ffs/delete.txt`, which lists `/Data/Themes/DeepBlue.sdt`.
+Files: `ffs/Data/Themes/SE89 Siemens Mobile.sdt` and `ffs/Data/Themes/SE89 DeepBlue.sdt`, made by
+`tools/gen_themes.py`; `ffs/delete.txt`, which lists `/Data/Themes/DeepBlue.sdt`. `gen_themes.py`
+also makes `build/themes/SE89 Butterflies.sdt`, `SE89 Grid.sdt` and `SE89 Sunset.sdt`, which are not
+installed.
 
 **Where they go:** `0:\Themes\` on the phone (drive 0: is the Data drive, FFS_0), shown in
-My stuff > Themes. Delete `0:\Themes\DeepBlue.sdt` there and copy the five .sdt files in with a file
+My stuff > Themes. Delete `0:\Themes\DeepBlue.sdt` there and copy the two .sdt files in with a file
 manager or OBEX. `tools/build.py` does both for `build/SE89.bin` (`--no-ffs` leaves them out): it runs
 `gen_themes.py`, then `tools/ffs.mjs install`, which first deletes the files `ffs/delete.txt` lists
 (one path per line, `#` comments; a path the flash does not have is skipped, as on the EL71 2022
 flash) and then writes every file under `ffs/Data`, `ffs/Cache` and `ffs/Config`. They are files and
 not patches because a file's place in the flash changes whenever the filesystem is written.
+`gen_themes.py` deletes any other .sdt in `ffs/Data/Themes` (the .sdt files are not in git, so
+copies from older runs could otherwise be installed). The three other themes can be copied to
+`0:\Themes` or to a memory card's `Themes` folder by hand.
 
 **Why:** SE89 only accepts 132x176 themes (`doc/patches/20_themes_132x176.md`). The EL71 default
 theme DeepBlue (1.3 MB, 240x320) that SE89_initial.bin keeps in `0:\Themes` cannot be previewed or
-activated ("File corrupt. Operation failed!"). S68 ships its four themes in phone memory, so SE89
-ships those, converted, plus a 132x176 version of DeepBlue. Activating a theme copies its pictures to
+activated ("File corrupt. Operation failed!"). SE89 ships S68's Siemens Mobile, converted, which the
+build activates, and a 132x176 version of DeepBlue, the EL71 theme. Butterflies, Grid and Sunset
+(2.4 MB together) are left out because drive 0: is small: after the build My stuff > Options >
+Drive info shows 5.72 MB free of 17.57 MB (3.26 MB with all five themes installed). Activating a
+theme copies its pictures to
 `0:\ActiveTheme\Slot0` (and its wallpaper, animations and sounds to `0:\Pictures` and `0:\Sounds`), so
 the active theme does not depend on the .sdt file: deleting DeepBlue.sdt changes nothing else, and
 `build.py --theme` activates a theme from the emulated memory card as before.
 
-**Not in git, made at build time:** the .sdt files (3.7 MB together) are made from the fullflashes the
-build already needs, like `build/SE89.bin`, and are listed in `.gitignore`:
+**Not in git, made at build time:** the .sdt files (1.3 MB shipped, 2.4 MB in `build/themes`) are made
+from the fullflashes the build already needs, like `build/SE89.bin`, and are listed in `.gitignore`:
 
 | theme | source | conversion |
 |---|---|---|

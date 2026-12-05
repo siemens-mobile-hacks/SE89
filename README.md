@@ -104,8 +104,9 @@ same for the files in `ffs/` and says where each one goes on the phone.
   popup, Create new, SMS editor, save dialog, dialer, Settings, Phone settings, Language, idle.
 - `tools/compare.sh <out.png> <dir>...`: one labelled row per screenshot set.
 - `tools/make_theme.py <in.sdt> <out.sdt>`: makes a 132x176 (S68/S75) or 240x320 (EL71) theme one
-  that SE89 accepts; `tools/gen_themes.py` makes the themes shipped in `ffs/Data/Themes`
-  (`doc/files/themes.md`) and `tools/gen_builtin_theme.py` the built-in "Standard" theme in
+  that SE89 accepts; `tools/gen_themes.py` makes the two themes shipped in `ffs/Data/Themes`
+  (SE89 Siemens Mobile and SE89 DeepBlue) and the other converted S68 themes in `build/themes`, not
+  installed (`doc/files/themes.md`), and `tools/gen_builtin_theme.py` the built-in "Standard" theme in
   `ffs/Config/Default` (`doc/files/builtin_theme.md`), both run by `build.py`.
 - Screenshots live in `screenshots/<set>/` (`screenshots/explore/` is scratch, not committed);
   temporary files go to `tmp/`.
