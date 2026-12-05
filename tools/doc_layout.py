@@ -54,17 +54,16 @@ SECTIONS = [
     ('Network icon',
      'The signal strength picture is drawn at the left of the icon bar (EL71 52x16 at 6,4, with a GPRS '
      'or EDGE label in the picture). SE89 uses the S68/S75 signal pictures (29x14); with GPRS or EDGE '
-     'the picture has the S75 GPRS icon (or an EDGE icon drawn like it) right of the signal, 45x14 '
-     '(tools/icons.py). It is placed as on S68 at 3,2; the rect cleared and checked for redraw is '
-     '3..47 x 2..15 for the wider picture (S68 3..33).',
+     'the label is written over their lower right as in EL71 (tools/icons.py). It is placed as on S68: '
+     'at 3,2, with the rect 3..33 x 2..15 cleared and checked for redraw.',
      [(0xA05C25E4, 0xA05C261A)]),
     ('Icon bar middle icons',
      'Status icons that appear while something is going on (the envelope while an SMS is sent, alarm, '
      'call divert, ...) are spread over a region between the network icon and the battery (A05C2A40): '
      'EL71 x 58, 124 px wide (two icons: fixed x 88 and gap 30), cleared with a rect 62..180, at y 4. '
-     'S68 spreads them over 33..100 at y 2. On SE89 the region is 48..100, right of the network icon '
-     'with its GPRS icon (3..47) and left of the battery (101), at y 2..15 as the other icon bar '
-     'pictures; two icons get the gap (53 - 32) / 3. EL71 counts 16 px per icon, so three fit; more '
+     'S68 spreads them over 33..100 at y 2. On SE89 the region is 34..100, right of the network icon '
+     '(3..33) and left of the battery (101), at y 2..15 as the other icon bar pictures; two icons get '
+     'the gap (67 - 32) / 3. EL71 counts 16 px per icon, so four fit (S68 shows at most four); more '
      'would overlap each other.',
      [(0xA05C2A36, 0xA05C2B18)]),
     ('Idle screen',

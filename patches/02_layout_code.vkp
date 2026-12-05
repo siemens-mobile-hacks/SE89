@@ -53,20 +53,20 @@
 05C2BF6: 0421 0221 ; 4 -> 2: battery picture y (S68 A0267D58)
 05C2BF8: B620 6520 ; 182 -> 101: battery picture x (S68 A0267D5A)
 05C25E4: 1323 0F23 ; 19 -> 15: network redraw check rect y2 (S68 A02677E8)
-05C25E6: 3922 2F22 ; 57 -> 47: network redraw check rect x2: signal + GPRS icon (S68 A02677EA: 0x21)
+05C25E6: 3922 2122 ; 57 -> 33: network redraw check rect x2 (S68 A02677EA: 0x21)
 05C25E8: 0421 0221 ; 4 -> 2: network redraw check rect y (S68 A02677EC)
 05C25EA: 0620 0320 ; 6 -> 3: network redraw check rect x (S68 A02677EE)
 05C2600: 1321 0F21 ; 19 -> 15: network rect y2 (S68 A0267802)
 05C2606: 0422 0222 ; 4 -> 2: network rect y (S68 A0267808)
 05C2608: 0621 0321 ; 6 -> 3: network rect x (S68 A026780A)
-05C260A: 3923 2F23 ; 57 -> 47: network rect x2 (S68 A026780C: 0x21)
+05C260A: 3923 2123 ; 57 -> 33: network rect x2 (S68 A026780C: 0x21)
 05C2618: 0421 0221 ; 4 -> 2: network picture y (S68 A026781A)
 05C261A: 0620 0320 ; 6 -> 3: network picture x (S68 A026781C)
-05C2A42: 7C21 3521 ; 124 -> 53: icon bar middle icons: region width 124 -> 53 (48..100)
-05C2A56: 3A30 3030 ; 58 -> 48: icon bar middle icons: region x 58 -> 48, right of the network icon and GPRS icon (3..47)
-05C2A36: 1E20 0720 ; 30 -> 7: icon bar middle icons: 2 icons: gap (124 - 32) / 3 -> (53 - 32) / 3
-05C2A3A: 5824 3724 ; 88 -> 55: icon bar middle icons: 2 icons: first x 58 + gap
-05C2A94: 3E21 3021 ; 62 -> 48: icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23)
+05C2A42: 7C21 4321 ; 124 -> 67: icon bar middle icons: region width 124 -> 67 (34..100; S68 A0267BC6: 68)
+05C2A56: 3A30 2230 ; 58 -> 34: icon bar middle icons: region x 58 -> 34, right of the network icon (3..33; S68 A0267BDC: 33)
+05C2A36: 1E20 0B20 ; 30 -> 11: icon bar middle icons: 2 icons: gap (124 - 32) / 3 -> (67 - 32) / 3
+05C2A3A: 5824 2D24 ; 88 -> 45: icon bar middle icons: 2 icons: first x 58 + gap
+05C2A94: 3E21 2221 ; 62 -> 34: icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23)
 05C2A96: B423 6423 ; 180 -> 100: icon bar middle icons: clear rect x2, left of the battery (S68 A0267C12: 0x63)
 05C2A8C: 1321 0F21 ; 19 -> 15: icon bar middle icons: clear rect y2 (S68 A0267C08)
 05C2A92: 0422 0222 ; 4 -> 2: icon bar middle icons: clear rect y (S68 A0267C0E)
