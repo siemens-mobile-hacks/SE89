@@ -59,13 +59,16 @@ SECTIONS = [
      [(0xA05C25E4, 0xA05C261A)]),
     ('Icon bar middle icons',
      'Status icons that appear while something is going on (the envelope while an SMS is sent, alarm, '
-     'call divert, ...) are spread over a region between the network icon and the battery (A05C2A40): '
-     'EL71 x 58, 124 px wide (two icons: fixed x 88 and gap 30), cleared with a rect 62..180, at y 4. '
-     'S68 spreads them over 33..100 at y 2. On SE89 the region is 34..100, right of the network icon '
-     '(3..33) and left of the battery (101), at y 2..15 as the other icon bar pictures; two icons get '
-     'the gap (67 - 32) / 3. EL71 counts 16 px per icon, so four fit (S68 shows at most four); more '
-     'would overlap each other.',
-     [(0xA05C2A36, 0xA05C2B18)]),
+     'silent mode, keypad lock, call divert, ...) are spread over a region between the network icon and '
+     'the battery (A05C2A40): EL71 shows at most 6 icons of 16 px over x 58, 124 px wide, with the gap '
+     '(124 - 16n) / (n + 1) (special cases: 2 icons at x 88 with gap 30, 5 icons at x 72 with gap 4), '
+     'cleared with a rect 62..180, at y 4. S68 (A0267BB8) shows at most 4 icons of 14 px over x 33, 68 px '
+     'wide, with the gap (68 - 14n) / (n + 1), cleared 35..99, at y 2. With only the region moved, SE89 '
+     'still spread 16 px per icon for the 14 px S75 pictures and 4 or more icons overlapped. The cap, '
+     'the region, the gap formula (rewritten in place: muls by 14 instead of the shift by 4), the icon '
+     'width in the redraw rect and the pitch are the S68 ones; the 2-icon case gets the S68 formula\'s '
+     'values (gap 13, x 46) and the 5-icon case can no longer happen. y 2..15 as the other icon bar pictures.',
+     [(0xA05C2A14, 0xA05C2B24)]),
     ('Idle screen',
      'Idle screen text rows (date, clock, operator name, info lines) and the info picture are placed '
      'with hardcoded widths and y values; mapped to the S68 idle rows, moved down by the icon bar.',

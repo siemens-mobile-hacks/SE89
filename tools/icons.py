@@ -57,6 +57,13 @@ MANUAL.update({1033: 1063, 951: 983})
 # Ring volume levels 0..5 (Settings > Ringtones > Volume row): EL71 draws level bars, S75 (and S68
 # 1542..1547) a bell that fills its box.
 MANUAL.update({1480 + k: 1524 + k for k in range(6)})
+# Icon bar status icons (middle of the icon bar: alarm, keypad lock, Bluetooth, call divert, GPRS,
+# ...). The neighbours of these were paired, these not (EL71 and S75 art differ), so they stayed scaled
+# EL71 11x11 next to 14x14 S75 ones: the 14 px silent bell (450) looked big next to the 11 px key (515).
+# Same order in both tables, checked on a sheet; EL71 483 (2+1), 485, 516..522 have no S75 picture.
+MANUAL.update({449: 498, 453: 502, 455: 504, 480: 529, 481: 530, 482: 531, 484: 532,
+               **{i: i + 47 for i in range(493, 500)}, 508: 557, 514: 563, 515: 564, 523: 568,
+               599: 590, 600: 591})
 
 # Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
 # Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479

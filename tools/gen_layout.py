@@ -16,7 +16,11 @@ SK = 22    # S68 softkey bar height
 # icon bar pictures (S68 A026761C, A02677E8, A0267BC4): 14 px high at y 2
 ICON_Y, ICON_Y2 = 2, 15
 NET_X, NET_X2 = 3, 33
-MID_X, MID_X2 = 34, 100
+# middle icons (S68 A0267BB8..A0267C9C): at most 4 icons of 14 px spread over 68 px from x 33,
+# cleared 35..99
+MID_X, MID_W, MID_ICON, MID_MAX = 33, 68, 14, 4
+MID_CLR_X, MID_CLR_X2 = 35, 99
+MID_GAP2 = (MID_W - 2 * MID_ICON) // 3
 BAT_X, BAT_X2 = 101, 128
 
 
@@ -155,14 +159,21 @@ def code_sites(L):
         (0xA05C260A, 0x39, NET_X2, 'network rect x2 (S68 A026780C: 0x21)'),
         (0xA05C2618, 4, ICON_Y, 'network picture y (S68 A026781A)'),
         (0xA05C261A, 6, NET_X, 'network picture x (S68 A026781C)'),
-        # middle icons (SMS sending, alarm, ...) spread between the network icon and the battery
-        # (S68 33..100, 14 px icons, at most 4); EL71 region 58..181, 16 px icons
-        (0xA05C2A42, 0x7C, MID_X2 + 1 - MID_X, 'icon bar middle icons: region width 124 -> 67 (34..100; S68 A0267BC6: 68)'),
-        (0xA05C2A56, 0x3A, MID_X, 'icon bar middle icons: region x 58 -> 34, right of the network icon (3..33; S68 A0267BDC: 33)'),
-        (0xA05C2A36, 0x1E, (MID_X2 + 1 - MID_X - 32) // 3, 'icon bar middle icons: 2 icons: gap (124 - 32) / 3 -> (67 - 32) / 3'),
-        (0xA05C2A3A, 0x58, MID_X + (MID_X2 + 1 - MID_X - 32) // 3, 'icon bar middle icons: 2 icons: first x 58 + gap'),
-        (0xA05C2A94, 0x3E, MID_X, 'icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23)'),
-        (0xA05C2A96, 0xB4, MID_X2, 'icon bar middle icons: clear rect x2, left of the battery (S68 A0267C12: 0x63)'),
+        # middle icons (SMS sending, alarm, silent, keypad lock, ...) spread between the network icon
+        # and the battery as S68 (33..100, 14 px icons, at most 4); EL71 region 58..181, 16 px icons, at
+        # most 6. The general gap formula (124 - 16n) / (n + 1) is rewritten in insn_sites.
+        (0xA05C2A14, 6, MID_MAX, 'icon bar middle icons: at most 6 -> 4 icons: cmp (S68 A0267BB8)'),
+        (0xA05C2A18, 6, MID_MAX, 'icon bar middle icons: at most 6 -> 4 icons: mov (S68 A0267BBC)'),
+        (0xA05C2A42, 0x7C, MID_ICON, 'icon bar middle icons: gap = (124 - 16n) / (n + 1) -> (68 - 14n) / (n + 1): '
+         'movs r1,#14 (S68 A0267BC4/A0267BC6: 14, 68)'),
+        (0xA05C2A56, 0x3A, MID_X, 'icon bar middle icons: region x 58 -> 33, first icon at x + gap (S68 A0267BDC: 0x21)'),
+        (0xA05C2A36, 0x1E, MID_GAP2, 'icon bar middle icons: 2 icons (EL71 special case): gap (124 - 32) / 3 -> '
+         '(68 - 28) / 3 as the S68 formula'),
+        (0xA05C2A3A, 0x58, MID_X + MID_GAP2, 'icon bar middle icons: 2 icons: first x 58 + gap -> 33 + gap'),
+        (0xA05C2AB2, 0xF, MID_ICON - 1, 'icon bar middle icons: redraw check rect x2 = x + 15 -> x + 13 (S68 A0267C2E)'),
+        (0xA05C2B24, 0x10, MID_ICON, 'icon bar middle icons: next x = x + gap + 16 -> + 14 (S68 A0267C9C)'),
+        (0xA05C2A94, 0x3E, MID_CLR_X, 'icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23)'),
+        (0xA05C2A96, 0xB4, MID_CLR_X2, 'icon bar middle icons: clear rect x2, left of the battery (S68 A0267C12: 0x63)'),
         (0xA05C2A8C, 0x13, ICON_Y2, 'icon bar middle icons: clear rect y2 (S68 A0267C08)'),
         (0xA05C2A92, 4, ICON_Y, 'icon bar middle icons: clear rect y (S68 A0267C0E)'),
         (0xA05C2AAC, 0x13, ICON_Y2, 'icon bar middle icons: redraw check rect y2 (S68 A0267C28)'),
@@ -491,6 +502,12 @@ def insn_sites():
         # and header tickers copy as their background (olive 0x9D00 from A8EA9D00). The screen
         # surface is 132x176 now, so the read is restored.
         (0xA0A19204, 0x4770, 0x6983, 'surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)'),
+        # icon bar middle icons (A05C2A40, r0 = n): r1 = 124 - (n << 4) -> 68 - 14 * n, as S68 A0267BC2
+        # (movs r3,#14; movs r1,#68; muls r0,r3; subs r1,r1,r0); r0 = n stays for the n + 1 that follows
+        (0xA05C2A44, 0x0100, 0x4341, 'icon bar middle icons: lsls r0,r0,#4 -> muls r1,r0 (r1 = 14n)'),
+        (0xA05C2A46, 0x1A09, 0x3900 | MID_W, 'icon bar middle icons: subs r1,r1,r0 -> subs r1,#68'),
+        (0xA05C2A48, 0x8A98, 0x4249, 'icon bar middle icons: ldrh r0,[r3,#0x14] (n again) -> negs r1,r1 '
+         '(68 - 14n; r0 is still n)'),
         # Openwave dialog (A01913A0, S68 A0159D84): icon box and margins in 16.16, S68 values
         # native symbol table (A0A25814): normal and cursor font [A0C60F78] (EL71 4, 15 px thin) -> 5
         (0xA0A2582C, 0x681A, 0x2205, 'symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like '

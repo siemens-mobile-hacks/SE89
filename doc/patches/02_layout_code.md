@@ -134,16 +134,20 @@ The signal strength picture is drawn at the left of the icon bar (EL71 52x16 at 
 
 ## Icon bar middle icons
 
-Status icons that appear while something is going on (the envelope while an SMS is sent, alarm, call divert, ...) are spread over a region between the network icon and the battery (A05C2A40): EL71 x 58, 124 px wide (two icons: fixed x 88 and gap 30), cleared with a rect 62..180, at y 4. S68 spreads them over 33..100 at y 2. On SE89 the region is 34..100, right of the network icon (3..33) and left of the battery (101), at y 2..15 as the other icon bar pictures; two icons get the gap (67 - 32) / 3. EL71 counts 16 px per icon, so four fit (S68 shows at most four); more would overlap each other.
+Status icons that appear while something is going on (the envelope while an SMS is sent, alarm, silent mode, keypad lock, call divert, ...) are spread over a region between the network icon and the battery (A05C2A40): EL71 shows at most 6 icons of 16 px over x 58, 124 px wide, with the gap (124 - 16n) / (n + 1) (special cases: 2 icons at x 88 with gap 30, 5 icons at x 72 with gap 4), cleared with a rect 62..180, at y 4. S68 (A0267BB8) shows at most 4 icons of 14 px over x 33, 68 px wide, with the gap (68 - 14n) / (n + 1), cleared 35..99, at y 2. With only the region moved, SE89 still spread 16 px per icon for the 14 px S75 pictures and 4 or more icons overlapped. The cap, the region, the gap formula (rewritten in place: muls by 14 instead of the shift by 4), the icon width in the redraw rect and the pitch are the S68 ones; the 2-icon case gets the S68 formula's values (gap 13, x 46) and the 5-icon case can no longer happen. y 2..15 as the other icon bar pictures.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A05C2A42 | 124 | 67 | icon bar middle icons: region width 124 -> 67 (34..100; S68 A0267BC6: 68) |
-| A05C2A56 | 58 | 34 | icon bar middle icons: region x 58 -> 34, right of the network icon (3..33; S68 A0267BDC: 33) |
-| A05C2A36 | 30 | 11 | icon bar middle icons: 2 icons: gap (124 - 32) / 3 -> (67 - 32) / 3 |
-| A05C2A3A | 88 | 45 | icon bar middle icons: 2 icons: first x 58 + gap |
-| A05C2A94 | 62 | 34 | icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23) |
-| A05C2A96 | 180 | 100 | icon bar middle icons: clear rect x2, left of the battery (S68 A0267C12: 0x63) |
+| A05C2A14 | 6 | 4 | icon bar middle icons: at most 6 -> 4 icons: cmp (S68 A0267BB8) |
+| A05C2A18 | 6 | 4 | icon bar middle icons: at most 6 -> 4 icons: mov (S68 A0267BBC) |
+| A05C2A42 | 124 | 14 | icon bar middle icons: gap = (124 - 16n) / (n + 1) -> (68 - 14n) / (n + 1): movs r1,#14 (S68 A0267BC4/A0267BC6: 14, 68) |
+| A05C2A56 | 58 | 33 | icon bar middle icons: region x 58 -> 33, first icon at x + gap (S68 A0267BDC: 0x21) |
+| A05C2A36 | 30 | 13 | icon bar middle icons: 2 icons (EL71 special case): gap (124 - 32) / 3 -> (68 - 28) / 3 as the S68 formula |
+| A05C2A3A | 88 | 46 | icon bar middle icons: 2 icons: first x 58 + gap -> 33 + gap |
+| A05C2AB2 | 15 | 13 | icon bar middle icons: redraw check rect x2 = x + 15 -> x + 13 (S68 A0267C2E) |
+| A05C2B24 | 16 | 14 | icon bar middle icons: next x = x + gap + 16 -> + 14 (S68 A0267C9C) |
+| A05C2A94 | 62 | 35 | icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23) |
+| A05C2A96 | 180 | 99 | icon bar middle icons: clear rect x2, left of the battery (S68 A0267C12: 0x63) |
 | A05C2A8C | 19 | 15 | icon bar middle icons: clear rect y2 (S68 A0267C08) |
 | A05C2A92 | 4 | 2 | icon bar middle icons: clear rect y (S68 A0267C0E) |
 | A05C2AAC | 19 | 15 | icon bar middle icons: redraw check rect y2 (S68 A0267C28) |
@@ -151,6 +155,9 @@ Status icons that appear while something is going on (the envelope while an SMS 
 | A05C2AF2 | 19 | 15 | icon bar middle icons: icon rect y2 |
 | A05C2AFC | 4 | 2 | icon bar middle icons: icon rect y |
 | A05C2B18 | 4 | 2 | icon bar middle icons: picture y (S68 A0267C90) |
+| A05C2A44 | 0100 | 4341 | icon bar middle icons: lsls r0,r0,#4 -> muls r1,r0 (r1 = 14n) |
+| A05C2A46 | 1A09 | 3944 | icon bar middle icons: subs r1,r1,r0 -> subs r1,#68 |
+| A05C2A48 | 8A98 | 4249 | icon bar middle icons: ldrh r0,[r3,#0x14] (n again) -> negs r1,r1 (68 - 14n; r0 is still n) |
 
 ## Idle screen
 

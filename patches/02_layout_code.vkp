@@ -62,12 +62,16 @@
 05C260A: 3923 2123 ; 57 -> 33: network rect x2 (S68 A026780C: 0x21)
 05C2618: 0421 0221 ; 4 -> 2: network picture y (S68 A026781A)
 05C261A: 0620 0320 ; 6 -> 3: network picture x (S68 A026781C)
-05C2A42: 7C21 4321 ; 124 -> 67: icon bar middle icons: region width 124 -> 67 (34..100; S68 A0267BC6: 68)
-05C2A56: 3A30 2230 ; 58 -> 34: icon bar middle icons: region x 58 -> 34, right of the network icon (3..33; S68 A0267BDC: 33)
-05C2A36: 1E20 0B20 ; 30 -> 11: icon bar middle icons: 2 icons: gap (124 - 32) / 3 -> (67 - 32) / 3
-05C2A3A: 5824 2D24 ; 88 -> 45: icon bar middle icons: 2 icons: first x 58 + gap
-05C2A94: 3E21 2221 ; 62 -> 34: icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23)
-05C2A96: B423 6423 ; 180 -> 100: icon bar middle icons: clear rect x2, left of the battery (S68 A0267C12: 0x63)
+05C2A14: 0628 0428 ; 6 -> 4: icon bar middle icons: at most 6 -> 4 icons: cmp (S68 A0267BB8)
+05C2A18: 0620 0420 ; 6 -> 4: icon bar middle icons: at most 6 -> 4 icons: mov (S68 A0267BBC)
+05C2A42: 7C21 0E21 ; 124 -> 14: icon bar middle icons: gap = (124 - 16n) / (n + 1) -> (68 - 14n) / (n + 1): movs r1,#14 (S68 A0267BC4/A0267BC6: 14, 68)
+05C2A56: 3A30 2130 ; 58 -> 33: icon bar middle icons: region x 58 -> 33, first icon at x + gap (S68 A0267BDC: 0x21)
+05C2A36: 1E20 0D20 ; 30 -> 13: icon bar middle icons: 2 icons (EL71 special case): gap (124 - 32) / 3 -> (68 - 28) / 3 as the S68 formula
+05C2A3A: 5824 2E24 ; 88 -> 46: icon bar middle icons: 2 icons: first x 58 + gap -> 33 + gap
+05C2AB2: 0F30 0D30 ; 15 -> 13: icon bar middle icons: redraw check rect x2 = x + 15 -> x + 13 (S68 A0267C2E)
+05C2B24: 1030 0E30 ; 16 -> 14: icon bar middle icons: next x = x + gap + 16 -> + 14 (S68 A0267C9C)
+05C2A94: 3E21 2321 ; 62 -> 35: icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23)
+05C2A96: B423 6323 ; 180 -> 99: icon bar middle icons: clear rect x2, left of the battery (S68 A0267C12: 0x63)
 05C2A8C: 1321 0F21 ; 19 -> 15: icon bar middle icons: clear rect y2 (S68 A0267C08)
 05C2A92: 0422 0222 ; 4 -> 2: icon bar middle icons: clear rect y (S68 A0267C0E)
 05C2AAC: 1323 0F23 ; 19 -> 15: icon bar middle icons: redraw check rect y2 (S68 A0267C28)
@@ -789,6 +793,9 @@
 07B2990: D40CD4E1 5A352DEA ; media time row: bar check -> stub A12FFF00 (b)
 12FFF00: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF D40CD4E1010050E39D00D40501005003A4009405200090050000A013000050E3A3CAD21A0030A0E300308DE50020A0E30010A0E3A6CAD2EA ; media time row: bar only when the total time is known
 0A19204: 7047 8369 ; surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)
+05C2A44: 0001 4143 ; icon bar middle icons: lsls r0,r0,#4 -> muls r1,r0 (r1 = 14n)
+05C2A46: 091A 4439 ; icon bar middle icons: subs r1,r1,r0 -> subs r1,#68
+05C2A48: 988A 4942 ; icon bar middle icons: ldrh r0,[r3,#0x14] (n again) -> negs r1,r1 (68 - 14n; r0 is still n)
 0A2582C: 1A68 0522 ; symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like S68 (A088AC78: its font 5)
 0A25832: 1A68 0522 ; symbol table cursor font: ldr r2,[r3] -> movs r2,#5
 0191848: 3F05 BF04 ; Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)
