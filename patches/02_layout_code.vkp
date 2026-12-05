@@ -420,11 +420,11 @@
 0C6C678: 0000B200EF00C900 00006E0083007C00 ; calendar: week row 5 (S68 + 16)
 0C6C680: 0000CA00EF00E100 00007D0083008B00 ; calendar: week row 6 (S68 + 16)
 02C1742: 103A 1020 ; PleaseWait: bipush 58 -> 32, icon item width
-02C1744: 11009A 110055 ; PleaseWait: sipush 154 -> 85, icon item height
-02C1750: 100A 1005 ; PleaseWait: bipush 10 -> 5, icon x
-02C1752: 1006 1003 ; PleaseWait: bipush 6 -> 3, icon y
+02C1744: 11009A 110050 ; PleaseWait: sipush 154 -> 80, icon item height (the wait animation height: smaller draws it at half size)
+02C1750: 100A 1004 ; PleaseWait: bipush 10 -> 4, icon x
+02C1752: 1006 1000 ; PleaseWait: bipush 6 -> 0, icon y
 02C1754: 103A 1020 ; PleaseWait: bipush 58 -> 32, icon box width
-02C1756: 11009A 110055 ; PleaseWait: sipush 154 -> 85, icon box height
+02C1756: 11009A 11004F ; PleaseWait: sipush 154 -> 79, icon box height (the panel height)
 02C177D: 110094 110052 ; PleaseWait: sipush 148 -> 82, text wrap width
 02C1822: 110094 110052 ; PleaseWait: sipush 148 -> 82, text wrap width
 02C1890: 110094 110052 ; PleaseWait: sipush 148 -> 82, text wrap width
@@ -432,18 +432,18 @@
 02C1962: 110094 110052 ; PleaseWait: sipush 148 -> 82, text wrap width
 02C19BE: 110094 110052 ; PleaseWait: sipush 148 -> 82, text wrap width
 02C1A1A: 110094 110052 ; PleaseWait: sipush 148 -> 82, text wrap width
-02C1A60: 1047 1027 ; PleaseWait: bipush 71 -> 39, text row y / row spacing (next to the icon)
-02C1A66: 1037 101E ; PleaseWait: bipush 55 -> 30, text row y / row spacing (next to the icon)
+02C1A60: 1047 1020 ; PleaseWait: bipush 71 -> 32, text row y / row spacing (next to the icon)
+02C1A66: 1037 1017 ; PleaseWait: bipush 55 -> 23, text row y / row spacing (next to the icon)
 02C1A6A: 1020 1012 ; PleaseWait: bipush 32 -> 18, text row y / row spacing (next to the icon)
-02C1A72: 1027 1015 ; PleaseWait: bipush 39 -> 21, text row y / row spacing (next to the icon)
-02C1A75: 1047 1027 ; PleaseWait: bipush 71 -> 39, text row y / row spacing (next to the icon)
-02C1A79: 1067 1039 ; PleaseWait: bipush 103 -> 57, text row y / row spacing (next to the icon)
-02C1A8B: 104E 1028 ; PleaseWait: bipush 78 -> 40, text x and width = panel width - x
-02C1A92: 104E 1028 ; PleaseWait: bipush 78 -> 40, text x and width = panel width - x
-02C1AAD: 104E 1028 ; PleaseWait: bipush 78 -> 40, text x and width = panel width - x
-02C1AB5: 104E 1028 ; PleaseWait: bipush 78 -> 40, text x and width = panel width - x
-02C1AD0: 104E 1028 ; PleaseWait: bipush 78 -> 40, text x and width = panel width - x
-02C1AD8: 104E 1028 ; PleaseWait: bipush 78 -> 40, text x and width = panel width - x
+02C1A72: 1027 100E ; PleaseWait: bipush 39 -> 14, text row y / row spacing (next to the icon)
+02C1A75: 1047 1020 ; PleaseWait: bipush 71 -> 32, text row y / row spacing (next to the icon)
+02C1A79: 1067 1032 ; PleaseWait: bipush 103 -> 50, text row y / row spacing (next to the icon)
+02C1A8B: 104E 1025 ; PleaseWait: bipush 78 -> 37, text x and width = panel width - x
+02C1A92: 104E 1025 ; PleaseWait: bipush 78 -> 37, text x and width = panel width - x
+02C1AAD: 104E 1025 ; PleaseWait: bipush 78 -> 37, text x and width = panel width - x
+02C1AB5: 104E 1025 ; PleaseWait: bipush 78 -> 37, text x and width = panel width - x
+02C1AD0: 104E 1025 ; PleaseWait: bipush 78 -> 37, text x and width = panel width - x
+02C1AD8: 104E 1025 ; PleaseWait: bipush 78 -> 37, text x and width = panel width - x
 02C1BD9: 1044 1025 ; PleaseWait: bipush 68 -> 37, text row y / row spacing (without icon)
 02C1BE1: 1020 1012 ; PleaseWait: bipush 32 -> 18, text row y / row spacing (without icon)
 02C1C0B: 1034 101D ; PleaseWait: bipush 52 -> 29, text row y / row spacing (without icon)

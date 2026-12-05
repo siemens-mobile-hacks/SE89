@@ -982,8 +982,14 @@ def please_wait_sites():
 
     Panel.append(item, x, y, w, h) throws IllegalArgumentException when the item does not fit in
     the panel, and the EL71 58x154 icon box at y 6 does not fit in the 116 px SE89 main area
-    (Organiser > Time zones). Sizes are scaled like the feedback dialog (55%), text at x 40 with
-    82 px wrap width as in S68 popups.
+    (Organiser > Time zones).
+
+    The panel is the small popup RECT (0,56,131,135), 79 px high for Panel.append. The icon item is
+    an ImageItem of the theme wait animation (24x80 in the S68 themes); it draws the picture at full
+    size only when the item is at least as high as the picture, otherwise at half size. So the item
+    is 32x80 (the native wait popup icon box) and is appended as 32x79 at 4,0: the bottom picture row
+    is transparent. The text rows are those of the native wait popup (one line at y 32), at x 37 with
+    the 82 px wrap width of S68 popups.
     """
     out = []
 
@@ -994,18 +1000,18 @@ def please_wait_sites():
         out.append((a, f'11{o:04x}', f'11{n:04x}', f'PleaseWait: sipush {o} -> {n}, {what}'))
 
     bi(0xA02C1742, 58, 32, 'icon item width')
-    si(0xA02C1744, 154, 85, 'icon item height')
-    bi(0xA02C1750, 10, 5, 'icon x')
-    bi(0xA02C1752, 6, 3, 'icon y')
+    si(0xA02C1744, 154, 80, 'icon item height (the wait animation height: smaller draws it at half size)')
+    bi(0xA02C1750, 10, 4, 'icon x')
+    bi(0xA02C1752, 6, 0, 'icon y')
     bi(0xA02C1754, 58, 32, 'icon box width')
-    si(0xA02C1756, 154, 85, 'icon box height')
+    si(0xA02C1756, 154, 79, 'icon box height (the panel height)')
     for a in (0xA02C177D, 0xA02C1822, 0xA02C1890, 0xA02C18FE, 0xA02C1962, 0xA02C19BE, 0xA02C1A1A):
         si(a, 148, 82, 'text wrap width')
-    for a, o, n in ((0xA02C1A60, 71, 39), (0xA02C1A66, 55, 30), (0xA02C1A6A, 32, 18), (0xA02C1A72, 39, 21),
-                    (0xA02C1A75, 71, 39), (0xA02C1A79, 103, 57)):
+    for a, o, n in ((0xA02C1A60, 71, 32), (0xA02C1A66, 55, 23), (0xA02C1A6A, 32, 18), (0xA02C1A72, 39, 14),
+                    (0xA02C1A75, 71, 32), (0xA02C1A79, 103, 50)):
         bi(a, o, n, 'text row y / row spacing (next to the icon)')
     for a in (0xA02C1A8B, 0xA02C1A92, 0xA02C1AAD, 0xA02C1AB5, 0xA02C1AD0, 0xA02C1AD8):
-        bi(a, 78, 40, 'text x and width = panel width - x')
+        bi(a, 78, 37, 'text x and width = panel width - x')
     for a, o, n in ((0xA02C1BD9, 68, 37), (0xA02C1BE1, 32, 18), (0xA02C1C0B, 52, 29), (0xA02C1C13, 32, 18),
                     (0xA02C1C1C, 32, 18), (0xA02C1C5D, 36, 20), (0xA02C1C65, 32, 18), (0xA02C1C6E, 32, 18),
                     (0xA02C1C77, 32, 18)):

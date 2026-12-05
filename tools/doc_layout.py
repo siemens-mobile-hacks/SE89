@@ -259,10 +259,17 @@ SECTIONS = [
     ('"Please wait" panel (romized Java com/siemens/mp/lcdui/PleaseWait)',
      'Organiser > Time zones showed a Java IllegalArgumentException. Its "Please wait" panel appends a '
      '58x154 icon box at y 6 (A02C175A), and Panel.append (A030D37C) throws when an item does not fit in '
-     'the panel: 6 + 154 is more than the 116 px SE89 main area. The icon box is 32x85 as in the feedback '
-     'dialog (theme icons are 55% of EL71), the text rows next to it start at x 40 (S68 popups) with an 82 px '
-     'wrap width, and the row positions and the 32 px row spacing are scaled by 0.55 (both variants, with '
-     'and without icon, A02C1B68). S68 has no PleaseWait class.',
+     'the panel: 6 + 154 is more than the 116 px SE89 main area. The panel is the small popup RECT '
+     '(0,56,131,135; see GUI definitions), which Panel.append takes as 79 px high. The icon is an ImageItem of '
+     'the theme wait animation, the same 4-ball GIF the native wait popup draws (24x80 in the S68 themes, not '
+     'a PIT picture). The item draws it at full size only when the item is as high as the picture, else at half '
+     'size. When the popup RECT shrank from the main area to 0,56,131,135, a 32x85 box at y 3 no longer '
+     'fitted: Panel.append threw, PleaseWait caught it and showed the panel without the balls (PhotoEditor, '
+     'My stuff > picture > Options > Edit). Now the item is 32x80, as the native wait popup icon box, appended as '
+     '32x79 at 4,0 (the bottom picture row is transparent). The balls are at x 13..29 as in the native popup '
+     'and 2 px lower (y 58; 0 is the lowest the panel allows). The text rows are those of the native wait popup '
+     '(one line at y 32, rows 18 px apart) at x 37 with the 82 px wrap width of S68 popups. The rows of the '
+     'variant without icon (A02C1B68) are scaled by 0.55.',
      [(0xA02C1742, 0xA02C1C77)]),
     ('Time zones (romized Java com/siemens/mp/app/worldclock)',
      'The Java app is the S68 one with EL71 art: the zone x values (WorldClockCore zone list) are in S68 map '
