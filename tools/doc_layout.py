@@ -24,7 +24,7 @@ SECTIONS = [
      'layer is the screen buffer every screen draws into; at 240x320 it is larger than the S68 display '
      'and drawing goes off the visible area. Each value is the one the S68v52 firmware has at the '
      'matching code (address in brackets).',
-     [(0xA08DC09A, 0xA08DC0A4), (0xA05AB6F6, 0xA05AB6FC), (0xA05C39F8, 0xA05C39FA), (0xA0A2D172, 0xA0A2D174),
+     [(0xA08DC09A, 0xA08DC0A4), (0xA05AB6F6, 0xA05AB6FC), (0xA0A2D172, 0xA0A2D174),
       (0xA071053A, 0xA071053C), (0xA0A2D066, 0xA0A2D066), (0xA0A2D14C, 0xA0A2D14C)]),
     ('Icon bar and header',
      'EL71 has a 24 px icon bar and a 32 px header. SE89 keeps the icon bar, shrunk to 16 px, '
@@ -459,6 +459,19 @@ SECTIONS = [
      'icon 2 px further right): with the date and clock row at the S68 place (01_layout_rects) the icons and '
      'digits are where S68 has them, in 12 h and 24 h mode.',
      [(0xA05C3226, 0xA05C3398)]),
+    ('Idle after a missed event',
+     'After a missed event (an alarm that rang until it stopped, a missed appointment) the idle (A05C33BC) '
+     'lists the missed events above the softkeys ("1 other event" with the event icon 600, up to three '
+     'lines) and A05C3F90 puts a picture over the left softkey area (the mailbox with a flag, 661, whose '
+     'key opens the missed events Inbox). Both used EL71 y values: the lines are moved to the row by '
+     'A05C317C, at y 255/223/191 (the bottom line first), and the softkey picture was drawn at '
+     '6,291 with the wallpaper cleared behind it in 1,291,107,319, all below the 176 px screen, so the left '
+     'softkey was blank (only its key worked). The lines are at y 134/116/98, the bottom one with its text '
+     'where S68 has it (glyphs y 136..147), and the row icon, which A05C2F1C drew at the row y + 6, is at '
+     'the row y as on S68 (icon y 134). The softkey picture area takes the S75 values (A02FFBD2..A02FFCC6, '
+     'S75 has the same 55x15 pictures; S68 draws its smaller ones at y 160): rect 1,158,58,175, picture y '
+     '158, the second picture (1) at 56,164.',
+     [(0xA05C2FCE, 0xA05C2FCE), (0xA05C318C, 0xA05C3194), (0xA05C39EE, 0xA05C39FA), (0xA05C3FA8, 0xA05C4110)]),
     ('Alarm clock ringing',
      'The ringing alarm screen (GUI A08785C4, created by A07109B4) has an animation item with its own RECT '
      'and two text items ("Alarm clock" and the alarm time) with an absolute row y, all in EL71 '

@@ -12,8 +12,6 @@ EL71 code builds its screen size from immediates (240 = 0xF0, 320 = 0xFF + 0x41)
 |---|---|---|---|
 | A05AB6F6 | 255 | 176 | screen height 0xFF+0x41 (S68 A0252EB8: 176) |
 | A05AB6F8 | 65 | 0 |  |
-| A05C39F8 | 255 | 175 | screen y2 0xFF+0x40 (S68 A02D533A: 175) |
-| A05C39FA | 64 | 0 |  |
 | A071053A | 255 | 175 | screen y2 0xFF+0x40 (S68 A032FEBA: 175) |
 | A071053C | 64 | 0 |  |
 | A0A2D172 | 255 | 176 | screen height 0xFF+0x41 (S68 A08924BC: 176) |
@@ -1282,6 +1280,45 @@ A05C31A6 draws the alarm and reminder status icons left of the idle clock: x = r
 | A05C328A | 1840 | 43C0 | idle reminder icon y: adds r0,r0,r1 -> mvns r0,r0: y = row top - 1 (S68 A02D4C08) |
 | A05C334E | 1808 | 43C8 | idle alarm icon y: adds r0,r1,r0 -> mvns r0,r1: y = row top - 1 (S68 A02D4C92) |
 | A05C3246 | 3E01 | 3601 | idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> + 1: subs r6,#1 -> adds r6,#1 (S68 A02D4BEE), 2 px right of where the alarm icon would be |
+
+## Idle after a missed event
+
+After a missed event (an alarm that rang until it stopped, a missed appointment) the idle (A05C33BC) lists the missed events above the softkeys ("1 other event" with the event icon 600, up to three lines) and A05C3F90 puts a picture over the left softkey area (the mailbox with a flag, 661, whose key opens the missed events Inbox). Both used EL71 y values: the lines are moved to the row by A05C317C, at y 255/223/191 (the bottom line first), and the softkey picture was drawn at 6,291 with the wallpaper cleared behind it in 1,291,107,319, all below the 176 px screen, so the left softkey was blank (only its key worked). The lines are at y 134/116/98, the bottom one with its text where S68 has it (glyphs y 136..147), and the row icon, which A05C2F1C drew at the row y + 6, is at the row y as on S68 (icon y 134). The softkey picture area takes the S75 values (A02FFBD2..A02FFCC6, S75 has the same 55x15 pictures; S68 draws its smaller ones at y 160): rect 1,158,58,175, picture y 158, the second picture (1) at 56,164.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A05C2FCE | 6 | 0 | idle text row icon y = row y + 6 -> + 0: the missed event icon level with the text (S68 icon y 134, glyphs 136..147) |
+| A05C318C | 255 | 134 | idle missed event line 1 (bottom) y 255 -> 134 (S68 glyphs y 136..147) |
+| A05C3190 | 223 | 116 | idle missed event line 2 y 223 -> 116 (18 px up) |
+| A05C3194 | 191 | 98 | idle missed event line 3 y 191 -> 98 |
+| A05C39EE | 255 | 158 | idle bottom left icon: cleared rect y1 0xFF+0x24 = 291 -> 158 (S75 A02FFBD2) |
+| A05C39F0 | 36 | 0 |  |
+| A05C39F4 | 107 | 58 | idle bottom left icon: cleared rect x2 107 -> 58 (S75 A02FFBD6) |
+| A05C39F8 | 255 | 175 | idle bottom left icon: cleared rect y2 0xFF+0x40 (S68 A02D533A: 175) |
+| A05C39FA | 64 | 0 |  |
+| A05C3FA8 | 255 | 158 | idle bottom left icons: rect y1 291 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C3FAA | 36 | 0 |  |
+| A05C3FAE | 107 | 58 | idle bottom left icons: rect x2 107 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C3FB2 | 255 | 175 | idle bottom left icons: rect y2 319 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C3FB4 | 64 | 0 |  |
+| A05C4018 | 255 | 158 | idle bottom left icons: picture y 291 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C401A | 36 | 0 |  |
+| A05C403C | 255 | 158 | idle bottom left icons: rect y1 291 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C403E | 36 | 0 |  |
+| A05C4042 | 107 | 58 | idle bottom left icons: rect x2 107 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C4044 | 255 | 175 | idle bottom left icons: rect y2 319 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C4046 | 64 | 0 |  |
+| A05C4068 | 94 | 56 | idle bottom left icons: picture 1 x 94 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C40A0 | 255 | 164 | idle bottom left icons: picture 1 y 297 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C40A2 | 42 | 0 |  |
+| A05C40A6 | 94 | 56 | idle bottom left icons: picture 1 x 94 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C40BE | 255 | 158 | idle bottom left icons: rect y1 291 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C40C0 | 36 | 0 |  |
+| A05C40C4 | 107 | 58 | idle bottom left icons: rect x2 107 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C40C6 | 255 | 175 | idle bottom left icons: rect y2 319 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C40C8 | 64 | 0 |  |
+| A05C410E | 255 | 164 | idle bottom left icons: picture 1 y 297 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164) |
+| A05C4110 | 42 | 0 |  |
 
 ## Alarm clock ringing
 

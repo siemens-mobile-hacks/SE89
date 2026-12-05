@@ -26,8 +26,38 @@
 05C32A4: 0F30 0D30 ; 15 -> 13: idle reminder icon: cleared box y2 = y + 13 (S68 A02D4C16)
 05C3390: 0F30 0D30 ; 15 -> 13: idle alarm icon: cleared box y2 = y + 13 (S68 A02D4CCA)
 05C3398: 0F30 0D30 ; 15 -> 13: idle alarm icon: cleared box x2 = x + 13 (S68 A02D4CD2)
-05C39F8: FF20 AF20 ; 255 -> 175: screen y2 0xFF+0x40 (S68 A02D533A: 175)
+05C2FCE: 0630 0030 ; 6 -> 0: idle text row icon y = row y + 6 -> + 0: the missed event icon level with the text (S68 icon y 134, glyphs 136..147)
+05C318C: FF22 8622 ; 255 -> 134: idle missed event line 1 (bottom) y 255 -> 134 (S68 glyphs y 136..147)
+05C3190: DF22 7422 ; 223 -> 116: idle missed event line 2 y 223 -> 116 (18 px up)
+05C3194: BF22 6222 ; 191 -> 98: idle missed event line 3 y 191 -> 98
+05C39EE: FF20 9E20 ; 255 -> 158: idle bottom left icon: cleared rect y1 0xFF+0x24 = 291 -> 158 (S75 A02FFBD2)
+05C39F0: 2430 0030 ; 36 -> 0: 
+05C39F4: 6B20 3A20 ; 107 -> 58: idle bottom left icon: cleared rect x2 107 -> 58 (S75 A02FFBD6)
+05C39F8: FF20 AF20 ; 255 -> 175: idle bottom left icon: cleared rect y2 0xFF+0x40 (S68 A02D533A: 175)
 05C39FA: 4030 0030 ; 64 -> 0: 
+05C3FA8: FF20 9E20 ; 255 -> 158: idle bottom left icons: rect y1 291 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C3FAA: 2430 0030 ; 36 -> 0: 
+05C3FAE: 6B20 3A20 ; 107 -> 58: idle bottom left icons: rect x2 107 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C3FB2: FF20 AF20 ; 255 -> 175: idle bottom left icons: rect y2 319 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C3FB4: 4030 0030 ; 64 -> 0: 
+05C4018: FF21 9E21 ; 255 -> 158: idle bottom left icons: picture y 291 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C401A: 2431 0031 ; 36 -> 0: 
+05C403C: FF24 9E24 ; 255 -> 158: idle bottom left icons: rect y1 291 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C403E: 2434 0034 ; 36 -> 0: 
+05C4042: 6B25 3A25 ; 107 -> 58: idle bottom left icons: rect x2 107 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C4044: FF27 AF27 ; 255 -> 175: idle bottom left icons: rect y2 319 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C4046: 4037 0037 ; 64 -> 0: 
+05C4068: 5E20 3820 ; 94 -> 56: idle bottom left icons: picture 1 x 94 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C40A0: FF21 A421 ; 255 -> 164: idle bottom left icons: picture 1 y 297 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C40A2: 2A31 0031 ; 42 -> 0: 
+05C40A6: 5E20 3820 ; 94 -> 56: idle bottom left icons: picture 1 x 94 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C40BE: FF25 9E25 ; 255 -> 158: idle bottom left icons: rect y1 291 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C40C0: 2435 0035 ; 36 -> 0: 
+05C40C4: 6B24 3A24 ; 107 -> 58: idle bottom left icons: rect x2 107 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C40C6: FF27 AF27 ; 255 -> 175: idle bottom left icons: rect y2 319 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C40C8: 4037 0037 ; 64 -> 0: 
+05C410E: FF21 A421 ; 255 -> 164: idle bottom left icons: picture 1 y 297 (S75 A02FFBD2..A02FFCC6: 158, 58, 175, picture 1 at 56,164)
+05C4110: 2A31 0031 ; 42 -> 0: 
 06702B6: FF25 9A25 ; 255 -> 154: softkey bar top 0xFF+0x21 (S68 A02D34E0: 154)
 06702B8: 2135 0035 ; 33 -> 0: 
 067025C: 1729 0F29 ; 23 -> 15: theme background of a rect (A0670242): icon bar band y <= 23 -> <= 15
