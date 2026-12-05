@@ -494,29 +494,6 @@ The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded th
 | A07F8F78 | 239 | 131 | dictaphone reels animation (A08B91A8): centre on the screen width |
 | A07B4C78 | 240 | 132 | picture viewer: picture area width |
 | A07B4C80 | 195 | 98 | picture viewer: picture area height |
-| A07B3090 | 14 | 8 | media status row: volume icon x |
-| A07B30B8 | 14 | 8 | media status row: x after the volume icon |
-| A07B32F0 | 10 | 6 | media time row: state icon x |
-| A07B32D4 | 34 | 17 | media time row: centre the state icon on the row height |
-| A07B32E8 | 252 | 136 | media time row: + row top |
-| A07B3374 | 30 | 16 | media time row (A07B3370 copy): elapsed time x1 |
-| A07B3380 | 94 | 52 | media time row: elapsed time x2 |
-| A07B338C | 256 | 138 | media time row: y1 |
-| A07B3398 | 30 | 15 | media time row: y2 = y1 + height |
-| A07B33BC | 86 | 47 | media time row: time without total, x1 |
-| A07B33C8 | 152 | 84 | media time row: time without total, x2 |
-| A07B3094 | 26 | 13 | media status row: centre icons on the row height (56..82) |
-| A07B30E4 | 26 | 13 | media status row: centre icons on the row height (56..82) |
-| A07B3224 | 26 | 13 | media status row: centre icons on the row height (56..82) |
-| A07B327C | 26 | 13 | media status row: centre icons on the row height (56..82) |
-| A07B30A0 | 56 | 38 | media status row: + row top |
-| A07B30F0 | 56 | 38 | media status row: + row top |
-| A07B3230 | 56 | 38 | media status row: + row top |
-| A07B3288 | 56 | 38 | media status row: + row top |
-| A07B30E0 | 4 | 2 | media status row: gap between icons |
-| A07B3220 | 4 | 2 | media status row: gap between icons |
-| A07B328C | 4 | 2 | media status row: gap between icons |
-| A07B2B98 | 286 | 153 | video: time row y2 (literal of A07B2918) |
 
 ## Theme preview (My stuff > Themes > theme > Preview)
 
@@ -534,7 +511,6 @@ mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time a
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A07B2990 | D40CD4E1 | 5A352DEA | media time row: bar check -> stub A12FFF00 (b) |
 | A07B291C | 256 | 138 | video: time row y1 |
 | A07B2944 | 256 | 138 | video: time row y1 |
 | A07B2960 | 256 | 138 | video: time row y1 |
