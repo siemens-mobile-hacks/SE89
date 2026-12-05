@@ -731,6 +731,11 @@
 0191878: 4D20 5720 ; Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ...
 019187A: 4004 0004 ; ... lsls #17 -> #16
 01918A2: 2038 0838 ; Openwave dialog without icon: text width W - 32 -> W - 8
+0B0389E: 10DD 10E0 ; tab bar: first tab scrolled away: ble -> b, no left "more" tile
+0B03976: 019A 039A ; tab bar overflow: hide tabs from the first one that does not fit ([sp,#0xC]), not from the "more" tile slot ([sp,#4])
+0B0398E: 0121 0021 ; tab bar overflow: right "more" tile stays hidden
+0B03994: 0199 0399 ; tab bar overflow: last visible tab = first one that does not fit - 1
+0B0399A: 7D6A D9E7 ; tab bar overflow: b A0B03950, content width stays the end of the last tab (not the "more" tile)
 
 0C429AC: 060000000300000004000000D00700000600000004000000 040000000200000004000000D00700000800000004000000 ; STD_GUI_DEFINITIONS margins (S68 A0A152D4)
 0C429CC: 0A0000003C000000E50000001B010000 060000003A0000007D00000085000000 ; STD_GUI_DEFINITIONS popup RECT (S68 6,42,125,133; top moved below icon bar)

@@ -221,6 +221,18 @@ Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68
 | A0A2EEFE | 221 | 117 | tab bar rect x2 221 -> 117 (S68 A08940F8) |
 | A0A2EF02 | 87 | 57 | tab bar rect y2: main area top + 19 (S68 height 20) |
 
+## Tab bar overflow ("more" tiles)
+
+When a tab bar has more tabs than fit, the EL71 layout (A0B037D2) puts a "more" tile (tab items -2 and -1: the theme tile without an icon) at the side where tabs are scrolled away, in the slot of a tab. My stuff has six tabs (My stuff, MultiMediaCard, 0:\, 1:\, 2:\, 4:\) and the 104 px bar fits five 20 px tiles, so it showed four tabs and an empty fifth tile (EL71 does the same at 240x320). S68 and S75 have no such tile. The "more" tiles are never shown now: the bar shows five tabs and scrolls by whole tabs to keep the selected one visible. Tab bars that fit (Contacts) do not change.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0B0389E | DD10 | E010 | tab bar: first tab scrolled away: ble -> b, no left "more" tile |
+| A0B03976 | 9A01 | 9A03 | tab bar overflow: hide tabs from the first one that does not fit ([sp,#0xC]), not from the "more" tile slot ([sp,#4]) |
+| A0B0398E | 2101 | 2100 | tab bar overflow: right "more" tile stays hidden |
+| A0B03994 | 9901 | 9903 | tab bar overflow: last visible tab = first one that does not fit - 1 |
+| A0B0399A | 6A7D | E7D9 | tab bar overflow: b A0B03950, content width stays the end of the last tab (not the "more" tile) |
+
 ## Feedback dialog icon box
 
 Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1320..1327) 26x87 or 32x85. The dialog content is at least as high as the box and the icon, and the popup has a 58 px content area (popup RECT 58..133 less an 18 px top row), so with 85 the content scrolled (Stopwatch "Save changes?"; S68: box 24x80 in a 16 px taller popup). The box is 32x52 and tools/gen_pics.py cuts the built-in icons to the 52 rows around the picture. The text next to it starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 puts it at x 40, width 82. Popups without the icon box use x 14, width 212 and a 14 px margin; S68 8, 116 and 10.

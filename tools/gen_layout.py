@@ -401,6 +401,14 @@ def insn_sites():
         (0xA0191878, 0x204D, 0x2057, 'Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ...'),
         (0xA019187A, 0x0440, 0x0400, '... lsls #17 -> #16'),
         (0xA01918A2, 0x3820, 0x3808, 'Openwave dialog without icon: text width W - 32 -> W - 8'),
+        # tab bar layout A0B037D2: no "more tabs" tiles (tab items -2/-1, a tile without an icon)
+        (0xA0B0389E, 0xDD10, 0xE010, 'tab bar: first tab scrolled away: ble -> b, no left "more" tile'),
+        (0xA0B03976, 0x9A01, 0x9A03, 'tab bar overflow: hide tabs from the first one that does not fit '
+         '([sp,#0xC]), not from the "more" tile slot ([sp,#4])'),
+        (0xA0B0398E, 0x2101, 0x2100, 'tab bar overflow: right "more" tile stays hidden'),
+        (0xA0B03994, 0x9901, 0x9903, 'tab bar overflow: last visible tab = first one that does not fit - 1'),
+        (0xA0B0399A, 0x6A7D, 0xE7D9, 'tab bar overflow: b A0B03950, content width stays the end of the '
+         'last tab (not the "more" tile)'),
     ]
 
 
