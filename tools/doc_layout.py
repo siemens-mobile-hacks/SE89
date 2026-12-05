@@ -409,9 +409,9 @@ SECTIONS = [
      'icon width - 1, the reminder icon left of the alarm icon. EL71 centred the icons on the row height and '
      'cleared a 16 px box behind each; S68 (A02D4BC8) puts them at the row top - 1 and clears 14x14, the size '
      'of the S68/S75 icons. With the scaled 11 px EL71 alarm icon the 16 px box reached into the first digit of '
-     'the clock. The SE89 clock digits sit 1 px lower and 1 px further right in the row than the S68 ones, so '
-     'the icons go to the row top and 1 px right: as on S68 they start 1 px above the digits and leave 3 px '
-     'before them. A reminder icon without an alarm icon is 2 px further right, as on S68.',
+     'the clock. The icons take the S68 formulas (row top - 1; x as in EL71; a reminder icon without an alarm '
+     'icon 2 px further right): with the date and clock row at the S68 place (01_layout_rects) the icons and '
+     'digits are where S68 has them, in 12 h and 24 h mode.',
      [(0xA05C3226, 0xA05C3398)]),
     ('Alarm clock ringing',
      'The ringing alarm screen (GUI A08785C4, created by A07109B4) has an animation item with its own RECT '
@@ -456,7 +456,9 @@ SECTIONS = [
      'the table are not read by this screen.',
      [(0xA0C42A00, 0xA0C42A00)]),
     ('Idle screen row tables',
-     'Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows.',
+     'Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows. S68 draws the rows of '
+     'its table (A03F7BD4) with the glyphs from y + 16, SE89 from y + 1, so the A0830830 rows are the S68 '
+     'ones + 15: the operator name glyphs at y 46..57 as on S68 (they were 7 px higher).',
      [(0xA0852B00, 0xA0852F00), (0xA0830830, 0xA08308E0)]),
     ('Dialer number field by digit count',
      'The dialer picks one of four number field RECTs (1 to 4 lines, see 01_layout_rects) from the number '

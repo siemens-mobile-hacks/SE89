@@ -47,7 +47,9 @@ def rect_map(L):
         (0, 1, 239, 287): ((0, 1, W - 1, H - SK - 1), 'screen above softkeys, y+1'),
         (0, 32, 239, 319): ((0, 32, W - 1, H - 1), 'S68: same'),
         (0, 78, 239, 287): ((0, L['main'][1] + 22, W - 1, H - SK - 1), 'main area below one row'),
-        (6, 29, 233, 50): ((3, L['iconbar'][3] + 4, W - 4, L['iconbar'][3] + 19), 'idle/dial date and clock row'),
+        # the digits are drawn from x1 + 2 to x2 - 1 and from y1 + 1: S68 has them at x 8..124, y 27..36
+        (6, 29, 233, 50): ((6, L['iconbar'][3] + 11, W - 7, L['iconbar'][3] + 26),
+                           'idle date and clock row (S68 digits x 8..124, y 27..36)'),
         (10, 95, 230, 185): ((6, L['iconbar'][3] + 41, W - 7, L['iconbar'][3] + 93),
                              'idle info area (S68 6,45,126,96)'),
         # dialer number field, one RECT per number of lines (S68 A03F6328: same values, bottom of the main area)
@@ -85,9 +87,21 @@ def write_vkp(name, title, lines):
     print(f'wrote {os.path.relpath(path, ROOT)}: {sum(1 for l in lines if l and l[0] != ";")} records')
 
 
+def rect_at(L):
+    """EL71 file offset -> (new RECT, comment) for one instance of a RECT value that rect_map maps otherwise."""
+    ib = L['iconbar'][3]
+    # the dialer ("cc_dial_dl"), in-call ("cc_incall_dl") and keypad locked (A08533E0, used by A066BA08; the
+    # same layout again at A0C426C0) screens draw the row in a white header band (16..37) with a line under
+    # it; at the idle y the digits ran over the line
+    band = ((6, ib + 4, W - 7, ib + 19), 'dialer/in-call/keypad locked date and clock row: S68 x, y inside '
+            'the header band these screens draw')
+    return {a: band for a in (0x852764, 0x85277C, 0x8529B8, 0x853418, 0xC426EC)}
+
+
 def gen_rects(ref, L):
     lines = []
     m = rect_map(L)
+    at = rect_at(L)
     code_end = 0x1400000
     found = []
     for old, (new, what) in m.items():
@@ -98,6 +112,7 @@ def gen_rects(ref, L):
                 found.append((p, old, new, what))
             p = ref.find(pat, p + 1, code_end)
     for p, old, new, what in sorted(found):
+        new, what = at.get(p, (new, what))
         lines.append(f'{p:07X}: {pack(old).hex().upper()} {pack(new).hex().upper()} ; {what} {old} -> {new}')
     return lines
 
@@ -126,8 +141,6 @@ def code_sites(L):
         (0xA0A2BE18, 0x40, 0, ''),
         (0xA05AB6F6, 0xFF, H, 'screen height 0xFF+0x41 (S68 A0252EB8: 176)'),
         (0xA05AB6F8, 0x41, 0, ''),
-        (0xA05C3226, 0x01, 0x00, 'idle alarm icon x = row x2 - time width - w - 1 -> - 0: the SE89 time width '
-         'has 1 px more before the digits than S68 (A02D4BCE: - 1), so the gap to the digits is 3 px as on S68'),
         (0xA05C329C, 0x0F, 0x0D, 'idle reminder icon: cleared box x2 = x + 13, 14 px icon (S68 A02D4C0C)'),
         (0xA05C32A4, 0x0F, 0x0D, 'idle reminder icon: cleared box y2 = y + 13 (S68 A02D4C16)'),
         (0xA05C3390, 0x0F, 0x0D, 'idle alarm icon: cleared box y2 = y + 13 (S68 A02D4CCA)'),
@@ -593,7 +606,7 @@ def data_sites(L):
          for a in [t + 4 + 28 * i]
          for y in [int.from_bytes(EL71_IDLE[a - 0xA0000000:a - 0xA0000000 + 4], 'little')]
          for ny in [{29: ib + 3, 63: ib + 21, 191: ib + 84, 223: ib + 102, 255: ib + 120}[y]]] + [
-        (a, [y], [IDLE_ROWS[y] + ib - 8], f'idle row y {y} {{y, font, colours}} (S68 rows 11/30/48/64/102/120 at A03F7BD4)')
+        (a, [y], [IDLE_ROWS[y] + ib - 1], f'idle row y {y} {{y, font, colours}}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)')
         for a in list(range(0xA0830830, 0xA08308E0, 16))
         for y in [int.from_bytes(EL71_ROWS[a - 0xA0830830:a - 0xA0830830 + 4], 'little')]]
 
@@ -617,14 +630,14 @@ def insn_sites():
         (0xA05C2A48, 0x8A98, 0x4249, 'icon bar middle icons: ldrh r0,[r3,#0x14] (n again) -> negs r1,r1 '
          '(68 - 14n; r0 is still n)'),
         # idle alarm/reminder icons left of the clock (A05C31A6, S68 A02D4BC8): S68 puts them at the row top - 1,
-        # EL71 centres them on the row height ((h - icon h) / 2 + top). The SE89 clock digits start 1 px lower
-        # in the row than the S68 ones (row top + 1), so the icons go to the row top: 1 px above the digits
-        (0xA05C328A, 0x1840, 0x2000, 'idle reminder icon y: adds r0,r0,r1 -> movs r0,#0: y = row top '
-         '(S68 A02D4C08: row top - 1)'),
-        (0xA05C334E, 0x1808, 0x2000, 'idle alarm icon y: adds r0,r1,r0 -> movs r0,#0: y = row top '
-         '(S68 A02D4C92: row top - 1)'),
-        (0xA05C3246, 0x3E01, 0x3602, 'idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> '
-         '+ 2: subs r6,#1 -> adds r6,#2 (S68 A02D4BEE: + 1, 2 px right of the alarm icon; see A05C3226)'),
+        # EL71 centres them on the row height ((h - icon h) / 2 + top). r0 is the sign of (h - icon h), 0 here;
+        # mvns makes it -1, which the asrs #1 that follows keeps: y = row top - 1
+        (0xA05C328A, 0x1840, 0x43C0, 'idle reminder icon y: adds r0,r0,r1 -> mvns r0,r0: y = row top - 1 '
+         '(S68 A02D4C08)'),
+        (0xA05C334E, 0x1808, 0x43C8, 'idle alarm icon y: adds r0,r1,r0 -> mvns r0,r1: y = row top - 1 '
+         '(S68 A02D4C92)'),
+        (0xA05C3246, 0x3E01, 0x3601, 'idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> '
+         '+ 1: subs r6,#1 -> adds r6,#1 (S68 A02D4BEE), 2 px right of where the alarm icon would be'),
         # Openwave dialog (A01913A0, S68 A0159D84): icon box and margins in 16.16, S68 values
         # native symbol table (A0A25814): normal and cursor font [A0C60F78] (EL71 4, 15 px thin) -> 5
         (0xA0A2582C, 0x681A, 0x2205, 'symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like '

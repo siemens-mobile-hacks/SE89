@@ -22,7 +22,6 @@
 0A2BE18: 4032 0032 ; 64 -> 0: 
 05AB6F6: FF23 B023 ; 255 -> 176: screen height 0xFF+0x41 (S68 A0252EB8: 176)
 05AB6F8: 4133 0033 ; 65 -> 0: 
-05C3226: 013C 003C ; 1 -> 0: idle alarm icon x = row x2 - time width - w - 1 -> - 0: the SE89 time width has 1 px more before the digits than S68 (A02D4BCE: - 1), so the gap to the digits is 3 px as on S68
 05C329C: 0F30 0D30 ; 15 -> 13: idle reminder icon: cleared box x2 = x + 13, 14 px icon (S68 A02D4C0C)
 05C32A4: 0F30 0D30 ; 15 -> 13: idle reminder icon: cleared box y2 = y + 13 (S68 A02D4C16)
 05C3390: 0F30 0D30 ; 15 -> 13: idle alarm icon: cleared box y2 = y + 13 (S68 A02D4CCA)
@@ -882,9 +881,9 @@
 05C2A44: 0001 4143 ; icon bar middle icons: lsls r0,r0,#4 -> muls r1,r0 (r1 = 14n)
 05C2A46: 091A 4439 ; icon bar middle icons: subs r1,r1,r0 -> subs r1,#68
 05C2A48: 988A 4942 ; icon bar middle icons: ldrh r0,[r3,#0x14] (n again) -> negs r1,r1 (68 - 14n; r0 is still n)
-05C328A: 4018 0020 ; idle reminder icon y: adds r0,r0,r1 -> movs r0,#0: y = row top (S68 A02D4C08: row top - 1)
-05C334E: 0818 0020 ; idle alarm icon y: adds r0,r1,r0 -> movs r0,#0: y = row top (S68 A02D4C92: row top - 1)
-05C3246: 013E 0236 ; idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> + 2: subs r6,#1 -> adds r6,#2 (S68 A02D4BEE: + 1, 2 px right of the alarm icon; see A05C3226)
+05C328A: 4018 C043 ; idle reminder icon y: adds r0,r0,r1 -> mvns r0,r0: y = row top - 1 (S68 A02D4C08)
+05C334E: 0818 C843 ; idle alarm icon y: adds r0,r1,r0 -> mvns r0,r1: y = row top - 1 (S68 A02D4C92)
+05C3246: 013E 0136 ; idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> + 1: subs r6,#1 -> adds r6,#1 (S68 A02D4BEE), 2 px right of where the alarm icon would be
 0A2582C: 1A68 0522 ; symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like S68 (A088AC78: its font 5)
 0A25832: 1A68 0522 ; symbol table cursor font: ldr r2,[r3] -> movs r2,#5
 06D8D8C: F430 0030 ; Openwave header scroll arrow room = arrow width - 12 -> arrow width: adds r0,#0xF4 -> #0 (S68 A0472136); the 11 px arrow gave 255 and no arrow
@@ -997,14 +996,14 @@
 0852E20: BF000000 64000000 ; idle text row y 191 (S68 rows 27/99/117/135 at A03F66EC)
 0852E3C: DF000000 76000000 ; idle text row y 223 (S68 rows 27/99/117/135 at A03F66EC)
 0852E58: FF000000 88000000 ; idle text row y 255 (S68 rows 27/99/117/135 at A03F66EC)
-0830830: 1D000000 13000000 ; idle row y 29 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
-0830840: 3F000000 26000000 ; idle row y 63 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
-0830850: 5F000000 38000000 ; idle row y 95 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
-0830860: 9C000000 48000000 ; idle row y 156 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
-0830870: DF000000 6E000000 ; idle row y 223 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
-0830880: FF000000 80000000 ; idle row y 255 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
-0830890: 1D000000 13000000 ; idle row y 29 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
-08308A0: 3F000000 26000000 ; idle row y 63 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
-08308B0: 9C000000 48000000 ; idle row y 156 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
-08308C0: DF000000 6E000000 ; idle row y 223 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
-08308D0: FF000000 80000000 ; idle row y 255 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830830: 1D000000 1A000000 ; idle row y 29 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830840: 3F000000 2D000000 ; idle row y 63 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830850: 5F000000 3F000000 ; idle row y 95 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830860: 9C000000 4F000000 ; idle row y 156 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830870: DF000000 75000000 ; idle row y 223 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830880: FF000000 87000000 ; idle row y 255 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+0830890: 1D000000 1A000000 ; idle row y 29 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+08308A0: 3F000000 2D000000 ; idle row y 63 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+08308B0: 9C000000 4F000000 ; idle row y 156 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+08308C0: DF000000 75000000 ; idle row y 223 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)
+08308D0: FF000000 87000000 ; idle row y 255 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4)

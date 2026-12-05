@@ -1245,18 +1245,17 @@ The picture screensaver is centred in an EL71 area (0,0,240,286) from templates 
 
 ## Idle alarm and reminder icons
 
-A05C31A6 draws the alarm and reminder status icons left of the idle clock: x = row x2 - time width - icon width - 1, the reminder icon left of the alarm icon. EL71 centred the icons on the row height and cleared a 16 px box behind each; S68 (A02D4BC8) puts them at the row top - 1 and clears 14x14, the size of the S68/S75 icons. With the scaled 11 px EL71 alarm icon the 16 px box reached into the first digit of the clock. The SE89 clock digits sit 1 px lower and 1 px further right in the row than the S68 ones, so the icons go to the row top and 1 px right: as on S68 they start 1 px above the digits and leave 3 px before them. A reminder icon without an alarm icon is 2 px further right, as on S68.
+A05C31A6 draws the alarm and reminder status icons left of the idle clock: x = row x2 - time width - icon width - 1, the reminder icon left of the alarm icon. EL71 centred the icons on the row height and cleared a 16 px box behind each; S68 (A02D4BC8) puts them at the row top - 1 and clears 14x14, the size of the S68/S75 icons. With the scaled 11 px EL71 alarm icon the 16 px box reached into the first digit of the clock. The icons take the S68 formulas (row top - 1; x as in EL71; a reminder icon without an alarm icon 2 px further right): with the date and clock row at the S68 place (01_layout_rects) the icons and digits are where S68 has them, in 12 h and 24 h mode.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A05C3226 | 1 | 0 | idle alarm icon x = row x2 - time width - w - 1 -> - 0: the SE89 time width has 1 px more before the digits than S68 (A02D4BCE: - 1), so the gap to the digits is 3 px as on S68 |
 | A05C329C | 15 | 13 | idle reminder icon: cleared box x2 = x + 13, 14 px icon (S68 A02D4C0C) |
 | A05C32A4 | 15 | 13 | idle reminder icon: cleared box y2 = y + 13 (S68 A02D4C16) |
 | A05C3390 | 15 | 13 | idle alarm icon: cleared box y2 = y + 13 (S68 A02D4CCA) |
 | A05C3398 | 15 | 13 | idle alarm icon: cleared box x2 = x + 13 (S68 A02D4CD2) |
-| A05C328A | 1840 | 2000 | idle reminder icon y: adds r0,r0,r1 -> movs r0,#0: y = row top (S68 A02D4C08: row top - 1) |
-| A05C334E | 1808 | 2000 | idle alarm icon y: adds r0,r1,r0 -> movs r0,#0: y = row top (S68 A02D4C92: row top - 1) |
-| A05C3246 | 3E01 | 3602 | idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> + 2: subs r6,#1 -> adds r6,#2 (S68 A02D4BEE: + 1, 2 px right of the alarm icon; see A05C3226) |
+| A05C328A | 1840 | 43C0 | idle reminder icon y: adds r0,r0,r1 -> mvns r0,r0: y = row top - 1 (S68 A02D4C08) |
+| A05C334E | 1808 | 43C8 | idle alarm icon y: adds r0,r1,r0 -> mvns r0,r1: y = row top - 1 (S68 A02D4C92) |
+| A05C3246 | 3E01 | 3601 | idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> + 1: subs r6,#1 -> adds r6,#1 (S68 A02D4BEE), 2 px right of where the alarm icon would be |
 
 ## Alarm clock ringing
 
@@ -1328,7 +1327,7 @@ The scrolling text screen (redraw A0AFF434; Messages > Inst. message welcome tex
 
 ## Idle screen row tables
 
-Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows.
+Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows. S68 draws the rows of its table (A03F7BD4) with the glyphs from y + 16, SE89 from y + 1, so the A0830830 rows are the S68 ones + 15: the operator name glyphs at y 46..57 as on S68 (they were 7 px higher).
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -1342,17 +1341,17 @@ Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows
 | A0852E20 | 191 | 100 | idle text row y 191 (S68 rows 27/99/117/135 at A03F66EC) |
 | A0852E3C | 223 | 118 | idle text row y 223 (S68 rows 27/99/117/135 at A03F66EC) |
 | A0852E58 | 255 | 136 | idle text row y 255 (S68 rows 27/99/117/135 at A03F66EC) |
-| A0830830 | 29 | 19 | idle row y 29 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
-| A0830840 | 63 | 38 | idle row y 63 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
-| A0830850 | 95 | 56 | idle row y 95 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
-| A0830860 | 156 | 72 | idle row y 156 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
-| A0830870 | 223 | 110 | idle row y 223 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
-| A0830880 | 255 | 128 | idle row y 255 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
-| A0830890 | 29 | 19 | idle row y 29 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
-| A08308A0 | 63 | 38 | idle row y 63 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
-| A08308B0 | 156 | 72 | idle row y 156 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
-| A08308C0 | 223 | 110 | idle row y 223 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
-| A08308D0 | 255 | 128 | idle row y 255 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A0830830 | 29 | 26 | idle row y 29 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A0830840 | 63 | 45 | idle row y 63 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A0830850 | 95 | 63 | idle row y 95 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A0830860 | 156 | 79 | idle row y 156 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A0830870 | 223 | 117 | idle row y 223 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A0830880 | 255 | 135 | idle row y 255 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A0830890 | 29 | 26 | idle row y 29 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A08308A0 | 63 | 45 | idle row y 63 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A08308B0 | 156 | 79 | idle row y 156 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A08308C0 | 223 | 117 | idle row y 223 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+| A08308D0 | 255 | 135 | idle row y 255 {y, font, colours}: S68 row + 15 (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
 
 ## Dialer number field by digit count
 

@@ -13,7 +13,8 @@ layout RECTs and replaces each copy with the SE89 one:
 | 0,60,239,91 | 0,41,131,58 | options menu header | 123 |
 | 0,0,239,287 | 0,0,131,153 | screen above the softkey bar | 13 |
 | 0,0,239,319 | 0,0,131,175 | full screen | 7 |
-| 6,29,233,50 | 3,19,128,34 | idle and dialer date/clock row | 7 |
+| 6,29,233,50 | 6,26,125,41 | idle date/clock row (A0853FC0): digits at x 8..124, y 27..36 as on S68; also A08533B8 (Countdown layout) | 2 |
+| 6,29,233,50 | 6,19,125,34 | dialer (`cc_dial_dl`, 2), in-call (`cc_incall_dl`) and keypad locked (A0853418, A0C426EC) date/clock row: S68 x, y inside the white header band these screens draw (at the idle y the digits ran over its bottom line) | 5 |
 | 10,95,230,185 | 6,56,125,108 | idle info area (S68 6,45,126,96 moved down) | 8 |
 | 0,1,239,287 | 0,1,131,153 | screen above the softkey bar, y+1 | 2 |
 | 0,32,239,319 | 0,32,131,175 | same as S68 | 2 |
