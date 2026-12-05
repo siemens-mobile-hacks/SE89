@@ -16,7 +16,7 @@ the pictures between two anchors are aligned with pit.align() on the thumbnail s
 is kept if it is named, has similarity >= --min-sim, or has similarity >= RUN_SIM and its neighbours
 are paired with the neighbouring S75 pictures (a run of at least 3). Between two kept pairs, as
 many EL71 as S75 pictures left unpaired are paired in order ('order'). EXCLUDE lists wrong pairs
-found by looking at the sheet. The rest keeps the scaled EL71 picture.
+found by looking at the sheet, MANUAL adds pairs it misses. The rest keeps the scaled EL71 picture.
 """
 import argparse
 import csv
@@ -42,6 +42,9 @@ ORDER_SIM = float(os.environ.get('ORDER_SIM', 0.05))
 # EL71 pictures whose automatic pair is wrong (checked on the icons.py sheet). 1610, 1637, 1641:
 # Time zones maps; S75 has another map, it must match the other EL71 maps and the city positions
 EXCLUDE = {1545, 1546, 1610, 1637, 1641}
+# Pairs the alignment misses (EL71 id: S75 id). 1480..1485: ring volume levels 0..5 (Settings >
+# Ringtones > Volume row); EL71 draws level bars, S75 (and S68 1542..1547) a bell that fills its box
+MANUAL = {1480 + k: 1524 + k for k in range(6)}
 
 
 def el71():
@@ -163,6 +166,8 @@ def pair_s75(min_sim):
                     keep[i0 + k] = (j0 + k, float(sim[i0 + k, j0 + k]), 'order')
     for i in EXCLUDE:
         keep.pop(i, None)
+    for i, j in MANUAL.items():
+        keep[i] = (j, float(sim[i, j]), 'manual')
     return fe, E, fs, S, A, B, keep
 
 
