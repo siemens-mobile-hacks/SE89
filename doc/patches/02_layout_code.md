@@ -75,6 +75,22 @@ A RECT of all zeros means "whole screen" and is replaced by a hardcoded EL71 scr
 | A06702B6 | 255 | 154 | softkey bar top 0xFF+0x21 (S68 A02D34E0: 154) |
 | A06702B8 | 33 | 0 |  |
 
+## Theme background behind a rect
+
+A0670242 redraws the theme background behind a rect (used by the icon bar). It picks the picture by the rect top: icon bar, headline, body or softkey bar, with the EL71 bands 0..23, 24..55, 57..287 and 288..319, and draws the picture from the band top. On SE89 the header (16..37) fell partly in the icon bar band and the softkey bar (154) in the body band. The bands are the SE89 ones: 0..15, 16..37, 38..153 and 154..175; the body and softkey picture tops were already mapped.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A067025C | 23 | 15 | theme background of a rect (A0670242): icon bar band y <= 23 -> <= 15 |
+| A067026A | 24 | 16 | theme background: header band y - 24 -> y - 16 |
+| A067026C | 31 | 21 | theme background: header band height - 1 (32 -> 22 rows, 16..37) |
+| A067027A | 57 | 38 | theme background: body band y - 57 -> y - 38 |
+| A067027C | 230 | 115 | theme background: body band height - 1 (38..153) |
+| A067028A | 255 | 154 | theme background: softkey band y - (0xFF + 0x21) -> y - 154 |
+| A067028C | 33 | 0 |  |
+| A067028E | 31 | 21 | theme background: softkey band height - 1 (154..175) |
+| A0670322 | 24 | 16 | theme background: headline picture drawn from y 24 -> 16 |
+
 ## Battery icon
 
 The battery is drawn at a fixed position at the right of the icon bar (EL71 52x16 at x 182); moved to the right end of the 132 px icon bar and sized for the 16 px bar.

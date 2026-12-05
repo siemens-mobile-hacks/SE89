@@ -1,7 +1,34 @@
 ;EL71v45
-;SE89: accept 132x176 themes (.sdt) instead of 240x320
-;PphAE_Theme_CheckCompatibility (A074C084) only accepts themes whose "Resolution:" maps to 2
-;("240x320 pixel", table at A087DF6C). Make it accept 1 ("132x176 pixel"), so S68/S75 themes
-;can be activated. The theme must also list model EL71_2 in config.spc.
+;SE89: accept 132x176 themes (.sdt) instead of 240x320, including unmodified S68/S75 themes
+;See doc/patches/20_themes_132x176.md
 
+;PphAE_Theme_CheckCompatibility (A074C084) only accepts themes whose "Resolution:" maps to 2
+;("240x320 pixel", table at A087DF6C). Make it accept 1 ("132x176 pixel").
 074C14C: 020050E3 010050E3 ; cmp r0,#2 -> cmp r0,#1
+
+;Theme resource descriptors (A087D35C, 0x28 bytes each): byte 7 bit 0 = mandatory. 132x176 themes
+;have no statusbar pictures (EL71 only), and PphAE_Pkg_OpenPackage (A06AD614) refused them with
+;"Mandatory resource %s is missing from theme". Make both optional.
+087D6D3: 09 08 ; statusbar_standard: flags 9 -> 8
+087D6FB: 09 08 ; statusbar_fullscreen: flags 9 -> 8
+
+;Popup background picture (A095F6xx): drawn centred on the popup rect, clamped to y >= 0. A 132x132
+;popup picture of a 132x176 theme started 11 px above the 110 px options popup, so its header strip
+;covered the popup title. Clamp y to the popup top instead (S75 draws it from the popup top too).
+;  ldr r1,[sp,#4]; lsrs r1,#16; cmp r7,r1; blt +2; adds r1,r7,#0  ; y = max(y, popup y1)
+;  asrs r0,r6,#31; mvns r0,r0; ands r0,r6                         ; x = max(x, 0)
+095F7CC: 0020011C002F00DB391C002E00DB301C 0199090C8F4200DB391CF017C0433040
+;
+;Icon bar background: 132x176 themes have no statusbar pictures, so the icon bar was filled white
+;(palette colour 0x67) over dark themes. The icon bar takes the top of the headline picture of the same
+;mode instead of the statusbar picture, as tools/make_theme.py does for converted themes (slots of
+;GetIMGHDRFromThemeCache A0A30840: 0x11 statusbar_standard -> 1 headline_default, 0x12
+;statusbar_fullscreen -> 0 headline_fullscreen). A fallback inside the getter broke theme activation
+;(probably because activation releases the cached pictures through it and the headline was released
+;twice), so the users are changed instead. A09601D4 draws the statusbar and then the headline:
+0670304: 1120 0120 ; theme background behind a rect (A0670242), icon bar band: movs r0,#0x11 -> #1
+09601EE: 1220 0020 ; fullscreen: movs r0,#0x12 -> movs r0,#0
+09601F2: 1120 0120 ; standard: movs r0,#0x11 -> movs r0,#1
+;The icon bar draws its picture with the picture's height; draw 16 rows, the icon bar height, so the
+;22 px headline does not spill below the bar.
+0960206: 7988 1021 ; ldrh r1,[r7,#2] -> movs r1,#16

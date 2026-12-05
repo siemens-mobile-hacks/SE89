@@ -39,6 +39,13 @@ SECTIONS = [
      'A RECT of all zeros means "whole screen" and is replaced by a hardcoded EL71 screen size. The '
      'softkey bar top is 154 (176 - 22) as on S68.',
      [(0xA0A2BDF4, 0xA0A2BE18), (0xA06702B6, 0xA06702B8)]),
+    ('Theme background behind a rect',
+     'A0670242 redraws the theme background behind a rect (used by the icon bar). It picks the picture by '
+     'the rect top: icon bar, headline, body or softkey bar, with the EL71 bands 0..23, 24..55, 57..287 '
+     'and 288..319, and draws the picture from the band top. On SE89 the header (16..37) fell partly in '
+     'the icon bar band and the softkey bar (154) in the body band. The bands are the SE89 ones: 0..15, '
+     '16..37, 38..153 and 154..175; the body and softkey picture tops were already mapped.',
+     [(0xA067025C, 0xA067028E), (0xA0670322, 0xA0670322)]),
     ('Battery icon',
      'The battery is drawn at a fixed position at the right of the icon bar (EL71 52x16 at x 182); '
      'moved to the right end of the 132 px icon bar and sized for the 16 px bar.',

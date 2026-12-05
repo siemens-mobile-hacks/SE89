@@ -26,6 +26,15 @@
 05C39FA: 4030 0030 ; 64 -> 0: 
 06702B6: FF25 9A25 ; 255 -> 154: softkey bar top 0xFF+0x21 (S68 A02D34E0: 154)
 06702B8: 2135 0035 ; 33 -> 0: 
+067025C: 1729 0F29 ; 23 -> 15: theme background of a rect (A0670242): icon bar band y <= 23 -> <= 15
+067026A: 1839 1039 ; 24 -> 16: theme background: header band y - 24 -> y - 16
+067026C: 1F29 1529 ; 31 -> 21: theme background: header band height - 1 (32 -> 22 rows, 16..37)
+067027A: 3939 2639 ; 57 -> 38: theme background: body band y - 57 -> y - 38
+067027C: E629 7329 ; 230 -> 115: theme background: body band height - 1 (38..153)
+067028A: FF39 9A39 ; 255 -> 154: theme background: softkey band y - (0xFF + 0x21) -> y - 154
+067028C: 2139 0039 ; 33 -> 0: 
+067028E: 1F29 1529 ; 31 -> 21: theme background: softkey band height - 1 (154..175)
+0670322: 1825 1025 ; 24 -> 16: theme background: headline picture drawn from y 24 -> 16
 05C231C: 1326 0E26 ; 19 -> 14: battery rect y2 (EL71 52x16 at 182,4; SE89 35x11, S68 A0267658)
 05C2334: E922 7F22 ; 233 -> 127: battery rect x2 (S68 A026765A: 0x80)
 05C2336: B620 5D20 ; 182 -> 93: battery x (S68 A026765C: 0x65)
