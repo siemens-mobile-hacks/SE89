@@ -143,6 +143,11 @@ MANUAL.update({3: 3, 5: 7, 6: 8, 7: 10})
 # 1545 and 1544 on these screens (found in their shots), 1498/1499 (tabs 2, 3) were paired already.
 MANUAL.update({1497: 1541, 1500: 1544, 1501: 1545})
 
+# Countdown (romized Java, Extras > Countdown): header icon 385, the small stopwatch with a pie (EL71
+# 37x26, scaled 20x14). Its dial frames 380..384 are paired with S75 419..427; S75 (= S68) 429 after them
+# is the 18x14 header icon the S68 Countdown shows.
+MANUAL.update({385: 429})
+
 # Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
 # Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479
 # and S68 509..530 are in the same order.

@@ -9,8 +9,8 @@ this page describes where the data goes and the unused tail.
 | 1B00000..1B01957 | resource header ("RE", "EL71", "RESOURCE"...), not touched |
 | 1B01958..1B06913 | picture table (PIT): 0x6A5 = 1701 entries `{s16 w, s16 h, u32 type, u32 data}`; every entry is pointed at its new data |
 | 1B06914..1B07067 | tables after the PIT (pointers into this range and picture numbers, no picture data), not touched |
-| 1B07068..1CB8A4A | new picture data, packed from the start of the area, each picture 4-aligned (1776099 bytes) |
-| 1CB8A4B..1FEBA45 | rest of the EL71 picture data, unused; erased to FF by the optional `90_optional_erase_free_space` (3354619 bytes) |
+| 1B07068..1CB8A5A | new picture data, packed from the start of the area, each picture 4-aligned (1776115 bytes) |
+| 1CB8A5B..1FEBA45 | rest of the EL71 picture data, unused; erased to FF by the optional `90_optional_erase_free_space` (3354603 bytes) |
 
 The addresses are for the current output; `gen_pics.py` prints them and rewrites them here and in
 [free_space](../free_space.md) on every run. The unused tail always starts
@@ -29,7 +29,7 @@ picture in the area would be kept, because the erase would destroy it.
 the pictures section of the optional [90_optional_erase_free_space](90_optional_erase_free_space.md), which sets it to FF in
 records of 1024 bytes (sieflasher has no record length limit). With it, and the FF after the area,
 this gives one free block,
-1CB8A4B..1FFFFFF (3.3 MB, see [free_space](../free_space.md)). A later patch that puts data there
+1CB8A5B..1FFFFFF (3.3 MB, see [free_space](../free_space.md)). A later patch that puts data there
 writes over FF.
 
 ## Checks
