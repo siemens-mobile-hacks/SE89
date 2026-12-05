@@ -110,6 +110,6 @@ What each patch and file does: [doc/patches](doc/patches/README.md) and [doc/fil
 
 Idea: marry_on_me
 
-Initial patches: marry_on_me, Azq2, evgr
+Initial patches: marry_on_me, Azq2, evgr, dimadze
 
 Final execution: Claude Opus 5.5, perk11, marry_on_me
