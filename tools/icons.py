@@ -45,6 +45,9 @@ GAP = 0.1
 ORDER_SIM = float(os.environ.get('ORDER_SIM', 0.05))
 # EL71 pictures whose automatic pair is wrong (checked on the icons.py sheet).
 EXCLUDE = {1545, 1546}
+# Contacts header 302 (book; Contacts, the new entry form): S75 342 is a green phone, S68 342 the book;
+# icons/drawn has the S68 one
+EXCLUDE |= {302}
 # Pairs the similarity cannot find because the art differs: the editor input mode indicators (pen/T9 +
 # Abc/abc/123/...), the 'next character' arrows and the character counter bars. EL71 1261..1305 are S75
 # 1303..1347 in the same order; EL71 1306/1307 (T9 Pinyin simplified/traditional) have one S75 picture
@@ -68,13 +71,12 @@ MANUAL.update({449: 498, 453: 502, 455: 504, 480: 529, 481: 530, 482: 531, 484: 
 # Ring volume screen (Settings > Ringtones > Volume): muted, levels 1..5, crescendo. EL71 a speaker
 # over level bars, S75 (and S68 1534..1540) a note box filled to the level over a 0..5 scale.
 MANUAL.update({1472 + k: 1516 + k for k in range(7)})
-# Contacts: header (302; S75 342 is a phone, S68 342 a book), number/e-mail type icons ("Phone private"
-# 335/349 and the rest) and the list/form/detail tab icons (Groups 370 was orange mush). EL71 304..379
+# Contacts: number/e-mail type icons ("Phone private" 335/349 and the rest) and the list/form/detail tab icons (Groups 370 was orange mush). EL71 304..379
 # are S75 343..418 in the same order (offset 39), 303 (two heads and a card) and 345 (green dot) have
 # no S75 picture (icons/drawn); S75 417/418 (378/379, copy arrows) are 18 px wide, the EL71 slot 16
 # (narrowed in icons/drawn). 305 (house) is below.
 # Checked on sheets against the S68 shots (same ids as S75 here).
-MANUAL.update({302: 342, **{i: i + 39 for i in [304, *range(306, 315), *range(316, 345), *range(347, 359),
+MANUAL.update({**{i: i + 39 for i in [304, *range(306, 315), *range(316, 345), *range(347, 359),
                                                 362, 367, *range(370, 375), 377]}})
 # Idle Inbox (f1) tab icons 1674/1676/1677, unit converter categories 1680..1687 and their neighbours:
 # EL71 1644..1692 are S75 1699..1747 (offset 55; S68 + 18). 1664/1666 are below; S75 1701 (1646) is
@@ -446,6 +448,10 @@ def make_drawn():
     pics[303] = img
     # 345 (green dot, Online status): 14x14 as the S75 status pictures, lit from the top left
     pics[345] = green_dot()
+    # 302 (Contacts header): the S68 book (S68 342; S75 342 is a phone)
+    p68, a68, n68 = pit.FIRMWARES['s68v52']
+    f68 = pit.Flash(p68)
+    pics[302] = pit.safe_decode(f68, *pit.sgold_pit(f68, a68, n68)[342])
     out = os.path.join(ICONS, 'drawn')
     os.makedirs(out, exist_ok=True)
     for i, img in pics.items():
