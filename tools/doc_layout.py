@@ -395,10 +395,26 @@ SECTIONS = [
      'S68\'s 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, '
      'and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. '
      'The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views '
-     'start their rows at its top; these were EL71 56..287 and are 38..153.',
+     'start their rows at its top; these were EL71 56..287 and are 38..153. '
+     'The week view entry bars (A0B2B560, S68 A04DEA1C) kept the EL71 day x 27 + 30 d, 29 px wide, so '
+     'they were drawn from x 27 on and the bars of Thursday to Sunday off screen; they take the S68 16 + 16 d, '
+     '15 px wide, with the mark for more entries than fit at x + 10, 5 px wide. The week view day names '
+     '(table A0C88F70) were the 1-letter month view ones; they are the ids of the S68 week view table '
+     '(A0783E1C), which EL71 has with the same meaning ("Mo Tue We Thu Fri Sat Sun"; S68: "Mo Tu We Th Fri Sat '
+     'Su").',
      [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A4E, 0xA0B2A7DC),
       (0xA0B28758, 0xA0B2875E), (0xA0B28C48, 0xA0B28C50),
-      (0xA0B2B120, 0xA0B2B188)]),
+      (0xA0B2B120, 0xA0B2B188), (0xA0B2B564, 0xA0B2B8B2), (0xA0C88F70, 0xA0C88F70)]),
+    ('Java DateField widget (Extras > Date calculator)',
+     'The romized Java DateField (com/siemens/mp/ui/widgets/DateField) is a native widget around a date '
+     'editor (A0BA1xxx, S68 A09A7xxx). Its size method (A0BA2008, S68 A09A809C) is the one function of the '
+     'widget that differs from S68: EL71 makes the widget the larger of the date text and the label width '
+     '+ 16 px wide and font height + 20 px high and places it by the item layout, so on SE89 the date of the '
+     'Date calculator sat at the left (x 10) and the From:/Until: rows were 33 px apart. S68 takes the whole '
+     'available width (the editor centres the date in it: x 34 on S68 and S75) and font height + 4. The EL71 '
+     'function now stores the available width (the pushed r2) and font height + 4. The Java code of the Date '
+     'calculator is the same as S68\'s apart from constant pool indices.',
+     [(0xA0BA2072, 0xA0BA2084)]),
     ('Calendar month view: entries of the selected day',
      'Under the month grid S68 lists the selected day (A04DC8B4): a holiday row if the day has one, then '
      'the entries as "start-end description", 14 px rows from y 124 below the line at 123, at most 2 rows. '
@@ -460,6 +476,20 @@ SECTIONS = [
      'the size). The bar now fills from the left as on S68, centred in the popup body (y 97..111; S68 89..103 '
      'with its taller body).',
      [(0xA0897EA0, 0xA0897EA0)]),
+    ('Progress bar widget (Java download "Connecting...", Java Gauge)',
+     'The Java download screen (My stuff > Games > game > Options > Update, or a .jad whose jar is on a '
+     'server; built by A0AD1DE0) is a list of four items with a 10 px gap: the name/vendor/size text, the '
+     'time text, a progress bar widget (A0B0073E, class A0C7A190) and the "0 %" text. The widget asks for '
+     'an item height of 32 (size hint A0B00BFE) and draws the bar 3 px inside it (A0B00A0A), a 26 px bar. '
+     'The texts sat where S75 has them (+16 for the icon bar), but the tall bar pushed "0 %" to y 145, '
+     'half under the softkeys, and the screen scrolled. S68 (A0931726, A09314DA) and S75 (A0AD06E2) have '
+     'an item height of 14 and a 2 px inset, a 10 px bar; SE89 takes those values. The bar is now at '
+     'y 114..123 and "0 %" at y 127 (S75 98..107 and 111, + 16), with no scrollbar. S68 fails a download '
+     'at once in the emulator ("Network connection lost during download"); S75 stays on "Connecting..." '
+     'as SE89 does, so S75 is the reference. The empty bar is drawn in a near-white colour as on S68 and '
+     'S75; on the white body of the SE89 Siemens Mobile theme it does not show (it does on SE89 Grid). '
+     'The Java Gauge in a Form uses the same widget and was 8 px; it is now 10 px as on S68.',
+     [(0xA0B00A3A, 0xA0B00A3C), (0xA0B00C78, 0xA0B00C78)]),
     ('"Send..." menu (My stuff > file > Options > Send...)',
      'The send menu (MENU_DESC A087A14C, built by A071E050) gives each of its 14 items (the code hides the ones '
      'that do not apply) the icon array A0C425D4 and has the menu flag 0x1. The rows then reserve an icon '

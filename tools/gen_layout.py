@@ -373,6 +373,18 @@ def code_sites(L):
         (0xA0B2B130, 0xEA, 0x7A + 16, 'calendar week view: grid bottom for the row count (S68 A04DE5EA: 0x7A)'),
         (0xA0B2B178, 0x3A, 0x18 + 16, 'calendar week view: grid top on refresh (S68 A04DE634)'),
         (0xA0B2B188, 0xEA, 0x7A + 16, 'calendar week view: grid bottom on refresh (S68 A04DE642)'),
+        # calendar week view entry bars (A0B2B560, S68 A04DEA1C): day d at x0 = 27 + 30 d put today's bar
+        # off screen (Saturday x 177)
+        (0xA0B2B564, 0x1B, 0x10, 'calendar week view bars: first day x0 (S68 A04DEA20)'),
+        (0xA0B2B5CE, 0x1C, 0x0E, 'calendar week view bars: x2 = x0 + 14 (S68 A04DEA8C)'),
+        (0xA0B2B640, 0x1D, 0x0F, 'calendar week view bars: width 15 / overlapping entries (S68 A04DEAFE)'),
+        (0xA0B2B768, 0x1D, 0x0F, 'calendar week view bars: width 15 / overlapping entries (S68 A04DEC26)'),
+        (0xA0B2B7E4, 0x12, 0x0A, 'calendar week view bars: all-day/overflow mark x = x0 + 10 (S68 A04DECA2)'),
+        (0xA0B2B834, 9, 5, 'calendar week view bars: all-day/overflow mark width (S68 A04DECF2)'),
+        (0xA0B2B8B2, 0x1E, 0x10, 'calendar week view bars: day pitch 30 -> 16 (S68 A04DED72)'),
+        # Java DateField widget size (A0BA2008, S68 A09A809C), see insn_sites
+        (0xA0BA2076, 0x10, 0, 'Java DateField widget: width + 16 -> + 0 (the available width, see insn_sites)'),
+        (0xA0BA2084, 0x14, 4, 'Java DateField widget: height = font height + 20 -> + 4 (S68 A09A80B6)'),
         # calendar month grid (S68 A04C5B76.., y + 16 for the icon bar)
         (0xA0A861B2, 0x1E, 0x10, 'calendar day names: column pitch 30 -> 16 (S68 lsls #4)'),
         (0xA0A861BA, 0x52, 0x22 + 16, 'calendar day names: y2 (S68 A04C5B76 0x22)'),
@@ -492,6 +504,10 @@ def code_sites(L):
         (0xA0790B48, 27, 15, 'keys test: keypad column pitch 27 -> 15 px (S68 A0373A0A: col * 16 - col)'),
         (0xA0A24240, 0x32, 0x30, 'input mode indicator of date fields: "Fn" -> calendar (S68 A088969C: 0x30)'),
         (0xA0A2424A, 0x33, 0x31, 'input mode indicator of time fields: "Fn" lock -> clock (S68 A08896A6: 0x31)'),
+        (0xA0B00C78, 0x20, 0x0E, 'progress bar widget (A0B0073E) item height 32 -> 14 '
+         '(S68 A0931726, S75 A0AD06E2: 14)'),
+        (0xA0B00A3A, 3, 2, 'progress bar widget: bar y2 = item y2 - 3 -> - 2 (S68 A09314DE)'),
+        (0xA0B00A3C, 3, 2, 'progress bar widget: bar y1 = item y1 + 3 -> + 2 (S68 A09314DA)'),
     ]
 
 
@@ -558,6 +574,9 @@ def data_sites(L):
          'STD_GUI_DEFINITIONS +0x34: left text margin of the scrolling text screen (A0AFF434) when its rect '
          'starts at x 0 (getter A09602BE, read by A0B0003A); S68 A0A15318 (+0x24, getter A0804EB2): 2'),
         (0xA0C42B68, [8], [11], 'list style (S68 A0A15468)'),
+        (0xA0C88F70, [0x1A9, 0x1AD, 0x1B0, 0x1B3, 0x1B5, 0x1B8, 0x1BC], list(range(0x124A, 0x1251)),
+         'calendar week view day names (A0B29470, only user): the 1-letter ones of the month view -> the '
+         'S68 week view ones (S68 A0783E1C, same ids in EL71: "Mo Tue We Thu Fri Sat Sun" in English)'),
         (0xA0C42B78, [4, 6, 6, 6, 6, 6, 4, 4, 1, 0, 2, 0, 232, 1, 4, 10, 8, 10],
          [3, 3, 3, 8, 6, 8, 2, 2, 1, 0, 1, 0, 116, 1, 4, 8, 6, 8],
          'list style paddings (S68 A0A15478), top margin is read at +0x30 by A095E7A4; +0x38 is the fixed '
@@ -680,6 +699,12 @@ def insn_sites():
         (0xA076A49A, 0x1841, 0x1C01, '... adds r1,r0,r1 -> adds r1,r0,#0 (S68 keeps the layer width: 5 columns)'),
         (0xA00B37AC, 0x1818, 0x1C18, 'Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> '
          'adds r0,r3,#0 (S68 A00B1B54: 4 rows)'),
+        # Java DateField widget size (A0BA2008): EL71 makes it max(text, label) width + 16 wide and lets the
+        # item layout place it at the left; S68 A09A809C takes the available width (r2) and the editor
+        # centres the date in it
+        (0xA0BA2072, 0x9906, 0x990B, 'Java DateField widget: width from the text width ([sp,#0x18]) -> the '
+         'available width (pushed r2, [sp,#0x2C]): ldr r1,[sp,#0x18] -> ldr r1,[sp,#0x2C]'),
+        (0xA0BA207C, 0xDD00, 0xE000, 'Java DateField widget: ble -> b, no max with the label width + 16'),
         (0xA0B287C8, 0x1CAA, 0x1C6A, 'calendar holiday row: text y = top + 2 -> + 1: adds r2,r5,#1 (S68 A04DC912)'),
         # organiser detail of a task with a due date (A09A3762): the date went to item 4 and the time to
         # item 5, two rows. S68/S75 need 129 px for the task's six rows, SE89 has 114, so the date and time
