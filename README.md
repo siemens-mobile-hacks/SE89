@@ -25,7 +25,7 @@ Each row: the EL71 firmware on S68 hardware before the patches, SE89, and the S6
 
 1. **Copy** `EL71v45.bin`, for example to `SE89.bin`.
 
-2. **Apply the patches.** In web tools open **Flasher/Patcher**, tab **Fullflash file (.bin)**, and
+2. **Apply the patches.** In [web tools **Flasher/Patcher**](https://tools.siepatch.dev/flasher), tab **Fullflash file (.bin)**, and
    click **Open .bin file** to open the copy. Then apply each patch in `patches/` in this order:
    click **Open .vkp**, choose the patch, click **Apply**, answer OK to "Apply the patch?", and wait
    for "Applied successfully".
@@ -59,7 +59,7 @@ Each row: the EL71 firmware on S68 hardware before the patches, SE89, and the S6
       SE89 fullflash.
 
 4. **Flash it**, or try it in an emulator first.
-   - Phone: write the SE89 fullflash to the S68 with web tools' **Flasher/Patcher** (tab **Phone**,
+   - Phone: write the SE89 fullflash to the S68 with [web tools **Flasher/Patcher**](https://tools.siepatch.dev/flasher) (tab **Phone**,
      **Write Memory**) or with V_Klay.
    - Emulator: open the file in the web emulator (pmb887x-emu-web) or run
      `pmb887x-emu --fullflash SE89.bin`. The patch `60_model_s68` marks the flash as an S68, so both
