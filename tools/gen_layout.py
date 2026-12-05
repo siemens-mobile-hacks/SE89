@@ -658,7 +658,7 @@ def media_bar_sites():
     The layout function A07B2848 (audio and video) puts the time centred over the bar (86..152, the bar
     is 96..153) while the total [[obj+0xA4]+0x20] is 0, but draws the bar from its own flags, so for a
     frame or two of AAC/MP3 playback the time overlapped the bar. MIDI has no bar and keeps the centred
-    time, as on S75. The bar check at A07B2990 branches to a stub in the FF padding before A1300000
+    time, as on S75. The bar check at A07B2990 branches to a stub in free flash at A12FFF00
     that also requires a known total:
 
         ldrsb r0,[r4,#0xc4]; cmp r0,#1; ldrbeq r0,[r4,#0x9d]; cmpeq r0,#1

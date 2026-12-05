@@ -1,0 +1,52 @@
+# Free flash space
+
+Flash ranges no code or data uses in an SE89 build (all patches applied), for later patches that need
+room for data or code. Addresses are flash offsets (A0000000 + offset is the CPU address), ends are
+inclusive. Update this file when a patch takes or frees space.
+
+| start | end | size | content | how it was verified | used by |
+|---|---|---|---|---|---|
+| 12FA094 | 15BFFFF | 2908012 (2.77 MB) | FF in `SE89_initial.bin` and in EL71v45 | FF run between the end of firmware data (12FA093) and the language pack (15C0000); load trace (below) saw only the SIM strings | **12FFF00..12FFF37** media time row stub (`02_layout_code`, ARM code); **15BFE00..15BFECF** SIM tab strings (`55_sim_tab_strings`) |
+| 19AF718 | 1AFFFFF | 1378536 (1.31 MB) | 19AF718..19F6F4F: EL71 font data, **erased to FF** by `30_fonts_s68` (`tools/gen_fonts.py`), 292920 bytes; 19F6F50..1AFFFFF: FF in EL71v45, the unused end of the language pack before the picture resources at 1B00000 | static: the fonts are reached only through the language pack header (A15C001C/A15C0020), no pointer into the old data; load traces (below) | none |
+| 1CC459F | 1FFFFFF | 3390049 (3.23 MB) | 1CC459F..1FEBA45: EL71 picture data, **erased to FF** by `40_pictures` (`tools/gen_pics.py`), 3306663 bytes; 1FEBA46..1FFFFFF: FF in EL71v45 | static: every PIT entry points at new data, no word outside the PIT equals an EL71 picture address; load traces (below) | none |
+
+Free ranges in use, so subtract them before using the first range: 12FA094..12FFEFF (24172 bytes),
+12FFF38..15BFDFF (2883272 bytes), 15BFED0..15BFFFF (304 bytes).
+
+## Moving boundaries
+
+- **19AF718** is where the converted fonts end. `tools/gen_fonts.py` packs them from 19348C4 over
+  the EL71 fonts and erases the rest of the old font data, so the start of the free block moves
+  with the fonts. It prints the boundary; [30_fonts_s68](patches/30_fonts_s68.md).
+- **1CC459F** is where the new pictures end. `tools/gen_pics.py` packs them from 1B07068 over the
+  EL71 pictures and erases the rest of the area up to 1FEBA45, so a picture change moves the start
+  of the free block (bigger pictures take from it). It prints the boundary and fails if the data
+  does not fit; [40_pictures](patches/40_pictures.md).
+
+A patch that puts data in these two blocks should take space from their end (1AFFFFF, 1FFFFFF)
+downwards, so the generators keep room to grow, and the generators' erase must stop below it.
+
+## Not counted as free
+
+- 2000000..203FFFF is FF too, but 2000000 is the end of the firmware in the region list at
+  A008FD24 (A14C0000, A15C0000, A2000000); what follows (data at 2040000) is not firmware.
+- 195A3D4..195A3DB: 8 bytes of padding before the EL71 font table, between the new fonts.
+- 1400000 and 14C0000 inside the first range appear as values in firmware tables (A00747B8,
+  region list A008FD2C), with no code found that uses them; no load was traced there. Prefer the
+  rest of the range, or check again before using 14C0000..15BFFFF.
+
+## How it was checked
+
+- **FF and patches:** the ranges, minus the users, are FF in `build/SE89.bin`; the only patch
+  records in `patches/*.vkp` with FF as old data are those of the two users above.
+- **Load traces:** memwatch (`loads=on`, which logs every CPU read in a range) ran over each range
+  while booting and browsing: main menu, Messages, the SMS and e-mail editors with Cyrillic T9 text,
+  the symbol table, Settings, Phone settings, the language list, Organiser, calendar, browser
+  bookmarks, a Java game, the main menu tour (`tools/scripts/se89_tour.txt`: calls, contacts, call
+  records, Internet, camera, Organiser, Games, media player database refresh, alarm, Extras, My stuff,
+  Inbox, Draft), calculator, unit converter, notes, the Contacts tabs including SIM, My stuff sounds
+  and the media player playing. Result: no load in 19348C4..195A3DB and 195A4FC..1AFFFFF on the
+  build with the fonts at 1300000 (the old font data was already unused); no load in 19AF718..1AFFFFF
+  or 1CC459F..1FFFFFF on the build with the erase; in 12FA094..15BFFFF only the SIM strings at
+  15BFE00..15BFE9D (the stub at 12FFF00 is code: instruction fetches are not loads). Control ranges
+  (the font table, the new fonts) logged loads as expected.

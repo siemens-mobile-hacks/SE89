@@ -6,8 +6,11 @@
 Picture NNNN of the EL71 picture table (PIT) is taken from icons/<set>/NNNN.png, from the first set
 in --icons that has it (see tools/icons.py for the sets). A picture no set has is the EL71 picture
 scaled like el71-scaled. The new pixel data is written over the EL71 picture data
-(A1B07068..A1FEBA46, only pictures live there), which is large enough because every new picture is
-smaller, and the PIT entries are pointed at it.
+(A1B07068..A1FEBA46, only pictures live there), packed from its start, which is large enough because
+every new picture is smaller, and the PIT entries are pointed at it. No EL71 picture is kept, so the
+rest of the area, from the end of the new data to A1FEBA46, is erased to FF: one free block that grows
+or shrinks with the picture data (the script prints its size). See doc/patches/40_pictures.md and
+doc/free_space.md.
 
 Encoding: an EL71 1 bpp picture stays 1 bpp, a 32 bpp ARGB one stays ARGB; the others become 16 bpp
 RGB565 (0xE000 transparent), or ARGB if the PNG has alpha other than 0 and 255.
@@ -26,6 +29,7 @@ import pit  # noqa: E402
 
 ROOT = pit.ROOT
 AREA = icons.AREA
+ERASE_WIDTH = 1024  # bytes per erase record; sieflasher has no line length limit
 
 
 def rle(pixels, bpp):
@@ -145,10 +149,15 @@ def main():
         if a.preview:
             os.makedirs(a.preview, exist_ok=True)
             Image.fromarray(img, 'RGBA').save(os.path.join(a.preview, f'{i:04d}.png'))
-    if AREA[0] + len(blob) > AREA[1]:
+    end = AREA[0] + len(blob)
+    if end > AREA[1]:
         raise SystemExit(f'{len(blob)} bytes do not fit in {AREA[1] - AREA[0]}')
     print(f'{len(blob)} bytes of picture data, pictures from {used}, '
           f'{sum(1 for e in entries if e is None)} pictures kept')
+    kept = [i for i, e in enumerate(entries) if e is None and AREA[0] <= E[i][3] < AREA[1]]
+    if kept:
+        raise SystemExit(f'EL71 pictures {kept} are kept in the area, which is erased after the new data')
+    print(f'picture data {AREA[0]:08X}..{end:08X}, erased to FF: {end:08X}..{AREA[1]:08X} ({AREA[1] - end} bytes)')
 
     base = open(os.path.join(ROOT, 'SE89_initial.bin'), 'rb').read()
     lines = [f';Picture data, {AREA[0]:08X}..{AREA[0] + len(blob):08X} (over the EL71 picture data)', '']
@@ -156,6 +165,11 @@ def main():
     for k in range(0, len(blob), 32):
         chunk = blob[k:k + 32]
         lines.append(f'{o + k:07X}: {base[o + k:o + k + len(chunk)].hex().upper()} {chunk.hex().upper()}')
+    lines += ['', f';old EL71 picture data -> FF, {end:08X}..{AREA[1]:08X}']
+    for addr in range(end, AREA[1], ERASE_WIDTH):
+        old = base[addr - 0xA0000000:min(addr + ERASE_WIDTH, AREA[1]) - 0xA0000000]
+        if old != b'\xFF' * len(old):
+            lines.append(f'{addr - 0xA0000000:07X}: {old.hex().upper()} {"FF" * len(old)}')
     lines += ['', ';PIT entries {s16 w, s16 h, u32 type, u32 data}']
     for i, e in enumerate(entries):
         if e is None:

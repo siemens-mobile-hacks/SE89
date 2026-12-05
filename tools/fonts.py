@@ -53,6 +53,30 @@ def el71_fonts(f):
     return fonts
 
 
+def el71_font_area(f):
+    """(start, end) of all EL71 font data: page ranges, index tables, glyph arrays, font table, bitmaps."""
+    bmp_base = f.u32(EL71_LANGPACK + 0x20)
+    table, count = f.u32(EL71_LANGPACK + 0x1C), f.u32(EL71_LANGPACK + 0x24)
+    lo, hi = table, table + 24 * count
+    for i in range(count):
+        e = table + 24 * i
+        glyphs_a, idx_a, ranges_a = f.u32(e), f.u32(e + 8), f.u32(e + 12)
+        n_idx = 0
+        for page in range(512):
+            r = ranges_a + 4 * page
+            first, last, start = f.u8(r), f.u8(r + 1), f.u16(r + 2)
+            if first <= last:
+                n_idx = max(n_idx, start + last - first + 1)
+        n_glyphs = 1 + max(f.u16(idx_a + 2 * k) for k in range(n_idx))
+        lo = min(lo, glyphs_a, idx_a, ranges_a)
+        hi = max(hi, glyphs_a + 8 * n_glyphs, idx_a + 2 * n_idx, ranges_a + 4 * 512)
+        for k in range(n_glyphs):
+            a = (bmp_base + f.u32(glyphs_a + 8 * k + 4)) & 0xFFFFFFFF
+            w, rows = f.u8(a + 1), f.u8(a + 2)
+            lo, hi = min(lo, a), max(hi, a + 5 + rows * ((w + 7) // 8))
+    return lo, hi
+
+
 def s68_fonts(f):
     fonts = {}
     for i in range(S68_FONT_COUNT):

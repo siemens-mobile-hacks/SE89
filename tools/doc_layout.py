@@ -250,8 +250,8 @@ SECTIONS = [
      'known yet ([[obj+0xA4]+0x20] = 0) it shows one time centred (EL71 86..152), over the bar (96..153), '
      'and the bar is drawn from its own flags, so for a frame or two after starting a track the time '
      'overlapped the bar. MIDI files have no bar and show the centred time, as on S75. The bar check at '
-     'A07B2990 now branches to a 14-instruction ARM stub at A12FFF00 (FF padding before the A1300000 '
-     'block, unused by every patch) that also requires a known total, otherwise it sets an empty bar rect '
+     'A07B2990 now branches to a 14-instruction ARM stub at A12FFF00 (free flash, see '
+     'doc/free_space.md) that also requires a known total, otherwise it sets an empty bar rect '
      'as the original code does when the bar is off.',
      [(0xA07B2990, 0xA07B2990), (0xA12FFF00, 0xA12FFF00)]),
     ('Dictaphone and voice recording playback',
