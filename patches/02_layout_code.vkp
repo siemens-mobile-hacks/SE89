@@ -865,6 +865,7 @@
 0375A02: 0A 00 ; memory assistant tabs: line under the tabs, second tab selected: x2 f2c + f29 + 10 -> + 0 10 -> 0
 0375A10: 14 00 ; memory assistant tabs: line under the tabs, second tab selected: x f2d + f29 + 20 -> + 0 20 -> 0
 0375B7E: 0A 01 ; memory assistant tabs: list top f1c (23) + 10 -> + 1: 24 px under the screen top as S75 (A07D053F: f1b) 10 -> 1
+0897EA0: 0D006700E0008000 07004A007A005800 ; progress popup bar template RECT (13, 103, 224, 128) -> (7, 74, 122, 88) (S68 A0416A14 7,58,122,72 + icon bar)
 0A19204: 7047 8369 ; surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)
 05C2A44: 0001 4143 ; icon bar middle icons: lsls r0,r0,#4 -> muls r1,r0 (r1 = 14n)
 05C2A46: 091A 4439 ; icon bar middle icons: subs r1,r1,r0 -> subs r1,#68
@@ -946,6 +947,21 @@
 0878658: BE000000 6A000000 ; alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90)
 0878674: DC000000 88000000 ; alarm clock ringing: alarm time text row y (S68 A0409554: 120)
 071070C: 00007843 00002443 ; analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it)
+087A164: 49000000 48000000 ; Send... menu: MENU_DESC flags 0x49 -> 0x48 (S68 A0409AF0)
+087A1A4: D425C4A0 00000000 ; Send... menu item 0: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A1C0: D425C4A0 00000000 ; Send... menu item 1: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A1DC: D425C4A0 00000000 ; Send... menu item 2: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A1F8: D425C4A0 00000000 ; Send... menu item 3: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A214: D425C4A0 00000000 ; Send... menu item 4: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A230: D425C4A0 00000000 ; Send... menu item 5: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A24C: D425C4A0 00000000 ; Send... menu item 6: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A268: D425C4A0 00000000 ; Send... menu item 7: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A284: D425C4A0 00000000 ; Send... menu item 8: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A2A0: D425C4A0 00000000 ; Send... menu item 9: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A2BC: D425C4A0 00000000 ; Send... menu item 10: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A2D8: D425C4A0 00000000 ; Send... menu item 11: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A2F4: D425C4A0 00000000 ; Send... menu item 12: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A310: D425C4A0 00000000 ; Send... menu item 13: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
 087F258: 080000001200000004000000 080000000B00000001000000 ; Openwave font table: font 8 ascent/descent of the S68 font it shows
 087F26C: 090000001200000004000000 090000000B00000001000000 ; Openwave font table: font 9 ascent/descent of the S68 font it shows
 087F280: 0A0000001200000004000000 0A0000000B00000001000000 ; Openwave font table: font 10 ascent/descent of the S68 font it shows

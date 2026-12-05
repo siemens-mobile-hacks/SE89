@@ -503,29 +503,6 @@ The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded th
 | A07F8F78 | 239 | 131 | dictaphone reels animation (A08B91A8): centre on the screen width |
 | A07B4C78 | 240 | 132 | picture viewer: picture area width |
 | A07B4C80 | 195 | 98 | picture viewer: picture area height |
-| A07B3090 | 14 | 8 | media status row: volume icon x |
-| A07B30B8 | 14 | 8 | media status row: x after the volume icon |
-| A07B32F0 | 10 | 6 | media time row: state icon x |
-| A07B32D4 | 34 | 17 | media time row: centre the state icon on the row height |
-| A07B32E8 | 252 | 136 | media time row: + row top |
-| A07B3374 | 30 | 16 | media time row (A07B3370 copy): elapsed time x1 |
-| A07B3380 | 94 | 52 | media time row: elapsed time x2 |
-| A07B338C | 256 | 138 | media time row: y1 |
-| A07B3398 | 30 | 15 | media time row: y2 = y1 + height |
-| A07B33BC | 86 | 47 | media time row: time without total, x1 |
-| A07B33C8 | 152 | 84 | media time row: time without total, x2 |
-| A07B3094 | 26 | 13 | media status row: centre icons on the row height (56..82) |
-| A07B30E4 | 26 | 13 | media status row: centre icons on the row height (56..82) |
-| A07B3224 | 26 | 13 | media status row: centre icons on the row height (56..82) |
-| A07B327C | 26 | 13 | media status row: centre icons on the row height (56..82) |
-| A07B30A0 | 56 | 38 | media status row: + row top |
-| A07B30F0 | 56 | 38 | media status row: + row top |
-| A07B3230 | 56 | 38 | media status row: + row top |
-| A07B3288 | 56 | 38 | media status row: + row top |
-| A07B30E0 | 4 | 2 | media status row: gap between icons |
-| A07B3220 | 4 | 2 | media status row: gap between icons |
-| A07B328C | 4 | 2 | media status row: gap between icons |
-| A07B2B98 | 286 | 153 | video: time row y2 (literal of A07B2918) |
 
 ## Theme preview (My stuff > Themes > theme > Preview)
 
@@ -543,7 +520,6 @@ mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time a
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A07B2990 | D40CD4E1 | 5A352DEA | media time row: bar check -> stub A12FFF00 (b) |
 | A07B291C | 256 | 138 | video: time row y1 |
 | A07B2944 | 256 | 138 | video: time row y1 |
 | A07B2960 | 256 | 138 | video: time row y1 |
@@ -1272,6 +1248,36 @@ The ringing alarm screen (GUI A08785C4, created by A07109B4) has an animation it
 | A08785F8 | 6553610,12452070 | 3670022,7012478 | alarm clock ringing: animation RECT {x, y, x2, y2} as int16, EL71 10,100,230,190; S68 A04094D8: 6,40,126,91, y + icon bar |
 | A0878658 | 190 | 106 | alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90) |
 | A0878674 | 220 | 136 | alarm clock ringing: alarm time text row y (S68 A0409554: 120) |
+
+## Progress popup bar (theme activation)
+
+Activating a theme shows a "Please wait..." popup with a progress bar item built from the template A0897EA0, whose RECT is the EL71 212x26 bar 13,103,224,128. The popup layout (A0A304C4) takes the item's size from its RECT and centres it under the title; in the SE89 popup the bar came out as 7,110,125,98, with y2 above y1, so it stayed an empty box and its fill was never drawn. S68 has the same template at A0416A14 with 7,58,122,72, the size of the 116x15 theme progress bar picture; it is used with y + 16 for the icon bar (the layout only keeps the size). The bar now fills from the left as on S68, centred in the popup body (y 97..111; S68 89..103 with its taller body).
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0897EA0 | 0d006700e0008000 | 07004a007a005800 | progress popup bar template RECT (13, 103, 224, 128) -> (7, 74, 122, 88) (S68 A0416A14 7,58,122,72 + icon bar) |
+
+## "Send..." menu (My stuff > file > Options > Send...)
+
+The send menu (MENU_DESC A087A14C, built by A071E050) gives each of its 14 items (the code hides the ones that do not apply) the icon array A0C425D4 and has the menu flag 0x1. The rows then reserve an icon column and the 4 px gap after it (A0A32D58, list style +0x40) without drawing an icon: "Via MMS" started at x 26. S68 has the same menu (A0409AD8, same items and text ids) with no item icons and flags 0x48, and its text starts at x 9; these are the S68 values. Clearing only the flag (icons kept) drew the rows above the popup header.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A087A164 | 73 | 72 | Send... menu: MENU_DESC flags 0x49 -> 0x48 (S68 A0409AF0) |
+| A087A1A4 | 2697209300 | 0 | Send... menu item 0: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A1C0 | 2697209300 | 0 | Send... menu item 1: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A1DC | 2697209300 | 0 | Send... menu item 2: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A1F8 | 2697209300 | 0 | Send... menu item 3: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A214 | 2697209300 | 0 | Send... menu item 4: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A230 | 2697209300 | 0 | Send... menu item 5: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A24C | 2697209300 | 0 | Send... menu item 6: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A268 | 2697209300 | 0 | Send... menu item 7: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A284 | 2697209300 | 0 | Send... menu item 8: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A2A0 | 2697209300 | 0 | Send... menu item 9: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A2BC | 2697209300 | 0 | Send... menu item 10: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A2D8 | 2697209300 | 0 | Send... menu item 11: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A2F4 | 2697209300 | 0 | Send... menu item 12: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A310 | 2697209300 | 0 | Send... menu item 13: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
 
 ## GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs
 

@@ -66,7 +66,9 @@ def rect_map(L):
         (96, 259, 153, 277): ((53, 140, 84, 148), 'video progress bar'),
         (96, 259, 153, 268): ((53, 140, 84, 144), 'video progress bar, top half'),
         (96, 269, 153, 278): ((53, 145, 84, 149), 'video progress bar, bottom half'),
-        (14, 64, 226, 287): ((6, 42, 126, 153), 'number field (main area mapped)'),
+        # number edit dialog that call control opens in place of the dialer (A08528EC, created by A0666086 on
+        # message 0x6025); S68 A03F6434 has the same descriptor and header (LGP 0x23A) with the dialer 2-line field
+        (14, 64, 226, 287): ((6, 64, 126, 153), 'call control number edit dialog (S68 A03F644C 6,64,126,153)'),
         (14, 255, 239, 281): ((6, 138, 131, 153), 'dialer one-key hint, "*: Swit. off tones" (S68 A03F630C)'),
         (10, 66, 229, 287): (L['main'], 'Settings > Clock > Time/date view (A0893610; S68 A04132A4: its main area)'),
     }
@@ -491,6 +493,16 @@ def popup_box_sites():
                       0xA0CBC1AC, 0xA0CBD364)]
 
 
+def send_menu_sites():
+    """My stuff > (file) > Options > Send... (MENU_DESC A087A14C, built by A071E050; S68 A0409AD8): EL71 gives
+    its 14 items the icon array A0C425D4 and the menu flag 0x1, so the rows reserve an icon column and the
+    4 px icon gap (A0A32D58) without drawing an icon. S68 has no item icons and flags 0x48."""
+    out = [(0xA087A164, [0x49], [0x48], 'Send... menu: MENU_DESC flags 0x49 -> 0x48 (S68 A0409AF0)')]
+    out += [(0xA087A1A4 + 28 * i, [0xA0C425D4], [0],
+             f'Send... menu item {i}: icon array A0C425D4 -> none (S68 A0409B30 items: 0)') for i in range(14)]
+    return out
+
+
 def data_sites(L):
     """(EL71 address, EL71 int32 values, new int32 values, comment)."""
     ib = L['iconbar'][3] + 1
@@ -556,7 +568,7 @@ def data_sites(L):
         (0xA071070C, [0x43780000], [0x43240000],
          'analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the '
          '53 px dial; hour hand 0.6 of it)'),
-    ] + [
+    ] + send_menu_sites() + [
         (0xA087F258 + 20 * i, [fid, asc, desc], [fid, *OW_METRICS[asc]],
          f'Openwave font table: font {fid} ascent/descent of the S68 font it shows')
         for i, (fid, asc, desc) in enumerate(OW_FONTS)
@@ -670,7 +682,18 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites() + progress_bar_sites()
+
+
+def progress_bar_sites():
+    """Progress popup bar (theme activation "Please wait..."): template A0897EA0 with the EL71 212x26 RECT
+    13,103,224,128. The popup layout (A0A304C4) keeps the item's size and centres it; in the SE89 popup the
+    item came out 119 px wide with y2 above y1 (7,110,125,98), so the bar fill was never drawn. S68 A0416A14
+    has 7,58,122,72, the size of the 116x15 theme progress bar picture; used with y + the icon bar."""
+    import struct
+    o, n = (13, 103, 224, 128), (7, 74, 122, 88)
+    return [(0xA0897EA0, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
+             f'progress popup bar template RECT {o} -> {n} (S68 A0416A14 7,58,122,72 + icon bar)')]
 
 
 def memassist_tab_sites():
