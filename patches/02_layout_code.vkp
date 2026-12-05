@@ -166,7 +166,7 @@
 0A2EEFA: 3820 2620 ; 56 -> 38: tab bar rect y: main area top
 0A2EEFE: DD20 7520 ; 221 -> 117: tab bar rect x2 221 -> 117 (S68 A08940F8)
 0A2EF02: 5720 3920 ; 87 -> 57: tab bar rect y2: main area top + 19 (S68 height 20)
-0A2FA06: 9A22 3422 ; 154 -> 52: feedback dialog icon box height 154 -> 52: the dialog content is at least this high and scrolled in the 58 px content area of the popup (Stopwatch "Save changes?"); the icons (PIT 1320..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup)
+0A2FA06: 9A22 3422 ; 154 -> 52: feedback dialog icon box height 154 -> 52: the dialog content is at least this high and scrolled in the 58 px content area of the popup (Stopwatch "Save changes?"); the icons (PIT 1316, 1317, 1324..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup)
 0A2FA0A: 3A23 2023 ; 58 -> 32: feedback dialog icon box width 58 -> 32
 09606C6: 4E27 2827 ; 78 -> 40: feedback dialog text x next to the icon box (S68 A08052B2)
 0A25A8A: 2230 1330 ; 34 -> 19: symbol table (* in a native editor): grid top = popup rect y1 + 34, which skips the EL71 32 px title -> 19 (S68 A088AED6) under the 18 px SE89 title at the top of the rect
@@ -278,6 +278,12 @@
 0A862FA: 1E24 1024 ; 30 -> 16: calendar cell: column pitch 30 -> 16 (S68 lsls #4)
 0A86304: 5235 3235 ; 82 -> 50: calendar cell: grid top (S68 A04C5CC0 0x22)
 0A86306: 1C34 0F34 ; 28 -> 15: calendar cell: grid left (S68 A04C5CBE)
+0A85F82: 0D21 0B21 ; 13 -> 11: calendar day number x: empty cell offset (S68 A04C5948)
+0A85FB6: 0921 0521 ; 9 -> 5: calendar day number x: 1-digit today offset (S68 A04C597C)
+0A85FD6: 0921 0521 ; 9 -> 5: calendar day number x: 1-digit offset (S68 A04C599C)
+0A85FFC: 0321 0021 ; 3 -> 0: calendar day number x: 2-digit today offset (S68 keeps the 0 set per cell)
+0A8601C: 0321 0021 ; 3 -> 0: calendar day number x: 2-digit offset (S68 keeps the 0 set per cell)
+0A8603A: 0920 0520 ; 9 -> 5: calendar day number x: + offset for a 1-char string (S68 A04C59F8)
 0B28758: EB21 8B21 ; 235 -> 139: calendar month/week view bottom line y (S68 A04DC8A4: 0x7B, under week row 6)
 0B2875C: EB23 8B23 ; 235 -> 139: calendar bottom line y2 (S68 A04DC8A8)
 0B2875E: EF22 8322 ; 239 -> 131: calendar bottom line x2 (S68 A04DC8AA)
@@ -424,8 +430,8 @@
 07B2A0C: E530A0E3 7E30A0E3 ; video: counter x2: 229 -> 126
 07B2A14: E51060E2 7E1060E2 ; video: counter x1 = x2 - width: 229 -> 126
 07B2A00: 5630A0E3 3530A0E3 ; video: counter y2: 86 -> 53
-07B25BC: 80006AE2 3E006AE2 ; audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the status row and the file name row (120..132) as on S68: 128 -> 62
-07B25C8: 527080E2 387080E2 ; audio playback wave animation: area top: 82 -> 56
+07B25BC: 80006AE2 44006AE2 ; audio playback wave animation: y = (128 - h) / 2 + 82, centred in 52..119 between the status row (38..51) and the file name row (120..132) as on S68; the 124x68 frames fill it: 128 -> 68
+07B25C8: 527080E2 347080E2 ; audio playback wave animation: area top under the status row: 82 -> 52
 07B2714: C20052E3 610052E3 ; video: height of the video area (56..250): 194 -> 97
 07B2718: C20062B2 610062B2 ; video: centre on the video area height: 194 -> 97
 07B2724: 390080B2 260080B2 ; video: + video area top: 57 -> 38
