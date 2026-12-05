@@ -8,3 +8,6 @@ tools/__pycache__/
 
 # emulator state files next to the fullflashes
 *.esn
+
+# screenshots are kept on disk only (README images are in doc/images)
+screenshots/
