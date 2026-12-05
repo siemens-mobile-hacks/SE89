@@ -6,7 +6,9 @@ S68 fonts and pictures, the S68 key assignments and main menu, and themes that f
 
 This guide turns an EL71v45 fullflash into an SE89 fullflash by hand, without the build scripts.
 
-![The EL71 firmware on S68 hardware before the patches, SE89, and the S68's own firmware: idle, main menu, Messages, calendar, Settings](doc/images/compare.png)
+Each row: the EL71 firmware on S68 hardware before the patches, SE89, and the S68's own firmware.
+
+![EL71 unpatched, SE89 and S68: idle, main menu, dialer, Messages, SMS editor, Options menu, symbol table, save-draft query](doc/images/compare.png)
 
 ## What you need
 
@@ -79,6 +81,12 @@ This guide turns an EL71v45 fullflash into an SE89 fullflash by hand, without th
    2007. Details: [doc/files/java_apps.md](doc/files/java_apps.md).
 
 ## What it looks like
+
+More screens next to the unpatched EL71 firmware and the S68's own firmware:
+
+![EL71 unpatched, SE89 and S68: Contacts new entry, calendar month and day, Alarm clock, My stuff, Media player, Settings, Themes](doc/images/compare2.png)
+
+SE89 on its built-in Standard theme, then on the SE89 Siemens Mobile and SE89 DeepBlue themes:
 
 ![SE89 screens on the Standard theme, then on SE89 Siemens Mobile and SE89 DeepBlue](doc/images/tour.png)
 
