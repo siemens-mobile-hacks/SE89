@@ -332,6 +332,23 @@ SECTIONS = [
      'doc/free_space.md) that also requires a known total, otherwise it sets an empty bar rect '
      'as the original code does when the bar is off.',
      [(0xA07B2990, 0xA07B2990), (0xA12FFF00, 0xA12FFF00)]),
+    ('Dialer over the wallpaper',
+     'S68 and S75 draw the dialer over the wallpaper: the date and clock row (white, at the idle place) '
+     'right under the icon bar, then the number. EL71 GUIs paint their regions with the theme pictures '
+     '(A095F972), and a GUI without a header item gets the headline picture in the header region '
+     '(A095F378, picture slot 1). The dialer has no header item, so on SE89 its date row sat in a white '
+     'band with the header line under it, over a white body. The idle avoids this with A095FF0E, which cuts '
+     'the wallpaper into pictures for the icon bar, header, main area and softkey regions of a GUI (+0x5C, '
+     '+0x64, +0x6C, +0x74) that the region drawing uses instead of the theme. The dialer ghook (A066569A) '
+     'case 1 (opening) now calls an ARM stub at A12FFF40 (free flash, see doc/free_space.md): it does what '
+     'case 1 did (SetCpuClockHi, A0665202), then, if there is a wallpaper (GetCanvasBufferPicPtr(0), not '
+     'the placeholder A05C5F80 checks for), calls A095FF0E for the dialer GUI and for its number edit GUI '
+     '([gui+0x90]), which paints the same regions after it. The icon bar picture is freed again, so the '
+     'icon bar keeps the theme picture as on the other SE89 screens: the icon bar picture is one global '
+     'that every GUI sets when it draws, and the idle under the dialer redraws on the minute and sets its '
+     'own 1x1 placeholder, which turned a wallpaper icon bar white until the dialer redrew. The pictures are '
+     'freed with the GUI (A095E92A). The date row RECT is the idle one (01_layout_rects).',
+     [(0xA06656BC, 0xA06656BC), (0xA12FFF40, 0xA12FFF40)]),
     ('Dictaphone and voice recording playback',
      'The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out its record screen from '
      'the template A08B4E40 with absolute EL71 rects: the label, the elapsed/total times and the progress '

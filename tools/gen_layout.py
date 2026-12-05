@@ -49,7 +49,7 @@ def rect_map(L):
         (0, 78, 239, 287): ((0, L['main'][1] + 22, W - 1, H - SK - 1), 'main area below one row'),
         # the digits are drawn from x1 + 2 to x2 - 1 and from y1 + 1: S68 has them at x 8..124, y 27..36
         (6, 29, 233, 50): ((6, L['iconbar'][3] + 11, W - 7, L['iconbar'][3] + 26),
-                           'idle date and clock row (S68 digits x 8..124, y 27..36)'),
+                           'idle and dialer date and clock row (S68 digits x 8..124, y 27..36)'),
         (10, 95, 230, 185): ((6, L['iconbar'][3] + 41, W - 7, L['iconbar'][3] + 93),
                              'idle info area (S68 6,45,126,96)'),
         # dialer number field, one RECT per number of lines (S68 A03F6328: same values, bottom of the main area)
@@ -90,12 +90,13 @@ def write_vkp(name, title, lines):
 def rect_at(L):
     """EL71 file offset -> (new RECT, comment) for one instance of a RECT value that rect_map maps otherwise."""
     ib = L['iconbar'][3]
-    # the dialer ("cc_dial_dl"), in-call ("cc_incall_dl") and keypad locked (A08533E0, used by A066BA08; the
-    # same layout again at A0C426C0) screens draw the row in a white header band (16..37) with a line under
-    # it; at the idle y the digits ran over the line
-    band = ((6, ib + 4, W - 7, ib + 19), 'dialer/in-call/keypad locked date and clock row: S68 x, y inside '
+    # the in-call ("cc_incall_dl") and keypad locked (A08533E0, used by A066BA08; the same layout again at
+    # A0C426C0) screens draw the row in a white header band (16..37) with a line under it; at the idle y the
+    # digits ran over the line. The dialer ("cc_dial_dl") has the idle row over the wallpaper as on S68
+    # (dialer_wallpaper_sites).
+    band = ((6, ib + 4, W - 7, ib + 19), 'in-call/keypad locked date and clock row: S68 x, y inside '
             'the header band these screens draw')
-    return {a: band for a in (0x852764, 0x85277C, 0x8529B8, 0x853418, 0xC426EC)}
+    return {a: band for a in (0x8529B8, 0x853418, 0xC426EC)}
 
 
 def gen_rects(ref, L):
@@ -718,7 +719,7 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + dialer_wallpaper_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites()
 
 
 def stopwatch_sites():
@@ -891,6 +892,39 @@ def media_bar_sites():
     return [
         (0xA07B2990, 'D40CD4E1', '5A352DEA', 'media time row: bar check -> stub A12FFF00 (b)'),
         (0xA12FFF00, 'FF' * (len(stub) // 2), stub, 'media time row: bar only when the total time is known'),
+    ]
+
+
+def dialer_wallpaper_sites():
+    """Dialer: the wallpaper behind the date row and the number, as on S68/S75.
+
+    Every EL71 GUI paints its regions with the theme pictures (A095F972): the body, and for a GUI
+    without a header item the headline picture in the header region (A095F378). The dialer has no
+    header item, so its date row sat in a white header band. S68 and S75 draw the dialer over the
+    wallpaper. A095FF0E (the idle uses it) cuts a picture into per-region pictures of a GUI (+0x5C
+    icon bar, +0x64 header, +0x6C main area, +0x74 softkey bar), which the region drawing prefers to
+    the theme. The dialer ghook (A066569A) case 1 (open) now calls an ARM stub in free flash at
+    A12FFF40 with the GUI in r0:
+
+        SetCpuClockHi(1); A0665202(gui)                 ; what case 1 did
+        if (!A05C5F80(0) && (pic = GetCanvasBufferPicPtr(0)))   ; a wallpaper, not the placeholder
+            for g in (gui, [gui+0x90]):                  ; the dialer and its number edit GUI
+                A095FF0E(g, pic) via thunk A08028FC
+                free [g+0x5C] and its bitmap, [g+0x5C] = 0   ; icon bar keeps the theme picture
+
+    The icon bar keeps the theme picture: the idle under the dialer redraws on the minute and sets the
+    icon bar picture (a global) to its own 1x1 placeholder, which turned a wallpaper icon bar white
+    until the dialer redrew.
+    """
+    stub = ('70402DE90040A0E10100A0E3E394CCEB0400A0E1A994CDFB0000A0E30718CBFA000050E30800001A0000A0E3'
+            'FD17CBFA0050B0E10400000A0460A0E1030000EB906094E5000056E30000001B7080BDE810402DE90510A0E1'
+            '0600A0E1560AD4EB5C4096E5000054E30600000A080094E5000050E31B65E41B0400A0E11965E4EB0000A0E3'
+            '5C0086E51080BDE8')
+    return [
+        (0xA06656BC, '0120bff710ee201cfff79dfd', '014b201c984701e040ff2fa1',
+         'dialer ghook case 1: movs r0,#1; blx SetCpuClockHi; adds r0,r4,#0; bl A0665202 -> '
+         'ldr r3,=A12FFF40; adds r0,r4,#0; blx r3; b +4 (literal)'),
+        (0xA12FFF40, 'FF' * (len(stub) // 2), stub, 'dialer: wallpaper as the region pictures of the dialer GUIs'),
     ]
 
 
