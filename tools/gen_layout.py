@@ -491,6 +491,16 @@ def popup_box_sites():
                       0xA0CBC1AC, 0xA0CBD364)]
 
 
+def send_menu_sites():
+    """My stuff > (file) > Options > Send... (MENU_DESC A087A14C, built by A071E050; S68 A0409AD8): EL71 gives
+    its 14 items the icon array A0C425D4 and the menu flag 0x1, so the rows reserve an icon column and the
+    4 px icon gap (A0A32D58) without drawing an icon. S68 has no item icons and flags 0x48."""
+    out = [(0xA087A164, [0x49], [0x48], 'Send... menu: MENU_DESC flags 0x49 -> 0x48 (S68 A0409AF0)')]
+    out += [(0xA087A1A4 + 28 * i, [0xA0C425D4], [0],
+             f'Send... menu item {i}: icon array A0C425D4 -> none (S68 A0409B30 items: 0)') for i in range(14)]
+    return out
+
+
 def data_sites(L):
     """(EL71 address, EL71 int32 values, new int32 values, comment)."""
     ib = L['iconbar'][3] + 1
@@ -556,7 +566,7 @@ def data_sites(L):
         (0xA071070C, [0x43780000], [0x43240000],
          'analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the '
          '53 px dial; hour hand 0.6 of it)'),
-    ] + [
+    ] + send_menu_sites() + [
         (0xA087F258 + 20 * i, [fid, asc, desc], [fid, *OW_METRICS[asc]],
          f'Openwave font table: font {fid} ascent/descent of the S68 font it shows')
         for i, (fid, asc, desc) in enumerate(OW_FONTS)

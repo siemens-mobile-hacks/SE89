@@ -1240,6 +1240,28 @@ The ringing alarm screen (GUI A08785C4, created by A07109B4) has an animation it
 | A0878658 | 190 | 106 | alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90) |
 | A0878674 | 220 | 136 | alarm clock ringing: alarm time text row y (S68 A0409554: 120) |
 
+## "Send..." menu (My stuff > file > Options > Send...)
+
+The send menu (MENU_DESC A087A14C, built by A071E050) gives each of its 14 items (the code hides the ones that do not apply) the icon array A0C425D4 and has the menu flag 0x1. The rows then reserve an icon column and the 4 px gap after it (A0A32D58, list style +0x40) without drawing an icon: "Via MMS" started at x 26. S68 has the same menu (A0409AD8, same items and text ids) with no item icons and flags 0x48, and its text starts at x 9; these are the S68 values. Clearing only the flag (icons kept) drew the rows above the popup header.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A087A164 | 73 | 72 | Send... menu: MENU_DESC flags 0x49 -> 0x48 (S68 A0409AF0) |
+| A087A1A4 | 2697209300 | 0 | Send... menu item 0: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A1C0 | 2697209300 | 0 | Send... menu item 1: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A1DC | 2697209300 | 0 | Send... menu item 2: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A1F8 | 2697209300 | 0 | Send... menu item 3: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A214 | 2697209300 | 0 | Send... menu item 4: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A230 | 2697209300 | 0 | Send... menu item 5: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A24C | 2697209300 | 0 | Send... menu item 6: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A268 | 2697209300 | 0 | Send... menu item 7: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A284 | 2697209300 | 0 | Send... menu item 8: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A2A0 | 2697209300 | 0 | Send... menu item 9: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A2BC | 2697209300 | 0 | Send... menu item 10: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A2D8 | 2697209300 | 0 | Send... menu item 11: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A2F4 | 2697209300 | 0 | Send... menu item 12: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+| A087A310 | 2697209300 | 0 | Send... menu item 13: icon array A0C425D4 -> none (S68 A0409B30 items: 0) |
+
 ## GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs
 
 The firmware's table of GUI metrics: margins, popup RECTs, list style paddings and item width, bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops moved below the icon bar. The list style's last three values are EL71-only right margins. EL71 gives popups with a header its first popup RECT and S68 its full-width one (A095ECDC, S68 A0803B8E), so the first EL71 RECT takes the S68 full-width values. Popups without a header get the EL71-only small popup RECT; like the S68 popup RECT it is the inside of the frame of the theme popup picture, which is centred on it and drawn over the empty rows around the frame (20_themes_132x176). Feedback dialogs centre their content in it; text popups (Java permission prompts, A0AF0A00 with the scroll-text GUI A0AFF922) start their text at its top.

@@ -396,6 +396,14 @@ SECTIONS = [
      'coordinates: the animation was drawn at y 100 and the two text rows (190, 220) below the softkey bar. '
      'S68 has the same GUI data (A04094B0..) with its values; SE89 takes them moved down by the icon bar.',
      [(0xA08785F8, 0xA0878674)]),
+    ('"Send..." menu (My stuff > file > Options > Send...)',
+     'The send menu (MENU_DESC A087A14C, built by A071E050) gives each of its 14 items (the code hides the ones '
+     'that do not apply) the icon array A0C425D4 and has the menu flag 0x1. The rows then reserve an icon '
+     'column and the 4 px gap after it (A0A32D58, list style +0x40) without drawing an icon: "Via MMS" started '
+     'at x 26. S68 has the same menu (A0409AD8, same items and text ids) with no item icons and flags 0x48, '
+     'and its text starts at x 9; these are the S68 values. Clearing only the flag (icons kept) drew the rows '
+     'above the popup header.',
+     [(0xA087A164, 0xA087A164), (0xA087A1A4, 0xA087A310)]),
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '

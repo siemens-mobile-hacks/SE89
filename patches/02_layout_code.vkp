@@ -944,6 +944,21 @@
 0878658: BE000000 6A000000 ; alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90)
 0878674: DC000000 88000000 ; alarm clock ringing: alarm time text row y (S68 A0409554: 120)
 071070C: 00007843 00002443 ; analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it)
+087A164: 49000000 48000000 ; Send... menu: MENU_DESC flags 0x49 -> 0x48 (S68 A0409AF0)
+087A1A4: D425C4A0 00000000 ; Send... menu item 0: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A1C0: D425C4A0 00000000 ; Send... menu item 1: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A1DC: D425C4A0 00000000 ; Send... menu item 2: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A1F8: D425C4A0 00000000 ; Send... menu item 3: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A214: D425C4A0 00000000 ; Send... menu item 4: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A230: D425C4A0 00000000 ; Send... menu item 5: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A24C: D425C4A0 00000000 ; Send... menu item 6: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A268: D425C4A0 00000000 ; Send... menu item 7: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A284: D425C4A0 00000000 ; Send... menu item 8: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A2A0: D425C4A0 00000000 ; Send... menu item 9: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A2BC: D425C4A0 00000000 ; Send... menu item 10: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A2D8: D425C4A0 00000000 ; Send... menu item 11: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A2F4: D425C4A0 00000000 ; Send... menu item 12: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
+087A310: D425C4A0 00000000 ; Send... menu item 13: icon array A0C425D4 -> none (S68 A0409B30 items: 0)
 087F258: 080000001200000004000000 080000000B00000001000000 ; Openwave font table: font 8 ascent/descent of the S68 font it shows
 087F26C: 090000001200000004000000 090000000B00000001000000 ; Openwave font table: font 9 ascent/descent of the S68 font it shows
 087F280: 0A0000001200000004000000 0A0000000B00000001000000 ; Openwave font table: font 10 ascent/descent of the S68 font it shows
