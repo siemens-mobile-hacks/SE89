@@ -222,9 +222,9 @@
 0A862FA: 1E24 1024 ; 30 -> 16: calendar cell: column pitch 30 -> 16 (S68 lsls #4)
 0A86304: 5235 3235 ; 82 -> 50: calendar cell: grid top (S68 A04C5CC0 0x22)
 0A86306: 1C34 0F34 ; 28 -> 15: calendar cell: grid left (S68 A04C5CBE)
-0B28758: EB21 7B21 ; 235 -> 123: editor line y (S68 A04DC8A4, bottom-anchored like S68)
-0B2875C: EB23 7B23 ; 235 -> 123: editor line y (S68 A04DC8A8)
-0B2875E: EF22 8322 ; 239 -> 131: editor line x2 (S68 A04DC8AA)
+0B28758: EB21 8B21 ; 235 -> 139: calendar month/week view bottom line y (S68 A04DC8A4: 0x7B, under week row 6)
+0B2875C: EB23 8B23 ; 235 -> 139: calendar bottom line y2 (S68 A04DC8A8)
+0B2875E: EF22 8322 ; 239 -> 131: calendar bottom line x2 (S68 A04DC8AA)
 0B2889E: 7A23 3E23 ; 122 -> 62: editor (S68 A04DC9E8)
 0B288A2: 7F20 4320 ; 127 -> 67: editor (S68 A04DC9EC)
 0B288A6: 1622 0D22 ; 22 -> 13: editor (S68 A04DC9F0)
@@ -855,6 +855,7 @@
 082FF58: 4F005900EF003F01 2C003E008300AF00 ; PIN / phone code entry text, second variant (Settings > Security > PIN codes): S68 A03DCD10: 38,66,131,175; at x 38 the text touched the larger SE89 balls
 07B2B98: 1E010000 99000000 ; video: time row y2 (literal of A07B2918)
 07BA034: 1F010000 99000000 ; theme preview: animation rect y2 = main area bottom (literal of A07B9F28)
+0886FBC: EC005F00EF002D01 81003F0083009A00 ; contact view: scrollbar child RECT {x, y, x2, y2} as int16 (template A0886FB4): EL71 236,95,239,301 (from the first row y); drawn inside the rect, so 129,63,131,154 puts the track at x 130, y 64..153 as on S68 (48..153, + icon bar)
 071070C: 00007843 00002443 ; analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it)
 087F258: 080000001200000004000000 080000000B00000001000000 ; Openwave font table: font 8 ascent/descent of the S68 font it shows
 087F26C: 090000001200000004000000 090000000B00000001000000 ; Openwave font table: font 9 ascent/descent of the S68 font it shows

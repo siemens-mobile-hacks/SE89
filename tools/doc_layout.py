@@ -77,7 +77,7 @@ SECTIONS = [
      'The editor keeps its own text surface (stride 2 * width bytes), input field and line positions. '
      'With the EL71 stride the text came out skewed; the field and line positions are the S68 ones.',
      [(0xA06D7C4E, 0xA06D7C4E), (0xA06D7CF2, 0xA06D7CF2), (0xA06D8DA2, 0xA06D8DA2), (0xA06D8F3C, 0xA06D9ADC),
-      (0xA0B28758, 0xA0B29A4E), (0xA0B2A378, 0xA0B2A37A)]),
+      (0xA0B2889E, 0xA0B29A4E), (0xA0B2A378, 0xA0B2A37A)]),
     ('Tab bar',
      'Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68 size 104x20 at '
      'x 14, at the top of the main area.',
@@ -160,8 +160,11 @@ SECTIONS = [
      'SE89 the name was 37 px below the tab bar. The values are the S68 ones moved down by the icon bar: '
      'S68 shows the name at y 47 (6 px under its tab bar) and the numbers at x 23 after a 14 px icon; '
      'the visible height is 63..153. The S68 code differs, so there is no matching address. The '
-     'scrollbar of this view is still drawn at EL71 x 237, off the screen.',
-     [(0xA077360E, 0xA0773954), (0xA0773DE2, 0xA0773E40), (0xA07D00B4, 0xA07D05DC), (0xA0774026, 0xA077404A)]),
+     'scrollbar is a child of the view whose RECT comes from the child template (A0886FB4, int16 '
+     '236,95,239,301): it was drawn at x 236..239, off the screen. S68 draws it at the right edge, the '
+     'track at x 130 and the thumb 129..131 from the first row down to the softkey bar, as SE89 lists do.',
+     [(0xA077360E, 0xA0773954), (0xA0773DE2, 0xA0773E40), (0xA07D00B4, 0xA07D05DC), (0xA0774026, 0xA077404A),
+      (0xA0886FBC, 0xA0886FBC)]),
     ('Surface getpixel',
      'el71v45_fixes_for_s68_hardware.vkp turned the surface getpixel (A0A19204) into "bx lr" because '
      'reading the 240x320 screen crashed. It then returned the surface address as the pixel colour, so '
@@ -290,8 +293,12 @@ SECTIONS = [
      'header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) '
      'and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. '
      'The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh '
-     'copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71\'s.',
+     'copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71\'s. The month and week views '
+     'draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at '
+     'S68\'s 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, '
+     'and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid.',
      [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A74, 0xA0B2A7DC),
+      (0xA0B28758, 0xA0B2875E),
       (0xA0B2B120, 0xA0B2B188)]),
     ('Screensaver',
      'The picture screensaver is centred in an EL71 area (0,0,240,286) from templates A08784B8.., so the '
