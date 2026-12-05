@@ -289,7 +289,7 @@ def code_sites(L):
         (0xA0A2EF02, 0x57, main[1] + 19, 'tab bar rect y2: main area top + 19 (S68 height 20)'),
         (0xA0A2FA06, 0x9A, 52, 'feedback dialog icon box height 154 -> 52: the dialog content is at least this '
          'high and scrolled in the 58 px content area of the popup (Stopwatch "Save changes?"); the icons '
-         '(PIT 1320..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup)'),
+         '(PIT 1316, 1317, 1324..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup)'),
         (0xA0A2FA0A, 0x3A, 32, 'feedback dialog icon box width 58 -> 32'),
         (0xA09606C6, 0x4E, 40, 'feedback dialog text x next to the icon box (S68 A08052B2)'),
         (0xA0A25A8A, 0x22, 19, 'symbol table (* in a native editor): grid top = popup rect y1 + 34, which skips '

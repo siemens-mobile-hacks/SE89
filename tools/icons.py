@@ -95,10 +95,15 @@ MANUAL.update({1242: 1284, **{i: i + 42 for i in [1249, 1250, 1251, 1253, 1254, 
 # Spinner arrows around a choice field (Unit converter category, contact form): 841 down, 842 right,
 # 843 left, and 845 (gear with "!"); EL71 838..846 are S75 809..817.
 MANUAL.update({i: i - 29 for i in (841, 842, 843, 845)})
-# Appointments/Tasks list alarm indicator (S75 "1H"), hourglass, Sound recorder/Dictaphone headers and the
+# Appointments/Tasks list alarm indicator (S75 "1H"), Sound recorder/Dictaphone headers and the
 # Remote sync screens (Last sync tabs 1599..1604, transfer pictures 1577/1578).
-MANUAL.update({50: 68, 1318: 1358, **{i: i + 46 for i in range(1573, 1579)},
+MANUAL.update({50: 68, **{i: i + 46 for i in range(1573, 1579)},
                **{i: i + 55 for i in range(1599, 1605)}})
+# Hourglass animation (media player "Refreshing database" popup A08B4898, list A0C6D448): EL71 1318..1321
+# sand running down, 1322/1323 the glass turning. S75 (and S68) have 8 sand frames 1358..1365 and the
+# turn 1366/1367, all 26x87 with the glass at the same place. Every EL71 frame gets an S75 one (sand
+# frames spread over the S75 ones): with two of them scaled EL71 art the glass jumped between frames.
+MANUAL.update({1318: 1358, 1319: 1360, 1320: 1363, 1321: 1365, 1322: 1366, 1323: 1367})
 # Icon bar status icons without an S75 picture of their own: divert on both lines (483, "2+1") gets the
 # plain divert picture; media play/pause (518/519) the S75 softkey play/pause; the message transfer
 # icons 520..522 (envelope, arrow in/both/out) the S75 mailbox with the same arrows (S75 565..567 sit

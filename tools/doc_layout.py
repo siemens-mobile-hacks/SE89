@@ -114,7 +114,7 @@ SECTIONS = [
      [(0xA02C3006, 0xA02C300C), (0xA037590F, 0xA0375B7E)]),
     ('Feedback dialog icon box',
      'Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme '
-     'icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1320..1327) '
+     'icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1316, 1317, 1324..1327) '
      '26x87 or 32x85. The dialog content is at least as high as the box and the icon, and the popup has a '
      '58 px content area (popup RECT 58..133 less an 18 px top row), so with 85 the content scrolled '
      '(Stopwatch "Save changes?"; S68: box 24x80 in a 16 px taller popup). The box is 32x52 and '
@@ -310,7 +310,11 @@ SECTIONS = [
      'the hourglass picture is drawn 29 px below its rect top, so the rect starts higher. The positions are '
      'relative to the popup, which is now 0,56 (the inside of the theme popup frame, see GUI definitions) '
      'instead of 6,46, so they are -6 and +10 more than in that layout and the children stay where they were '
-     'on the screen (the text 2 px lower, at the popup top).',
+     'on the screen (the text 2 px lower, at the popup top). The hourglass frames are PIT 1318..1323 (list '
+     'A08B4898), drawn at the rect top: all six are S75 26x87 pictures with the glass at rows 29..50 '
+     '(tools/icons.py MANUAL, as S68/S75 draw theirs). Before, two were scaled EL71 art and four were cut to '
+     '52 rows around their own picture, so the glass sat 11..29 px below the rect top and jumped between '
+     'frames.',
      [(0xA08B47B4, 0xA08B4820)]),
     ('Wait popup icon box',
      'Icon popups built by A0A2F94A take their icon box {w, h} from +0x120 of a popup style. In all nine '
