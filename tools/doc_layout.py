@@ -163,6 +163,14 @@ SECTIONS = [
      'animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and '
      'the time row; it is centred in 56..118 instead, between the status row and the name, as on S68.',
      [(0xA08B4ED4, 0xA08B4F50), (0xA07F8F88, 0xA07F8F88), (0xA07B25BC, 0xA07B25C8)]),
+    ('PIN and phone code entry',
+     'The code entry (Settings > Security > PIN codes, phone code) draws four balls and the prompt from '
+     'RECTs {s16 x, y, x2, y2} in data: the area at A08530E4 (EL71 9,89,239,319) and the prompt next to '
+     'the balls at A082FF1C and A082FF58 (EL71 79,89,239,319). With the EL71 values the balls ran from '
+     'y 88 under the softkey bar and the prompt was low. S68 has the same RECTs (A0A15068 10,44,131,175; '
+     'A03DCAD4 44,54; A03DCD10 38,66); they are used 16 px lower for the icon bar, and the prompt starts '
+     'at x 44, y 62 next to the first ball, because the SE89 balls are 17 px wide (S68 14).',
+     [(0xA08530E4, 0xA08530E4), (0xA082FF1C, 0xA082FF1C), (0xA082FF58, 0xA082FF58)]),
     ('Symbol table of the native editor',
      'The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) lays its grid out from '
      'the popup rect: top = y1 + 34, which in EL71 skips the 32 px popup title, and each cell is the row '

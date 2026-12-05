@@ -349,6 +349,15 @@ def data_sites(L):
         (0xA0C5E1D8, [0, 0, 239, 319], list(L['full']), 'screen RECT (S68 A0A2A4F8)'),
         (0xA0C5E1E8, [0, 56, 239, 287], list(L['main']), 'main area RECT (S68 A0A2A508)'),
         (0xA0C5E1F8, [0, 288, 239, 319], [0, H - SK, W - 1, H - 1], 'softkey bar RECT (S68 A0A2A518)'),
+        (0xA08530E4, [89 << 16 | 9, 319 << 16 | 239], [(44 + ib) << 16 | 10, (H - 1) << 16 | (W - 1)],
+         'PIN / phone code entry area {x, y, x2, y2} as int16 (balls and text, A0668EE2): EL71 9,89,239,319; '
+         'S68 A0A15068: 10,44,131,175, y + icon bar'),
+        (0xA082FF1C, [89 << 16 | 79, 319 << 16 | 239], [62 << 16 | 44, (H - 1) << 16 | (W - 1)],
+         'PIN / phone code entry text right of the balls: EL71 79,89,239,319; S68 A03DCAD4: 44,54,131,175. '
+         'SE89 balls (17 px, S68 14) are at x 18..35, y 60..135; the text starts next to the first one'),
+        (0xA082FF58, [89 << 16 | 79, 319 << 16 | 239], [62 << 16 | 44, (H - 1) << 16 | (W - 1)],
+         'PIN / phone code entry text, second variant (Settings > Security > PIN codes): S68 A03DCD10: '
+         '38,66,131,175; at x 38 the text touched the larger SE89 balls'),
         (0xA07B2B98, [286], [H - SK - 1], 'video: time row y2 (literal of A07B2918)'),
         (0xA071070C, [0x43780000], [0x43240000],
          'analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the '

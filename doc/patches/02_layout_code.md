@@ -859,6 +859,16 @@ The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out it
 | A07B25BC | 128 | 62 | audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the status row and the file name row (120..132) as on S68 |
 | A07B25C8 | 82 | 56 | audio playback wave animation: area top |
 
+## PIN and phone code entry
+
+The code entry (Settings > Security > PIN codes, phone code) draws four balls and the prompt from RECTs {s16 x, y, x2, y2} in data: the area at A08530E4 (EL71 9,89,239,319) and the prompt next to the balls at A082FF1C and A082FF58 (EL71 79,89,239,319). With the EL71 values the balls ran from y 88 under the softkey bar and the prompt was low. S68 has the same RECTs (A0A15068 10,44,131,175; A03DCAD4 44,54; A03DCD10 38,66); they are used 16 px lower for the icon bar, and the prompt starts at x 44, y 62 next to the first ball, because the SE89 balls are 17 px wide (S68 14).
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A08530E4 | 5832713,20906223 | 3932170,11468931 | PIN / phone code entry area {x, y, x2, y2} as int16 (balls and text, A0668EE2): EL71 9,89,239,319; S68 A0A15068: 10,44,131,175, y + icon bar |
+| A082FF1C | 5832783,20906223 | 4063276,11468931 | PIN / phone code entry text right of the balls: EL71 79,89,239,319; S68 A03DCAD4: 44,54,131,175. SE89 balls (17 px, S68 14) are at x 18..35, y 60..135; the text starts next to the first one |
+| A082FF58 | 5832783,20906223 | 4063276,11468931 | PIN / phone code entry text, second variant (Settings > Security > PIN codes): S68 A03DCD10: 38,66,131,175; at x 38 the text touched the larger SE89 balls |
+
 ## Symbol table of the native editor
 
 The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) lays its grid out from the popup rect: top = y1 + 34, which in EL71 skips the 32 px popup title, and each cell is the row pitch less 3 px. In SE89 the rect y1 (58) is already below the title, so the 5 rows got 41 px between y 92 and 133 and each glyph was cut to 4 px. The grid starts at y1 + 1 and a cell is the 15 px pitch less 1, so the glyphs are whole. The grid is 8 columns wide in the 120 px popup (S68: 10 across the full screen width).

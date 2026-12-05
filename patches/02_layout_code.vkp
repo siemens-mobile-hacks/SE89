@@ -736,6 +736,9 @@
 0C5E1D8: 0000000000000000EF0000003F010000 000000000000000083000000AF000000 ; screen RECT (S68 A0A2A4F8)
 0C5E1E8: 0000000038000000EF0000001F010000 00000000260000008300000099000000 ; main area RECT (S68 A0A2A508)
 0C5E1F8: 0000000020010000EF0000003F010000 000000009A00000083000000AF000000 ; softkey bar RECT (S68 A0A2A518)
+08530E4: 09005900EF003F01 0A003C008300AF00 ; PIN / phone code entry area {x, y, x2, y2} as int16 (balls and text, A0668EE2): EL71 9,89,239,319; S68 A0A15068: 10,44,131,175, y + icon bar
+082FF1C: 4F005900EF003F01 2C003E008300AF00 ; PIN / phone code entry text right of the balls: EL71 79,89,239,319; S68 A03DCAD4: 44,54,131,175. SE89 balls (17 px, S68 14) are at x 18..35, y 60..135; the text starts next to the first one
+082FF58: 4F005900EF003F01 2C003E008300AF00 ; PIN / phone code entry text, second variant (Settings > Security > PIN codes): S68 A03DCD10: 38,66,131,175; at x 38 the text touched the larger SE89 balls
 07B2B98: 1E010000 99000000 ; video: time row y2 (literal of A07B2918)
 071070C: 00007843 00002443 ; analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it)
 087F258: 080000001200000004000000 080000000B00000001000000 ; Openwave font table: font 8 ascent/descent of the S68 font it shows
