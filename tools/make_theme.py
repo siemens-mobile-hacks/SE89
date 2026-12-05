@@ -11,7 +11,8 @@ patches/20_themes_132x176.vkp to accept the 132x176 resolution.
 The body and popup backgrounds fill the main area (EL71: 240x232 between the 56 px header and the
 32 px softkey bar). 132x176 themes have them 132x132; they are scaled to the SE89 main area
 height, 176 - softkey bar - header - icon bar, because the firmware centres popups on that size.
-The tab body background keeps its top 20 rows (the tab strip and its underline) unscaled.
+The tab body background keeps its top 20 rows (the tab strip and its underline) unscaled, the options
+popup background its top 21 rows (the title strip and its line, POPUP_TITLE).
 The feedback popup background is not scaled but cut to that height in the middle: its frame (98 rows
 on S68/S75) sits between empty rows, and scaled it was too short for five lines of text. If the cut
 rows are not empty (transparent or one colour) it is scaled like the others.
@@ -35,6 +36,9 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = 132
+# rows of the options popup title at the top of the popup background: the popup is drawn from the main
+# area top and its title RECT ends 21 rows lower (S68 22..42, SE89 38..58)
+POPUP_TITLE = 21
 LANCZOS, BOX = Image.Resampling.LANCZOS, Image.Resampling.BOX
 # ImageMagick output without its date chunks, so that the same input gives the same file
 PNG_OUT = ['-define', 'png:exclude-chunks=date,time', 'png:-']
@@ -291,7 +295,7 @@ def from_240x320(files, cfg, main_h, tab):
         'background_picture_bottom_fullscreen': lambda im: frame(im, (W, 22)),
         'background_picture_body_default': lambda im: stack_rows(im, *rows_layout(im, main_h, {}), W),
         'background_picture_body_tab': lambda im: body_tab(im, main_h, tab),
-        'background_picture_options_popup': lambda im: popup_options(im, main_h, 17),
+        'background_picture_options_popup': lambda im: popup_options(im, main_h, POPUP_TITLE - 2),
         'background_picture_feedback_popup': lambda im: popup_feedback(im, main_h),
         'background_picture_selection_list': lambda im: frame(im, (120, 18)),
         'background_picture_selection_2lines': lambda im: frame(im, (120, 36)),
@@ -369,6 +373,12 @@ def convert(data, flash, ib=16, hdr=22, sk=22, tab=20):
             # the frame is drawn into the middle ~98 rows between empty margins; scaled it was 86
             # rows and the text of five-line popups ran past it, so only the margins are cut
             cmd = ['convert', 'png:-', '-gravity', 'center', '-crop', f'132x{main_h}+0+0', '+repage', *PNG_OUT]
+        elif res == 'background_picture_options_popup':
+            # the title strip and its line are drawn into the top of the picture; scaled to 116 rows
+            # they were 3 rows shorter than the popup title, so only the rest is scaled
+            cmd = ['convert', 'png:-', '(', '-clone', '0', '-crop', f'132x{POPUP_TITLE}+0+0', '+repage', ')',
+                   '(', '-clone', '0', '-crop', f'132x10000+0+{POPUP_TITLE}', '+repage',
+                   '-resize', f'132x{main_h - POPUP_TITLE}!', ')', '-delete', '0', '-append', *PNG_OUT]
         elif res == 'background_picture_body_tab':
             # the tab strip and its underline are drawn into the top of the picture; scaling them
             # would move the underline above the bottom of the 20 px tabs, so only the rest is scaled

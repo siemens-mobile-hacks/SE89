@@ -14,15 +14,18 @@
 
 ;Popup background picture (A095F6xx): drawn centred on the popup rect, clamped to y >= 0. A 132x132
 ;popup picture of a 132x176 theme started 11 px above the 110 px options popup, so its header strip
-;covered the popup title. Clamp y to the popup top instead (S75 draws it from the popup top too).
-;  ldr r1,[sp,#4]; lsrs r1,#16; cmp r7,r1; blt +2; adds r1,r7,#0  ; y = max(y, popup y1)
-;  asrs r0,r6,#31; mvns r0,r0; ands r0,r6                         ; x = max(x, 0)
-095F7CC: 0020011C002F00DB391C002E00DB301C 0199090C8F4200DB391CF017C0433040
+;covered the popup title. Clamp y to the popup top - 3: S68 draws the picture from its main area top
+;(22), 3 rows above its popup rect (25), so the title strip in the picture sits right under the header
+;and the popup title (centred in the options header RECT 41..58) on the strip. The picture (132 wide,
+;as wide as the popup) is not clamped in x.
+;  ldr r1,[sp,#4]; lsrs r1,#16; subs r1,#3; cmp r7,r1; blt +2; adds r1,r7,#0  ; y = max(y, popup y1 - 3)
+;  adds r0,r6,#0; nop                                                          ; x
+095F7CC: 0020011C002F00DB391C002E00DB301C 0199090C03398F4200DB391C301CC046
 ;The clamp is only for the options popup picture (type 4, theme slot 6). The feedback popup picture
 ;(type 3, slot 7) stays centred on the popup with y >= 0, as on S68: its frame lies between empty rows,
 ;and the popups without a header (small popup RECT) are as large as the inside of the frame, so the
 ;picture is taller than the popup. The type 3 branch writes 7 over the rect's x1/y1 on the stack,
-;which the clamp above then reads as y1 = 0.
+;which the clamp above then reads as y1 = 0 (- 3).
 ;  movs r0,#6; cmp r5,#3; bne +2; movs r0,#7; str r0,[sp,#4]
 095F79C: 032D01D1072000E00620 0620032D01D107200190
 ;

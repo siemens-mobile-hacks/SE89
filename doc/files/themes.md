@@ -48,7 +48,7 @@ Every picture gets the size the S75 themes use, the backgrounds the size of the 
 | statusbar | 240x24 | 132x16 | dropped and made from the headline as for 132x176 themes (the icon bar draws the headline anyway) |
 | body | 240x232 | 132x116 | 2 px top line -> 1 px; the photo keeps its aspect ratio and is cut |
 | tab body | 240x232 | 132x116 | dark tab strip 31 -> 20 rows (the tab height), its line 1 px below it, photo cut |
-| options popup | 240x232 | 132x116 | lines 1 px, title strip 32 -> 17 rows (the popup title), body photo cut, bottom line |
+| options popup | 240x232 | 132x116 | lines 1 px, title strip 32 -> 19 rows (with its lines the 21 rows of the popup title, 38..58), body photo cut, bottom line |
 | feedback popup | 240x232 | 132x116 | the frame inside the transparent margin -> a 98-row frame (as S68/S75), side margins scaled, photo cut |
 | selection bars | 232x32/64/96, 32x32 | 120x18/36/54, 18x18 | 2 px white/pale edges -> 1 px, flat fill stretched |
 | tabs | 40x32 | 20x20 | edges 1 px (unselected: transparent top and bottom rows kept) |
