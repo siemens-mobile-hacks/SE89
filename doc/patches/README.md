@@ -19,6 +19,7 @@ SE89 patches:
 - [25_boot_logo](25_boot_logo.md): switch-on logo (S68 "SIEMENS mobile")
 - [45_openwave](45_openwave.md): Openwave skin, skin variables, tab size
 - [50_java_list_date](50_java_list_date.md): date without the time under Java names (Games, Applications)
+- [55_sim_tab_strings](55_sim_tab_strings.md): "<Own numbers>" and "<Protected SIM>" with spaces (Contacts SIM tab)
 
 Files for the phone's filesystem are not patches (a file's place in the flash moves whenever the
 filesystem is written); they are in `ffs/`, laid out by drive (`ffs/Config` is `2:\`), and
