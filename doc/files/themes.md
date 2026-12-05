@@ -55,15 +55,16 @@ the same as the copies in `themes/` used for testing so far, except that the fee
 value (see `doc/patches/20_themes_132x176.md`: the firmware does not read it).
 
 **Progress bar track, colour 38.** The progress bar widget at A0A33C06 (Dictat.machine recorder and
-playback screens, the Media player "Refreshing database" popup) draws its empty part in theme
+playback screens, the Media player "Refreshing database" popup, the Java download "Connecting..."
+screen, whose widget class A0C7A190 draws it through A0A33C46) draws its empty part in theme
 colour 38 (it also reads 34, 39 and 40). The S68 themes have it white or near-white (Siemens Mobile
 and Butterflies 255,254,254, Grid 247,255,235, Sunset 241,240,240), so on their white body and popup
 the bar was invisible. `make_theme.py` (`progress_track`) sets a colour 38 whose red, green and blue
 are all 230 or more to light grey 214,214,214 (alpha kept) and rewrites the CRC of SkinScheme.col
 (CRC32 of the text after the `Data` line). DeepBlue keeps its black, which stands out on its blue
 body and popups. The built-in "Standard" theme (`2:\Default`, ColorControls.col) is not changed.
-Shots: `screenshots/se89_progress_track.png` (Siemens Mobile recorder and refresh popup, DeepBlue
-recorder and refresh popup).
+Shots: `screenshots/se89_progress_track.png` (Siemens Mobile recorder, refresh popup and Java
+"Connecting...", then the same on DeepBlue).
 
 **Disabled menu items, colour 7.** EL71 draws disabled menu items (Contacts > Options > Create
 msg...: E-mail, Inst. messaging) in theme colour 7, as S68 and S75 do. In S68's Siemens Mobile it is
@@ -95,7 +96,7 @@ Every picture gets the size the S75 themes use, the backgrounds the size of the 
 | thumbnail | 58x58 | 36x36 | scaled |
 | preview animation | 128x128 | 64x64 | every frame scaled |
 | switch on/off, net search, screensaver | 240x320 | 132x176 | every frame scaled |
-| wait / PIN animation | 44x145, 58x154 | 24x80, 30x80 | fit into the 32x80 icon box of the wait popup (the PIN screen was not checked) |
+| wait / PIN animation | 44x145, 58x154 | 24x80, 30x80 | fit into the 32x80 icon box of the wait popup (the PIN screen was not checked); DeepBlue's wait animation is a cyan-framed box with a few rising bubbles, on EL71 as well (`screenshots/se89_deepblue_wait_vs_el71.png`) |
 | feedback icons | (EL71 defaults) | 32x85 | EL71 defaults from the flash at 55 %, as for the S68 themes |
 
 **Icon bar.** The firmware draws the icon bar from the top 16 rows of a headline picture
