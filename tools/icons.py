@@ -57,6 +57,9 @@ MANUAL.update({1033: 1063, 951: 983})
 # Ring volume levels 0..5 (Settings > Ringtones > Volume row): EL71 draws level bars, S75 (and S68
 # 1542..1547) a bell that fills its box.
 MANUAL.update({1480 + k: 1524 + k for k in range(6)})
+# Ring volume screen (Settings > Ringtones > Volume): muted, levels 1..5, crescendo. EL71 a speaker
+# over level bars, S75 (and S68 1534..1540) a note box filled to the level over a 0..5 scale.
+MANUAL.update({1472 + k: 1516 + k for k in range(7)})
 
 # Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
 # Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479
