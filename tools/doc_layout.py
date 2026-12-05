@@ -390,10 +390,16 @@ SECTIONS = [
      'S68\'s 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, '
      'and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. '
      'The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views '
-     'start their rows at its top; these were EL71 56..287 and are 38..153.',
+     'start their rows at its top; these were EL71 56..287 and are 38..153. '
+     'The week view entry bars (A0B2B560, S68 A04DEA1C) kept the EL71 day x 27 + 30 d, 29 px wide, so '
+     'they were drawn from x 27 on and the bars of Thursday to Sunday off screen; they take the S68 16 + 16 d, '
+     '15 px wide, with the mark for more entries than fit at x + 10, 5 px wide. The week view day names '
+     '(table A0C88F70) were the 1-letter month view ones; they are the ids of the S68 week view table '
+     '(A0783E1C), which EL71 has with the same meaning ("Mo Tue We Thu Fri Sat Sun"; S68: "Mo Tu We Th Fri Sat '
+     'Su").',
      [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A4E, 0xA0B2A7DC),
       (0xA0B28758, 0xA0B2875E), (0xA0B28C48, 0xA0B28C50),
-      (0xA0B2B120, 0xA0B2B188)]),
+      (0xA0B2B120, 0xA0B2B188), (0xA0B2B564, 0xA0B2B8B2), (0xA0C88F70, 0xA0C88F70)]),
     ('Calendar month view: entries of the selected day',
      'Under the month grid S68 lists the selected day (A04DC8B4): a holiday row if the day has one, then '
      'the entries as "start-end description", 14 px rows from y 124 below the line at 123, at most 2 rows. '

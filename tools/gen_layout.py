@@ -373,6 +373,15 @@ def code_sites(L):
         (0xA0B2B130, 0xEA, 0x7A + 16, 'calendar week view: grid bottom for the row count (S68 A04DE5EA: 0x7A)'),
         (0xA0B2B178, 0x3A, 0x18 + 16, 'calendar week view: grid top on refresh (S68 A04DE634)'),
         (0xA0B2B188, 0xEA, 0x7A + 16, 'calendar week view: grid bottom on refresh (S68 A04DE642)'),
+        # calendar week view entry bars (A0B2B560, S68 A04DEA1C): day d at x0 = 27 + 30 d put today's bar
+        # off screen (Saturday x 177)
+        (0xA0B2B564, 0x1B, 0x10, 'calendar week view bars: first day x0 (S68 A04DEA20)'),
+        (0xA0B2B5CE, 0x1C, 0x0E, 'calendar week view bars: x2 = x0 + 14 (S68 A04DEA8C)'),
+        (0xA0B2B640, 0x1D, 0x0F, 'calendar week view bars: width 15 / overlapping entries (S68 A04DEAFE)'),
+        (0xA0B2B768, 0x1D, 0x0F, 'calendar week view bars: width 15 / overlapping entries (S68 A04DEC26)'),
+        (0xA0B2B7E4, 0x12, 0x0A, 'calendar week view bars: all-day/overflow mark x = x0 + 10 (S68 A04DECA2)'),
+        (0xA0B2B834, 9, 5, 'calendar week view bars: all-day/overflow mark width (S68 A04DECF2)'),
+        (0xA0B2B8B2, 0x1E, 0x10, 'calendar week view bars: day pitch 30 -> 16 (S68 A04DED72)'),
         # calendar month grid (S68 A04C5B76.., y + 16 for the icon bar)
         (0xA0A861B2, 0x1E, 0x10, 'calendar day names: column pitch 30 -> 16 (S68 lsls #4)'),
         (0xA0A861BA, 0x52, 0x22 + 16, 'calendar day names: y2 (S68 A04C5B76 0x22)'),
@@ -558,6 +567,9 @@ def data_sites(L):
          'STD_GUI_DEFINITIONS +0x34: left text margin of the scrolling text screen (A0AFF434) when its rect '
          'starts at x 0 (getter A09602BE, read by A0B0003A); S68 A0A15318 (+0x24, getter A0804EB2): 2'),
         (0xA0C42B68, [8], [11], 'list style (S68 A0A15468)'),
+        (0xA0C88F70, [0x1A9, 0x1AD, 0x1B0, 0x1B3, 0x1B5, 0x1B8, 0x1BC], list(range(0x124A, 0x1251)),
+         'calendar week view day names (A0B29470, only user): the 1-letter ones of the month view -> the '
+         'S68 week view ones (S68 A0783E1C, same ids in EL71: "Mo Tue We Thu Fri Sat Sun" in English)'),
         (0xA0C42B78, [4, 6, 6, 6, 6, 6, 4, 4, 1, 0, 2, 0, 232, 1, 4, 10, 8, 10],
          [3, 3, 3, 8, 6, 8, 2, 2, 1, 0, 1, 0, 116, 1, 4, 8, 6, 8],
          'list style paddings (S68 A0A15478), top margin is read at +0x30 by A095E7A4; +0x38 is the fixed '
