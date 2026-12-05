@@ -715,7 +715,31 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites() + progress_bar_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites()
+
+
+def stopwatch_sites():
+    """Stopwatch (romized Java com/siemens/mp/app/stopwatch/StopwatchCanvas, Extras > Stopwatch).
+
+    The code is the S75 one (A0738xxx, constant pool indices aside) except for the counter font. A static
+    helper (A02C5158) makes the fonts: case 0 (the counter) Font.getFont(64, BOLD, MEDIUM), native font 5,
+    where S75 A0738AAC has getFont(64, PLAIN, LARGE), native font 0. The Java font mapping (A0B8E490 and
+    its table at A0C5C3D8 +0x8C) is the same as on S68/S75. The S75 case is one byte longer (bipush 16), so
+    the case returns the font directly (areturn) instead of astore + goto to the shared aload/areturn.
+
+    The constructor (A02C4EA0) centres the split list in canvas height - 34 (the counter area):
+    rows = (h - 34) / 15 - 1, y = 34 + (h - 34 - rows * 15) / 2, list height (rows - 1) * 15. The canvas
+    height h includes the 22 px header: S75 154 gives 7 rows, y 41, 6 rows shown; SE89 138 (16 px icon bar)
+    gave 5 rows, y 48 (a 14 px gap under the line) and 4 rows shown over 60 px of the 82 px below the
+    line. Without the - 1 SE89 gets 6 rows, y 41 (the S75 gap) and 5 rows that end at the softkeys.
+    """
+    return [
+        (0xA02C517C, '10400403b83c644ca7000b', '1040031010b83c64b00000',
+         'StopwatchCanvas font helper case 0 (counter): getFont(64, 1, 0) -> getFont(64, 0, 16) (S75 A0738AAC), '
+         'areturn in place of astore_1 + goto, 2 nops'),
+        (0xA02C4EC0, '04', '03', 'StopwatchCanvas constructor: split rows = (h - 34) / 15 - 1 -> - 0, list at y 41 '
+         'with 5 rows (S75 7 rows at y 41 in a 16 px taller canvas)'),
+    ]
 
 
 def progress_bar_sites():
@@ -991,8 +1015,14 @@ def please_wait_sites():
 
     Panel.append(item, x, y, w, h) throws IllegalArgumentException when the item does not fit in
     the panel, and the EL71 58x154 icon box at y 6 does not fit in the 116 px SE89 main area
-    (Organiser > Time zones). Sizes are scaled like the feedback dialog (55%), text at x 40 with
-    82 px wrap width as in S68 popups.
+    (Organiser > Time zones).
+
+    The panel is the small popup RECT (0,56,131,135), 79 px high for Panel.append. The icon item is
+    an ImageItem of the theme wait animation (24x80 in the S68 themes); it draws the picture at full
+    size only when the item is at least as high as the picture, otherwise at half size. So the item
+    is 32x80 (the native wait popup icon box) and is appended as 32x79 at 4,0: the bottom picture row
+    is transparent. The text rows are those of the native wait popup (one line at y 32), at x 37 with
+    the 82 px wrap width of S68 popups.
     """
     out = []
 
@@ -1003,18 +1033,18 @@ def please_wait_sites():
         out.append((a, f'11{o:04x}', f'11{n:04x}', f'PleaseWait: sipush {o} -> {n}, {what}'))
 
     bi(0xA02C1742, 58, 32, 'icon item width')
-    si(0xA02C1744, 154, 85, 'icon item height')
-    bi(0xA02C1750, 10, 5, 'icon x')
-    bi(0xA02C1752, 6, 3, 'icon y')
+    si(0xA02C1744, 154, 80, 'icon item height (the wait animation height: smaller draws it at half size)')
+    bi(0xA02C1750, 10, 4, 'icon x')
+    bi(0xA02C1752, 6, 0, 'icon y')
     bi(0xA02C1754, 58, 32, 'icon box width')
-    si(0xA02C1756, 154, 85, 'icon box height')
+    si(0xA02C1756, 154, 79, 'icon box height (the panel height)')
     for a in (0xA02C177D, 0xA02C1822, 0xA02C1890, 0xA02C18FE, 0xA02C1962, 0xA02C19BE, 0xA02C1A1A):
         si(a, 148, 82, 'text wrap width')
-    for a, o, n in ((0xA02C1A60, 71, 39), (0xA02C1A66, 55, 30), (0xA02C1A6A, 32, 18), (0xA02C1A72, 39, 21),
-                    (0xA02C1A75, 71, 39), (0xA02C1A79, 103, 57)):
+    for a, o, n in ((0xA02C1A60, 71, 32), (0xA02C1A66, 55, 23), (0xA02C1A6A, 32, 18), (0xA02C1A72, 39, 14),
+                    (0xA02C1A75, 71, 32), (0xA02C1A79, 103, 50)):
         bi(a, o, n, 'text row y / row spacing (next to the icon)')
     for a in (0xA02C1A8B, 0xA02C1A92, 0xA02C1AAD, 0xA02C1AB5, 0xA02C1AD0, 0xA02C1AD8):
-        bi(a, 78, 40, 'text x and width = panel width - x')
+        bi(a, 78, 37, 'text x and width = panel width - x')
     for a, o, n in ((0xA02C1BD9, 68, 37), (0xA02C1BE1, 32, 18), (0xA02C1C0B, 52, 29), (0xA02C1C13, 32, 18),
                     (0xA02C1C1C, 32, 18), (0xA02C1C5D, 36, 20), (0xA02C1C65, 32, 18), (0xA02C1C6E, 32, 18),
                     (0xA02C1C77, 32, 18)):

@@ -243,13 +243,33 @@ SECTIONS = [
      'data abort and the player hung.',
      [(0xA07B1408, 0xA07B1414), (0xA07B2714, 0xA07B2728), (0xA07B2900, 0xA07B298F), (0xA07B2991, 0xA07B2A3C),
       (0xA07B2B98, 0xA07B2B98), (0xA07B3090, 0xA07B33C8)]),
+    ('Stopwatch (romized Java com/siemens/mp/app/stopwatch)',
+     'Extras > Stopwatch is the S75 Java app (the bytecode is the same apart from constant pool indices) '
+     'except for the counter font: a static helper (A02C5158) returns Font.getFont(64, BOLD, MEDIUM) for the '
+     'counter, where S75 has getFont(64, PLAIN, LARGE). The JVM maps Java fonts to native fonts the same way '
+     'on SE89, S68 and S75 (A0B8E490, table A0C5C3D8 +0x8C: MEDIUM 4/5, LARGE 0/1), so SE89 drew the counter '
+     'in native font 5 (15 px bold) and S75 in font 0 (23 px). The case now asks for LARGE PLAIN; the S75 '
+     'code is one byte longer, so the case returns the font directly. The constructor centres the split '
+     'list below the 34 px counter area in the canvas height, which includes the 22 px header: '
+     'rows = (h - 34) / 15 - 1, y = 34 + (h - 34 - 15 * rows) / 2, height 15 * (rows - 1). With S75 h 154 '
+     'this is y 41 with 6 rows; SE89 h is 138 (the 16 px icon bar), which gave y 48 (a 14 px gap under the '
+     'line, S75 7 px) and 4 rows. Without the - 1 SE89 gets y 41 and 5 rows that end at the softkeys. The '
+     'scrollbar (x 129..131) and the row text (x 14..118) are where S75 has them.',
+     [(0xA02C4EC0, 0xA02C4EC0), (0xA02C517C, 0xA02C517C)]),
     ('"Please wait" panel (romized Java com/siemens/mp/lcdui/PleaseWait)',
      'Organiser > Time zones showed a Java IllegalArgumentException. Its "Please wait" panel appends a '
      '58x154 icon box at y 6 (A02C175A), and Panel.append (A030D37C) throws when an item does not fit in '
-     'the panel: 6 + 154 is more than the 116 px SE89 main area. The icon box is 32x85 as in the feedback '
-     'dialog (theme icons are 55% of EL71), the text rows next to it start at x 40 (S68 popups) with an 82 px '
-     'wrap width, and the row positions and the 32 px row spacing are scaled by 0.55 (both variants, with '
-     'and without icon, A02C1B68). S68 has no PleaseWait class.',
+     'the panel: 6 + 154 is more than the 116 px SE89 main area. The panel is the small popup RECT '
+     '(0,56,131,135; see GUI definitions), which Panel.append takes as 79 px high. The icon is an ImageItem of '
+     'the theme wait animation, the same 4-ball GIF the native wait popup draws (24x80 in the S68 themes, not '
+     'a PIT picture). The item draws it at full size only when the item is as high as the picture, else at half '
+     'size. When the popup RECT shrank from the main area to 0,56,131,135, a 32x85 box at y 3 no longer '
+     'fitted: Panel.append threw, PleaseWait caught it and showed the panel without the balls (PhotoEditor, '
+     'My stuff > picture > Options > Edit). Now the item is 32x80, as the native wait popup icon box, appended as '
+     '32x79 at 4,0 (the bottom picture row is transparent). The balls are at x 13..29 as in the native popup '
+     'and 2 px lower (y 58; 0 is the lowest the panel allows). The text rows are those of the native wait popup '
+     '(one line at y 32, rows 18 px apart) at x 37 with the 82 px wrap width of S68 popups. The rows of the '
+     'variant without icon (A02C1B68) are scaled by 0.55.',
      [(0xA02C1742, 0xA02C1C77)]),
     ('Time zones (romized Java com/siemens/mp/app/worldclock)',
      'The Java app is the S68 one with EL71 art: the zone x values (WorldClockCore zone list) are in S68 map '

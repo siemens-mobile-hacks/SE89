@@ -567,18 +567,27 @@ mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time a
 | A07B328C | 4 | 2 | media status row: gap between icons |
 | A07B2B98 | 286 | 153 | video: time row y2 (literal of A07B2918) |
 
+## Stopwatch (romized Java com/siemens/mp/app/stopwatch)
+
+Extras > Stopwatch is the S75 Java app (the bytecode is the same apart from constant pool indices) except for the counter font: a static helper (A02C5158) returns Font.getFont(64, BOLD, MEDIUM) for the counter, where S75 has getFont(64, PLAIN, LARGE). The JVM maps Java fonts to native fonts the same way on SE89, S68 and S75 (A0B8E490, table A0C5C3D8 +0x8C: MEDIUM 4/5, LARGE 0/1), so SE89 drew the counter in native font 5 (15 px bold) and S75 in font 0 (23 px). The case now asks for LARGE PLAIN; the S75 code is one byte longer, so the case returns the font directly. The constructor centres the split list below the 34 px counter area in the canvas height, which includes the 22 px header: rows = (h - 34) / 15 - 1, y = 34 + (h - 34 - 15 * rows) / 2, height 15 * (rows - 1). With S75 h 154 this is y 41 with 6 rows; SE89 h is 138 (the 16 px icon bar), which gave y 48 (a 14 px gap under the line, S75 7 px) and 4 rows. Without the - 1 SE89 gets y 41 and 5 rows that end at the softkeys. The scrollbar (x 129..131) and the row text (x 14..118) are where S75 has them.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A02C517C | 10400403b83c644ca7000b | 1040031010b83c64b00000 | StopwatchCanvas font helper case 0 (counter): getFont(64, 1, 0) -> getFont(64, 0, 16) (S75 A0738AAC), areturn in place of astore_1 + goto, 2 nops |
+| A02C4EC0 | 04 | 03 | StopwatchCanvas constructor: split rows = (h - 34) / 15 - 1 -> - 0, list at y 41 with 5 rows (S75 7 rows at y 41 in a 16 px taller canvas) |
+
 ## "Please wait" panel (romized Java com/siemens/mp/lcdui/PleaseWait)
 
-Organiser > Time zones showed a Java IllegalArgumentException. Its "Please wait" panel appends a 58x154 icon box at y 6 (A02C175A), and Panel.append (A030D37C) throws when an item does not fit in the panel: 6 + 154 is more than the 116 px SE89 main area. The icon box is 32x85 as in the feedback dialog (theme icons are 55% of EL71), the text rows next to it start at x 40 (S68 popups) with an 82 px wrap width, and the row positions and the 32 px row spacing are scaled by 0.55 (both variants, with and without icon, A02C1B68). S68 has no PleaseWait class.
+Organiser > Time zones showed a Java IllegalArgumentException. Its "Please wait" panel appends a 58x154 icon box at y 6 (A02C175A), and Panel.append (A030D37C) throws when an item does not fit in the panel: 6 + 154 is more than the 116 px SE89 main area. The panel is the small popup RECT (0,56,131,135; see GUI definitions), which Panel.append takes as 79 px high. The icon is an ImageItem of the theme wait animation, the same 4-ball GIF the native wait popup draws (24x80 in the S68 themes, not a PIT picture). The item draws it at full size only when the item is as high as the picture, else at half size. When the popup RECT shrank from the main area to 0,56,131,135, a 32x85 box at y 3 no longer fitted: Panel.append threw, PleaseWait caught it and showed the panel without the balls (PhotoEditor, My stuff > picture > Options > Edit). Now the item is 32x80, as the native wait popup icon box, appended as 32x79 at 4,0 (the bottom picture row is transparent). The balls are at x 13..29 as in the native popup and 2 px lower (y 58; 0 is the lowest the panel allows). The text rows are those of the native wait popup (one line at y 32, rows 18 px apart) at x 37 with the 82 px wrap width of S68 popups. The rows of the variant without icon (A02C1B68) are scaled by 0.55.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
 | A02C1742 | 103a | 1020 | PleaseWait: bipush 58 -> 32, icon item width |
-| A02C1744 | 11009a | 110055 | PleaseWait: sipush 154 -> 85, icon item height |
-| A02C1750 | 100a | 1005 | PleaseWait: bipush 10 -> 5, icon x |
-| A02C1752 | 1006 | 1003 | PleaseWait: bipush 6 -> 3, icon y |
+| A02C1744 | 11009a | 110050 | PleaseWait: sipush 154 -> 80, icon item height (the wait animation height: smaller draws it at half size) |
+| A02C1750 | 100a | 1004 | PleaseWait: bipush 10 -> 4, icon x |
+| A02C1752 | 1006 | 1000 | PleaseWait: bipush 6 -> 0, icon y |
 | A02C1754 | 103a | 1020 | PleaseWait: bipush 58 -> 32, icon box width |
-| A02C1756 | 11009a | 110055 | PleaseWait: sipush 154 -> 85, icon box height |
+| A02C1756 | 11009a | 11004f | PleaseWait: sipush 154 -> 79, icon box height (the panel height) |
 | A02C177D | 110094 | 110052 | PleaseWait: sipush 148 -> 82, text wrap width |
 | A02C1822 | 110094 | 110052 | PleaseWait: sipush 148 -> 82, text wrap width |
 | A02C1890 | 110094 | 110052 | PleaseWait: sipush 148 -> 82, text wrap width |
@@ -586,18 +595,18 @@ Organiser > Time zones showed a Java IllegalArgumentException. Its "Please wait"
 | A02C1962 | 110094 | 110052 | PleaseWait: sipush 148 -> 82, text wrap width |
 | A02C19BE | 110094 | 110052 | PleaseWait: sipush 148 -> 82, text wrap width |
 | A02C1A1A | 110094 | 110052 | PleaseWait: sipush 148 -> 82, text wrap width |
-| A02C1A60 | 1047 | 1027 | PleaseWait: bipush 71 -> 39, text row y / row spacing (next to the icon) |
-| A02C1A66 | 1037 | 101e | PleaseWait: bipush 55 -> 30, text row y / row spacing (next to the icon) |
+| A02C1A60 | 1047 | 1020 | PleaseWait: bipush 71 -> 32, text row y / row spacing (next to the icon) |
+| A02C1A66 | 1037 | 1017 | PleaseWait: bipush 55 -> 23, text row y / row spacing (next to the icon) |
 | A02C1A6A | 1020 | 1012 | PleaseWait: bipush 32 -> 18, text row y / row spacing (next to the icon) |
-| A02C1A72 | 1027 | 1015 | PleaseWait: bipush 39 -> 21, text row y / row spacing (next to the icon) |
-| A02C1A75 | 1047 | 1027 | PleaseWait: bipush 71 -> 39, text row y / row spacing (next to the icon) |
-| A02C1A79 | 1067 | 1039 | PleaseWait: bipush 103 -> 57, text row y / row spacing (next to the icon) |
-| A02C1A8B | 104e | 1028 | PleaseWait: bipush 78 -> 40, text x and width = panel width - x |
-| A02C1A92 | 104e | 1028 | PleaseWait: bipush 78 -> 40, text x and width = panel width - x |
-| A02C1AAD | 104e | 1028 | PleaseWait: bipush 78 -> 40, text x and width = panel width - x |
-| A02C1AB5 | 104e | 1028 | PleaseWait: bipush 78 -> 40, text x and width = panel width - x |
-| A02C1AD0 | 104e | 1028 | PleaseWait: bipush 78 -> 40, text x and width = panel width - x |
-| A02C1AD8 | 104e | 1028 | PleaseWait: bipush 78 -> 40, text x and width = panel width - x |
+| A02C1A72 | 1027 | 100e | PleaseWait: bipush 39 -> 14, text row y / row spacing (next to the icon) |
+| A02C1A75 | 1047 | 1020 | PleaseWait: bipush 71 -> 32, text row y / row spacing (next to the icon) |
+| A02C1A79 | 1067 | 1032 | PleaseWait: bipush 103 -> 50, text row y / row spacing (next to the icon) |
+| A02C1A8B | 104e | 1025 | PleaseWait: bipush 78 -> 37, text x and width = panel width - x |
+| A02C1A92 | 104e | 1025 | PleaseWait: bipush 78 -> 37, text x and width = panel width - x |
+| A02C1AAD | 104e | 1025 | PleaseWait: bipush 78 -> 37, text x and width = panel width - x |
+| A02C1AB5 | 104e | 1025 | PleaseWait: bipush 78 -> 37, text x and width = panel width - x |
+| A02C1AD0 | 104e | 1025 | PleaseWait: bipush 78 -> 37, text x and width = panel width - x |
+| A02C1AD8 | 104e | 1025 | PleaseWait: bipush 78 -> 37, text x and width = panel width - x |
 | A02C1BD9 | 1044 | 1025 | PleaseWait: bipush 68 -> 37, text row y / row spacing (without icon) |
 | A02C1BE1 | 1020 | 1012 | PleaseWait: bipush 32 -> 18, text row y / row spacing (without icon) |
 | A02C1C0B | 1034 | 101d | PleaseWait: bipush 52 -> 29, text row y / row spacing (without icon) |
