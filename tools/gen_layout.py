@@ -73,6 +73,8 @@ def rect_map(L):
         (14, 64, 226, 287): ((6, 64, 126, 153), 'call control number edit dialog (S68 A03F644C 6,64,126,153)'),
         (14, 255, 239, 281): ((6, 138, 131, 153), 'dialer one-key hint, "*: Swit. off tones" (S68 A03F630C)'),
         (10, 66, 229, 287): (L['main'], 'Settings > Clock > Time/date view (A0893610; S68 A04132A4: its main area)'),
+        (20, 76, 219, 101): ((20, L['main'][1] + 20, 111, L['main'][1] + 40),
+                             'Countdown expired: time text (A08946FC; S68 A04145CC 20,42,111,62 + icon bar)'),
     }
 
 
