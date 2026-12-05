@@ -55,7 +55,13 @@ def rect_map(L):
         (14, 127, 226, 287): ((6, 64, 126, 153), 'dialer number field, 2 lines (S68 6,64,126,153)'),
         (14, 104, 226, 287): ((6, 51, 126, 153), 'dialer number field, 3 lines (S68 6,51,126,153)'),
         (14, 81, 226, 287): ((6, 38, 126, 153), 'dialer number field, 4 lines (S68 6,38,126,153)'),
-        (14, 88, 226, 287): ((6, 54, 126, 153), 'number field (main area mapped)'),
+        # text page under a tab bar (A08B5E44, Online settings > Edit > Source); EL71 y 88 = main area + 32 px
+        # tab bar. S68 A041B064 (same dialog, same softkey tables): 0,44,131,153 = 3 px under its tab bar
+        (14, 88, 226, 287): ((0, L['main'][1] + 22, W - 1, H - SK - 1),
+                             'text page under a tab bar (Online settings > Edit > Source; S68 A041B064 0,44,131,153)'),
+        # Settings > Display > Screensaver form (A08B42B4): S68 A0419A6C 0,24,131,153 (2 px under the header)
+        (0, 58, 239, 287): ((0, L['main'][1] + 2, W - 1, H - SK - 1),
+                            'Screensaver settings form (S68 A0419A6C 0,24,131,153)'),
         # video progress bar between the two times (MediaDWidget A0897A10)
         (96, 259, 153, 277): ((53, 140, 84, 148), 'video progress bar'),
         (96, 259, 153, 268): ((53, 140, 84, 144), 'video progress bar, top half'),
@@ -577,7 +583,47 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites()
+
+
+def memassist_tab_sites():
+    """Memory assistant (romized Java com/siemens/mp/app/memoryassistant, Settings > Phone settings >
+    Memory assist.): its two tabs (phone, memory card) are drawn by the screen's paint method
+    (A03758B4) from fields the constructor sets (A02C3004: cell height f28 = 25, width f29 = 25,
+    x f2c = f2e = 14) and from constants: cells f29 + 10 = 35 wide from y - 3, icons at + 5, - 1,
+    tab lines at x + 35 and x + 45 + f29, the line under the tabs at y 25, the list from f1c + 10.
+    S75 (constructor bipush operands A0736835/A073683B, paint A07D0264) has 20 for both fields, 20 px
+    cells at a pitch of f28 + 1, icons at + 3, + 3, tab lines 19 px apart, the line under the tabs
+    at y 19 and the list from f1b (24). Each constant is rewritten in place to give the S75 layout: 20x20 cells at
+    x 14 and 34, lines at x 14, 34, 54 and y 0 and 19.
+    """
+    def b(a, o, n, what):
+        return (a, f'{o:02x}', f'{n:02x}', f'memory assistant tabs: {what} {o} -> {n}')
+    out = [b(0xA02C3006, 25, 20, 'cell height f28 (bipush)'),
+           b(0xA02C300C, 25, 20, 'cell width f29 (bipush)'),
+           b(0xA037590F, 0x06, 0x04, 'cell fill y - 3 -> y - 1 (iconst_3 -> iconst_1)'),
+           b(0xA0375914, 10, 0, 'cell fill width f29 + 10 -> + 0'),
+           b(0xA0375918, 0x06, 0x03, 'cell fill height f28 + 3 -> + 0 (iconst)'),
+           b(0xA0375947, 0x08, 0x06, 'icon x + 5 -> + 3 (iconst)'),
+           b(0xA037594A, 0x04, 0x06, 'icon y - 1 -> + 3: iconst_1 -> iconst_3 ...'),
+           b(0xA037594B, 0x64, 0x60, '... isub -> iadd'),
+           b(0xA0375955, 10, 0, 'cell pitch f29 + 10 -> + 0'),
+           b(0xA0375988, 25, 20, 'top line y f29 - 25 -> - 20 (0)'),
+           b(0xA037598C, 0x08, 0x03, 'top line x2 f2c - 5 + 3 * f29 -> f2c - 0 + 2 * f29: iconst_5 -> iconst_0'),
+           b(0xA0375990, 0x06, 0x05, 'top line x2: iconst_3 -> iconst_2'),
+           b(0xA0375996, 25, 20, 'top line y2 f29 - 25 -> - 20 (0)'),
+           b(0xA037599F, 35, 20, 'middle line x f2e + 35 -> + 20'),
+           b(0xA03759A5, 35, 20, 'middle line x2'),
+           b(0xA03759B2, 45, 20, 'right line x f2e + 45 + f29 -> + 20 + f29'),
+           b(0xA03759BB, 45, 20, 'right line x2'),
+           b(0xA03759E8, 10, 0, 'line under the tabs, first tab selected: x f2d + 10 -> + 0')]
+    out += [b(a, 25, 19, 'line under the tabs: y 25 -> 19') for a in
+            (0xA03759DC, 0xA03759E0, 0xA03759EB, 0xA03759FB, 0xA0375A05, 0xA0375A13, 0xA0375A19)]
+    out += [b(0xA03759F1, 24, 19, 'line under the tabs: y2 24 -> 19'),
+            b(0xA0375A02, 10, 0, 'line under the tabs, second tab selected: x2 f2c + f29 + 10 -> + 0'),
+            b(0xA0375A10, 20, 0, 'line under the tabs, second tab selected: x f2d + f29 + 20 -> + 0'),
+            b(0xA0375B7E, 10, 1, 'list top f1c (23) + 10 -> + 1: 24 px under the screen top as S75 (A07D053F: f1b)')]
+    return out
 
 
 def media_wait_sites():

@@ -91,6 +91,18 @@ SECTIONS = [
      'tabs and scrolls by whole tabs to keep the selected one visible. Tab bars that fit (Contacts) do '
      'not change.',
      [(0xA0B0389E, 0xA0B0399A)]),
+    ('Memory assistant tabs (romized Java com/siemens/mp/app/memoryassistant)',
+     'Settings > Phone settings > Memory assist. is a romized Java screen that draws its own two tabs '
+     '(phone, memory card) instead of using the tab bar widget. The constructor (A02C3004) sets the cell '
+     'height and width to 25 and the paint method (A03758B4) adds EL71 constants to them: cells 35x25 '
+     'filled from 3 px above the bar, icons at + 5, - 1, tab lines at x + 35 and x + 45, the line under the '
+     'tabs at y 25, the list from 10 px below that (f1c + 10). On SE89 the bar had 35x26 cells, a 7 px gap '
+     'and the list from y 71 (4.5 rows). S75 has the same classes (constructor A073682F, paint A07D0264) '
+     'with 20 for both sizes, icons at + 3, + 3, the line under the tabs at y 19 and the list from f1b, '
+     '24 px under the screen top. The constants are rewritten in place (S68 has no memory card tab): 20x20 '
+     'cells at x 14 and 34, lines at x 14, 34, 54, the line under the tabs at y 19 and the list 24 px under '
+     'the top, as on S75; the list now shows 5 rows.',
+     [(0xA02C3006, 0xA02C300C), (0xA037590F, 0xA0375B7E)]),
     ('Feedback dialog icon box',
      'Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme '
      'icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1320..1327) '
