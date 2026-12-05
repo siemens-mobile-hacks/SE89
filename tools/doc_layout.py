@@ -349,6 +349,21 @@ SECTIONS = [
      'height: minute hand (248.0 - top) / 2 - 41 = 83 px on a 53 px dial (A0710548); 248.0 -> 164.0 gives '
      '41 px (EL71 proportions), the hour hand is 0.6 of it.',
      [(0xA08784B8, 0xA08784F8), (0xA071070C, 0xA071070C)]),
+    ('Idle alarm and reminder icons',
+     'A05C31A6 draws the alarm and reminder status icons left of the idle clock: x = row x2 - time width - '
+     'icon width - 1, the reminder icon left of the alarm icon. EL71 centred the icons on the row height and '
+     'cleared a 16 px box behind each; S68 (A02D4BC8) puts them at the row top - 1 and clears 14x14, the size '
+     'of the S68/S75 icons. With the scaled 11 px EL71 alarm icon the 16 px box reached into the first digit of '
+     'the clock. The SE89 clock digits sit 1 px lower and 1 px further right in the row than the S68 ones, so '
+     'the icons go to the row top and 1 px right: as on S68 they start 1 px above the digits and leave 3 px '
+     'before them. A reminder icon without an alarm icon is 2 px further right, as on S68.',
+     [(0xA05C3226, 0xA05C3398)]),
+    ('Alarm clock ringing',
+     'The ringing alarm screen (GUI A08785C4, created by A07109B4) has an animation item with its own RECT '
+     'and two text items ("Alarm clock" and the alarm time) with an absolute row y, all in EL71 '
+     'coordinates: the animation was drawn at y 100 and the two text rows (190, 220) below the softkey bar. '
+     'S68 has the same GUI data (A04094B0..) with its values; SE89 takes them moved down by the icon bar.',
+     [(0xA08785F8, 0xA0878674)]),
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '
