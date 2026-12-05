@@ -105,3 +105,11 @@ What each patch and file does: [doc/patches](doc/patches/README.md) and [doc/fil
 ## Building from source / development
 
 [doc/development.md](doc/development.md)
+
+## Credit
+
+Idea: marry_on_me
+
+Initial patches: marry_on_me, Azq2, evgr
+
+Final execution: Claude Opus 5.5, perk11, marry_on_me
