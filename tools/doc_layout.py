@@ -322,6 +322,20 @@ SECTIONS = [
     ('Idle screen row tables',
      'Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows.',
      [(0xA0852B00, 0xA0852F00), (0xA0830830, 0xA08308E0)]),
+    ('Dialer number field by digit count',
+     'The dialer picks one of four number field RECTs (1 to 4 lines, see 01_layout_rects) from the number '
+     'of digits (A06651C6). EL71 switches at 8, 16 and 24 digits, the digits per line of its 240 px screen; '
+     'with the S68 font 13 digits fit a line, so from 8 digits on the number sat one line too high (2-line '
+     'field, y 64 instead of 77). The limits are the S68 ones.',
+     [(0xA06651CE, 0xA06651DE)]),
+    ('Device check > Keys and the Self-test keys step',
+     '*#06# > Device check > Keys shows the keypad as one text (A0790B82): every key glyph, highlighted '
+     'until it is pressed, is put at a column tab 0xE300 + x with x = column * 27 (A0790B3C), columns 2..6, '
+     'so the keypad was 162 px wide and wrapped into a scrolling jumble at 132 px. S68 builds the same '
+     'text with 15 px columns (30..90). The 8 text lines of 15 px are S68 + 16 px (y 38..157); the last '
+     'line (the dashes, drawn at y 149..150) ends below the 116 px main area, so the view shows a '
+     'scrollbar. S68 has no icon bar on this screen and fits the lines in 132 px.',
+     [(0xA0790B48, 0xA0790B48)]),
 ]
 
 

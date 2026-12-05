@@ -32,5 +32,6 @@ filesystem is written); they are in `ffs/`, laid out by drive (`ffs/Config` is `
 documented in [doc/files](../files/):
 
 - [flexmenu.properties](../files/flexmenu.md): main menu icon positions, `2:\japp\FlexMenu\`
+- [fak.pd](../files/fak.md): one-key hints in the dialer (`SHOW_FUNCTION=1`), `2:\Default\PD\`
 
 When a patch changes, its file here changes with it.

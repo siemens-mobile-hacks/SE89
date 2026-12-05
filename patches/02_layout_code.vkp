@@ -286,6 +286,10 @@
 0774034: 2320 1720 ; 35 -> 23: contact view: row measure x after an icon
 0774044: 6130 4130 ; 97 -> 65: contact view: row measure y2
 077404A: E720 7B20 ; 231 -> 123: contact view: row measure x2
+06651CE: 0828 0D28 ; 8 -> 13: dialer: up to 12 digits use the 1-line number field (S68 A02C7214: 13)
+06651D6: 1028 1A28 ; 16 -> 26: dialer: 2-line number field up to 25 digits (S68 A02C721C: 26)
+06651DE: 1828 2728 ; 24 -> 39: dialer: 3-line number field up to 38 digits (S68 A02C7224: 39)
+0790B48: 1B20 0F20 ; 27 -> 15: keys test: keypad column pitch 27 -> 15 px (S68 A0373A0A: col * 16 - col)
 
 07B2248: F01068E2 841068E2 ; picture viewer: centre on the screen width: 240 -> 132
 07B22D4: F00060E2 840060E2 ; picture viewer: centre on the screen width: 240 -> 132
