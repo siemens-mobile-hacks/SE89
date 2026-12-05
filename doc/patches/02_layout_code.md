@@ -991,7 +991,7 @@ The message is built from templates (A0853278.., A0853478.., A0C426B4) with abso
 
 ## Media player: no progress bar before the total time is known
 
-The audio and video players share the time row layout (A07B2848). While the total time is not known yet ([[obj+0xA4]+0x20] = 0) it shows one time centred (EL71 86..152), over the bar (96..153), and the bar is drawn from its own flags, so for a frame or two after starting a track the time overlapped the bar. MIDI files have no bar and show the centred time, as on S75. The bar check at A07B2990 now branches to a 14-instruction ARM stub at A12FFF00 (FF padding before the A1300000 block, unused by every patch) that also requires a known total, otherwise it sets an empty bar rect as the original code does when the bar is off.
+The audio and video players share the time row layout (A07B2848). While the total time is not known yet ([[obj+0xA4]+0x20] = 0) it shows one time centred (EL71 86..152), over the bar (96..153), and the bar is drawn from its own flags, so for a frame or two after starting a track the time overlapped the bar. MIDI files have no bar and show the centred time, as on S75. The bar check at A07B2990 now branches to a 14-instruction ARM stub at A12FFF00 (free flash, see doc/free_space.md) that also requires a known total, otherwise it sets an empty bar rect as the original code does when the bar is off.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|

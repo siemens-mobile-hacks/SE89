@@ -17,5 +17,5 @@ unchanged.
 strings for its layout. S68 and S75 show `<Own numbers>` and `<Protected SIM>`, and they fit on the
 132 px screen.
 
-The copies use 15BFE00..15BFECF, the end of the free area 1500000..15BFFFF; another patch that puts
-data there must use other addresses.
+The copies use 15BFE00..15BFECF, the end of the free area 12FA094..15BFFFF (see
+[free_space](../free_space.md)); another patch that puts data there must use other addresses.
