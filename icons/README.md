@@ -18,6 +18,13 @@ After changing a set: `tools/gen_pics.py` and `tools/gen_flexmenu.py` (writes
 `ffs/Config/japp/FlexMenu/flexmenu.properties`; the main menu selection is
 centred using the sizes of pictures 873 and 886), then `tools/build.py`.
 
+The icon bar battery (458..479) and network pictures (524..595) are not paired by look but by
+the state the S68 code shows them for (`ICONBAR_*` in `tools/icons.py`). EL71 draws the GPRS/EDGE
+label inside its network picture; S68/S75 show GPRS as a separate 14x14 icon, so those pictures
+are the S75 signal picture with the GPRS icon right of it (45x14). S68/S75 have no EDGE icon: it
+is drawn with the glyphs of the GPRS icon. Their positions are in `02_layout_code` (Battery icon,
+Network icon, Icon bar middle icons).
+
 The main menu pictures (873..950: unselected icons, selected animation frames, header icons) are
 paired by name from the firmwares' picture name tables; EL71 has 5 frames per selected icon, S75
 up to 12, so the EL71 frames get S75 frames spread over the whole animation.

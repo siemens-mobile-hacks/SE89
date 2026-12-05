@@ -17,6 +17,9 @@ is kept if it is named, has similarity >= --min-sim, or has similarity >= RUN_SI
 are paired with the neighbouring S75 pictures (a run of at least 3). Between two kept pairs, as
 many EL71 as S75 pictures left unpaired are paired in order ('order'). EXCLUDE lists wrong pairs
 found by looking at the sheet. The rest keeps the scaled EL71 picture.
+
+The icon bar battery and network pictures are not paired by look: they are taken from what the
+S68 code shows in the same state (ICONBAR_*), see "Icon bar pictures" below.
 """
 import argparse
 import csv
@@ -42,6 +45,35 @@ ORDER_SIM = float(os.environ.get('ORDER_SIM', 0.05))
 # EL71 pictures whose automatic pair is wrong (checked on the icons.py sheet). 1610, 1637, 1641:
 # Time zones maps; S75 has another map, it must match the other EL71 maps and the city positions
 EXCLUDE = {1545, 1546, 1610, 1637, 1641}
+
+# Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
+# Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479
+# and S68 509..530 are in the same order.
+ICONBAR_BATTERY = {i: i + 49 for i in range(458, 480)}
+# Network (EL71 A05C244A, S68 A0267F9E): 6 signal levels, weakest first. EL71 has 12 tables
+# (RAM A8F594E0, filled at start-up): line (none, 1, 2) x data label (none, GPRS, EDGE) in the
+# picture, the label-less ones twice. S68 has 3 tables (RAM A8E81AD0) and shows GPRS as a separate
+# 14x14 icon, so the label variants are the S75 signal picture with the GPRS icon NET_GAP px to its
+# right. Neither S68 nor S75 has an EDGE icon: it is drawn in the font of the GPRS icon.
+ICONBAR_NET_EL71 = {
+    ('', ''): ([547, 559, 571, 583, 595, 535], [545, 557, 569, 581, 593, 533]),
+    ('1', ''): ([539, 551, 563, 575, 587, 527], [537, 549, 561, 573, 585, 525]),
+    ('2', ''): ([543, 555, 567, 579, 591, 531], [541, 553, 565, 577, 589, 529]),
+    ('', 'GPRS'): ([546, 558, 570, 582, 594, 534],),
+    ('1', 'GPRS'): ([538, 550, 562, 574, 586, 526],),
+    ('2', 'GPRS'): ([542, 554, 566, 578, 590, 530],),
+    ('', 'EDGE'): ([544, 556, 568, 580, 592, 532],),
+    ('1', 'EDGE'): ([536, 548, 560, 572, 584, 524],),
+    ('2', 'EDGE'): ([540, 552, 564, 576, 588, 528],),
+}
+ICONBAR_NET_S75 = {'': [574, 577, 580, 583, 586, 571], '1': [572, 575, 578, 581, 584, 569],
+                   '2': [573, 576, 579, 582, 585, 570]}
+ICONBAR_GPRS_S75 = 539
+NET_GAP = 2
+# 3x5 glyphs of the S75 GPRS icon (two rows of two letters)
+GLYPHS = {'G': ('.##', '#..', '#.#', '#.#', '.##'), 'P': ('###', '#.#', '##.', '#..', '#..'),
+          'R': ('###', '#.#', '##.', '#.#', '#.#'), 'S': ('###', '#..', '.#.', '..#', '###'),
+          'E': ('###', '#..', '##.', '#..', '###'), 'D': ('##.', '#.#', '#.#', '#.#', '##.')}
 
 
 def el71():
@@ -166,8 +198,57 @@ def pair_s75(min_sim):
     return fe, E, fs, S, A, B, keep
 
 
+def label_icon(text, like):
+    """14x14 icon with the 4 letters of text in two rows, drawn like the S75 GPRS icon `like`:
+    black glyphs with a white border of 1 px around them (8-neighbourhood)."""
+    ink = like[(like[..., 3] == 255) & (like[..., :3].sum(2) < 150)][0]
+    paper = like[(like[..., 3] == 255) & (like[..., :3].sum(2) > 600)][0]
+    m = np.zeros((14, 14), bool)
+    for k, ch in enumerate(text):
+        y0, x0 = 1 + 6 * (k // 2), 3 + 4 * (k % 2)
+        for y, row in enumerate(GLYPHS[ch]):
+            for x, v in enumerate(row):
+                m[y0 + y, x0 + x] = v == '#'
+    p = np.pad(m, 1)
+    border = np.zeros_like(m)
+    for dy in (0, 1, 2):
+        for dx in (0, 1, 2):
+            border |= p[dy:dy + 14, dx:dx + 14]
+    img = np.zeros((14, 14, 4), np.uint8)
+    img[..., 0] = like[0, 0, 0]
+    img[border] = paper
+    img[m] = ink
+    return img
+
+
+def iconbar(B):
+    """EL71 id -> (picture, source) for the icon bar battery and network pictures."""
+    out = {i: (B['img'][j], str(j)) for i, j in ICONBAR_BATTERY.items()}
+    gprs = B['img'][ICONBAR_GPRS_S75]
+    edge = label_icon('EDGE', gprs)
+    if not (label_icon('GPRS', gprs) == gprs).all():
+        raise SystemExit('the GPRS glyphs do not redraw S75 picture 539')
+    for (line, label), tables in ICONBAR_NET_EL71.items():
+        for table in tables:
+            for i, j in zip(table, ICONBAR_NET_S75[line]):
+                net = B['img'][j]
+                if not label:
+                    out[i] = (net, str(j))
+                    continue
+                lab, src = (gprs, f'{j}+{ICONBAR_GPRS_S75}') if label == 'GPRS' else (edge, f'{j}+EDGE')
+                h, w = net.shape[:2]
+                img = np.zeros((h, w + NET_GAP + lab.shape[1], 4), np.uint8)
+                img[:h, :w] = net
+                img[:lab.shape[0], w + NET_GAP:] = lab
+                out[i] = (img, src)
+    return out
+
+
 def make_s75(min_sim):
     fe, E, fs, S, A, B, keep = pair_s75(min_sim)
+    bar = iconbar(B)
+    for i in bar:
+        keep.pop(i, None)
     out = os.path.join(ICONS, 's75v40')
     os.makedirs(out, exist_ok=True)
     for name in os.listdir(out):
@@ -183,6 +264,10 @@ def make_s75(min_sim):
             continue
         save(img, os.path.join(out, f'{i:04d}.png'))
         rows.append((i, j, f'{s:.3f}', how, f'{E[i][0]}x{E[i][1]}', f'{w}x{h}'))
+    for i, (img, src) in bar.items():
+        save(img, os.path.join(out, f'{i:04d}.png'))
+        rows.append((i, src, '', 'iconbar', f'{E[i][0]}x{E[i][1]}', f'{img.shape[1]}x{img.shape[0]}'))
+    rows.sort(key=lambda r: r[0])
     with open(os.path.join(out, 'sources.csv'), 'w', newline='') as fh:
         wr = csv.writer(fh)
         wr.writerow(['el71', 's75v40', 'similarity', 'paired_by', 'el71_size', 'size'])

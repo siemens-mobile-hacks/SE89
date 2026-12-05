@@ -35,22 +35,46 @@
 067028C: 2139 0039 ; 33 -> 0: 
 067028E: 1F29 1529 ; 31 -> 21: theme background: softkey band height - 1 (154..175)
 0670322: 1825 1025 ; 24 -> 16: theme background: headline picture drawn from y 24 -> 16
-05C231C: 1326 0E26 ; 19 -> 14: battery rect y2 (EL71 52x16 at 182,4; SE89 35x11, S68 A0267658)
-05C2334: E922 7F22 ; 233 -> 127: battery rect x2 (S68 A026765A: 0x80)
-05C2336: B620 5D20 ; 182 -> 93: battery x (S68 A026765C: 0x65)
+05C231C: 1326 0F26 ; 19 -> 15: battery rect y2 (S68 A0267658: 0xF)
+05C232E: 0421 0221 ; 4 -> 2: battery rect y (S68 A0267654: 2)
+05C2334: E922 8022 ; 233 -> 128: battery rect x2 (S68 A026765A: 0x80)
+05C2336: B620 6520 ; 182 -> 101: battery x (S68 A026765C: 0x65)
 05C234C: F022 8422 ; 240 -> 132: battery area alternative: full width
-05C235C: B620 5D20 ; 182 -> 93: battery picture x (S68 A026766A)
-05C2BDE: 1321 0E21 ; 19 -> 14: battery rect y2 (S68 A0267D40)
-05C2A42: 7C21 3221 ; 124 -> 50: icon bar middle icons: region width 124 -> 50 (42..92)
-05C2A56: 3A30 2A30 ; 58 -> 42: icon bar middle icons: region x 58 -> 42, right of the network icon and GPRS label (7..40)
-05C2A94: 3E21 2A21 ; 62 -> 42: icon bar middle icons: clear rect x1
-05C2A96: B423 5C23 ; 180 -> 92: icon bar middle icons: clear rect x2, left of the battery at 93
-05C2A8C: 1321 0E21 ; 19 -> 14: icon bar middle icons: clear rect y2 (as the battery)
-05C2AAC: 1323 0E23 ; 19 -> 14: icon bar middle icons: icon rect y2
-05C2AF2: 1321 0E21 ; 19 -> 14: icon bar middle icons: clear rect y2
-05C2BE6: B621 5D21 ; 182 -> 93: battery rect x (S68 A0267D48)
-05C2BE8: E923 7F23 ; 233 -> 127: battery rect x2 (S68 A0267D4A)
-05C2BF8: B620 5D20 ; 182 -> 93: battery picture x (S68 A0267D5A)
+05C235A: 0421 0221 ; 4 -> 2: battery picture y (S68 A0267668: 2)
+05C235C: B620 6520 ; 182 -> 101: battery picture x (S68 A026766A)
+05C2BB0: 1323 0F23 ; 19 -> 15: battery redraw check rect y2 (S68 A0267D26)
+05C2BB2: E922 8022 ; 233 -> 128: battery redraw check rect x2 (S68 A0267D28)
+05C2BB4: 0421 0221 ; 4 -> 2: battery redraw check rect y (S68 A0267D2A)
+05C2BB6: B620 6520 ; 182 -> 101: battery redraw check rect x (S68 A0267D2C)
+05C2BDE: 1321 0F21 ; 19 -> 15: battery rect y2 (S68 A0267D40)
+05C2BE4: 0422 0222 ; 4 -> 2: battery rect y (S68 A0267D46)
+05C2BE6: B621 6521 ; 182 -> 101: battery rect x (S68 A0267D48)
+05C2BE8: E923 8023 ; 233 -> 128: battery rect x2 (S68 A0267D4A)
+05C2BF6: 0421 0221 ; 4 -> 2: battery picture y (S68 A0267D58)
+05C2BF8: B620 6520 ; 182 -> 101: battery picture x (S68 A0267D5A)
+05C25E4: 1323 0F23 ; 19 -> 15: network redraw check rect y2 (S68 A02677E8)
+05C25E6: 3922 2F22 ; 57 -> 47: network redraw check rect x2: signal + GPRS icon (S68 A02677EA: 0x21)
+05C25E8: 0421 0221 ; 4 -> 2: network redraw check rect y (S68 A02677EC)
+05C25EA: 0620 0320 ; 6 -> 3: network redraw check rect x (S68 A02677EE)
+05C2600: 1321 0F21 ; 19 -> 15: network rect y2 (S68 A0267802)
+05C2606: 0422 0222 ; 4 -> 2: network rect y (S68 A0267808)
+05C2608: 0621 0321 ; 6 -> 3: network rect x (S68 A026780A)
+05C260A: 3923 2F23 ; 57 -> 47: network rect x2 (S68 A026780C: 0x21)
+05C2618: 0421 0221 ; 4 -> 2: network picture y (S68 A026781A)
+05C261A: 0620 0320 ; 6 -> 3: network picture x (S68 A026781C)
+05C2A42: 7C21 3521 ; 124 -> 53: icon bar middle icons: region width 124 -> 53 (48..100)
+05C2A56: 3A30 3030 ; 58 -> 48: icon bar middle icons: region x 58 -> 48, right of the network icon and GPRS icon (3..47)
+05C2A36: 1E20 0720 ; 30 -> 7: icon bar middle icons: 2 icons: gap (124 - 32) / 3 -> (53 - 32) / 3
+05C2A3A: 5824 3724 ; 88 -> 55: icon bar middle icons: 2 icons: first x 58 + gap
+05C2A94: 3E21 3021 ; 62 -> 48: icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23)
+05C2A96: B423 6423 ; 180 -> 100: icon bar middle icons: clear rect x2, left of the battery (S68 A0267C12: 0x63)
+05C2A8C: 1321 0F21 ; 19 -> 15: icon bar middle icons: clear rect y2 (S68 A0267C08)
+05C2A92: 0422 0222 ; 4 -> 2: icon bar middle icons: clear rect y (S68 A0267C0E)
+05C2AAC: 1323 0F23 ; 19 -> 15: icon bar middle icons: redraw check rect y2 (S68 A0267C28)
+05C2ABC: 0421 0221 ; 4 -> 2: icon bar middle icons: redraw check rect y (S68 A0267C38)
+05C2AF2: 1321 0F21 ; 19 -> 15: icon bar middle icons: icon rect y2
+05C2AFC: 0422 0222 ; 4 -> 2: icon bar middle icons: icon rect y
+05C2B18: 0421 0221 ; 4 -> 2: icon bar middle icons: picture y (S68 A0267C90)
 06D8F3C: EF21 8121 ; 239 -> 129: editor header counter x = this - width (S68 A04722DC)
 06D8F40: 1A21 1221 ; 26 -> 18: editor header counter y (S68 A04722E0: 2)
 06D8DA2: 2528 1A28 ; 37 -> 26: editor header title + counter length limit (S68 A0472148)
