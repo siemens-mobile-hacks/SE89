@@ -443,10 +443,13 @@ SECTIONS = [
     ('Screensaver',
      'The picture screensaver is centred in an EL71 area (0,0,240,286) from templates A08784B8.., so the '
      '132x176 theme picture was drawn at 54,55 and mostly off the screen; the area is the whole screen as '
-     'on S68. The analogue clock draws its dial from the screen size but its hands from the EL71 '
+     'on S68. The operator name, which the default screensaver ("Designed for life") shows at the bottom, '
+     'was in EL71 rects at y 291..319 (A0878508.., right of the bottom left icon A087855C..), below the '
+     'screen; it is at the bottom as on S75 (glyphs at y 162..173, centred; from x 10 next to the icon). '
+     'The analogue clock draws its dial from the screen size but its hands from the EL71 '
      'height: minute hand (248.0 - top) / 2 - 41 = 83 px on a 53 px dial (A0710548); 248.0 -> 164.0 gives '
      '41 px (EL71 proportions), the hour hand is 0.6 of it.',
-     [(0xA08784B8, 0xA08784F8), (0xA071070C, 0xA071070C)]),
+     [(0xA08784B8, 0xA0878594), (0xA071070C, 0xA071070C)]),
     ('Idle alarm and reminder icons',
      'A05C31A6 draws the alarm and reminder status icons left of the idle clock: x = row x2 - time width - '
      'icon width - 1, the reminder icon left of the alarm icon. EL71 centred the icons on the row height and '

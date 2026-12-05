@@ -1252,7 +1252,7 @@ Opening a calendar entry or a task, and the ringing calendar reminder, show one 
 
 ## Screensaver
 
-The picture screensaver is centred in an EL71 area (0,0,240,286) from templates A08784B8.., so the 132x176 theme picture was drawn at 54,55 and mostly off the screen; the area is the whole screen as on S68. The analogue clock draws its dial from the screen size but its hands from the EL71 height: minute hand (248.0 - top) / 2 - 41 = 83 px on a 53 px dial (A0710548); 248.0 -> 164.0 gives 41 px (EL71 proportions), the hour hand is 0.6 of it.
+The picture screensaver is centred in an EL71 area (0,0,240,286) from templates A08784B8.., so the 132x176 theme picture was drawn at 54,55 and mostly off the screen; the area is the whole screen as on S68. The operator name, which the default screensaver ("Designed for life") shows at the bottom, was in EL71 rects at y 291..319 (A0878508.., right of the bottom left icon A087855C..), below the screen; it is at the bottom as on S75 (glyphs at y 162..173, centred; from x 10 next to the icon). The analogue clock draws its dial from the screen size but its hands from the EL71 height: minute hand (248.0 - top) / 2 - 41 = 83 px on a 53 px dial (A0710548); 248.0 -> 164.0 gives 41 px (EL71 proportions), the hour hand is 0.6 of it.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -1261,6 +1261,12 @@ The picture screensaver is centred in an EL71 area (0,0,240,286) from templates 
 | A08784D8 | 00000000f0001e01 | 000000008400b000 | screensaver: screensaver area (0, 0, 240, 286) -> (0, 0, 132, 176) |
 | A08784E8 | 00002b0110003f01 | 0000a5000900af00 | screensaver: icon at the bottom left (0, 299, 16, 319) -> (0, 165, 9, 175) |
 | A08784F8 | 00002b0110003f01 | 0000a5000900af00 | screensaver: icon at the bottom left (0, 299, 16, 319) -> (0, 165, 9, 175) |
+| A0878508 | 00002301f0003f01 | 0000a1008400af00 | screensaver: operator name at the bottom (0, 291, 240, 319) -> (0, 161, 132, 175) |
+| A0878524 | 00002301f0003f01 | 0000a1008400af00 | screensaver: operator name at the bottom (0, 291, 240, 319) -> (0, 161, 132, 175) |
+| A0878540 | 00002301f0003f01 | 0000a1008400af00 | screensaver: operator name at the bottom (0, 291, 240, 319) -> (0, 161, 132, 175) |
+| A087855C | 10002301f0003f01 | 0a00a1008400af00 | screensaver: operator name right of the icon (16, 291, 240, 319) -> (10, 161, 132, 175) |
+| A0878578 | 10002301f0003f01 | 0a00a1008400af00 | screensaver: operator name right of the icon (16, 291, 240, 319) -> (10, 161, 132, 175) |
+| A0878594 | 10002301f0003f01 | 0a00a1008400af00 | screensaver: operator name right of the icon (16, 291, 240, 319) -> (10, 161, 132, 175) |
 | A071070C | 1131937792 | 1126432768 | analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it) |
 
 ## Idle alarm and reminder icons

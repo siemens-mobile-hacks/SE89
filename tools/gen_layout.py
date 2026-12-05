@@ -867,11 +867,18 @@ def screensaver_sites():
 
     The picture is centred in (0,0,240,286), so a 132x176 picture was drawn at 54,55 and most of it was
     off the screen. The area is the whole 132x176 screen as on S68; the small icon at the bottom left
-    (0,299,16,319) is moved into the SE89 bottom left corner.
+    (0,299,16,319) is moved into the SE89 bottom left corner. The operator name was in EL71 rects at
+    y 291..319, below the screen; it goes to the bottom as on S75 (glyphs at y 162..173).
     """
     import struct
     rects = [(a, (0, 0, 240, 286), (0, 0, 132, 176), 'screensaver area') for a in (0xA08784B8, 0xA08784C8, 0xA08784D8)]
     rects += [(a, (0, 299, 16, 319), (0, 165, 9, 175), 'icon at the bottom left') for a in (0xA08784E8, 0xA08784F8)]
+    # operator name (font 5, 12 px glyphs) at the bottom: S75 has the same screensaver with the glyphs at
+    # y 162..173, x centred; the text rects right of the icon start after it
+    rects += [(a, (0, 291, 240, 319), (0, 161, 132, 175), 'operator name at the bottom')
+              for a in (0xA0878508, 0xA0878524, 0xA0878540)]
+    rects += [(a, (16, 291, 240, 319), (10, 161, 132, 175), 'operator name right of the icon')
+              for a in (0xA087855C, 0xA0878578, 0xA0878594)]
     return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
              f'screensaver: {w} {o} -> {n}') for a, o, n, w in rects]
 
