@@ -1286,6 +1286,16 @@ Activating a theme shows a "Please wait..." popup with a progress bar item built
 |---|---|---|---|
 | A0897EA0 | 0d006700e0008000 | 07004a007a005800 | progress popup bar template RECT (13, 103, 224, 128) -> (7, 74, 122, 88) (S68 A0416A14 7,58,122,72 + icon bar) |
 
+## Progress bar widget (Java download "Connecting...", Java Gauge)
+
+The Java download screen (My stuff > Games > game > Options > Update, or a .jad whose jar is on a server; built by A0AD1DE0) is a list of four items with a 10 px gap: the name/vendor/size text, the time text, a progress bar widget (A0B0073E, class A0C7A190) and the "0 %" text. The widget asks for an item height of 32 (size hint A0B00BFE) and draws the bar 3 px inside it (A0B00A0A), a 26 px bar. The texts sat where S75 has them (+16 for the icon bar), but the tall bar pushed "0 %" to y 145, half under the softkeys, and the screen scrolled. S68 (A0931726, A09314DA) and S75 (A0AD06E2) have an item height of 14 and a 2 px inset, a 10 px bar; SE89 takes those values. The bar is now at y 114..123 and "0 %" at y 127 (S75 98..107 and 111, + 16), with no scrollbar. S68 fails a download at once in the emulator ("Network connection lost during download"); S75 stays on "Connecting..." as SE89 does, so S75 is the reference. The empty bar is drawn in a near-white colour as on S68 and S75; on the white body of the SE89 Siemens Mobile theme it does not show (it does on SE89 Grid). The Java Gauge in a Form uses the same widget and was 8 px; it is now 10 px as on S68.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0B00C78 | 32 | 14 | progress bar widget (A0B0073E) item height 32 -> 14 (S68 A0931726, S75 A0AD06E2: 14) |
+| A0B00A3A | 3 | 2 | progress bar widget: bar y2 = item y2 - 3 -> - 2 (S68 A09314DE) |
+| A0B00A3C | 3 | 2 | progress bar widget: bar y1 = item y1 + 3 -> + 2 (S68 A09314DA) |
+
 ## "Send..." menu (My stuff > file > Options > Send...)
 
 The send menu (MENU_DESC A087A14C, built by A071E050) gives each of its 14 items (the code hides the ones that do not apply) the icon array A0C425D4 and has the menu flag 0x1. The rows then reserve an icon column and the 4 px gap after it (A0A32D58, list style +0x40) without drawing an icon: "Via MMS" started at x 26. S68 has the same menu (A0409AD8, same items and text ids) with no item icons and flags 0x48, and its text starts at x 9; these are the S68 values. Clearing only the flag (icons kept) drew the rows above the popup header.

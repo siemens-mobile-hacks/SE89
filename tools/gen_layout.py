@@ -492,6 +492,10 @@ def code_sites(L):
         (0xA0790B48, 27, 15, 'keys test: keypad column pitch 27 -> 15 px (S68 A0373A0A: col * 16 - col)'),
         (0xA0A24240, 0x32, 0x30, 'input mode indicator of date fields: "Fn" -> calendar (S68 A088969C: 0x30)'),
         (0xA0A2424A, 0x33, 0x31, 'input mode indicator of time fields: "Fn" lock -> clock (S68 A08896A6: 0x31)'),
+        (0xA0B00C78, 0x20, 0x0E, 'progress bar widget (A0B0073E) item height 32 -> 14 '
+         '(S68 A0931726, S75 A0AD06E2: 14)'),
+        (0xA0B00A3A, 3, 2, 'progress bar widget: bar y2 = item y2 - 3 -> - 2 (S68 A09314DE)'),
+        (0xA0B00A3C, 3, 2, 'progress bar widget: bar y1 = item y1 + 3 -> + 2 (S68 A09314DA)'),
     ]
 
 
