@@ -104,6 +104,11 @@ MANUAL.update({50: 68, **{i: i + 46 for i in range(1573, 1579)},
 # turn 1366/1367, all 26x87 with the glass at the same place. Every EL71 frame gets an S75 one (sand
 # frames spread over the S75 ones): with two of them scaled EL71 art the glass jumped between frames.
 MANUAL.update({1318: 1358, 1319: 1360, 1320: 1363, 1321: 1365, 1322: 1366, 1323: 1367})
+# Media player wave animation (Options > Show animat.; frame list A08978CC, drawn by A07B2540): EL71 has 9
+# frames 1108..1116, S75 15 (1138..1152, S68 1156..1170, all 124x68). Two were paired, the other seven were
+# scaled EL71 121x50: the player places and clears the animation with one size, so the 68 px frames left
+# their lower rows on the screen. The EL71 frames take S75 frames spread over the whole S75 animation.
+MANUAL.update({1108 + k: 1138 + round(k * 14 / 8) for k in range(9)})
 # Icon bar status icons without an S75 picture of their own: divert on both lines (483, "2+1") gets the
 # plain divert picture; media play/pause (518/519) the S75 softkey play/pause; the message transfer
 # icons 520..522 (envelope, arrow in/both/out) the S75 mailbox with the same arrows (S75 565..567 sit

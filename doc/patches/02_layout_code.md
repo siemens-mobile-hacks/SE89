@@ -1055,7 +1055,7 @@ S68 and S75 draw the dialer over the wallpaper: the date and clock row (white, a
 
 ## Dictaphone and voice recording playback
 
-The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out its record screen from the template A08B4E40 with absolute EL71 rects: the label, the elapsed/total times and the progress bar were at y 196..276, below the screen, and the reels animation (A07F8F40, frames A08B91A8) is placed at a fixed y 111, over where they now are. The S68 template (A041A28C..) has the same items at y 112..150, which fall in the SE89 main area as they are; the reels are moved to y 58 (S68 42 + 16 for the icon bar). Playing a recording opens the media player without a track list: its wave animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and the time row; it is centred in 56..118 instead, between the status row and the name, as on S68.
+The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out its record screen from the template A08B4E40 with absolute EL71 rects: the label, the elapsed/total times and the progress bar were at y 196..276, below the screen, and the reels animation (A07F8F40, frames A08B91A8) is placed at a fixed y 111, over where they now are. The S68 template (A041A28C..) has the same items at y 112..150, which fall in the SE89 main area as they are; the reels are moved to y 58 (S68 42 + 16 for the icon bar). Playing a recording opens the media player without a track list: its wave animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and the time row; it is centred in 52..119 instead, between the status row (38..51) and the name (120..132), as on S68. The wave frames (Options > Show animat.; PIT 1108..1116, list A08978CC) are all S75 124x68 pictures (tools/icons.py MANUAL), which fill that area. The player (A07B2540) places the animation and repaints its background over one rect of the first frame's size: with seven frames scaled EL71 121x50 and two S75 124x68 ones, the taller frames left their lower rows (y 112..123) on the screen.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -1065,8 +1065,8 @@ The dictaphone (Organiser > Dictat.machine, Extras > Sound recorder) lays out it
 | A08B4F34 | 00006200ef007c00 | 0000380083004700 | dictaphone: status row (S68 A041A2EC) (0, 98, 239, 124) -> (0, 56, 131, 71) |
 | A08B4F50 | 4100fa00ae001401 | 2300850060009400 | dictaphone: progress bar (S68 A041A308) (65, 250, 174, 276) -> (35, 133, 96, 148) |
 | A07F8F88 | 111 | 58 | dictaphone reels animation: y 111 -> 58 (S68 reels at 42 without the icon bar), above the label at 112 |
-| A07B25BC | 128 | 62 | audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the status row and the file name row (120..132) as on S68 |
-| A07B25C8 | 82 | 56 | audio playback wave animation: area top |
+| A07B25BC | 128 | 68 | audio playback wave animation: y = (128 - h) / 2 + 82, centred in 52..119 between the status row (38..51) and the file name row (120..132) as on S68; the 124x68 frames fill it |
+| A07B25C8 | 82 | 52 | audio playback wave animation: area top under the status row |
 
 ## PIN and phone code entry
 

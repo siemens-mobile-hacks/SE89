@@ -1266,9 +1266,9 @@ def arm_imm_sites():
         (0xA07B2A0C, 229, x(229), 'video: counter x2'),
         (0xA07B2A14, 229, x(229), 'video: counter x1 = x2 - width'),
         (0xA07B2A00, 86, y(86), 'video: counter y2'),
-        (0xA07B25BC, 0x80, 62, 'audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the '
-         'status row and the file name row (120..132) as on S68'),
-        (0xA07B25C8, 0x52, 56, 'audio playback wave animation: area top'),
+        (0xA07B25BC, 0x80, 120 - (y(82) + 1), 'audio playback wave animation: y = (128 - h) / 2 + 82, centred in '
+         '52..119 between the status row (38..51) and the file name row (120..132) as on S68; the 124x68 frames fill it'),
+        (0xA07B25C8, 0x52, y(82) + 1, 'audio playback wave animation: area top under the status row'),
         (0xA07B2714, 194, y(250) - top, 'video: height of the video area (56..250)'),
         (0xA07B2718, 194, y(250) - top, 'video: centre on the video area height'),
         (0xA07B2724, 57, top, 'video: + video area top'),

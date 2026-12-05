@@ -380,7 +380,11 @@ SECTIONS = [
      'y 112..150, which fall in the SE89 main area as they are; the reels are moved to y 58 (S68 42 + 16 '
      'for the icon bar). Playing a recording opens the media player without a track list: its wave '
      'animation is centred at (128 - h) / 2 + 82, which on SE89 covered the file name row (120..132) and '
-     'the time row; it is centred in 56..118 instead, between the status row and the name, as on S68.',
+     'the time row; it is centred in 52..119 instead, between the status row (38..51) and the name (120..132), '
+     'as on S68. The wave frames (Options > Show animat.; PIT 1108..1116, list A08978CC) are all S75 124x68 '
+     'pictures (tools/icons.py MANUAL), which fill that area. The player (A07B2540) places the animation and '
+     'repaints its background over one rect of the first frame\'s size: with seven frames scaled EL71 121x50 '
+     'and two S75 124x68 ones, the taller frames left their lower rows (y 112..123) on the screen.',
      [(0xA08B4ED4, 0xA08B4F50), (0xA07F8F88, 0xA07F8F88), (0xA07B25BC, 0xA07B25C8)]),
     ('PIN and phone code entry',
      'The code entry (Settings > Security > PIN codes, phone code) draws four balls and the prompt from '

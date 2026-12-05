@@ -424,8 +424,8 @@
 07B2A0C: E530A0E3 7E30A0E3 ; video: counter x2: 229 -> 126
 07B2A14: E51060E2 7E1060E2 ; video: counter x1 = x2 - width: 229 -> 126
 07B2A00: 5630A0E3 3530A0E3 ; video: counter y2: 86 -> 53
-07B25BC: 80006AE2 3E006AE2 ; audio playback wave animation: y = (128 - h) / 2 + 82, centred in 56..118 between the status row and the file name row (120..132) as on S68: 128 -> 62
-07B25C8: 527080E2 387080E2 ; audio playback wave animation: area top: 82 -> 56
+07B25BC: 80006AE2 44006AE2 ; audio playback wave animation: y = (128 - h) / 2 + 82, centred in 52..119 between the status row (38..51) and the file name row (120..132) as on S68; the 124x68 frames fill it: 128 -> 68
+07B25C8: 527080E2 347080E2 ; audio playback wave animation: area top under the status row: 82 -> 52
 07B2714: C20052E3 610052E3 ; video: height of the video area (56..250): 194 -> 97
 07B2718: C20062B2 610062B2 ; video: centre on the video area height: 194 -> 97
 07B2724: 390080B2 260080B2 ; video: + video area top: 57 -> 38
