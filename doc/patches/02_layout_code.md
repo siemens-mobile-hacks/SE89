@@ -1095,7 +1095,7 @@ One scrollbar widget (draw A0A34400, S68 A0899594: the same code) is shared by m
 
 ## Calendar month, week and day views
 
-The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's. The month and week views draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at S68's 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views start their rows at its top; these were EL71 56..287 and are 38..153.
+The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's. The month and week views draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at S68's 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views start their rows at its top; these were EL71 56..287 and are 38..153. The week view entry bars (A0B2B560, S68 A04DEA1C) kept the EL71 day x 27 + 30 d, 29 px wide, so they were drawn from x 27 on and the bars of Thursday to Sunday off screen; they take the S68 16 + 16 d, 15 px wide, with the mark for more entries than fit at x + 10, 5 px wide. The week view day names (table A0C88F70) were the 1-letter month view ones; they are the ids of the S68 week view table (A0783E1C), which EL71 has with the same meaning ("Mo Tue We Thu Fri Sat Sun"; S68: "Mo Tu We Th Fri Sat Su").
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -1149,6 +1149,13 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0B2B130 | 234 | 138 | calendar week view: grid bottom for the row count (S68 A04DE5EA: 0x7A) |
 | A0B2B178 | 58 | 40 | calendar week view: grid top on refresh (S68 A04DE634) |
 | A0B2B188 | 234 | 138 | calendar week view: grid bottom on refresh (S68 A04DE642) |
+| A0B2B564 | 27 | 16 | calendar week view bars: first day x0 (S68 A04DEA20) |
+| A0B2B5CE | 28 | 14 | calendar week view bars: x2 = x0 + 14 (S68 A04DEA8C) |
+| A0B2B640 | 29 | 15 | calendar week view bars: width 15 / overlapping entries (S68 A04DEAFE) |
+| A0B2B768 | 29 | 15 | calendar week view bars: width 15 / overlapping entries (S68 A04DEC26) |
+| A0B2B7E4 | 18 | 10 | calendar week view bars: all-day/overflow mark x = x0 + 10 (S68 A04DECA2) |
+| A0B2B834 | 9 | 5 | calendar week view bars: all-day/overflow mark width (S68 A04DECF2) |
+| A0B2B8B2 | 30 | 16 | calendar week view bars: day pitch 30 -> 16 (S68 A04DED72) |
 | A0A861B2 | 30 | 16 | calendar day names: column pitch 30 -> 16 (S68 lsls #4) |
 | A0A861BA | 82 | 50 | calendar day names: y2 (S68 A04C5B76 0x22) |
 | A0A861C6 | 60 | 33 | calendar day names: x2 = x + 33 (S68 A04C5B82) |
@@ -1184,6 +1191,18 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0C6C670 | 00009a00ef00b100 | 00005f0083006d00 | calendar: week row 4 (S68 + 16) |
 | A0C6C678 | 0000b200ef00c900 | 00006e0083007c00 | calendar: week row 5 (S68 + 16) |
 | A0C6C680 | 0000ca00ef00e100 | 00007d0083008b00 | calendar: week row 6 (S68 + 16) |
+| A0C88F70 | 425,429,432,435,437,440,444 | 4682,4683,4684,4685,4686,4687,4688 | calendar week view day names (A0B29470, only user): the 1-letter ones of the month view -> the S68 week view ones (S68 A0783E1C, same ids in EL71: "Mo Tue We Thu Fri Sat Sun" in English) |
+
+## Java DateField widget (Extras > Date calculator)
+
+The romized Java DateField (com/siemens/mp/ui/widgets/DateField) is a native widget around a date editor (A0BA1xxx, S68 A09A7xxx). Its size method (A0BA2008, S68 A09A809C) is the one function of the widget that differs from S68: EL71 makes the widget the larger of the date text and the label width + 16 px wide and font height + 20 px high and places it by the item layout, so on SE89 the date of the Date calculator sat at the left (x 10) and the From:/Until: rows were 33 px apart. S68 takes the whole available width (the editor centres the date in it: x 34 on S68 and S75) and font height + 4. The EL71 function now stores the available width (the pushed r2) and font height + 4. The Java code of the Date calculator is the same as S68's apart from constant pool indices.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0BA2076 | 16 | 0 | Java DateField widget: width + 16 -> + 0 (the available width, see insn_sites) |
+| A0BA2084 | 20 | 4 | Java DateField widget: height = font height + 20 -> + 4 (S68 A09A80B6) |
+| A0BA2072 | 9906 | 990B | Java DateField widget: width from the text width ([sp,#0x18]) -> the available width (pushed r2, [sp,#0x2C]): ldr r1,[sp,#0x18] -> ldr r1,[sp,#0x2C] |
+| A0BA207C | DD00 | E000 | Java DateField widget: ble -> b, no max with the label width + 16 |
 
 ## Calendar month view: entries of the selected day
 
