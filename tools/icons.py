@@ -68,6 +68,9 @@ MANUAL.update({449: 498, 453: 502, 455: 504, 480: 529, 481: 530, 482: 531, 484: 
 # Ring volume screen (Settings > Ringtones > Volume): muted, levels 1..5, crescendo. EL71 a speaker
 # over level bars, S75 (and S68 1534..1540) a note box filled to the level over a 0..5 scale.
 MANUAL.update({1472 + k: 1516 + k for k in range(7)})
+# Openwave header scroll arrows 89..92 (down, none, both, up; drawn by A06D8BC2): the up arrow is EL71
+# 37x26 flat art, S75 a 11x14 arrow like its neighbours.
+MANUAL.update({92: 112})
 
 # Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
 # Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479

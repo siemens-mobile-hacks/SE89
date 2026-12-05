@@ -188,9 +188,16 @@ def code_sites(L):
         (0xA06D7CCE, 0x18, ib[3] + 1, 'Openwave display without title: y0 = icon bar height (S68 A0470EEA: 0)'),
         (0xA06D7D28, 0x17, ib[3], 'Openwave display relayout: y0 = title height + icon bar - 1 (S68 A0470F98: title - 1)'),
         (0xA06D4628, 0x18, ib[3] + 1, 'Openwave page height = height - softkeys - title - icon bar (S68 A046D846: no add)'),
-        (0xA06D8F3C, 0xEF, 0x81, 'editor header counter x = this - width (S68 A04722DC)'),
-        (0xA06D8F40, 0x1A, ib[3] + 3, 'editor header counter y (S68 A04722E0: 2)'),
-        (0xA06D8DA2, 0x25, 0x1A, 'editor header title + counter length limit (S68 A0472148)'),
+        (0xA06D8F3C, 0xEF, 0x81, 'Openwave header scroll arrow x = this - arrow width (S68 A04722DC)'),
+        (0xA06D8F40, 0x1A, ib[3] + 3, 'Openwave header scroll arrow y (S68 A04722E0: 2)'),
+        (0xA06D8DA2, 0x25, 0x1A, 'Openwave header scroll arrow: room + width of the header right text at most '
+         '26, else no arrow (S68 A0472148)'),
+        # Openwave browser Setup > Browser / Protocol parameters (A076B6D6, S68 A04B101A): form variables
+        (0xA076B730, 0x10, 4, 'browser Setup forms: $(icwidth) = W - 16 -> W - 4 (S68 A04B106E)'),
+        (0xA076B72C, 0x38, 0x1D, 'browser Setup: $(ic_cb_width) = W - 56 -> W - 29 (S68 A04B1070)'),
+        (0xA076C4C6, 0x10, 4, 'Protocol parameters timeout field, right-to-left languages only: '
+         'x = (W - 16) + 8 - (x + width) -> (W - 4) + 2 - (x + width): W - 4 ... (S68 A04B1E0A)'),
+        (0xA076C4CE, 8, 2, '... + 2 (S68 A04B1E10)'),
         (0xA0764E04, 0x1A, 0x0E, 'Openwave default font size (S68 A04AA878)'),
         (0xA0764E52, 0x1C, 0x10, 'Openwave font size clamp (S68 A04AA8C6)'),
         (0xA0764E56, 0x2C, 0x16, 'Openwave largest font size (S68 A04AA8CA)'),
@@ -525,6 +532,12 @@ def insn_sites():
         (0xA0A2582C, 0x681A, 0x2205, 'symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like '
          'S68 (A088AC78: its font 5)'),
         (0xA0A25832, 0x681A, 0x2205, 'symbol table cursor font: ldr r2,[r3] -> movs r2,#5'),
+        (0xA06D8D8C, 0x30F4, 0x3000, 'Openwave header scroll arrow room = arrow width - 12 -> arrow width: '
+         'adds r0,#0xF4 -> #0 (S68 A0472136); the 11 px arrow gave 255 and no arrow'),
+        (0xA076B776, 0x04D2, 0x0452, 'browser Setup > Browser: $(icborderhorizontal) 8.0 -> 2.0: lsls #19 -> #17 '
+         '(S68 A04B10B8)'),
+        (0xA076B7F8, 0x04D2, 0x0452, 'browser Setup > Protocol parameters: $(icborderhorizontal) 8.0 -> 2.0 '
+         '(S68 A04B113A)'),
         (0xA0191848, 0x053F, 0x04BF, 'Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)'),
         (0xA019185C, 0x2103, 0x2101, 'Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)'),
         (0xA0191868, 0x3818, 0x3808, 'Openwave dialog text width W - 24 -> W - 8'),

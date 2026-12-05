@@ -86,9 +86,13 @@
 06D7CCE: 1820 1020 ; 24 -> 16: Openwave display without title: y0 = icon bar height (S68 A0470EEA: 0)
 06D7D28: 1730 0F30 ; 23 -> 15: Openwave display relayout: y0 = title height + icon bar - 1 (S68 A0470F98: title - 1)
 06D4628: 1830 1030 ; 24 -> 16: Openwave page height = height - softkeys - title - icon bar (S68 A046D846: no add)
-06D8F3C: EF21 8121 ; 239 -> 129: editor header counter x = this - width (S68 A04722DC)
-06D8F40: 1A21 1221 ; 26 -> 18: editor header counter y (S68 A04722E0: 2)
-06D8DA2: 2528 1A28 ; 37 -> 26: editor header title + counter length limit (S68 A0472148)
+06D8F3C: EF21 8121 ; 239 -> 129: Openwave header scroll arrow x = this - arrow width (S68 A04722DC)
+06D8F40: 1A21 1221 ; 26 -> 18: Openwave header scroll arrow y (S68 A04722E0: 2)
+06D8DA2: 2528 1A28 ; 37 -> 26: Openwave header scroll arrow: room + width of the header right text at most 26, else no arrow (S68 A0472148)
+076B730: 1039 0439 ; 16 -> 4: browser Setup forms: $(icwidth) = W - 16 -> W - 4 (S68 A04B106E)
+076B72C: 3838 1D38 ; 56 -> 29: browser Setup: $(ic_cb_width) = W - 56 -> W - 29 (S68 A04B1070)
+076C4C6: 1039 0439 ; 16 -> 4: Protocol parameters timeout field, right-to-left languages only: x = (W - 16) + 8 - (x + width) -> (W - 4) + 2 - (x + width): W - 4 ... (S68 A04B1E0A)
+076C4CE: 0831 0231 ; 8 -> 2: ... + 2 (S68 A04B1E10)
 0764E04: 1A20 0E20 ; 26 -> 14: Openwave default font size (S68 A04AA878)
 0764E52: 1C29 1029 ; 28 -> 16: Openwave font size clamp (S68 A04AA8C6)
 0764E56: 2C25 1625 ; 44 -> 22: Openwave largest font size (S68 A04AA8CA)
@@ -799,6 +803,9 @@
 05C2A48: 988A 4942 ; icon bar middle icons: ldrh r0,[r3,#0x14] (n again) -> negs r1,r1 (68 - 14n; r0 is still n)
 0A2582C: 1A68 0522 ; symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like S68 (A088AC78: its font 5)
 0A25832: 1A68 0522 ; symbol table cursor font: ldr r2,[r3] -> movs r2,#5
+06D8D8C: F430 0030 ; Openwave header scroll arrow room = arrow width - 12 -> arrow width: adds r0,#0xF4 -> #0 (S68 A0472136); the 11 px arrow gave 255 and no arrow
+076B776: D204 5204 ; browser Setup > Browser: $(icborderhorizontal) 8.0 -> 2.0: lsls #19 -> #17 (S68 A04B10B8)
+076B7F8: D204 5204 ; browser Setup > Protocol parameters: $(icborderhorizontal) 8.0 -> 2.0 (S68 A04B113A)
 0191848: 3F05 BF04 ; Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)
 019185C: 0321 0121 ; Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)
 0191868: 1838 0838 ; Openwave dialog text width W - 24 -> W - 8
