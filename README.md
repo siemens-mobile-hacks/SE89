@@ -9,8 +9,7 @@ which the S68's own firmware cannot do.
 
 **What it does not add:** the S68 hardware stays what it is. It has no camera and no memory card
 slot, and new firmware does not make them appear. The EL71's camera functions and memory card
-drive stay unusable: the camera entries end with "An error occurred!". Music and other files go
-into the phone memory (about 6 MB free after the install).
+drive stay unusable: the camera entries end with "An error occurred!".
 
 This guide turns an EL71v45 fullflash into an SE89 fullflash by hand, without the build scripts.
 
