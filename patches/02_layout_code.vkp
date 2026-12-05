@@ -216,6 +216,10 @@
 0A2D066: F022 8422 ; 240 -> 132: width - x (S68 A08923AE: 0x84)
 0A2D14C: F021 8421 ; 240 -> 132: width for alignment (S68 A0892494: 0x84)
 05AB6FC: F022 8422 ; 240 -> 132: width (S68 A0252EBA: 0x84)
+0A35AAA: 0221 0021 ; 2 -> 0: text widget line gap for fonts 0/1 (S68 A089ADD2: no gap)
+0A35AAE: 0621 0021 ; 6 -> 0: text widget line gap for fonts 4/5 (S68: no gap)
+0AFB6CE: 0620 0120 ; 6 -> 1: editor item line gap (0xE029 code) (S68 A092BE42)
+0AFB6D2: 0A20 0420 ; 10 -> 4: editor item line gap (0xE029 code), item type 1 (S68 A092BE46)
 
 07B2248: F01068E2 841068E2 ; picture viewer: centre on the screen width: 240 -> 132
 07B22D4: F00060E2 840060E2 ; picture viewer: centre on the screen width: 240 -> 132

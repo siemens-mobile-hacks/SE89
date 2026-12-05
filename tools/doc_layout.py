@@ -90,6 +90,14 @@ SECTIONS = [
      'RECTs and widths found by comparing with the matching S68 code (main area bottom 153, x2 131, '
      'right edge line, centring width).',
      [(0xA0639AE0, 0xA0639AE0), (0xA0790A5C, 0xA0790A68), (0xA0A863CC, 0xA0A863D4), (0xA09A2F9A, 0xA09A3176)]),
+    ('Line gaps in the editor (contact entry form)',
+     'Text lines get a gap below them from two places. The editor (A0AFB6B4) writes a line-gap control '
+     'code (0xE029 + value, read by A09550BE) after each item: EL71 6, or 10 for item type 1; S68 has the '
+     'same code with 1 and 4 (A092BE42). The text widget (A0A35A86) also sets a gap by font: 2 px for '
+     'fonts 0/1, 6 px for fonts 4/5; S68 has the same widget without this step (A089ADD2 goes straight '
+     'to the layout). In Contacts > New entry the rows were 43 px apart (label line 18, field line 25); '
+     'with the S68 values they are 31..32 px apart, S68 32.',
+     [(0xA0A35AAA, 0xA0A35AAE), (0xA0AFB6CE, 0xA0AFB6D2)]),
     ('Surface getpixel',
      'el71v45_fixes_for_s68_hardware.vkp turned the surface getpixel (A0A19204) into "bx lr" because '
      'reading the 240x320 screen crashed. It then returned the surface address as the pixel colour, so '

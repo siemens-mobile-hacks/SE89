@@ -312,6 +312,10 @@ def code_sites(L):
         (0xA0A2D066, 0xF0, W, 'width - x (S68 A08923AE: 0x84)'),
         (0xA0A2D14C, 0xF0, W, 'width for alignment (S68 A0892494: 0x84)'),
         (0xA05AB6FC, 0xF0, W, 'width (S68 A0252EBA: 0x84)'),
+        (0xA0A35AAA, 2, 0, 'text widget line gap for fonts 0/1 (S68 A089ADD2: no gap)'),
+        (0xA0A35AAE, 6, 0, 'text widget line gap for fonts 4/5 (S68: no gap)'),
+        (0xA0AFB6CE, 6, 1, 'editor item line gap (0xE029 code) (S68 A092BE42)'),
+        (0xA0AFB6D2, 10, 4, 'editor item line gap (0xE029 code), item type 1 (S68 A092BE46)'),
     ]
 
 

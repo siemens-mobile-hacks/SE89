@@ -287,6 +287,17 @@ RECTs and widths found by comparing with the matching S68 code (main area bottom
 | A09A3076 | 239 | 131 | centering width (S68 A0494EB2) |
 | A09A3176 | 239 | 131 | centering width (S68 A0494FAE) |
 
+## Line gaps in the editor (contact entry form)
+
+Text lines get a gap below them from two places. The editor (A0AFB6B4) writes a line-gap control code (0xE029 + value, read by A09550BE) after each item: EL71 6, or 10 for item type 1; S68 has the same code with 1 and 4 (A092BE42). The text widget (A0A35A86) also sets a gap by font: 2 px for fonts 0/1, 6 px for fonts 4/5; S68 has the same widget without this step (A089ADD2 goes straight to the layout). In Contacts > New entry the rows were 43 px apart (label line 18, field line 25); with the S68 values they are 31..32 px apart, S68 32.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0A35AAA | 2 | 0 | text widget line gap for fonts 0/1 (S68 A089ADD2: no gap) |
+| A0A35AAE | 6 | 0 | text widget line gap for fonts 4/5 (S68: no gap) |
+| A0AFB6CE | 6 | 1 | editor item line gap (0xE029 code) (S68 A092BE42) |
+| A0AFB6D2 | 10 | 4 | editor item line gap (0xE029 code), item type 1 (S68 A092BE46) |
+
 ## Surface getpixel
 
 el71v45_fixes_for_s68_hardware.vkp turned the surface getpixel (A0A19204) into "bx lr" because reading the 240x320 screen crashed. It then returned the surface address as the pixel colour, so scrolling text in lists and headers got an olive (0x9D00 from A8EA9D00) or purple background. With the 132x176 screen the original instruction works and is restored.
