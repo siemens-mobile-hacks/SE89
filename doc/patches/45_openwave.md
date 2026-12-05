@@ -56,6 +56,51 @@ was never visible. With 128 the menu is as wide as on S68: selection bar up to x
 129..131. The popup height is limited by the Openwave area (y 38..153 with the header band fix in
 `02_layout_code.vkp`), which gives 5 rows of 18 px under the 19 px title.
 
+## XML documents with EL71 geometry
+
+S68v52 has the same Openwave XML documents as EL71 with only the geometry changed. These are
+replaced by the S68 ones (NUL-terminated, each preceded by a pointer to itself; the S68 document is
+never longer, the rest is padded with spaces). The generator checks that both have the same root
+element; the differences were compared by hand and are layout only (insets, widths, heights,
+margins, spacers).
+
+| EL71 | S68 | where | what changes |
+|---|---|---|---|
+| A021A13C | A0FD7E4C | Messages > Draft | two-line list items |
+| A022336C | A0FE0E70 | Messages > Msg. archive (saved-screen) | two-line list items |
+| A0225BB4 | A0FE36B4 | Messages > Outbox | two-line list items |
+| A022F59C | A0FECDB4 | Messages > Sent | two-line list items |
+| A02373B8 | A0FF4A64 | Messages > Inbox | two-line list items |
+| A0221BE8 | A0FDF904 | Messages > Templates > Text templates | text list items |
+| A0222CC4, A023DFE0 | A0FE08D4, A0FFB630 | settings menus | text list items |
+| A0228AD0, A022B9FC, A02421B8 | A0FE6578, A0FE9380, A0FFF624 | message editors (compose-composer) | icon list items |
+| A022E0EC | A0FEB9BC | e-mail viewer with attachments | icon list items, separator 25 -> 13 |
+| A0231E1C, A0246C48 | A0FEF630, A1003FAC | folder menus | icon list items |
+| A02402A0 | A0FFD7E4 | MMS player (slides) | icon list items, view tops |
+| A0245F30 | A100334C | e-mail editor attachments | icon list items |
+| A0220F18, A0247894 | A0FDEC34, A1004AD8 | text and SMS viewer | separator bar 25 -> 13 |
+| A023ABD8 | A0FF8280 | MMS viewer header | row spacer -18 -> -8 |
+| A023FAEC | A0FFD030 | browser Enter URL | margin 8 -> 4 |
+| A019CA64, A019CD45 | A0162EA0, A0163181 | browser URL and text dialogs | text height 23 -> 15 |
+| A0883C8E, A0885200 | A0541C46, A05431B8 | browser settings | text height 26 -> 15, x 40/56 -> 25/36 |
+| A08B660F | A0785757 | browser sie:team-page | picture 240x234 -> 130x130 |
+| A087FB94, A0880230 | A053D94C, A053DEDC | default menu item templates (skin variables set at A0765B02/A0765B16) | text / icon list items |
+
+**Why:** the list item templates (`<box type='normal|selected|...'>`) had the EL71 sizes: the
+selection frame was 232 px wide (`<frame width='232'>`, cut at the right edge of the 132 px screen),
+the icons were boxes of 31x26 or 34x26 and the text started after them. In the Draft, Sent, Outbox
+and Inbox lists the item icon was drawn at x 10 over the selection frame and the text started at
+x 36; with the S68 templates (insets 6/1, icon box 19x14, frame width -1 = as wide as the list) the
+icon is inside the frame at +1/+1 and the text starts at x 27, as on S68. The text template list
+text moves from x 11 to x 26 (S68 indent 20).
+
+## team.svg (A08991A4)
+
+The animated SVG of the browser team page (`sie:team-page`) is a 240x234 picture (file entry
+A07C4CD0 {id, RAM, length, address}, no NUL). It is replaced by the S68v52 one (A0774D50, 130x130,
+9663 bytes) and the length in the entry is set to 9663. It was not seen on screen: entering
+`sie:team-page` in Enter URL asks to go online in the emulator.
+
 ## Tab size (code, `movs r2,#imm` before a `%d` format)
 
 | address | variable | EL71 | SE89 |
