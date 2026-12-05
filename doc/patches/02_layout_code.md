@@ -266,6 +266,20 @@ Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 f
 | A087F320 | 2,36,8 | 2,19,4 | Openwave font table: font 2 ascent/descent of the S68 font it shows |
 | A087F334 | 3,36,8 | 3,19,4 | Openwave font table: font 3 ascent/descent of the S68 font it shows |
 
+## Openwave symbol picker (SMS editor)
+
+The symbols that * opens in the Openwave editors (SMS, MMS) are a grid picker (A00B3726, S68 A00B1ADA; the symbols are the UTF-8 string at A019D128) laid out in 16.16 fixed point: cells of 26x30 (A00B3D72), 5 rows high, 8 cells wide at x 16 and the top 2 rows + 16 above the middle of the content layer. On SE89 the 240 px EL71 grid showed 4 columns of 26 px, rows 30 px apart and the cursor ran off the screen. The cells and the height are the S68 ones (15x18, 4 rows + 6, top 2 rows + 4 above the middle); the width stays 8 cells + 6 = 126 px, centred at x 3 (S68 does not move or size the grid horizontally). As on S68/S75 the grid is 8x4 and scrolls row by row to the last symbol.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A00B3D76 | 13 | 15 | Openwave symbol picker cell width 26.0 -> 15.0 (S68 A00B2106) ... |
+| A00B3D7C | 15 | 9 | Openwave symbol picker cell height 30.0 -> 18.0 (9 << 17, S68 A00B210C) |
+| A00B379A | 1 | 3 | Openwave symbol picker x 16.0 -> 3.0 ... |
+| A00B3D78 | 0452 | 0412 | ... lsls #17 -> #16 (S68 A00B2108) |
+| A00B3786 | 051B | 049B | Openwave symbol picker top = layer middle - (2 rows + 16.0) -> + 4.0 (lsls #20 -> #18, S68 A00B1B3A) |
+| A00B379C | 0509 | 0409 | ... lsls #20 -> #16: the 8 x 15 + 6 px grid centred in 132 |
+| A00B37AC | 1818 | 1C18 | Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> adds r0,r3,#0 (S68 A00B1B54: 4 rows) |
+
 ## Openwave content area below the header
 
 The Openwave host keeps the display geometry it gives Openwave (context 0xd, set at A06D7C1E, A06D7CB0 and A06D7D16): the content starts at y0 = the 24 px EL71 icon bar, or with a title at title height + 23, and the page height subtracts the 24 px again (A06D460A). The host also draws the theme header picture for Openwave screens at y 24 (A06D8F00). With the 22 px header the content (lists, editors, tabs, popups) started at y 45 and a second header picture left its bottom line at y 43..44: an empty 8 px band and a double line under the header in the SMS/MMS editors, message lists and settings, templates and the browser. S68 has 0 and title height - 1 there (no icon bar); SE89 adds its 16 px icon bar instead of 24, so the content starts at y 37/38 right below the header.

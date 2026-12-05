@@ -87,6 +87,16 @@ SECTIONS = [
      'text is not pushed to x 71 by a 58 px icon box. The font table ascents/descents are raised so '
      'ascent + descent is the height of the S68 font, otherwise the top row of glyphs was cut.',
      [(0xA0764E04, 0xA0764E72), (0xA0191848, 0xA01918A2), (0xA087F258, 0xA087F258 + 20 * 12)]),
+    ('Openwave symbol picker (SMS editor)',
+     'The symbols that * opens in the Openwave editors (SMS, MMS) are a grid picker (A00B3726, S68 '
+     'A00B1ADA; the symbols are the UTF-8 string at A019D128) laid out in 16.16 fixed point: cells of '
+     '26x30 (A00B3D72), 5 rows high, 8 cells wide at x 16 and the top 2 rows + 16 above the middle of '
+     'the content layer. On SE89 the 240 px EL71 grid showed 4 columns of 26 px, rows 30 px apart and '
+     'the cursor ran off the screen. The cells and the height are the S68 ones (15x18, 4 rows + 6, '
+     'top 2 rows + 4 above the middle); the width stays 8 cells + 6 = 126 px, centred at x 3 (S68 does '
+     'not move or size the grid horizontally). As on S68/S75 the grid is 8x4 and scrolls row by row to '
+     'the last symbol.',
+     [(0xA00B3D76, 0xA00B3D7C), (0xA00B3786, 0xA00B3786), (0xA00B379A, 0xA00B379C), (0xA00B37AC, 0xA00B37AC)]),
     ('Openwave content area below the header',
      'The Openwave host keeps the display geometry it gives Openwave (context 0xd, set at A06D7C1E, '
      'A06D7CB0 and A06D7D16): the content starts at y0 = the 24 px EL71 icon bar, or with a title at '

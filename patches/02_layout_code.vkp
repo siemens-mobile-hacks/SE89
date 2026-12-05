@@ -107,6 +107,9 @@
 0A25B26: 0338 0138 ; 3 -> 1: symbol table: cell y2 = top + row pitch - 3 -> - 1; the 15 px font fills the 15 px rows, with - 3 its glyphs were cut at the bottom
 0A2593C: 0138 0038 ; 1 -> 0: symbol table: columns = rect width / (5/6 font height) - 1 -> - 0: 10 columns as on S68 (A088AD88 has no - 1), so the 50 symbols fit in 5 rows
 0A25984: 2032 1332 ; 32 -> 19: symbol table: scroll bar top = rect y1 + 32 (EL71 title) -> + 19, the grid top (S68 A088ADCC: no title in its offset)
+00B3D76: 0D22 0F22 ; 13 -> 15: Openwave symbol picker cell width 26.0 -> 15.0 (S68 A00B2106) ...
+00B3D7C: 0F22 0922 ; 15 -> 9: Openwave symbol picker cell height 30.0 -> 18.0 (9 << 17, S68 A00B210C)
+00B379A: 0121 0321 ; 1 -> 3: Openwave symbol picker x 16.0 -> 3.0 ...
 09606C8: 9420 5220 ; 148 -> 82: feedback dialog text width (S68 A08052B4)
 09607CC: 0E27 0827 ; 14 -> 8: popup without icon box (progress, wait): text x (S68 A08053AA)
 09607CE: D425 7425 ; 212 -> 116: popup without icon box: text width 212 (S68 A08053AC)
@@ -742,6 +745,10 @@
 0191878: 4D20 5720 ; Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ...
 019187A: 4004 0004 ; ... lsls #17 -> #16
 01918A2: 2038 0838 ; Openwave dialog without icon: text width W - 32 -> W - 8
+00B3D78: 5204 1204 ; ... lsls #17 -> #16 (S68 A00B2108)
+00B3786: 1B05 9B04 ; Openwave symbol picker top = layer middle - (2 rows + 16.0) -> + 4.0 (lsls #20 -> #18, S68 A00B1B3A)
+00B379C: 0905 0904 ; ... lsls #20 -> #16: the 8 x 15 + 6 px grid centred in 132
+00B37AC: 1818 181C ; Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> adds r0,r3,#0 (S68 A00B1B54: 4 rows)
 
 0C429AC: 060000000300000004000000D00700000600000004000000 040000000200000004000000D00700000800000004000000 ; STD_GUI_DEFINITIONS margins (S68 A0A152D4)
 0C429CC: 0A0000003C000000E50000001B010000 00000000290000008300000096000000 ; STD_GUI_DEFINITIONS popup RECT, used by popups with a header (A095ECDC; S68 A0803B8E uses its full-width popup RECT for them): S68 full-width 0,25,131,150, top moved below the icon bar. The header title and its theme band are drawn at the top of this rect (EL71 60 = the 0,60,239,91 header): with the S68 popup RECT 6,58,125,133 the band was drawn under the title, over the first symbol row

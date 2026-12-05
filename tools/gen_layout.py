@@ -201,6 +201,10 @@ def code_sites(L):
          'S68 (A088AD88 has no - 1), so the 50 symbols fit in 5 rows'),
         (0xA0A25984, 0x20, 19, 'symbol table: scroll bar top = rect y1 + 32 (EL71 title) -> + 19, the grid top '
          '(S68 A088ADCC: no title in its offset)'),
+        # Openwave symbol picker (* in the SMS editor; grid picker A00B3726, S68 A00B1ADA)
+        (0xA00B3D76, 0x0D, 0x0F, 'Openwave symbol picker cell width 26.0 -> 15.0 (S68 A00B2106) ...'),
+        (0xA00B3D7C, 0x0F, 9, 'Openwave symbol picker cell height 30.0 -> 18.0 (9 << 17, S68 A00B210C)'),
+        (0xA00B379A, 1, 3, 'Openwave symbol picker x 16.0 -> 3.0 ...'),
         (0xA09606C8, 0x94, 82, 'feedback dialog text width (S68 A08052B4)'),
         (0xA09607CC, 0x0E, 8, 'popup without icon box (progress, wait): text x (S68 A08053AA)'),
         (0xA09607CE, 0xD4, 116, 'popup without icon box: text width 212 (S68 A08053AC)'),
@@ -418,6 +422,12 @@ def insn_sites():
         (0xA0191878, 0x204D, 0x2057, 'Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ...'),
         (0xA019187A, 0x0440, 0x0400, '... lsls #17 -> #16'),
         (0xA01918A2, 0x3820, 0x3808, 'Openwave dialog without icon: text width W - 32 -> W - 8'),
+        (0xA00B3D78, 0x0452, 0x0412, '... lsls #17 -> #16 (S68 A00B2108)'),
+        (0xA00B3786, 0x051B, 0x049B, 'Openwave symbol picker top = layer middle - (2 rows + 16.0) -> + 4.0 '
+         '(lsls #20 -> #18, S68 A00B1B3A)'),
+        (0xA00B379C, 0x0509, 0x0409, '... lsls #20 -> #16: the 8 x 15 + 6 px grid centred in 132'),
+        (0xA00B37AC, 0x1818, 0x1C18, 'Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> '
+         'adds r0,r3,#0 (S68 A00B1B54: 4 rows)'),
     ]
 
 
