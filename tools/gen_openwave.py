@@ -19,22 +19,24 @@ S68_TABLE = (0xA0781264, 78)
 EL71_SKIN = (0xA0232858, 15083)
 S68_SKIN = (0xA0FEFF4C, 15012)
 # skin variables set by A0765D40 (S68 A04AB734) from a string pool: EL71 string address -> S68 value.
-# The dialog frame keeps the EL71 values: with the S68 ones (66/65) the frame parts cover the dialog icon.
+# $dialog*: the dialog frame is a 9-part cut of the theme popup picture (bitmaps 1/2/6). S68 cuts its
+# 132x132 pictures at x 66 and y 65/66; SE89 themes have 132x116 popup pictures (tools/make_theme.py),
+# so the cut is at x 66 and y 58.
 SKIN_VARS = [
     (0xA087F656, '$menuheight', '32', '18'),
     (0xA087F659, '$menuheight_2lines', '64', '36'),
-    (0xA087F65C, '$dialogparm1', '120', '120'),
-    (0xA087F660, '$dialogparm2', '119', '119'),
-    (0xA087F664, '$dialogparm3', '115', '115'),
-    (0xA087F668, '$dialogparm4', '116', '116'),
+    (0xA087F65C, '$dialogparm1', '120', '66'),
+    (0xA087F660, '$dialogparm2', '119', '65'),
+    (0xA087F664, '$dialogparm3', '115', '58'),
+    (0xA087F668, '$dialogparm4', '116', '58'),
     (0xA087F66C, '$dialogtlxy', '0 0', '0 0'),
-    (0xA087F674, '$dialogtopxy', '120 0', '120 0'),
-    (0xA087F67C, '$dialogtrxy', '121 0', '121 0'),
-    (0xA087F684, '$dialogrxy', '120 116', '120 116'),
-    (0xA087F68C, '$dialogbrxy', '120 117', '120 117'),
-    (0xA087F694, '$dialogbxy', '119 116', '119 116'),
-    (0xA087F69C, '$dialogblxy', '0 116', '0 116'),
-    (0xA087F6A4, '$dialoglxy', '0 115', '0 115'),
+    (0xA087F674, '$dialogtopxy', '120 0', '66 0'),
+    (0xA087F67C, '$dialogtrxy', '121 0', '67 0'),
+    (0xA087F684, '$dialogrxy', '120 116', '66 58'),
+    (0xA087F68C, '$dialogbrxy', '120 117', '66 58'),
+    (0xA087F694, '$dialogbxy', '119 116', '65 58'),
+    (0xA087F69C, '$dialogblxy', '0 116', '0 58'),
+    (0xA087F6A4, '$dialoglxy', '0 115', '0 57'),
     (0xA087F6AC, '$menutxtbl', '25', '14'),
     (0xA087F6AF, '$bmmenuimgbl', '29', '17'),
     (0xA087F6B2, '$menuimgbl', '27', '15'),
@@ -46,6 +48,11 @@ SKIN_VARS = [
     (0xA087F6D0, '$proacth', '26', '15'),
 ]
 # skin variables set with %d from an imm8 (movs r2, #imm): address, name, EL71, S68 (A04ABDEA, A04ABE08)
+# softkey popup (the Options menus of messaging and the browser): EL71 240x232, aligned to the bottom;
+# S68 A0FFEF28 128x132 centred, with height = the SE89 main area (176 - 38 - 22)
+EL71_SKPOPUP = 0xA0241ABC
+S68_SKPOPUP = 0xA0FFEF28
+SKPOPUP_SIZE = (b"width='128' height='132'", b"width='128' height='116'")
 SKIN_INTS = [(0xA07663AE, '$tabheight', 0x20, 0x14), (0xA07663CC, '$tabwidth', 0x28, 0x14)]
 
 
@@ -103,6 +110,18 @@ def main():
         raise SystemExit('unexpected EL71 skin')
     lines += ['', f';op-uiskin at {EL71_SKIN[0]:08X}: the S68v52 skin ({S68_SKIN[0]:08X}), padded with spaces']
     lines += diff_lines(base, EL71_SKIN[0], skin + b' ' * (EL71_SKIN[1] - len(skin)))
+
+    o = S68_SKPOPUP - 0xA0000000
+    sk = s68[o:s68.index(b'\0', o)]
+    if b'<softkey-popup ' not in sk or SKPOPUP_SIZE[0] not in sk:
+        raise SystemExit('unexpected S68 softkey-popup')
+    sk = sk.replace(*SKPOPUP_SIZE)
+    o = EL71_SKPOPUP - 0xA0000000
+    old = base[o:base.index(b'\0', o)]
+    if b"<softkey-popup width='240' height='232'" not in old or len(sk) > len(old):
+        raise SystemExit('unexpected EL71 softkey-popup')
+    lines += ['', f';softkey-popup at {EL71_SKPOPUP:08X}: the S68v52 one ({S68_SKPOPUP:08X}), 128x116, padded with spaces']
+    lines += diff_lines(base, EL71_SKPOPUP, sk + b' ' * (len(old) - len(sk)))
 
     lines += ['', ';Skin variables (string pool used by A0765D40), S68 values']
     starts = sorted(a for a, *_ in SKIN_VARS) + [0xA087F6D3]
