@@ -87,11 +87,12 @@ def main():
             sys.exit(f'build failed at {os.path.relpath(p, ROOT)}')
         print(r.stdout.strip().split('\n')[-1])
     if not a.no_ffs and os.path.isdir(os.path.join(ROOT, 'ffs')):
-        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'gen_themes.py')], capture_output=True, text=True)
-        if r.returncode != 0:
-            sys.stdout.write(r.stdout + r.stderr)
-            os.unlink(tmp)
-            sys.exit('build failed making the themes')
+        for gen in ('gen_themes.py', 'gen_builtin_theme.py'):
+            r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', gen)], capture_output=True, text=True)
+            if r.returncode != 0:
+                sys.stdout.write(r.stdout + r.stderr)
+                os.unlink(tmp)
+                sys.exit(f'build failed making the themes ({gen})')
         r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'ffs.mjs'), 'install', tmp, os.path.join(ROOT, 'ffs')],
                            capture_output=True, text=True)
         if r.returncode != 0:

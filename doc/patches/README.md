@@ -32,5 +32,8 @@ filesystem is written); they are in `ffs/`, laid out by drive (`ffs/Config` is `
 documented in [doc/files](../files/):
 
 - [flexmenu.properties](../files/flexmenu.md): main menu icon positions, `2:\japp\FlexMenu\`
+- [themes](../files/themes.md): the .sdt themes in `0:\Themes\`, EL71 DeepBlue removed
+- [built-in theme](../files/builtin_theme.md): the "Standard" theme in `2:\Default\` at 132x176, its
+  240x320 theme cache removed
 
 When a patch changes, its file here changes with it.

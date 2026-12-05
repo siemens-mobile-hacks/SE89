@@ -1,2 +1,25 @@
 # Files removed from the flash before ffs/ is installed (tools/ffs.mjs), see doc/files/themes.md
+# and doc/files/builtin_theme.md
 /Data/Themes/DeepBlue.sdt
+
+# The theme cache (1:\ThemeCache) of the 240x320 built-in theme: without it the firmware draws the
+# 132x176 2:\Default pictures (ffs/Config/Default) and the first boot writes it again
+/Cache/ThemeCache/background_picture_body_default.dat
+/Cache/ThemeCache/background_picture_body_tab.dat
+/Cache/ThemeCache/background_picture_bottom_default.dat
+/Cache/ThemeCache/background_picture_bottom_fullscreen.dat
+/Cache/ThemeCache/background_picture_feedback_popup.dat
+/Cache/ThemeCache/background_picture_headline_default.dat
+/Cache/ThemeCache/background_picture_headline_fullscreen.dat
+/Cache/ThemeCache/background_picture_options_popup.dat
+/Cache/ThemeCache/background_picture_quickaccessfield_popup.dat
+/Cache/ThemeCache/background_picture_searchfield_popup.dat
+/Cache/ThemeCache/background_picture_selection_2lines.dat
+/Cache/ThemeCache/background_picture_selection_3lines.dat
+/Cache/ThemeCache/background_picture_selection_icon.dat
+/Cache/ThemeCache/background_picture_selection_list.dat
+/Cache/ThemeCache/progressbar.dat
+/Cache/ThemeCache/statusbar_fullscreen.dat
+/Cache/ThemeCache/statusbar_standard.dat
+/Cache/ThemeCache/tabulator_background_selected.dat
+/Cache/ThemeCache/tabulator_background_unselected.dat

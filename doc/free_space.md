@@ -28,6 +28,10 @@ downwards, so the generators keep room to grow, and the generators' erase must s
 
 ## Not counted as free
 
+- The pictures of the built-in theme are files in the filesystem (`2:\Default`, FFS_2), not data at a
+  fixed address: their 132x176 versions are smaller (304837 bytes less), which frees filesystem
+  space only ([builtin_theme](files/builtin_theme.md)).
+
 - 2000000..203FFFF is FF too, but 2000000 is the end of the firmware in the region list at
   A008FD24 (A14C0000, A15C0000, A2000000); what follows (data at 2040000) is not firmware.
 - 195A3D4..195A3DB: 8 bytes of padding before the EL71 font table, between the new fonts.

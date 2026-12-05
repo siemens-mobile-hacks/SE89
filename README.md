@@ -105,7 +105,8 @@ same for the files in `ffs/` and says where each one goes on the phone.
 - `tools/compare.sh <out.png> <dir>...`: one labelled row per screenshot set.
 - `tools/make_theme.py <in.sdt> <out.sdt>`: makes a 132x176 (S68/S75) or 240x320 (EL71) theme one
   that SE89 accepts; `tools/gen_themes.py` makes the themes shipped in `ffs/Data/Themes`
-  (`doc/files/themes.md`, run by `build.py`).
+  (`doc/files/themes.md`) and `tools/gen_builtin_theme.py` the built-in "Standard" theme in
+  `ffs/Config/Default` (`doc/files/builtin_theme.md`), both run by `build.py`.
 - Screenshots live in `screenshots/<set>/` (`screenshots/explore/` is scratch, not committed);
   temporary files go to `tmp/`.
 
