@@ -440,8 +440,16 @@ SECTIONS = [
      '15 px wide, with the mark for more entries than fit at x + 10, 5 px wide. The week view day names '
      '(table A0C88F70) were the 1-letter month view ones; they are the ids of the S68 week view table '
      '(A0783E1C), which EL71 has with the same meaning ("Mo Tue We Thu Fri Sat Sun"; S68: "Mo Tu We Th Fri Sat '
-     'Su").',
-     [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A4E, 0xA0B2A7DC),
+     'Su"). '
+     'The day numbers were 3 (2 digits) and 4 (1 digit) px right of S68\'s, the 1-digit ones and the last '
+     'column\'s past the right edge of their cell. A0A85F0C (S68 A04C58D0) builds each week row as one '
+     'string: per cell an x position char 0xE300 + x, x = the column table byte (S68 17 + 16 c) + an offset '
+     'by the number of digits, then the number. EL71 adds 9 for 1 digit and 3 for 2 digits, 13 for an empty '
+     'cell and another 9 for a 1-char string; S68 adds 5, 0, 11 and 5 (on S68 the 2-digit branch sets no '
+     'offset and keeps the 0 set for each cell). With the S68 offsets the numbers sit as on S68: 2 digits 2 px '
+     'from both cell edges, 1 digit 7 px from the left, in all cells including today and the selected one. '
+     'Rows, header letters and week numbers were already at S68\'s positions.',
+     [(0xA0A85F82, 0xA0A8603A), (0xA0A861B2, 0xA0A86306),(0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A4E, 0xA0B2A7DC),
       (0xA0B28758, 0xA0B2875E), (0xA0B28C48, 0xA0B28C50),
       (0xA0B2B120, 0xA0B2B188), (0xA0B2B564, 0xA0B2B8B2), (0xA0C88F70, 0xA0C88F70)]),
     ('Java DateField widget (Extras > Date calculator)',

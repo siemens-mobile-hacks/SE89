@@ -417,6 +417,14 @@ def code_sites(L):
         (0xA0A862FA, 0x1E, 0x10, 'calendar cell: column pitch 30 -> 16 (S68 lsls #4)'),
         (0xA0A86304, 0x52, 0x22 + 16, 'calendar cell: grid top (S68 A04C5CC0 0x22)'),
         (0xA0A86306, 0x1C, 0x0F, 'calendar cell: grid left (S68 A04C5CBE)'),
+        # calendar day numbers: x = column table byte + offset, put in the row string as char 0xE300 + x
+        # (A0A85F0C, S68 A04C58D0)
+        (0xA0A85F82, 0x0D, 0x0B, 'calendar day number x: empty cell offset (S68 A04C5948)'),
+        (0xA0A85FB6, 9, 5, 'calendar day number x: 1-digit today offset (S68 A04C597C)'),
+        (0xA0A85FD6, 9, 5, 'calendar day number x: 1-digit offset (S68 A04C599C)'),
+        (0xA0A85FFC, 3, 0, 'calendar day number x: 2-digit today offset (S68 keeps the 0 set per cell)'),
+        (0xA0A8601C, 3, 0, 'calendar day number x: 2-digit offset (S68 keeps the 0 set per cell)'),
+        (0xA0A8603A, 9, 5, 'calendar day number x: + offset for a 1-char string (S68 A04C59F8)'),
         (0xA0B28758, 0xEB, 0x7B + 16, 'calendar month/week view bottom line y (S68 A04DC8A4: 0x7B, under week row 6)'),
         (0xA0B2875C, 0xEB, 0x7B + 16, 'calendar bottom line y2 (S68 A04DC8A8)'),
         (0xA0B2875E, 0xEF, W - 1, 'calendar bottom line x2 (S68 A04DC8AA)'),
