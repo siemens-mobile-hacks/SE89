@@ -266,6 +266,42 @@ When a tab bar has more tabs than fit, the EL71 layout (A0B037D2) puts a "more" 
 | A0B03994 | 9901 | 9903 | tab bar overflow: last visible tab = first one that does not fit - 1 |
 | A0B0399A | 6A7D | E7D9 | tab bar overflow: b A0B03950, content width stays the end of the last tab (not the "more" tile) |
 
+## Memory assistant tabs (romized Java com/siemens/mp/app/memoryassistant)
+
+Settings > Phone settings > Memory assist. is a romized Java screen that draws its own two tabs (phone, memory card) instead of using the tab bar widget. The constructor (A02C3004) sets the cell height and width to 25 and the paint method (A03758B4) adds EL71 constants to them: cells 35x25 filled from 3 px above the bar, icons at + 5, - 1, tab lines at x + 35 and x + 45, the line under the tabs at y 25, the list from 10 px below that (f1c + 10). On SE89 the bar had 35x26 cells, a 7 px gap and the list from y 71 (4.5 rows). S75 has the same classes (constructor A073682F, paint A07D0264) with 20 for both sizes, icons at + 3, + 3, the line under the tabs at y 19 and the list from f1b, 24 px under the screen top. The constants are rewritten in place (S68 has no memory card tab): 20x20 cells at x 14 and 34, lines at x 14, 34, 54, the line under the tabs at y 19 and the list 24 px under the top, as on S75; the list now shows 5 rows.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A02C3006 | 19 | 14 | memory assistant tabs: cell height f28 (bipush) 25 -> 20 |
+| A02C300C | 19 | 14 | memory assistant tabs: cell width f29 (bipush) 25 -> 20 |
+| A037590F | 06 | 04 | memory assistant tabs: cell fill y - 3 -> y - 1 (iconst_3 -> iconst_1) 6 -> 4 |
+| A0375914 | 0a | 00 | memory assistant tabs: cell fill width f29 + 10 -> + 0 10 -> 0 |
+| A0375918 | 06 | 03 | memory assistant tabs: cell fill height f28 + 3 -> + 0 (iconst) 6 -> 3 |
+| A0375947 | 08 | 06 | memory assistant tabs: icon x + 5 -> + 3 (iconst) 8 -> 6 |
+| A037594A | 04 | 06 | memory assistant tabs: icon y - 1 -> + 3: iconst_1 -> iconst_3 ... 4 -> 6 |
+| A037594B | 64 | 60 | memory assistant tabs: ... isub -> iadd 100 -> 96 |
+| A0375955 | 0a | 00 | memory assistant tabs: cell pitch f29 + 10 -> + 0 10 -> 0 |
+| A0375988 | 19 | 14 | memory assistant tabs: top line y f29 - 25 -> - 20 (0) 25 -> 20 |
+| A037598C | 08 | 03 | memory assistant tabs: top line x2 f2c - 5 + 3 * f29 -> f2c - 0 + 2 * f29: iconst_5 -> iconst_0 8 -> 3 |
+| A0375990 | 06 | 05 | memory assistant tabs: top line x2: iconst_3 -> iconst_2 6 -> 5 |
+| A0375996 | 19 | 14 | memory assistant tabs: top line y2 f29 - 25 -> - 20 (0) 25 -> 20 |
+| A037599F | 23 | 14 | memory assistant tabs: middle line x f2e + 35 -> + 20 35 -> 20 |
+| A03759A5 | 23 | 14 | memory assistant tabs: middle line x2 35 -> 20 |
+| A03759B2 | 2d | 14 | memory assistant tabs: right line x f2e + 45 + f29 -> + 20 + f29 45 -> 20 |
+| A03759BB | 2d | 14 | memory assistant tabs: right line x2 45 -> 20 |
+| A03759E8 | 0a | 00 | memory assistant tabs: line under the tabs, first tab selected: x f2d + 10 -> + 0 10 -> 0 |
+| A03759DC | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A03759E0 | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A03759EB | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A03759FB | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A0375A05 | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A0375A13 | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A0375A19 | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A03759F1 | 18 | 13 | memory assistant tabs: line under the tabs: y2 24 -> 19 24 -> 19 |
+| A0375A02 | 0a | 00 | memory assistant tabs: line under the tabs, second tab selected: x2 f2c + f29 + 10 -> + 0 10 -> 0 |
+| A0375A10 | 14 | 00 | memory assistant tabs: line under the tabs, second tab selected: x f2d + f29 + 20 -> + 0 20 -> 0 |
+| A0375B7E | 0a | 01 | memory assistant tabs: list top f1c (23) + 10 -> + 1: 24 px under the screen top as S75 (A07D053F: f1b) 10 -> 1 |
+
 ## Feedback dialog icon box
 
 Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1320..1327) 26x87 or 32x85. The dialog content is at least as high as the box and the icon, and the popup has a 58 px content area (popup RECT 58..133 less an 18 px top row), so with 85 the content scrolled (Stopwatch "Save changes?"; S68: box 24x80 in a 16 px taller popup). The box is 32x52 and tools/gen_pics.py cuts the built-in icons to the 52 rows around the picture. The text next to it starts at x 78 with width 148 (A09606C6), which ran off the right edge ("Profile ac" cut); S68 puts it at x 40, width 82. Popups without the icon box use x 14, width 212 and a 14 px margin; S68 8, 116 and 10.
