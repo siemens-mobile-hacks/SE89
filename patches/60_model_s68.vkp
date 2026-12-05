@@ -1,0 +1,6 @@
+;EL71v45
+;SE89: model "S68" in the flash info block, so emulators and PC tools detect the phone as an S68
+;See doc/patches/60_model_s68.md
+
+;model field of the info block at A008FC00 (vendor "SIEMENS" follows at A008FC80), padded with 0 as on S68
+008FC70: 454C3731000000000000000000000000 53363800000000000000000000000000 ; "EL71" -> "S68"
