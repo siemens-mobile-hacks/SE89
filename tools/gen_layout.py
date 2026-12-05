@@ -558,6 +558,9 @@ def data_sites(L):
         (0xA0C42A00, [0], [2],
          'STD_GUI_DEFINITIONS +0x34: left text margin of the scrolling text screen (A0AFF434) when its rect '
          'starts at x 0 (getter A09602BE, read by A0B0003A); S68 A0A15318 (+0x24, getter A0804EB2): 2'),
+        (0xA0C42A28, [35], [22],
+         'menu search field (config A0C42A14 +0x14): text canvas x = field x + 35 -> + 22, the search text '
+         'glyphs start at x 29 as on S68/S75 (A0A2EC40)'),
         (0xA0C42B68, [8], [11], 'list style (S68 A0A15468)'),
         (0xA0C42B78, [4, 6, 6, 6, 6, 6, 4, 4, 1, 0, 2, 0, 232, 1, 4, 10, 8, 10],
          [3, 3, 3, 8, 6, 8, 2, 2, 1, 0, 1, 0, 116, 1, 4, 8, 6, 8],

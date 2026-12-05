@@ -1337,6 +1337,14 @@ The firmware's table of GUI metrics: margins, popup RECTs, list style paddings a
 | A0C5E1E8 | 0,56,239,287 | 0,38,131,153 | main area RECT (S68 A0A2A508) |
 | A0C5E1F8 | 0,288,239,319 | 0,154,131,175 | softkey bar RECT (S68 A0A2A518) |
 
+## Menu search field
+
+Menus with a search (main menu > Options > Search, the Menu index) show a field at the bottom of the main area: the theme search field picture (slot 12, 120x20, a magnifier box and a white field) at x 6..125, y 134..153 as on S68 and S75. The typed text goes into a canvas from field x + the inset at +0x14 of the search field config A0C42A14 (A0A2EC3C). EL71 has 35, for its 220x32 picture with a wider magnifier box, so the text started at x 42, 15 px into the white field. S68 and S75 start it at x 29, 2 px after the magnifier box: the inset is 22.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0C42A28 | 35 | 22 | menu search field (config A0C42A14 +0x14): text canvas x = field x + 35 -> + 22, the search text glyphs start at x 29 as on S68/S75 (A0A2EC40) |
+
 ## Scrolling text screen margin
 
 The scrolling text screen (redraw A0AFF434; Messages > Inst. message welcome text, Settings > Phone > Identity no. and other text pages) starts its text at a left margin from STD_GUI_DEFINITIONS +0x34 when its rect starts at x 0 (A0B0003A). EL71 has 0 there, S68 2 (+0x24 of its shorter table), so the text started at x 2 where S68 and S75 have x 4. The STD_GUI_DEFINITIONS margins at the start of the table are not read by this screen.

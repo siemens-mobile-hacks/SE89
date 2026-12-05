@@ -490,7 +490,15 @@ SECTIONS = [
      'which is centred on it and drawn over the empty rows around the frame (20_themes_132x176). Feedback '
      'dialogs centre their content in it; text popups (Java permission prompts, A0AF0A00 with the '
      'scroll-text GUI A0AFF922) start their text at its top.',
-     [(0xA0C429AC, 0xA0C429FC), (0xA0C42A04, 0xA0C42C2C), (0xA0C5E1D8, 0xA0C5E1F8)]),
+     [(0xA0C429AC, 0xA0C429FC), (0xA0C42A04, 0xA0C42A27), (0xA0C42A29, 0xA0C42C2C), (0xA0C5E1D8, 0xA0C5E1F8)]),
+    ('Menu search field',
+     'Menus with a search (main menu > Options > Search, the Menu index) show a field at the bottom of the '
+     'main area: the theme search field picture (slot 12, 120x20, a magnifier box and a white field) at '
+     'x 6..125, y 134..153 as on S68 and S75. The typed text goes into a canvas from field x + the inset at '
+     '+0x14 of the search field config A0C42A14 (A0A2EC3C). EL71 has 35, for its 220x32 picture with a wider '
+     'magnifier box, so the text started at x 42, 15 px into the white field. S68 and S75 start it at x 29, '
+     '2 px after the magnifier box: the inset is 22.',
+     [(0xA0C42A28, 0xA0C42A28)]),
     ('Scrolling text screen margin',
      'The scrolling text screen (redraw A0AFF434; Messages > Inst. message welcome text, Settings > Phone '
      '> Identity no. and other text pages) starts its text at a left margin from STD_GUI_DEFINITIONS +0x34 '
