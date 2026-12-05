@@ -72,6 +72,9 @@ MANUAL.update({1472 + k: 1516 + k for k in range(7)})
 # for. Zone k (WorldClockCore zone list order) loads EL71 1607 + k and S68 1680 + k (seen in a PIT
 # load trace while stepping through the zones), so the pictures pair in order.
 MANUAL.update({1606 + k: 1661 + k for k in range(38)})
+# Openwave header scroll arrows 89..92 (down, none, both, up; drawn by A06D8BC2): the up arrow is EL71
+# 37x26 flat art, S75 a 11x14 arrow like its neighbours.
+MANUAL.update({92: 112})
 
 # Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
 # Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479

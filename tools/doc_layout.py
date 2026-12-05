@@ -76,7 +76,7 @@ SECTIONS = [
     ('Text editor (SMS and other input)',
      'The editor keeps its own text surface (stride 2 * width bytes), input field and line positions. '
      'With the EL71 stride the text came out skewed; the field and line positions are the S68 ones.',
-     [(0xA06D7C4E, 0xA06D7C4E), (0xA06D7CF2, 0xA06D7CF2), (0xA06D8DA2, 0xA06D8DA2), (0xA06D8F3C, 0xA06D9ADC),
+     [(0xA06D7C4E, 0xA06D7C4E), (0xA06D7CF2, 0xA06D7CF2), (0xA06D9AB6, 0xA06D9ADC),
       (0xA0B2889E, 0xA0B29A4E), (0xA0B2A378, 0xA0B2A37A)]),
     ('Tab bar',
      'Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68 size 104x20 at '
@@ -152,6 +152,22 @@ SECTIONS = [
      'right below the header.',
      [(0xA06D8F00, 0xA06D8F00), (0xA06D7C3E, 0xA06D7C48), (0xA06D7CCA, 0xA06D7CCE), (0xA06D7D28, 0xA06D7D28),
       (0xA06D4628, 0xA06D4628)]),
+    ('Openwave header scroll arrow',
+     'When an Openwave screen can scroll (forms such as browser Setup), the host (A06D8BC2, S68 A0471F6E) '
+     'draws an up/down arrow picture (89..92) at the right end of the header and pads the right-hand '
+     'header text with spaces to make room for it. EL71 reserves the arrow width - 12 and draws the '
+     'arrow at x 239 - width, y 26; if the room plus the text is over 37 px there is no arrow. With the '
+     '11 px S75 arrow the room was 11 - 12 = 255 (8 bit), so SE89 never showed the arrow. Room, limit, x '
+     'and y are the S68 ones (y + the 16 px icon bar), as on S68 the arrow is at x 118..128 in the header.',
+     [(0xA06D8D8C, 0xA06D8D8C), (0xA06D8DA2, 0xA06D8DA2), (0xA06D8F3C, 0xA06D8F40)]),
+    ('Openwave browser Setup forms',
+     'Browser Options > Setup... > Browser and Protocol parameters are Openwave XML forms '
+     '(gen_openwave.py) whose x and widths come from variables that A076B6D6 (S68 A04B101A) sets: '
+     '$(icborderhorizontal) 8.0, $(icwidth) W - 16 and $(ic_cb_width) W - 56. With the EL71 values every '
+     'label, radio button and checkbox started 6 px right of S68 and "Configurable URL" wrapped to a '
+     'second line. S68 has 2.0, W - 4 and W - 29; the timeout field position for right-to-left '
+     'languages uses the same width.',
+     [(0xA076B72C, 0xA076B7F8), (0xA076C4C6, 0xA076C4CE)]),
     ('Other screens with a 240 px width or the EL71 main area',
      'RECTs and widths found by comparing with the matching S68 code (main area bottom 153, x2 131, '
      'right edge line, centring width).',

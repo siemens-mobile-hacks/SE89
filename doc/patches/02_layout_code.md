@@ -188,9 +188,6 @@ The editor keeps its own text surface (stride 2 * width bytes), input field and 
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A06D8F3C | 239 | 129 | editor header counter x = this - width (S68 A04722DC) |
-| A06D8F40 | 26 | 18 | editor header counter y (S68 A04722E0: 2) |
-| A06D8DA2 | 37 | 26 | editor header title + counter length limit (S68 A0472148) |
 | A06D7C4E | 225 | 9 | editor text surface stride 0xFF+0xE1 bytes (S68 A0470E7A: 0xFF+9) |
 | A06D7CF2 | 225 | 9 | editor text surface stride, reset (S68 A0470F1C: 0xFF+9) |
 | A06D9AB6 | 255 | 134 | input field: threshold and bottom y1 0xFF+1 (S68 A0472E52: 0x86) |
@@ -394,6 +391,30 @@ The Openwave host keeps the display geometry it gives Openwave (context 0xd, set
 | A06D7CCE | 24 | 16 | Openwave display without title: y0 = icon bar height (S68 A0470EEA: 0) |
 | A06D7D28 | 23 | 15 | Openwave display relayout: y0 = title height + icon bar - 1 (S68 A0470F98: title - 1) |
 | A06D4628 | 24 | 16 | Openwave page height = height - softkeys - title - icon bar (S68 A046D846: no add) |
+
+## Openwave header scroll arrow
+
+When an Openwave screen can scroll (forms such as browser Setup), the host (A06D8BC2, S68 A0471F6E) draws an up/down arrow picture (89..92) at the right end of the header and pads the right-hand header text with spaces to make room for it. EL71 reserves the arrow width - 12 and draws the arrow at x 239 - width, y 26; if the room plus the text is over 37 px there is no arrow. With the 11 px S75 arrow the room was 11 - 12 = 255 (8 bit), so SE89 never showed the arrow. Room, limit, x and y are the S68 ones (y + the 16 px icon bar), as on S68 the arrow is at x 118..128 in the header.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A06D8F3C | 239 | 129 | Openwave header scroll arrow x = this - arrow width (S68 A04722DC) |
+| A06D8F40 | 26 | 18 | Openwave header scroll arrow y (S68 A04722E0: 2) |
+| A06D8DA2 | 37 | 26 | Openwave header scroll arrow: room + width of the header right text at most 26, else no arrow (S68 A0472148) |
+| A06D8D8C | 30F4 | 3000 | Openwave header scroll arrow room = arrow width - 12 -> arrow width: adds r0,#0xF4 -> #0 (S68 A0472136); the 11 px arrow gave 255 and no arrow |
+
+## Openwave browser Setup forms
+
+Browser Options > Setup... > Browser and Protocol parameters are Openwave XML forms (gen_openwave.py) whose x and widths come from variables that A076B6D6 (S68 A04B101A) sets: $(icborderhorizontal) 8.0, $(icwidth) W - 16 and $(ic_cb_width) W - 56. With the EL71 values every label, radio button and checkbox started 6 px right of S68 and "Configurable URL" wrapped to a second line. S68 has 2.0, W - 4 and W - 29; the timeout field position for right-to-left languages uses the same width.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A076B730 | 16 | 4 | browser Setup forms: $(icwidth) = W - 16 -> W - 4 (S68 A04B106E) |
+| A076B72C | 56 | 29 | browser Setup: $(ic_cb_width) = W - 56 -> W - 29 (S68 A04B1070) |
+| A076C4C6 | 16 | 4 | Protocol parameters timeout field, right-to-left languages only: x = (W - 16) + 8 - (x + width) -> (W - 4) + 2 - (x + width): W - 4 ... (S68 A04B1E0A) |
+| A076C4CE | 8 | 2 | ... + 2 (S68 A04B1E10) |
+| A076B776 | 04D2 | 0452 | browser Setup > Browser: $(icborderhorizontal) 8.0 -> 2.0: lsls #19 -> #17 (S68 A04B10B8) |
+| A076B7F8 | 04D2 | 0452 | browser Setup > Protocol parameters: $(icborderhorizontal) 8.0 -> 2.0 (S68 A04B113A) |
 
 ## Other screens with a 240 px width or the EL71 main area
 
