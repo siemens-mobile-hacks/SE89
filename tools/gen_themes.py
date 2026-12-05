@@ -8,8 +8,8 @@ The S68 themes come from S68v52_en.bin (0:\\Themes), DeepBlue, the EL71 default 
 SE89_initial.bin. Each is converted by tools/make_theme.py. Only Siemens Mobile (the theme build.py
 activates) and DeepBlue go to --out, which tools/build.py installs into the flash; Butterflies, Grid
 and Sunset go to --extra, to be copied to a phone or memory card by hand. Any other .sdt in --out
-(left from an earlier run) is deleted, so that build.py installs only the shipped ones. The .sdt
-files are not in git (they are made from the flashes, like build/SE89.bin). See doc/files/themes.md.
+(left from an earlier run) is deleted, so that build.py installs only the shipped ones. The shipped
+.sdt files are committed (same bytes for the same input). See doc/files/themes.md.
 """
 import argparse
 import glob

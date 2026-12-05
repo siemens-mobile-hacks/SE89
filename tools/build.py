@@ -3,6 +3,7 @@
 
   build.py [--base se89|el71|el71-2022] [--out FILE] [--upto NN] [--only NN,NN...] [--no-optional]
            [--theme T.sdt]
+  build.py --release DIR
 
   se89 (default): SE89_initial.bin + patches/NN_*.vkp                 -> build/SE89.bin
   el71:           EL71v45.bin + the 3 initial patches + NN_*.vkp       -> build/SE89_from_v45.bin
@@ -23,6 +24,10 @@ tools/gen_builtin_theme.py) is active: that is the SE89 default.
 copy (0:\\Themes, so it must be one of the files ffs/Data/Themes installs) with
 tools/scripts/activate_theme.txt and keeps the flash the phone saved. A theme activated from a memory card that is then gone stays listed twice in Settings >
 Themes, and the active entry cannot be previewed.
+
+--release DIR builds no flash: it makes the generated files (themes, built-in theme) and writes what
+README.md's manual install needs into DIR and DIR.zip: README.md, doc/, patches/ (the 3 initial
+patches, the numbered ones and the optional one) and ffs/ (delete.txt, Data, Config).
 """
 import argparse
 import glob
@@ -68,6 +73,31 @@ def activate_theme(flash, theme):
     print(f'activated theme {os.path.basename(theme)}')
 
 
+def make_ffs_files():
+    for gen in ('gen_themes.py', 'gen_builtin_theme.py'):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', gen)], capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.stdout.write(r.stdout + r.stderr)
+            return f'making the themes ({gen})'
+    return None
+
+
+def release(out):
+    err = make_ffs_files()
+    if err:
+        sys.exit(f'release failed {err}')
+    out = os.path.abspath(out)
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(os.path.join(out, 'patches'))
+    for p in INITIAL + sorted(glob.glob(os.path.join('patches', '[0-9][0-9]_*.vkp'), root_dir=ROOT)):
+        shutil.copy(os.path.join(ROOT, p), os.path.join(out, 'patches'))
+    shutil.copytree(os.path.join(ROOT, 'ffs'), os.path.join(out, 'ffs'))
+    shutil.copytree(os.path.join(ROOT, 'doc'), os.path.join(out, 'doc'))
+    shutil.copy(os.path.join(ROOT, 'README.md'), out)
+    zipped = shutil.make_archive(out, 'zip', os.path.dirname(out), os.path.basename(out))
+    print(f'wrote {out} and {zipped}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--base', default='se89', choices=BASES)
@@ -77,7 +107,10 @@ def main():
     ap.add_argument('--no-optional', action='store_true', help='leave out the NN_optional_*.vkp patches')
     ap.add_argument('--theme', help='.sdt theme to activate in the built flash')
     ap.add_argument('--no-ffs', action='store_true', help='do not copy ffs/ into the flash')
+    ap.add_argument('--release', metavar='DIR', help='write the manual install package to DIR and DIR.zip')
     a = ap.parse_args()
+    if a.release:
+        return release(a.release)
 
     src, initial, default_out = BASES[a.base]
     out = os.path.abspath(a.out or os.path.join(ROOT, default_out))
@@ -104,12 +137,10 @@ def main():
             sys.exit(f'build failed at {os.path.relpath(p, ROOT)}')
         print(r.stdout.strip().split('\n')[-1])
     if not a.no_ffs and os.path.isdir(os.path.join(ROOT, 'ffs')):
-        for gen in ('gen_themes.py', 'gen_builtin_theme.py'):
-            r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', gen)], capture_output=True, text=True)
-            if r.returncode != 0:
-                sys.stdout.write(r.stdout + r.stderr)
-                os.unlink(tmp)
-                sys.exit(f'build failed making the themes ({gen})')
+        err = make_ffs_files()
+        if err:
+            os.unlink(tmp)
+            sys.exit(f'build failed {err}')
         r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'ffs.mjs'), 'install', tmp, os.path.join(ROOT, 'ffs')],
                            capture_output=True, text=True)
         if r.returncode != 0:

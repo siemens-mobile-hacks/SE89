@@ -1,6 +1,7 @@
 # Patch documentation
 
-What each patch in `patches/` changes and why, one file per patch. The pictures themselves are
+What each patch in `patches/` changes and why, one file per patch. How to apply them and install the
+files by hand: [the install guide](../../README.md). The pictures themselves are
 described where they are made (`tools/gen_pics.py`, `icons/README.md`).
 
 Free flash space (FF, unused) and what already uses part of it: [free_space](../free_space.md).
@@ -26,6 +27,8 @@ SE89 patches:
 - [45_openwave](45_openwave.md): Openwave skin, skin variables, tab size
 - [50_java_list_date](50_java_list_date.md): date without the time under Java names (Games, Applications)
 - [55_sim_tab_strings](55_sim_tab_strings.md): "<Own numbers>" and "<Protected SIM>" with spaces (Contacts SIM tab)
+- [60_model_s68](60_model_s68.md): model "S68" in the flash info block, so emulators without a
+  device (pmb887x-emu, the web emulator page) pick the siemens-s68 board
 
 Optional patch (not needed for the UI; `build.py --no-optional` leaves it out):
 
@@ -42,5 +45,7 @@ documented in [doc/files](../files/):
 - [built-in theme](../files/builtin_theme.md): the "Standard" theme in `2:\Default\` at 132x176, its
   240x320 theme cache removed
 - [fak.pd](../files/fak.md): S68 key assignments (softkeys, joystick, keys 5/6, jokers, side keys) and one-key hints in the dialer (`SHOW_FUNCTION=1`), `2:\Default\PD\`
+- [Java apps](../files/java_apps.md): no files; the preinstalled Java apps start once the phone's date
+  is set to 2007
 
 When a patch changes, its file here changes with it.

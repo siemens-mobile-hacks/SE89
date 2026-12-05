@@ -65,9 +65,10 @@ the melodies and `test_sweep.aac`. The 32 pictures take 385316 bytes instead of 
 less in FFS_2). Nothing outside the filesystem changes, so no range of `doc/free_space.md` changes
 (it has a note).
 
-**Not in git, made at build time** (about 12 s, the same bytes for the same input): like the .sdt
-themes, the pictures are made from `SE89_initial.bin`, which the build needs anyway;
-`ffs/Config/Default/` is in `.gitignore`.
+**Generated, and committed** (about 12 s, the same bytes for the same input): like the .sdt themes,
+the pictures are made from `SE89_initial.bin`. They are generated but committed, so the repository has everything the manual install in README.md
+needs; the output is the same bytes for the same input, and build.py regenerates them, so a change
+shows up in `git status` and is committed with the change that caused it.
 
 ## Checked in the emulator
 
