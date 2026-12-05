@@ -151,6 +151,9 @@ def code_sites(L):
         (0xA05C318C, 0xFF, 134, 'idle missed event line 1 (bottom) y 255 -> 134 (S68 glyphs y 136..147)'),
         (0xA05C3190, 0xDF, 116, 'idle missed event line 2 y 223 -> 116 (18 px up)'),
         (0xA05C3194, 0xBF, 98, 'idle missed event line 3 y 191 -> 98'),
+        (0xA05C387A, 0xFF, 161, 'idle stopwatch row y with the keypad locked 0xFF+0x26 = 293 -> 161 '
+         '(S68 A02D51C4)'),
+        (0xA05C387C, 0x26, 0, ''),
         (0xA05C39EE, 0xFF, 158, 'idle bottom left icon: cleared rect y1 0xFF+0x24 = 291 -> 158 (S75 A02FFBD2)'),
         (0xA05C39F0, 0x24, 0, ''),
         (0xA05C39F4, 0x6B, 58, 'idle bottom left icon: cleared rect x2 107 -> 58 (S75 A02FFBD6)'),
@@ -766,6 +769,9 @@ def byte_sites():
         (0xA07A010C, '3800a0e3', '2600a0e3', 'picture viewer top (icon bar + header) 56 -> 38'),
         (0xA07A0154, '2000a0e3', '1600a0e3', 'picture viewer softkey bar 32 -> 22'),
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
+        (0xA05C37B6, 'ff2126314001', '12214843a121',
+         'idle countdown row y with the keypad locked: 293 - n * 32 -> 161 - n * 18 (S68 A02D50F8): '
+         'movs r1,#0xff; adds r1,#0x26; lsls r0,r0,#5 -> movs r1,#18; muls r0,r1; movs r1,#161'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
     ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + capacity_sites() + dialer_wallpaper_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites() + popup_text_inset_sites()

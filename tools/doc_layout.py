@@ -509,6 +509,15 @@ SECTIONS = [
      'S75 has the same 55x15 pictures; S68 draws its smaller ones at y 160): rect 1,158,58,175, picture y '
      '158, the second picture (1) at 56,164.',
      [(0xA05C2FCE, 0xA05C2FCE), (0xA05C318C, 0xA05C3194), (0xA05C39EE, 0xA05C39FA), (0xA05C3FA8, 0xA05C4110)]),
+    ('Idle timer rows with the keypad locked',
+     'A running countdown (icon 487) and stopwatch (icon 633) show their time on the idle (A05C33BC, '
+     'A05C2F1C draws the rows). With the keypad unlocked the rows keep their own y and are where S68 has '
+     'them. With the keypad locked (IsUnlocked() = 0) the idle moves them to the bottom, over the empty '
+     'softkey bar: the stopwatch row to y 293 and the countdown row to 293 - n * 32, n = 6 - its row - '
+     '1 or 2 (A05C37AC), so on SE89 both were off the screen. S68 (A02D50F2..A02D51E0) uses 161 and 161 - '
+     'n * 18, its 18 px idle row pitch. SE89 takes the same values: the icons and digits are where S68 '
+     'has them to the pixel (with 159 they were 2 px higher).',
+     [(0xA05C37B6, 0xA05C37B6), (0xA05C387A, 0xA05C387C)]),
     ('Alarm clock ringing',
      'The ringing alarm screen (GUI A08785C4, created by A07109B4) has an animation item with its own RECT '
      'and two text items ("Alarm clock" and the alarm time) with an absolute row y, all in EL71 '
