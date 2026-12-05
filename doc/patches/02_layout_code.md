@@ -298,6 +298,38 @@ Text lines get a gap below them from two places. The editor (A0AFB6B4) writes a 
 | A0AFB6CE | 6 | 1 | editor item line gap (0xE029 code) (S68 A092BE42) |
 | A0AFB6D2 | 10 | 4 | editor item line gap (0xE029 code), item type 1 (S68 A092BE46) |
 
+## Contact detail view
+
+Contacts > (entry) shows the name, numbers and other fields as rows of a view (A0773592, layout A0773D32, row rects A07737xx, row measuring A07D00xx/A07D01xx/A0774010) with EL71 values in code: area (0,78,239,287), first row at y 95 (EL71 main area 56 + 32 px tab bar + 7), no rows from y 301, rows x 8..231 with the text at x 35 after a row icon, and 208 px of visible rows for scrolling. On SE89 the name was 37 px below the tab bar. The values are the S68 ones moved down by the icon bar: S68 shows the name at y 47 (6 px under its tab bar) and the numbers at x 23 after a 14 px icon; the visible height is 63..153. The S68 code differs, so there is no matching address. The scrollbar of this view is still drawn at EL71 x 237, off the screen.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A077360E | 255 | 153 | contact view: area y2 0xFF+0x20 -> 153 |
+| A0773610 | 32 | 0 |  |
+| A0773614 | 78 | 58 | contact view: area y1 78 -> below the tab bar |
+| A0773616 | 239 | 131 | contact view: area x2 |
+| A0773DE2 | 95 | 63 | contact view: first row y 95 -> 64 - 1 (S68 name at 47, + icon bar) |
+| A0773E3E | 255 | 167 | contact view: no rows from y 0xFF+0x2E (EL71 softkey top + 14) -> 167 |
+| A0773E40 | 46 | 0 |  |
+| A077386A | 255 | 167 | contact view: row y2 clamp 301 -> 167 |
+| A077386C | 46 | 0 |  |
+| A0773908 | 35 | 23 | contact view: text x after the row icon 35 -> 23 (S68) |
+| A0773912 | 231 | 123 | contact view: row x2 231 -> 123 |
+| A0773954 | 34 | 22 | contact view: row icon x2 34 -> 22 |
+| A07D00B4 | 95 | 63 | contact view: row measure y |
+| A07D00C4 | 35 | 23 | contact view: row measure x after an icon |
+| A07D00D4 | 97 | 65 | contact view: row measure y2 = font height + 97 -> + 65 |
+| A07D00DA | 231 | 123 | contact view: row measure x2 |
+| A07D0204 | 95 | 63 | contact view: row measure y |
+| A07D0212 | 35 | 23 | contact view: row measure x after an icon |
+| A07D0228 | 95 | 63 | contact view: row measure y2 = lines * (font height + 2) + 95 |
+| A07D022C | 231 | 123 | contact view: row measure x2 |
+| A07D05DC | 208 | 91 | contact view: visible lines = 208 px / (font height + 2) -> 91 px (63..153) |
+| A0774026 | 95 | 63 | contact view: row measure y |
+| A0774034 | 35 | 23 | contact view: row measure x after an icon |
+| A0774044 | 97 | 65 | contact view: row measure y2 |
+| A077404A | 231 | 123 | contact view: row measure x2 |
+
 ## Surface getpixel
 
 el71v45_fixes_for_s68_hardware.vkp turned the surface getpixel (A0A19204) into "bx lr" because reading the 240x320 screen crashed. It then returned the surface address as the pixel colour, so scrolling text in lists and headers got an olive (0x9D00 from A8EA9D00) or purple background. With the 132x176 screen the original instruction works and is restored.

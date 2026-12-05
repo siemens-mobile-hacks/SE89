@@ -220,6 +220,31 @@
 0A35AAE: 0621 0021 ; 6 -> 0: text widget line gap for fonts 4/5 (S68: no gap)
 0AFB6CE: 0620 0120 ; 6 -> 1: editor item line gap (0xE029 code) (S68 A092BE42)
 0AFB6D2: 0A20 0420 ; 10 -> 4: editor item line gap (0xE029 code), item type 1 (S68 A092BE46)
+077360E: FF22 9922 ; 255 -> 153: contact view: area y2 0xFF+0x20 -> 153
+0773610: 2032 0032 ; 32 -> 0: 
+0773614: 4E22 3A22 ; 78 -> 58: contact view: area y1 78 -> below the tab bar
+0773616: EF23 8323 ; 239 -> 131: contact view: area x2
+0773DE2: 5F25 3F25 ; 95 -> 63: contact view: first row y 95 -> 64 - 1 (S68 name at 47, + icon bar)
+0773E3E: FF20 A720 ; 255 -> 167: contact view: no rows from y 0xFF+0x2E (EL71 softkey top + 14) -> 167
+0773E40: 2E30 0030 ; 46 -> 0: 
+077386A: FF20 A720 ; 255 -> 167: contact view: row y2 clamp 301 -> 167
+077386C: 2E30 0030 ; 46 -> 0: 
+0773908: 2320 1720 ; 35 -> 23: contact view: text x after the row icon 35 -> 23 (S68)
+0773912: E720 7B20 ; 231 -> 123: contact view: row x2 231 -> 123
+0773954: 2220 1620 ; 34 -> 22: contact view: row icon x2 34 -> 22
+07D00B4: 5F20 3F20 ; 95 -> 63: contact view: row measure y
+07D00C4: 2320 1720 ; 35 -> 23: contact view: row measure x after an icon
+07D00D4: 6130 4130 ; 97 -> 65: contact view: row measure y2 = font height + 97 -> + 65
+07D00DA: E720 7B20 ; 231 -> 123: contact view: row measure x2
+07D0204: 5F20 3F20 ; 95 -> 63: contact view: row measure y
+07D0212: 2320 1720 ; 35 -> 23: contact view: row measure x after an icon
+07D0228: 5F30 3F30 ; 95 -> 63: contact view: row measure y2 = lines * (font height + 2) + 95
+07D022C: E720 7B20 ; 231 -> 123: contact view: row measure x2
+07D05DC: D021 5B21 ; 208 -> 91: contact view: visible lines = 208 px / (font height + 2) -> 91 px (63..153)
+0774026: 5F20 3F20 ; 95 -> 63: contact view: row measure y
+0774034: 2320 1720 ; 35 -> 23: contact view: row measure x after an icon
+0774044: 6130 4130 ; 97 -> 65: contact view: row measure y2
+077404A: E720 7B20 ; 231 -> 123: contact view: row measure x2
 
 07B2248: F01068E2 841068E2 ; picture viewer: centre on the screen width: 240 -> 132
 07B22D4: F00060E2 840060E2 ; picture viewer: centre on the screen width: 240 -> 132
