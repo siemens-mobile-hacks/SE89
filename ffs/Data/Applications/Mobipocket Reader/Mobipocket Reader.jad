@@ -1,0 +1,13 @@
+Siemens-Jad-URL: http://benq.annyway.net/dm/direct/1178392.jad
+MIDlet-1: Mobipocket Reader,/mobipocket.png,com.mobipocket.j2me.gui.MainMidlet
+MIDlet-Jar-URL: http://benq.annyway.net/dm/direct/1178392.jar
+MIDlet-Permissions-Opt: javax.microedition.midlet.MIDlet.platformRequest
+MicroEdition-Configuration: CLDC-1.1
+MIDlet-Version: 5.2.28
+MIDlet-Info-URL: http://wap.benq-siemens.com/
+MIDlet-Description: Mobipocket eBook Reader - LG3
+MIDlet-Name: Mobipocket Reader
+MIDlet-Vendor: Mobipocket.com
+MIDlet-Permissions: javax.microedition.io.Connector.file.read, javax.microedition.io.Connector.file.write
+MicroEdition-Profile: MIDP-2.0
+MIDlet-Jar-Size: 308687
