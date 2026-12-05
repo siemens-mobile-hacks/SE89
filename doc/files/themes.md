@@ -18,15 +18,19 @@ copies from older runs could otherwise be installed). The three other themes can
 
 **Why:** SE89 only accepts 132x176 themes (`doc/patches/20_themes_132x176.md`). The EL71 default
 theme DeepBlue (1.3 MB, 240x320) that SE89_initial.bin keeps in `0:\Themes` cannot be previewed or
-activated ("File corrupt. Operation failed!"). SE89 ships S68's Siemens Mobile, converted, which the
-build activates, and a 132x176 version of DeepBlue, the EL71 theme. Butterflies, Grid and Sunset
+activated ("File corrupt. Operation failed!"). SE89 ships S68's Siemens Mobile, converted, and a
+132x176 version of DeepBlue, the EL71 theme. Butterflies, Grid and Sunset
 (2.4 MB together) are left out because drive 0: is small: after the build My stuff > Options >
 Drive info shows 5.72 MB free of 17.57 MB (3.26 MB with all five themes installed). Activating a
 theme copies its pictures to
 `0:\ActiveTheme\Slot0` (and its wallpaper, animations and sounds to `0:\Pictures` and `0:\Sounds`), so
 the active theme does not depend on the .sdt file: deleting DeepBlue.sdt changes nothing else.
 
-**The active theme after the build.** `build.py --theme "ffs/Data/Themes/SE89 Siemens Mobile.sdt"`
+**The active theme after the build** is the built-in "Standard" theme (EL71's own look, shrunk to
+132x176, [builtin_theme](builtin_theme.md)): user decision 2026-12-05. A plain `build.py` leaves it
+active, and the SE89 themes are in Settings > Themes to choose from.
+
+**Activating another theme in the build (optional).** `build.py --theme "ffs/Data/Themes/SE89 Siemens Mobile.sdt"`
 boots the built flash once and activates the theme from its phone-memory copy,
 `0:\Themes\SE89 Siemens Mobile.sdt`, with `tools/scripts/activate_theme.txt`: Settings > Themes,
 which on a new flash lists "Standard" (active) first and then the files of `0:\Themes` by name, the
@@ -71,6 +75,27 @@ msg...: E-mail, Inst. messaging) in theme colour 7, as S68 and S75 do. In S68's 
 pink (232,178,178), so SE89 Siemens Mobile shows them pink, and so does S68 with the same theme
 active (`screenshots/se89_disabled_items.png`: SE89, S68 with Siemens Mobile, S68 with its built-in
 "Standard" theme, which has grey there). The colour is the theme's and is not changed.
+
+**Calendar week view entry bars, colour 47.** The bar painter (A0B2B560, S68 A04DEA1C) fills the
+entry bars with palette index 0x93 = theme colour 47 and the all-day/overflow mark with 0x95 = colour 49,
+in EL71 and S68 alike (the palette lookups A0951DB4 and A07F6F60 are the same code). Colour 47 is light
+blue 102,204,255 in S68's Siemens Mobile and S75's Siemens theme, so SE89 Siemens Mobile shows light
+blue bars. The orange bars in S68 shots come from S68's built-in "Standard" theme (colour 47
+255,183,0, colour 49 dark blue); DeepBlue has orange 255,102,0. `make_theme.py` does not touch colour
+47; it is the theme's design.
+
+**Settings > Network > Pref. network.** The screen draws the body picture
+(`background_picture_body_default`), like the Settings lists: SE89 DeepBlue shows its picture there.
+The S68 Siemens Mobile body picture is near-white (248..254), so SE89 Siemens Mobile shows a white body;
+S68 shots show a sky because S68 runs its built-in theme (`screenshots/se89_pref_network.png`).
+
+**Openwave colours follow the theme the phone started with.** Openwave (Messages, browser) puts the
+theme colours into its skin and documents when it loads them (A07658AA: `$color013`, the dialog text, is
+theme colour 29, palette 0x81), and keeps them until the phone is switched off; the dialog frames are the
+theme pictures, read when drawn. After switching from Siemens Mobile (colour 29 black) to DeepBlue in
+Settings > Themes, Internet > Bookmarks > Delete shows black text on DeepBlue's dark box; after a
+restart it is white (`screenshots/se89_openwave_theme_switch.png`). EL71 and S68 have the same code
+(S68 A04AB734); all S68 themes have colour 29 black, so it does not show there.
 
 The theme the phone starts with, "Standard" in Settings > Themes, is not one of these files: it is
 the set of pictures in `2:\Default`, converted the same way (`doc/files/builtin_theme.md`).

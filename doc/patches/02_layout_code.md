@@ -1105,7 +1105,6 @@ One scrollbar widget (draw A0A34400, S68 A0899594: the same code) is shared by m
 | A0A25988 | 3 | 2 | symbol table: scrollbar x = x2 - 3 -> - 2 (S68 A088ADD4) |
 | A0A2DE7C | 4 | 3 | A0A2DDxx view: content x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A0893080) |
 | A0A2DEC4 | 4 | 3 | A0A2DDxx view: scrollbar x = x2 - 4 -> - 3 (S68 A08930C8) |
-| A0B0007C | 4 | 3 | scrolling text screen (A0AFF434): text width = w - 4 -> - 3 next to its scrollbar (S68 A0930B2A) |
 | A0B0051E | 3 | 2 | scrolling text screen: scrollbar x = x2 - 3 -> - 2 (S68 A0930FBC) |
 | A0A344D6 | 1C72 | 1C32 | scrollbar track x2 = x1 + 1 -> x1: adds r2,r6,#1 -> adds r2,r6,#0, a 1 px track (S68 A089964C: adds r2,r0,#0) |
 | A095BCCC | 1ED9 | 1E99 | menu/list scrollbar x = x2 - 3 -> x2 - 2: subs r1,r3,#3 -> subs r1,r3,#2 (S68 A0800C10) |
@@ -1434,6 +1433,16 @@ The scrolling text screen (redraw A0AFF434; Messages > Inst. message welcome tex
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
 | A0C42A00 | 0 | 2 | STD_GUI_DEFINITIONS +0x34: left text margin of the scrolling text screen (A0AFF434) when its rect starts at x 0 (getter A09602BE, read by A0B0003A); S68 A0A15318 (+0x24, getter A0804EB2): 2 |
+
+## Scrolling text popups: text inset
+
+Popups without a header get the small popup RECT, which spans the screen width (0,56,131,135, see GUI definitions). The scrolling text GUI takes its text x from A0B0003A (the rect x1, or the margin above when x1 is 0) and its width from A0B00056 (x2 - x1, 3 less next to the scrollbar, less the margin when x1 is 0), so the Java permission prompts wrapped their lines in x 2..131: the bold path line ("(0:/Pictures/Frames", "(0:/java/Mobipocket") ran over x 1..130, over the frame lines of the DeepBlue popup picture at x 4 and 127. S68 shows these prompts in its popup RECT 6,42,125,133, the text in x 6..125, and wraps the path inside it ("(0:/Pictures/Fra" / "mes/...)"). Both functions now call a Thumb stub in free flash at A12FFE7C (doc/free_space.md) through a literal: it reads the GUI rect (A0A2BF5A) and, when the rect starts at x 0 at the top of the small popup RECT, uses x 6 to x2 - 6 (6..125, the S68 x); otherwise it computes as before, including the scrollbar width 3 (S68 A0930B2A; this was the site A0B0007C, 4 -> 3, in the replaced code). Full-screen text pages (Identity no., Inst. message welcome text) start at the main area top and are unchanged. The lines keep the y of the prompt layout; their x is the S68 x to the pixel.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0B0003A | 8CB569462BF78CFF00AB18880028 | 80B5014B984780BDC046A7FE2FA1 | scrolling text x (A0B0003A) -> stub A12FFEA6 (popup inset) |
+| A0B00056 | BCB5041CFFF7EEFF051C201C6946 | 80B5014B984780BDC046C1FE2FA1 | scrolling text width (A0B00056) -> stub A12FFEC0 (popup inset, - 3 next to the scrollbar) |
+| A12FFE7C | FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF | 10B50C1C1C4B9847208800280CD11B484068002808D040696188884204D106202080A0880638A08010BD10B582B06946FFF7E6FF68460088002801D1104B984702B010BD70B582B0041CFFF7EEFF051C201C6946FFF7D4FF69460023CA5E0423C85E801A23689B68002B00D00338002A00D1401B02B070BD5BBFA2A07C4DE9A8BF0296A0 | scrolling text popups at the small popup RECT top: text in x 6..x2 - 6 (S68 popup RECT 6..125) |
 
 ## Idle screen row tables
 

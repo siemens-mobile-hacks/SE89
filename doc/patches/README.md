@@ -26,6 +26,8 @@ SE89 patches:
 - [45_openwave](45_openwave.md): Openwave skin, skin variables, tab size
 - [50_java_list_date](50_java_list_date.md): date without the time under Java names (Games, Applications)
 - [55_sim_tab_strings](55_sim_tab_strings.md): "<Own numbers>" and "<Protected SIM>" with spaces (Contacts SIM tab)
+- [60_model_s68](60_model_s68.md): model "S68" in the flash info block, so emulators without a
+  device (pmb887x-emu, the web emulator page) pick the siemens-s68 board
 
 Optional patch (not needed for the UI; `build.py --no-optional` leaves it out):
 

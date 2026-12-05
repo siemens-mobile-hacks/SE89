@@ -41,6 +41,9 @@ values the left parts were 120 px wide and the bottom ones were taken from below
 popups showed the screen behind them on the left and a 9 px strip of the picture at x 120..128, and
 the frame lines of the feedback dialogs stopped at x 120.
 
+The query "Save unfinished message to drafts?" (red key in the SMS editor) has no frame: icon and
+text are drawn over the editor. S68 draws it the same way (`screenshots/se89_save_draft_query.png`).
+
 Each value is written into its slot of the string pool (zero-padded); a value must fit before the
 next string.
 

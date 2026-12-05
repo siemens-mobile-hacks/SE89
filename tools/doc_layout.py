@@ -411,7 +411,7 @@ SECTIONS = [
      '(see the contact view section); with the S68 widths it draws the S68 bar there.',
      [(0xA0A344D6, 0xA0A344D6), (0xA0A3450C, 0xA0A3450C), (0xA0A34534, 0xA0A34534), (0xA095BCCC, 0xA095BCCC),
       (0xA0961DF8, 0xA0961DF8), (0xA0961E18, 0xA0961E18), (0xA0A25988, 0xA0A25988), (0xA0A25A58, 0xA0A25A58),
-      (0xA0A2DE7C, 0xA0A2DE7C), (0xA0A2DEC4, 0xA0A2DEC4), (0xA0B0007C, 0xA0B0007C), (0xA0B0051E, 0xA0B0051E)]),
+      (0xA0A2DE7C, 0xA0A2DE7C), (0xA0A2DEC4, 0xA0A2DEC4), (0xA0B0051E, 0xA0B0051E)]),
     ('Calendar month, week and day views',
      'The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew '
      'the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and '
@@ -571,6 +571,21 @@ SECTIONS = [
      'the text started at x 2 where S68 and S75 have x 4. The STD_GUI_DEFINITIONS margins at the start of '
      'the table are not read by this screen.',
      [(0xA0C42A00, 0xA0C42A00)]),
+    ('Scrolling text popups: text inset',
+     'Popups without a header get the small popup RECT, which spans the screen width (0,56,131,135, see '
+     'GUI definitions). The scrolling text GUI takes its text x from A0B0003A (the rect x1, or the margin '
+     'above when x1 is 0) and its width from A0B00056 (x2 - x1, 3 less next to the scrollbar, less the '
+     'margin when x1 is 0), so the Java permission prompts wrapped their lines in x 2..131: the bold path '
+     'line ("(0:/Pictures/Frames", "(0:/java/Mobipocket") ran over x 1..130, over the frame lines of the '
+     'DeepBlue popup picture at x 4 and 127. S68 shows these prompts in its popup RECT 6,42,125,133, the '
+     'text in x 6..125, and wraps the path inside it ("(0:/Pictures/Fra" / "mes/...)"). Both functions '
+     'now call a Thumb stub in free flash at A12FFE7C (doc/free_space.md) through a literal: it reads the '
+     'GUI rect (A0A2BF5A) and, when the rect starts at x 0 at the top of the small popup RECT, uses x 6 to '
+     'x2 - 6 (6..125, the S68 x); otherwise it computes as before, including the scrollbar width 3 (S68 '
+     'A0930B2A; this was the site A0B0007C, 4 -> 3, in the replaced code). Full-screen text pages '
+     '(Identity no., Inst. message welcome text) start at the main area top and are unchanged. The lines '
+     'keep the y of the prompt layout; their x is the S68 x to the pixel.',
+     [(0xA0B0003A, 0xA0B0003A), (0xA0B00056, 0xA0B00056), (0xA12FFE7C, 0xA12FFE7C)]),
     ('Idle screen row tables',
      'Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows. S68 draws the rows of '
      'its table (A03F7BD4) with the glyphs from y + 16, SE89 from y + 1, so the A0830830 rows are the S68 '
