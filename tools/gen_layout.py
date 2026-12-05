@@ -67,6 +67,7 @@ def rect_map(L):
         (96, 259, 153, 268): ((53, 140, 84, 144), 'video progress bar, top half'),
         (96, 269, 153, 278): ((53, 145, 84, 149), 'video progress bar, bottom half'),
         (14, 64, 226, 287): ((6, 42, 126, 153), 'number field (main area mapped)'),
+        (14, 255, 239, 281): ((6, 138, 131, 153), 'dialer one-key hint, "*: Swit. off tones" (S68 A03F630C)'),
         (10, 66, 229, 287): (L['main'], 'Settings > Clock > Time/date view (A0893610; S68 A04132A4: its main area)'),
     }
 
@@ -408,6 +409,13 @@ def code_sites(L):
         (0xA0774034, 0x23, 23, 'contact view: row measure x after an icon'),
         (0xA0774044, 0x61, ib[3] + 50, 'contact view: row measure y2'),
         (0xA077404A, 0xE7, W - 9, 'contact view: row measure x2'),
+        # dialer number field RECT by digit count (A06651C6, S68 A02C7214): EL71 fits 8 digits per line
+        (0xA06651CE, 8, 13, 'dialer: up to 12 digits use the 1-line number field (S68 A02C7214: 13)'),
+        (0xA06651D6, 16, 26, 'dialer: 2-line number field up to 25 digits (S68 A02C721C: 26)'),
+        (0xA06651DE, 24, 39, 'dialer: 3-line number field up to 38 digits (S68 A02C7224: 39)'),
+        # *#06# > Device check > Keys and the Self-test keys step: the keypad text (A0790B82) puts every
+        # glyph at a column tab 0xE300 + x, x = column * 27 (A0790B3C)
+        (0xA0790B48, 27, 15, 'keys test: keypad column pitch 27 -> 15 px (S68 A0373A0A: col * 16 - col)'),
     ]
 
 

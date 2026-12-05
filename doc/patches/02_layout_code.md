@@ -1248,3 +1248,21 @@ Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows
 | A08308B0 | 156 | 72 | idle row y 156 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
 | A08308C0 | 223 | 110 | idle row y 223 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
 | A08308D0 | 255 | 128 | idle row y 255 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+
+## Dialer number field by digit count
+
+The dialer picks one of four number field RECTs (1 to 4 lines, see 01_layout_rects) from the number of digits (A06651C6). EL71 switches at 8, 16 and 24 digits, the digits per line of its 240 px screen; with the S68 font 13 digits fit a line, so from 8 digits on the number sat one line too high (2-line field, y 64 instead of 77). The limits are the S68 ones.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A06651CE | 8 | 13 | dialer: up to 12 digits use the 1-line number field (S68 A02C7214: 13) |
+| A06651D6 | 16 | 26 | dialer: 2-line number field up to 25 digits (S68 A02C721C: 26) |
+| A06651DE | 24 | 39 | dialer: 3-line number field up to 38 digits (S68 A02C7224: 39) |
+
+## Device check > Keys and the Self-test keys step
+
+*#06# > Device check > Keys shows the keypad as one text (A0790B82): every key glyph, highlighted until it is pressed, is put at a column tab 0xE300 + x with x = column * 27 (A0790B3C), columns 2..6, so the keypad was 162 px wide and wrapped into a scrolling jumble at 132 px. S68 builds the same text with 15 px columns (30..90). The 8 text lines of 15 px are S68 + 16 px (y 38..157); the last line (the dashes, drawn at y 149..150) ends below the 116 px main area, so the view shows a scrollbar. S68 has no icon bar on this screen and fits the lines in 132 px.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0790B48 | 27 | 15 | keys test: keypad column pitch 27 -> 15 px (S68 A0373A0A: col * 16 - col) |
