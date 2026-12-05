@@ -216,9 +216,6 @@ The editor keeps its own text surface (stride 2 * width bytes), input field and 
 | A0B291B8 | 30 | 16 | calendar week view: column pitch |
 | A0B291C2 | 26 | 15 | calendar week view: column x origin |
 | A0B294CA | 30 | 16 | calendar week view: day header column pitch |
-| A0B28758 | 235 | 123 | editor line y (S68 A04DC8A4, bottom-anchored like S68) |
-| A0B2875C | 235 | 123 | editor line y (S68 A04DC8A8) |
-| A0B2875E | 239 | 131 | editor line x2 (S68 A04DC8AA) |
 | A0B2889E | 122 | 62 | editor (S68 A04DC9E8) |
 | A0B288A2 | 127 | 67 | editor (S68 A04DC9EC) |
 | A0B288A6 | 22 | 13 | editor (S68 A04DC9F0) |
@@ -1039,7 +1036,7 @@ The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) la
 
 ## Calendar month, week and day views
 
-The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's.
+The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's. The month and week views draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at S68's 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -1104,6 +1101,9 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0A862FA | 30 | 16 | calendar cell: column pitch 30 -> 16 (S68 lsls #4) |
 | A0A86304 | 82 | 50 | calendar cell: grid top (S68 A04C5CC0 0x22) |
 | A0A86306 | 28 | 15 | calendar cell: grid left (S68 A04C5CBE) |
+| A0B28758 | 235 | 139 | calendar month/week view bottom line y (S68 A04DC8A4: 0x7B, under week row 6) |
+| A0B2875C | 235 | 139 | calendar bottom line y2 (S68 A04DC8A8) |
+| A0B2875E | 239 | 131 | calendar bottom line x2 (S68 A04DC8AA) |
 | A0B28FAC | 30 | 16 | editor row height (S68 A04DF066) |
 | A0B28FAE | 56 | 38 | editor main area y1 (S68 A04DF068) |
 | A0B291F6 | 56 | 38 | editor main area y1 (S68 A04DF2B0) |
