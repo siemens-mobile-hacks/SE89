@@ -835,6 +835,7 @@
 082FF58: 4F005900EF003F01 2C003E008300AF00 ; PIN / phone code entry text, second variant (Settings > Security > PIN codes): S68 A03DCD10: 38,66,131,175; at x 38 the text touched the larger SE89 balls
 07B2B98: 1E010000 99000000 ; video: time row y2 (literal of A07B2918)
 07BA034: 1F010000 99000000 ; theme preview: animation rect y2 = main area bottom (literal of A07B9F28)
+0886FBC: EC005F00EF002D01 81003F0083009A00 ; contact view: scrollbar child RECT {x, y, x2, y2} as int16 (template A0886FB4): EL71 236,95,239,301 (from the first row y); drawn inside the rect, so 129,63,131,154 puts the track at x 130, y 64..153 as on S68 (48..153, + icon bar)
 071070C: 00007843 00002443 ; analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it)
 087F258: 080000001200000004000000 080000000B00000001000000 ; Openwave font table: font 8 ascent/descent of the S68 font it shows
 087F26C: 090000001200000004000000 090000000B00000001000000 ; Openwave font table: font 9 ascent/descent of the S68 font it shows

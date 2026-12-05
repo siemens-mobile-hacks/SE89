@@ -466,6 +466,10 @@ def data_sites(L):
          '38,66,131,175; at x 38 the text touched the larger SE89 balls'),
         (0xA07B2B98, [286], [H - SK - 1], 'video: time row y2 (literal of A07B2918)'),
         (0xA07BA034, [287], [L['main'][3]], 'theme preview: animation rect y2 = main area bottom (literal of A07B9F28)'),
+        (0xA0886FBC, [95 << 16 | 236, 301 << 16 | 239], [(ib + 47) << 16 | (W - 3), (H - SK) << 16 | (W - 1)],
+         'contact view: scrollbar child RECT {x, y, x2, y2} as int16 (template A0886FB4): EL71 236,95,239,301 '
+         '(from the first row y); drawn inside the rect, so 129,63,131,154 puts the track at x 130, y 64..153 '
+         'as on S68 (48..153, + icon bar)'),
         (0xA071070C, [0x43780000], [0x43240000],
          'analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the '
          '53 px dial; hour hand 0.6 of it)'),

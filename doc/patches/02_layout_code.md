@@ -371,7 +371,7 @@ Text lines get a gap below them from two places. The editor (A0AFB6B4) writes a 
 
 ## Contact detail view
 
-Contacts > (entry) shows the name, numbers and other fields as rows of a view (A0773592, layout A0773D32, row rects A07737xx, row measuring A07D00xx/A07D01xx/A0774010) with EL71 values in code: area (0,78,239,287), first row at y 95 (EL71 main area 56 + 32 px tab bar + 7), no rows from y 301, rows x 8..231 with the text at x 35 after a row icon, and 208 px of visible rows for scrolling. On SE89 the name was 37 px below the tab bar. The values are the S68 ones moved down by the icon bar: S68 shows the name at y 47 (6 px under its tab bar) and the numbers at x 23 after a 14 px icon; the visible height is 63..153. The S68 code differs, so there is no matching address. The scrollbar of this view is still drawn at EL71 x 237, off the screen.
+Contacts > (entry) shows the name, numbers and other fields as rows of a view (A0773592, layout A0773D32, row rects A07737xx, row measuring A07D00xx/A07D01xx/A0774010) with EL71 values in code: area (0,78,239,287), first row at y 95 (EL71 main area 56 + 32 px tab bar + 7), no rows from y 301, rows x 8..231 with the text at x 35 after a row icon, and 208 px of visible rows for scrolling. On SE89 the name was 37 px below the tab bar. The values are the S68 ones moved down by the icon bar: S68 shows the name at y 47 (6 px under its tab bar) and the numbers at x 23 after a 14 px icon; the visible height is 63..153. The S68 code differs, so there is no matching address. The scrollbar is a child of the view whose RECT comes from the child template (A0886FB4, int16 236,95,239,301): it was drawn at x 236..239, off the screen. S68 draws it at the right edge, the track at x 130 and the thumb 129..131 from the first row down to the softkey bar, as SE89 lists do.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -400,6 +400,7 @@ Contacts > (entry) shows the name, numbers and other fields as rows of a view (A
 | A0774034 | 35 | 23 | contact view: row measure x after an icon |
 | A0774044 | 97 | 65 | contact view: row measure y2 |
 | A077404A | 231 | 123 | contact view: row measure x2 |
+| A0886FBC | 6226156,19726575 | 4128897,10092675 | contact view: scrollbar child RECT {x, y, x2, y2} as int16 (template A0886FB4): EL71 236,95,239,301 (from the first row y); drawn inside the rect, so 129,63,131,154 puts the track at x 130, y 64..153 as on S68 (48..153, + icon bar) |
 
 ## Surface getpixel
 

@@ -146,8 +146,11 @@ SECTIONS = [
      'SE89 the name was 37 px below the tab bar. The values are the S68 ones moved down by the icon bar: '
      'S68 shows the name at y 47 (6 px under its tab bar) and the numbers at x 23 after a 14 px icon; '
      'the visible height is 63..153. The S68 code differs, so there is no matching address. The '
-     'scrollbar of this view is still drawn at EL71 x 237, off the screen.',
-     [(0xA077360E, 0xA0773954), (0xA0773DE2, 0xA0773E40), (0xA07D00B4, 0xA07D05DC), (0xA0774026, 0xA077404A)]),
+     'scrollbar is a child of the view whose RECT comes from the child template (A0886FB4, int16 '
+     '236,95,239,301): it was drawn at x 236..239, off the screen. S68 draws it at the right edge, the '
+     'track at x 130 and the thumb 129..131 from the first row down to the softkey bar, as SE89 lists do.',
+     [(0xA077360E, 0xA0773954), (0xA0773DE2, 0xA0773E40), (0xA07D00B4, 0xA07D05DC), (0xA0774026, 0xA077404A),
+      (0xA0886FBC, 0xA0886FBC)]),
     ('Surface getpixel',
      'el71v45_fixes_for_s68_hardware.vkp turned the surface getpixel (A0A19204) into "bx lr" because '
      'reading the 240x320 screen crashed. It then returned the surface address as the pixel colour, so '
