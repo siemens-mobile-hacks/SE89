@@ -122,6 +122,24 @@ SECTIONS = [
      'RECTs and widths found by comparing with the matching S68 code (main area bottom 153, x2 131, '
      'right edge line, centring width).',
      [(0xA0639AE0, 0xA0639AE0), (0xA0790A5C, 0xA0790A68), (0xA0A863CC, 0xA0A863D4), (0xA09A2F9A, 0xA09A3176)]),
+    ('Line gaps in the editor (contact entry form)',
+     'Text lines get a gap below them from two places. The editor (A0AFB6B4) writes a line-gap control '
+     'code (0xE029 + value, read by A09550BE) after each item: EL71 6, or 10 for item type 1; S68 has the '
+     'same code with 1 and 4 (A092BE42). The text widget (A0A35A86) also sets a gap by font: 2 px for '
+     'fonts 0/1, 6 px for fonts 4/5; S68 has the same widget without this step (A089ADD2 goes straight '
+     'to the layout). In Contacts > New entry the rows were 43 px apart (label line 18, field line 25); '
+     'with the S68 values they are 31..32 px apart, S68 32.',
+     [(0xA0A35AAA, 0xA0A35AAE), (0xA0AFB6CE, 0xA0AFB6D2)]),
+    ('Contact detail view',
+     'Contacts > (entry) shows the name, numbers and other fields as rows of a view (A0773592, layout '
+     'A0773D32, row rects A07737xx, row measuring A07D00xx/A07D01xx/A0774010) with EL71 values in code: '
+     'area (0,78,239,287), first row at y 95 (EL71 main area 56 + 32 px tab bar + 7), no rows from y 301, '
+     'rows x 8..231 with the text at x 35 after a row icon, and 208 px of visible rows for scrolling. On '
+     'SE89 the name was 37 px below the tab bar. The values are the S68 ones moved down by the icon bar: '
+     'S68 shows the name at y 47 (6 px under its tab bar) and the numbers at x 23 after a 14 px icon; '
+     'the visible height is 63..153. The S68 code differs, so there is no matching address. The '
+     'scrollbar of this view is still drawn at EL71 x 237, off the screen.',
+     [(0xA077360E, 0xA0773954), (0xA0773DE2, 0xA0773E40), (0xA07D00B4, 0xA07D05DC), (0xA0774026, 0xA077404A)]),
     ('Surface getpixel',
      'el71v45_fixes_for_s68_hardware.vkp turned the surface getpixel (A0A19204) into "bx lr" because '
      'reading the 240x320 screen crashed. It then returned the surface address as the pixel colour, so '

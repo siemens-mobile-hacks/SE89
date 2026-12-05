@@ -51,6 +51,9 @@ MANUAL = {**{i: i + 42 for i in range(1261, 1306)}, 1306: 1348, 1307: 1348,
 # My stuff folders (EL71 flat art, S75 3D art: low similarity): 1033 folder in two-line lists, S75 open
 # folder; 951 My stuff header folder, S75 header folder.
 MANUAL.update({1033: 1063, 951: 983})
+# Ring volume levels 0..5 (Settings > Ringtones > Volume row): EL71 draws level bars, S75 (and S68
+# 1542..1547) a bell that fills its box.
+MANUAL.update({1480 + k: 1524 + k for k in range(6)})
 
 
 def el71():
