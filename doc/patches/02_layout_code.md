@@ -198,44 +198,6 @@ The editor keeps its own text surface (stride 2 * width bytes), input field and 
 | A06D9ADC | 10 | 6 | input field x1 (S68 A0472E70) |
 | A06D9ACE | 255 | 153 | main area y2 0xFF+0x20 (S68 A0472E64: 153) |
 | A06D9AD0 | 32 | 0 |  |
-| A0B2A378 | 255 | 153 | editor main area y2 0xFF+0x20 (S68 A04DD57E: 153) |
-| A0B2A37A | 32 | 0 |  |
-| A0B28FAC | 30 | 16 | calendar week view x (S68 A04DF066) |
-| A0B290A6 | 238 | 130 | calendar week view x (S68 A04DF160) |
-| A0B290A8 | 26 | 15 | calendar week view x (S68 A04DF162) |
-| A0B290DE | 25 | 14 | calendar week view x (S68 A04DF198) |
-| A0B2913E | 238 | 130 | calendar week view x (S68 A04DF1F8) |
-| A0B29140 | 26 | 15 | calendar week view x (S68 A04DF1FA) |
-| A0B29214 | 29 | 15 | calendar week view x (S68 A04DF2CE) |
-| A0B29252 | 30 | 16 | calendar week view x (S68 A04DF30C) |
-| A0B292CC | 29 | 15 | calendar week view x (S68 A04DF386) |
-| A0B294CE | 26 | 15 | calendar week view x (S68 A04DF588) |
-| A0B294FE | 30 | 16 | calendar week view x (S68 A04DF5B8) |
-| A0B28FAE | 56 | 38 | calendar week view y (S68 A04DF068: 0x16) |
-| A0B2920C | 58 | 40 | calendar week view y (S68 A04DF2C6: 0x18) |
-| A0B2925A | 58 | 40 | calendar week view y (S68 A04DF314: 0x18) |
-| A0B294FA | 58 | 40 | calendar week view y (S68 A04DF5B4: 0x18) |
-| A0B28F64 | 30 | 16 | calendar week view: column pitch 30 -> 16 (S68 lsls #4) |
-| A0B28F68 | 26 | 15 | calendar week view: column x origin 26 -> 15 |
-| A0B291B8 | 30 | 16 | calendar week view: column pitch |
-| A0B291C2 | 26 | 15 | calendar week view: column x origin |
-| A0B294CA | 30 | 16 | calendar week view: day header column pitch |
-| A0B2889E | 122 | 62 | editor (S68 A04DC9E8) |
-| A0B288A2 | 127 | 67 | editor (S68 A04DC9EC) |
-| A0B288A6 | 22 | 13 | editor (S68 A04DC9F0) |
-| A0B288AA | 239 | 131 | editor RECT x2 (S68 A04DC9F4) |
-| A0B28C48 | 255 | 153 | editor main area RECT y2 0xFF+0x20 (S68 A04DE310: 0x99) |
-| A0B28C4A | 32 | 0 |  |
-| A0B28C4C | 56 | 38 | editor main area RECT y1 (S68 A04DE30C) |
-| A0B28C50 | 239 | 131 | editor main area RECT x2 (S68 A04DE312) |
-| A0B291F6 | 56 | 38 | editor main area y1 (S68 A04DF2B0) |
-| A0B29238 | 56 | 38 | editor main area y1 (S68 A04DF2F2) |
-| A0B2932A | 255 | 153 | editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99) |
-| A0B2932C | 32 | 0 |  |
-| A0B2932E | 56 | 38 | editor main area RECT y1 (S68 A04DF3E4) |
-| A0B29332 | 239 | 131 | editor main area RECT x2 (S68 A04DF3EA) |
-| A0B294EA | 56 | 38 | editor main area y1 (S68 A04DF5A4) |
-| A0B29A4E | 56 | 38 | editor main area y1 (S68 A04DCC52) |
 
 ## Tab bar
 
@@ -430,12 +392,6 @@ RECTs and widths found by comparing with the matching S68 code (main area bottom
 | A0A863CE | 32 | 0 |  |
 | A0A863D0 | 56 | 38 | main area RECT y1 (S68 A04C5D88) |
 | A0A863D4 | 239 | 131 | main area RECT x2 (S68 A04C5D8E) |
-| A09A2F9A | 255 | 175 | right edge line y2 0xFF+0x40 (S68 A0494DDA: 0xAF) |
-| A09A2F9C | 64 | 0 |  |
-| A09A2FA0 | 239 | 131 | right edge line x2 (S68 A0494DDE) |
-| A09A2FA2 | 239 | 131 | right edge line x1 (S68 A0494DE0) |
-| A09A3076 | 239 | 131 | centering width (S68 A0494EB2) |
-| A09A3176 | 239 | 131 | centering width (S68 A0494FAE) |
 
 ## Line gaps in the editor (contact entry form)
 
@@ -1124,11 +1080,11 @@ The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) la
 
 ## Calendar month, week and day views
 
-The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's. The month and week views draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at S68's 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid.
+The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's. The month and week views draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at S68's 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views start their rows at its top; these were EL71 56..287 and are 38..153.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A0B2A378 | 255 | 153 | editor main area y2 0xFF+0x20 (S68 A04DD57E: 153) |
+| A0B2A378 | 255 | 153 | calendar day view: hour rows background y2 0xFF+0x20 (S68 A04DD57E: 153) |
 | A0B2A37A | 32 | 0 |  |
 | A0B29D10 | 239 | 131 | calendar day view x (S68 A04DCF14) |
 | A0B29DA0 | 198 | 109 | calendar day view x (S68 A04DCFA4) |
@@ -1192,13 +1148,18 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0B28758 | 235 | 139 | calendar month/week view bottom line y (S68 A04DC8A4: 0x7B, under week row 6) |
 | A0B2875C | 235 | 139 | calendar bottom line y2 (S68 A04DC8A8) |
 | A0B2875E | 239 | 131 | calendar bottom line x2 (S68 A04DC8AA) |
-| A0B291F6 | 56 | 38 | editor main area y1 (S68 A04DF2B0) |
-| A0B29238 | 56 | 38 | editor main area y1 (S68 A04DF2F2) |
-| A0B2932A | 255 | 153 | editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99) |
+| A0B28C48 | 255 | 153 | calendar day view redraw: background RECT y2 0xFF+0x20 (S68 A04DE310: 0x99) |
+| A0B28C4A | 32 | 0 |  |
+| A0B28C4C | 56 | 38 | calendar day view redraw: background RECT y1 (S68 A04DE30C) |
+| A0B28C50 | 239 | 131 | calendar day view redraw: background RECT x2 (S68 A04DE312) |
+| A0B291F6 | 56 | 38 | calendar week view: row y = 2 font rows + main area top (S68 A04DF2B0) |
+| A0B29238 | 56 | 38 | calendar week view: row y = 2 font rows + main area top (S68 A04DF2F2) |
+| A0B2932A | 255 | 153 | calendar month/week view redraw: background RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99) |
 | A0B2932C | 32 | 0 |  |
-| A0B2932E | 56 | 38 | editor main area RECT y1 (S68 A04DF3E4) |
-| A0B29332 | 239 | 131 | editor main area RECT x2 (S68 A04DF3EA) |
-| A0B294EA | 56 | 38 | editor main area y1 (S68 A04DF5A4) |
+| A0B2932E | 56 | 38 | calendar month/week view redraw: background RECT y1 (S68 A04DF3E4) |
+| A0B29332 | 239 | 131 | calendar month/week view redraw: background RECT x2 (S68 A04DF3EA) |
+| A0B294EA | 56 | 38 | calendar week view: day header y2 = font row + main area top (S68 A04DF5A4) |
+| A0B29A4E | 56 | 38 | calendar day view: first row y (S68 A04DCC52) |
 | A0C6C600 | 1e3c5a7896b4d200 | 1121314151617100 | calendar: column x (S68 A0545740) |
 | A0C6C608 | 000000001e001800 | 0000000010000f00 | calendar: cell size (S68) |
 | A0C6C628 | 00001800ef003700 | 0000100083002500 | calendar: header rect (S68 0,0,131,21 + 16) |
@@ -1208,6 +1169,62 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0C6C670 | 00009a00ef00b100 | 00005f0083006d00 | calendar: week row 4 (S68 + 16) |
 | A0C6C678 | 0000b200ef00c900 | 00006e0083007c00 | calendar: week row 5 (S68 + 16) |
 | A0C6C680 | 0000ca00ef00e100 | 00007d0083008b00 | calendar: week row 6 (S68 + 16) |
+
+## Calendar month view: entries of the selected day
+
+Under the month grid S68 lists the selected day (A04DC8B4): a holiday row if the day has one, then the entries as "start-end description", 14 px rows from y 124 below the line at 123, at most 2 rows. S75 does the same. EL71 (A0B28768) has the same code with its 240x320 values: rows from y 236, which is below the SE89 screen, so the space under the grid stayed empty. x values are S68's, y values S68 + 16; the SE89 main area ends where S68's does, so below the line at 139 there is room for one row (140..153) and the list shows at most one row (the holiday row, or the first entry). The row height is S68's 14 px, so the first row starts right under the line (S68 leaves 1 px). Font ids stay EL71's as in the grid.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0B2879C | 236 | 140 | calendar entry list: top y (S68 A04DC8E8: 0x7C) |
+| A0B287B6 | 255 | 153 | calendar holiday row background y2 0xFF+5 (S68 A04DC908: 0x8A, + 16 is the softkey bar) |
+| A0B287BC | 5 | 0 |  |
+| A0B287BA | 239 | 131 | calendar holiday row background x2 (S68 A04DC904) |
+| A0B287CC | 22 | 13 | calendar holiday row: text y2 = top + 13 (S68 A04DC916) |
+| A0B287DC | 239 | 131 | calendar holiday row: width shared by the holiday names (S68 A04DC926) |
+| A0B287E2 | 26 | 15 | calendar holiday row: name rect height (S68 A04DC92C) |
+| A0B28878 | 26 | 15 | calendar entry list: entries below the holiday row (S68 A04DC9C2) |
+| A0B28892 | 143 | 74 | calendar entry list: time column x2, 12 h clock (S68 A04DC9DC) |
+| A0B28896 | 148 | 79 | calendar entry list: description x, 12 h clock (S68 A04DC9E0) |
+| A0B2889E | 122 | 62 | calendar entry list: time column x2, 24 h clock (S68 A04DC9E8) |
+| A0B288A2 | 127 | 67 | calendar entry list: description x, 24 h clock (S68 A04DC9EC) |
+| A0B288A6 | 22 | 13 | calendar entry list: description rect height (S68 A04DC9F0) |
+| A0B288AA | 239 | 131 | calendar entry list: description rect x2 (S68 A04DC9F4) |
+| A0B288D2 | 2 | 0 | calendar entry list: row y = top + 2 -> + 0 (S68 + 1): the row fills 140..153 |
+| A0B289B8 | 22 | 13 | calendar entry list: row y2 = y + 13 (S68 A04DCB02) |
+| A0B28A14 | 24 | 14 | calendar entry list: row pitch (S68 A04DCB5E) |
+| A0B28A2E | 2 | 1 | calendar entry list: at most 2 rows -> 1 (S68 A04DCB78: 2); the SE89 main area ends at the same y as S68 but the grid is 16 px lower |
+| A0B287C8 | 1CAA | 1C6A | calendar holiday row: text y = top + 2 -> + 1: adds r2,r5,#1 (S68 A04DC912) |
+
+## Organiser entry detail (calendar entry, task, reminder)
+
+Opening a calendar entry or a task, and the ringing calendar reminder, show one view (items built by A09A3762, laid out by A09A2FBA; S68 A0494DFA): date, times, category picture, description and alarm line, each centred, one below the other. The layout puts the items from y 56 and spreads the height left before y 286 (0xFF + 0x1F) evenly as gaps between them; if they do not fit, the description gets half its height. With the EL71 values on the 176 px screen the 230 px of EL71 main area made the gaps so large that the picture fell under the softkeys and the description and alarm line were off the screen. S68 lays out the same items from y 22 to 152; SE89 uses y 38 (S68 + 16 for the icon bar) to 152, where S68 ends too because the softkey bar is at the same y. The x values (centring width, description width, the start - end time row, the empty item parked at the bottom right) are S68's. The category picture comes from a big or a small picture set, chosen by whether the picture and 5 text rows fit in the main area (EL71 231 px, S68 131); S68's value is used. A task with a due date has six rows on S68 and S75 (date, time, priority, picture, description, alarm), 129 px from the header to the softkeys with no gaps; in the 114 px of SE89 the free height became negative, wrapped to a huge gap and every item was drawn below the screen (empty view). The date and the time now share the first row ("2026-12-05 07:39", the format a calendar entry over several days uses, A09A3676 with flags 0) instead of item 4 and item 5, so a task has the five rows of a calendar entry. This is the one difference from S68 in this view.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A09A2F80 | 239 | 127 | organiser detail: description width clamp: cmp (S68 A0494DC0) |
+| A09A2F84 | 239 | 127 | organiser detail: description width clamp: mov (S68 A0494DC4) |
+| A09A2F9A | 255 | 175 | organiser detail: empty item parked at the bottom right: y 0xFF+0x40 (S68 A0494DDA: 0xAF) |
+| A09A2F9C | 64 | 0 |  |
+| A09A2FA0 | 239 | 131 | organiser detail: empty item x2 (S68 A0494DDE) |
+| A09A2FA2 | 239 | 131 | organiser detail: empty item x1 (S68 A0494DE0) |
+| A09A3076 | 239 | 131 | organiser detail: category picture centring width (S68 A0494EB2) |
+| A09A30D4 | 56 | 38 | organiser detail: items from y 56 -> the main area top (S68 A0494F10: 0x16) |
+| A09A30D6 | 255 | 152 | organiser detail: items end at 0xFF+0x1F -> 152 as on S68 (A0494F14: 0x98), the softkey bar is at the same y |
+| A09A30D8 | 31 | 0 |  |
+| A09A30E2 | 56 | 38 | organiser detail: free height = end - items - top, spread as gaps (S68 A0494F1C: 0x16) |
+| A09A3176 | 239 | 131 | organiser detail: text row centring width (S68 A0494FAE) |
+| A09A3212 | 239 | 127 | organiser detail: start - end time row width (S68 A049504A) |
+| A09A330C | 231 | 131 | organiser detail: big category picture set when picture + 5 font rows + 5 < 231 (EL71 main area) -> 131 (S68 A04962CA) |
+| A09A3822 | 2200 | 1C20 | task detail: adds r0,r4,#0 ... |
+| A09A3824 | 9200 | 3030 | ... adds r0,#0x30: due date |
+| A09A3826 | 220F | 1C21 | task detail: adds r1,r4,#0 ... |
+| A09A3828 | 1C3B | 3138 | ... adds r1,#0x38: due time |
+| A09A382A | 1C21 | 9A21 | task detail: ldr r2,[sp,#0x84]: item 4 |
+| A09A382C | 3130 | 2300 | task detail: movs r3,#0: full date, one space |
+| A09A382E | 9821 | F7FF | task detail: bl A09A3676 (date and time into item 4) ... |
+| A09A3830 | F006 | FF22 | ... |
+| A09A3832 | FBFC | E005 | task detail: b A09A3840 (skip the time into item 5) |
 
 ## Screensaver
 

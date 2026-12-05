@@ -157,7 +157,7 @@
 09609A6: 0E25 0A25 ; 14 -> 10: popup without icon box: left margin (S68 A080548A)
 0A2D172: FF23 B023 ; 255 -> 176: screen height 0xFF+0x41 (S68 A08924BC: 176)
 0A2D174: 4133 0033 ; 65 -> 0: 
-0B2A378: FF23 9923 ; 255 -> 153: editor main area y2 0xFF+0x20 (S68 A04DD57E: 153)
+0B2A378: FF23 9923 ; 255 -> 153: calendar day view: hour rows background y2 0xFF+0x20 (S68 A04DD57E: 153)
 0B2A37A: 2033 0033 ; 32 -> 0: 
 08DC09A: F021 8421 ; 240 -> 132: main LCD layer (screen buffer) width (S68 A07A6940: 0x84)
 08DC0A2: FF22 B022 ; 255 -> 176: main LCD layer height 0xFF+0x41 (S68 A07A6946: 0xB0)
@@ -234,28 +234,50 @@
 0B28758: EB21 8B21 ; 235 -> 139: calendar month/week view bottom line y (S68 A04DC8A4: 0x7B, under week row 6)
 0B2875C: EB23 8B23 ; 235 -> 139: calendar bottom line y2 (S68 A04DC8A8)
 0B2875E: EF22 8322 ; 239 -> 131: calendar bottom line x2 (S68 A04DC8AA)
-0B2889E: 7A23 3E23 ; 122 -> 62: editor (S68 A04DC9E8)
-0B288A2: 7F20 4320 ; 127 -> 67: editor (S68 A04DC9EC)
-0B288A6: 1622 0D22 ; 22 -> 13: editor (S68 A04DC9F0)
-0B288AA: EF23 8323 ; 239 -> 131: editor RECT x2 (S68 A04DC9F4)
-0B28C48: FF23 9923 ; 255 -> 153: editor main area RECT y2 0xFF+0x20 (S68 A04DE310: 0x99)
+0B2879C: EC25 8C25 ; 236 -> 140: calendar entry list: top y (S68 A04DC8E8: 0x7C)
+0B287B6: FF23 9923 ; 255 -> 153: calendar holiday row background y2 0xFF+5 (S68 A04DC908: 0x8A, + 16 is the softkey bar)
+0B287BC: 0533 0033 ; 5 -> 0: 
+0B287BA: EF22 8322 ; 239 -> 131: calendar holiday row background x2 (S68 A04DC904)
+0B287CC: 1631 0D31 ; 22 -> 13: calendar holiday row: text y2 = top + 13 (S68 A04DC916)
+0B287DC: EF21 8321 ; 239 -> 131: calendar holiday row: width shared by the holiday names (S68 A04DC926)
+0B287E2: 1A22 0F22 ; 26 -> 15: calendar holiday row: name rect height (S68 A04DC92C)
+0B28878: 1A35 0F35 ; 26 -> 15: calendar entry list: entries below the holiday row (S68 A04DC9C2)
+0B28892: 8F23 4A23 ; 143 -> 74: calendar entry list: time column x2, 12 h clock (S68 A04DC9DC)
+0B28896: 9420 4F20 ; 148 -> 79: calendar entry list: description x, 12 h clock (S68 A04DC9E0)
+0B2889E: 7A23 3E23 ; 122 -> 62: calendar entry list: time column x2, 24 h clock (S68 A04DC9E8)
+0B288A2: 7F20 4320 ; 127 -> 67: calendar entry list: description x, 24 h clock (S68 A04DC9EC)
+0B288A6: 1622 0D22 ; 22 -> 13: calendar entry list: description rect height (S68 A04DC9F0)
+0B288AA: EF23 8323 ; 239 -> 131: calendar entry list: description rect x2 (S68 A04DC9F4)
+0B288D2: 0235 0035 ; 2 -> 0: calendar entry list: row y = top + 2 -> + 0 (S68 + 1): the row fills 140..153
+0B289B8: 1631 0D31 ; 22 -> 13: calendar entry list: row y2 = y + 13 (S68 A04DCB02)
+0B28A14: 1837 0E37 ; 24 -> 14: calendar entry list: row pitch (S68 A04DCB5E)
+0B28A2E: 0228 0128 ; 2 -> 1: calendar entry list: at most 2 rows -> 1 (S68 A04DCB78: 2); the SE89 main area ends at the same y as S68 but the grid is 16 px lower
+0B28C48: FF23 9923 ; 255 -> 153: calendar day view redraw: background RECT y2 0xFF+0x20 (S68 A04DE310: 0x99)
 0B28C4A: 2033 0033 ; 32 -> 0: 
-0B28C4C: 3821 2621 ; 56 -> 38: editor main area RECT y1 (S68 A04DE30C)
-0B28C50: EF22 8322 ; 239 -> 131: editor main area RECT x2 (S68 A04DE312)
-0B291F6: 3833 2633 ; 56 -> 38: editor main area y1 (S68 A04DF2B0)
-0B29238: 3830 2630 ; 56 -> 38: editor main area y1 (S68 A04DF2F2)
-0B2932A: FF23 9923 ; 255 -> 153: editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99)
+0B28C4C: 3821 2621 ; 56 -> 38: calendar day view redraw: background RECT y1 (S68 A04DE30C)
+0B28C50: EF22 8322 ; 239 -> 131: calendar day view redraw: background RECT x2 (S68 A04DE312)
+0B291F6: 3833 2633 ; 56 -> 38: calendar week view: row y = 2 font rows + main area top (S68 A04DF2B0)
+0B29238: 3830 2630 ; 56 -> 38: calendar week view: row y = 2 font rows + main area top (S68 A04DF2F2)
+0B2932A: FF23 9923 ; 255 -> 153: calendar month/week view redraw: background RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99)
 0B2932C: 2033 0033 ; 32 -> 0: 
-0B2932E: 3821 2621 ; 56 -> 38: editor main area RECT y1 (S68 A04DF3E4)
-0B29332: EF22 8322 ; 239 -> 131: editor main area RECT x2 (S68 A04DF3EA)
-0B294EA: 3833 2633 ; 56 -> 38: editor main area y1 (S68 A04DF5A4)
-0B29A4E: 3821 2621 ; 56 -> 38: editor main area y1 (S68 A04DCC52)
-09A2F9A: FF22 AF22 ; 255 -> 175: right edge line y2 0xFF+0x40 (S68 A0494DDA: 0xAF)
+0B2932E: 3821 2621 ; 56 -> 38: calendar month/week view redraw: background RECT y1 (S68 A04DF3E4)
+0B29332: EF22 8322 ; 239 -> 131: calendar month/week view redraw: background RECT x2 (S68 A04DF3EA)
+0B294EA: 3833 2633 ; 56 -> 38: calendar week view: day header y2 = font row + main area top (S68 A04DF5A4)
+0B29A4E: 3821 2621 ; 56 -> 38: calendar day view: first row y (S68 A04DCC52)
+09A2F80: EF28 7F28 ; 239 -> 127: organiser detail: description width clamp: cmp (S68 A0494DC0)
+09A2F84: EF20 7F20 ; 239 -> 127: organiser detail: description width clamp: mov (S68 A0494DC4)
+09A2F9A: FF22 AF22 ; 255 -> 175: organiser detail: empty item parked at the bottom right: y 0xFF+0x40 (S68 A0494DDA: 0xAF)
 09A2F9C: 4032 0032 ; 64 -> 0: 
-09A2FA0: EF23 8323 ; 239 -> 131: right edge line x2 (S68 A0494DDE)
-09A2FA2: EF21 8321 ; 239 -> 131: right edge line x1 (S68 A0494DE0)
-09A3076: EF21 8321 ; 239 -> 131: centering width (S68 A0494EB2)
-09A3176: EF21 8321 ; 239 -> 131: centering width (S68 A0494FAE)
+09A2FA0: EF23 8323 ; 239 -> 131: organiser detail: empty item x2 (S68 A0494DDE)
+09A2FA2: EF21 8321 ; 239 -> 131: organiser detail: empty item x1 (S68 A0494DE0)
+09A3076: EF21 8321 ; 239 -> 131: organiser detail: category picture centring width (S68 A0494EB2)
+09A30D4: 3825 2625 ; 56 -> 38: organiser detail: items from y 56 -> the main area top (S68 A0494F10: 0x16)
+09A30D6: FF27 9827 ; 255 -> 152: organiser detail: items end at 0xFF+0x1F -> 152 as on S68 (A0494F14: 0x98), the softkey bar is at the same y
+09A30D8: 1F37 0037 ; 31 -> 0: 
+09A30E2: 3838 2638 ; 56 -> 38: organiser detail: free height = end - items - top, spread as gaps (S68 A0494F1C: 0x16)
+09A3176: EF21 8321 ; 239 -> 131: organiser detail: text row centring width (S68 A0494FAE)
+09A3212: EF25 7F25 ; 239 -> 127: organiser detail: start - end time row width (S68 A049504A)
+09A330C: E728 8328 ; 231 -> 131: organiser detail: big category picture set when picture + 5 font rows + 5 < 231 (EL71 main area) -> 131 (S68 A04962CA)
 06714A4: EF28 8328 ; 239 -> 131: clamp x2: cmp (S68 A02D46B6)
 06714A8: EF20 8320 ; 239 -> 131: clamp x2: mov (S68 A02D46BA)
 0670338: 3825 2625 ; 56 -> 38: main area y1 (S68 A02D354A)
@@ -874,6 +896,16 @@
 076A496: C000 0000 ; ... lsls r0,r0,#3 -> #0 ...
 076A49A: 4118 011C ; ... adds r1,r0,r1 -> adds r1,r0,#0 (S68 keeps the layer width: 5 columns)
 00B37AC: 1818 181C ; Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> adds r0,r3,#0 (S68 A00B1B54: 4 rows)
+0B287C8: AA1C 6A1C ; calendar holiday row: text y = top + 2 -> + 1: adds r2,r5,#1 (S68 A04DC912)
+09A3822: 0022 201C ; task detail: adds r0,r4,#0 ...
+09A3824: 0092 3030 ; ... adds r0,#0x30: due date
+09A3826: 0F22 211C ; task detail: adds r1,r4,#0 ...
+09A3828: 3B1C 3831 ; ... adds r1,#0x38: due time
+09A382A: 211C 219A ; task detail: ldr r2,[sp,#0x84]: item 4
+09A382C: 3031 0023 ; task detail: movs r3,#0: full date, one space
+09A382E: 2198 FFF7 ; task detail: bl A09A3676 (date and time into item 4) ...
+09A3830: 06F0 22FF ; ...
+09A3832: FCFB 05E0 ; task detail: b A09A3840 (skip the time into item 5)
 0B0389E: 10DD 10E0 ; tab bar: first tab scrolled away: ble -> b, no left "more" tile
 0B03976: 019A 039A ; tab bar overflow: hide tabs from the first one that does not fit ([sp,#0xC]), not from the "more" tile slot ([sp,#4])
 0B0398E: 0121 0021 ; tab bar overflow: right "more" tile stays hidden

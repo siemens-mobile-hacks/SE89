@@ -76,8 +76,7 @@ SECTIONS = [
     ('Text editor (SMS and other input)',
      'The editor keeps its own text surface (stride 2 * width bytes), input field and line positions. '
      'With the EL71 stride the text came out skewed; the field and line positions are the S68 ones.',
-     [(0xA06D7C4E, 0xA06D7C4E), (0xA06D7CF2, 0xA06D7CF2), (0xA06D9AB6, 0xA06D9ADC),
-      (0xA0B2889E, 0xA0B29A4E), (0xA0B2A378, 0xA0B2A37A)]),
+     [(0xA06D7C4E, 0xA06D7C4E), (0xA06D7CF2, 0xA06D7CF2), (0xA06D9AB6, 0xA06D9ADC)]),
     ('Tab bar',
      'Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68 size 104x20 at '
      'x 14, at the top of the main area.',
@@ -171,7 +170,7 @@ SECTIONS = [
     ('Other screens with a 240 px width or the EL71 main area',
      'RECTs and widths found by comparing with the matching S68 code (main area bottom 153, x2 131, '
      'right edge line, centring width).',
-     [(0xA0639AE0, 0xA0639AE0), (0xA0790A5C, 0xA0790A68), (0xA0A863CC, 0xA0A863D4), (0xA09A2F9A, 0xA09A3176)]),
+     [(0xA0639AE0, 0xA0639AE0), (0xA0790A5C, 0xA0790A68), (0xA0A863CC, 0xA0A863D4)]),
     ('Line gaps in the editor (contact entry form)',
      'Text lines get a gap below them from two places. The editor (A0AFB6B4) writes a line-gap control '
      'code (0xE029 + value, read by A09550BE) after each item: EL71 6, or 10 for item type 1; S68 has the '
@@ -338,10 +337,41 @@ SECTIONS = [
      'copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71\'s. The month and week views '
      'draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at '
      'S68\'s 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, '
-     'and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid.',
-     [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A74, 0xA0B2A7DC),
-      (0xA0B28758, 0xA0B2875E),
+     'and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. '
+     'The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views '
+     'start their rows at its top; these were EL71 56..287 and are 38..153.',
+     [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A4E, 0xA0B2A7DC),
+      (0xA0B28758, 0xA0B2875E), (0xA0B28C48, 0xA0B28C50),
       (0xA0B2B120, 0xA0B2B188)]),
+    ('Calendar month view: entries of the selected day',
+     'Under the month grid S68 lists the selected day (A04DC8B4): a holiday row if the day has one, then '
+     'the entries as "start-end description", 14 px rows from y 124 below the line at 123, at most 2 rows. '
+     'S75 does the same. EL71 (A0B28768) has the same code with its 240x320 values: rows from y 236, which '
+     'is below the SE89 screen, so the space under the grid stayed empty. x values are S68\'s, y values '
+     'S68 + 16; the SE89 main area ends where S68\'s does, so below the line at 139 there is room for one '
+     'row (140..153) and the list shows at most one row (the holiday row, or the first entry). The row '
+     'height is S68\'s 14 px, so the first row starts right under the line (S68 leaves 1 px). Font ids '
+     'stay EL71\'s as in the grid.',
+     [(0xA0B2879C, 0xA0B28A2E)]),
+    ('Organiser entry detail (calendar entry, task, reminder)',
+     'Opening a calendar entry or a task, and the ringing calendar reminder, show one view (items built by '
+     'A09A3762, laid out by A09A2FBA; S68 A0494DFA): date, times, category picture, description and alarm '
+     'line, each centred, one below the other. The layout puts the items from y 56 and spreads the height '
+     'left before y 286 (0xFF + 0x1F) evenly as gaps between them; if they do not fit, the description '
+     'gets half its height. With the EL71 values on the 176 px screen the 230 px of EL71 main area made '
+     'the gaps so large that the picture fell under the softkeys and the description and alarm line were '
+     'off the screen. S68 lays out the same items from y 22 to 152; SE89 uses y 38 (S68 + 16 for the icon '
+     'bar) to 152, where S68 ends too because the softkey bar is at the same y. The x values (centring '
+     'width, description width, the start - end time row, the empty item parked at the bottom right) are '
+     'S68\'s. The category picture comes from a big or a small picture set, chosen by whether the picture '
+     'and 5 text rows fit in the main area (EL71 231 px, S68 131); S68\'s value is used. '
+     'A task with a due date has six rows on S68 and S75 (date, time, priority, picture, description, '
+     'alarm), 129 px from the header to the softkeys with no gaps; in the 114 px of SE89 the free height '
+     'became negative, wrapped to a huge gap and every item was drawn below the screen (empty view). The '
+     'date and the time now share the first row ("2026-12-05 07:39", the format a calendar entry over '
+     'several days uses, A09A3676 with flags 0) instead of item 4 and item 5, so a task has the five rows '
+     'of a calendar entry. This is the one difference from S68 in this view.',
+     [(0xA09A2F80, 0xA09A330C), (0xA09A3822, 0xA09A3832)]),
     ('Screensaver',
      'The picture screensaver is centred in an EL71 area (0,0,240,286) from templates A08784B8.., so the '
      '132x176 theme picture was drawn at 54,55 and mostly off the screen; the area is the whole screen as '
