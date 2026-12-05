@@ -187,8 +187,14 @@ SECTIONS = [
      'same code with 1 and 4 (A092BE42). The text widget (A0A35A86) also sets a gap by font: 2 px for '
      'fonts 0/1, 6 px for fonts 4/5; S68 has the same widget without this step (A089ADD2 goes straight '
      'to the layout). In Contacts > New entry the rows were 43 px apart (label line 18, field line 25); '
-     'with the S68 values they are 31..32 px apart, S68 32.',
-     [(0xA0A35AAA, 0xA0A35AAE), (0xA0AFB6CE, 0xA0AFB6D2)]),
+     'with the S68 values they are 31..32 px apart, S68 32. The code applies to the line it is on. S68 '
+     'writes it before the newline that ends the item (label, code, value, newline: A092BE2C..A092BE76), '
+     'EL71 after it, at the start of the next line, so the label got no gap and the field the label\'s. '
+     'In one-field editors (Settings > Call settings > Divert > Set, "Divert to:") the field was 15 px '
+     'below the label, S68 19. The code and value now go at the index of that newline + 0 and + 1 instead '
+     'of + 1 and + 2, so before it, which gives the S68 text in memory and the S68 rows + 16: Divert field at '
+     '57 (S68 41), contact form labels 60, 92, 124 and the first field 76 (S68 44, 76, 108 and 60).',
+     [(0xA0A35AAA, 0xA0A35AAE), (0xA0AFB6B6, 0xA0AFB6DE)]),
     ('Contact detail view',
      'Contacts > (entry) shows the name, numbers and other fields as rows of a view (A0773592, layout '
      'A0773D32, row rects A07737xx, row measuring A07D00xx/A07D01xx/A0774010) with EL71 values in code: '

@@ -301,6 +301,8 @@
 0A35AAE: 0621 0021 ; 6 -> 0: text widget line gap for fonts 4/5 (S68: no gap)
 0AFB6CE: 0620 0120 ; 6 -> 1: editor item line gap (0xE029 code) (S68 A092BE42)
 0AFB6D2: 0A20 0420 ; 10 -> 4: editor item line gap (0xE029 code), item type 1 (S68 A092BE46)
+0AFB6B6: 0130 0030 ; 1 -> 0: editor item line gap: 0xE029 code at the newline ending the item + 1 -> + 0, so before it (S68 A092BE32 writes code, value, newline)
+0AFB6DE: 0230 0130 ; 2 -> 1: editor item line gap: its value at the newline + 2 -> + 1
 077360E: FF22 9922 ; 255 -> 153: contact view: area y2 0xFF+0x20 -> 153
 0773610: 2032 0032 ; 32 -> 0: 
 0773614: 4E22 3A22 ; 78 -> 58: contact view: area y1 78 -> below the tab bar

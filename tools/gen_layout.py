@@ -454,6 +454,9 @@ def code_sites(L):
         (0xA0A35AAE, 6, 0, 'text widget line gap for fonts 4/5 (S68: no gap)'),
         (0xA0AFB6CE, 6, 1, 'editor item line gap (0xE029 code) (S68 A092BE42)'),
         (0xA0AFB6D2, 10, 4, 'editor item line gap (0xE029 code), item type 1 (S68 A092BE46)'),
+        (0xA0AFB6B6, 1, 0, 'editor item line gap: 0xE029 code at the newline ending the item + 1 -> + 0, so '
+         'before it (S68 A092BE32 writes code, value, newline)'),
+        (0xA0AFB6DE, 2, 1, 'editor item line gap: its value at the newline + 2 -> + 1'),
         # contact detail view (A0773xxx/A07D0xxx): EL71 rows from y 95 (main area + 32 px tab bar + 7), x 8..231
         (0xA077360E, 0xFF, main[3], 'contact view: area y2 0xFF+0x20 -> 153'),
         (0xA0773610, 0x20, 0, ''),
