@@ -18,6 +18,13 @@
 ;  ldr r1,[sp,#4]; lsrs r1,#16; cmp r7,r1; blt +2; adds r1,r7,#0  ; y = max(y, popup y1)
 ;  asrs r0,r6,#31; mvns r0,r0; ands r0,r6                         ; x = max(x, 0)
 095F7CC: 0020011C002F00DB391C002E00DB301C 0199090C8F4200DB391CF017C0433040
+;The clamp is only for the options popup picture (type 4, theme slot 6). The feedback popup picture
+;(type 3, slot 7) stays centred on the popup with y >= 0, as on S68: its frame lies between empty rows,
+;and the popups without a header (small popup RECT) are as large as the inside of the frame, so the
+;picture is taller than the popup. The type 3 branch writes 7 over the rect's x1/y1 on the stack,
+;which the clamp above then reads as y1 = 0.
+;  movs r0,#6; cmp r5,#3; bne +2; movs r0,#7; str r0,[sp,#4]
+095F79C: 032D01D1072000E00620 0620032D01D107200190
 ;
 ;Icon bar background: 132x176 themes have no statusbar pictures, so the icon bar was filled white
 ;(palette colour 0x67) over dark themes. The icon bar takes the top of the headline picture of the same

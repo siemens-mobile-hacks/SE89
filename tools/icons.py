@@ -48,9 +48,10 @@ EXCLUDE = {1545, 1546, 1610, 1637, 1641}
 # Pairs the similarity cannot find because the art differs: the editor input mode indicators (pen/T9 +
 # Abc/abc/123/...), the 'next character' arrows and the character counter bars. EL71 1261..1305 are S75
 # 1303..1347 in the same order; EL71 1306/1307 (T9 Pinyin simplified/traditional) have one S75 picture
-# (1348, T9 Pinyin), then EL71 1308..1315 are S75 1348..1355.
+# (1348, T9 Pinyin), then EL71 1308..1317 are S75 1348..1357; 1316/1317 are the error (red X) and
+# warning (red !) feedback icons, EL71 58 px wide art that, scaled to 32 px, touched the popup text.
 MANUAL = {**{i: i + 42 for i in range(1261, 1306)}, 1306: 1348, 1307: 1348,
-          **{i: i + 40 for i in range(1308, 1316)}}
+          **{i: i + 40 for i in range(1308, 1318)}}
 # My stuff folders (EL71 flat art, S75 3D art: low similarity): 1033 folder in two-line lists, S75 open
 # folder; 951 My stuff header folder, S75 header folder.
 MANUAL.update({1033: 1063, 951: 983})

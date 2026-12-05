@@ -443,11 +443,15 @@ def data_sites(L):
          'full-width popup RECT for them): S68 full-width 0,25,131,150, top moved below the icon bar. The header '
          'title and its theme band are drawn at the top of this rect (EL71 60 = the 0,60,239,91 header): with '
          'the S68 popup RECT 6,58,125,133 the band was drawn under the title, over the first symbol row'),
-        (0xA0C429DC, [10, 71, 229, 240], list(L['main']),
+        (0xA0C429DC, [10, 71, 229, 240], [0, L['main'][1] + 18, 131, L['main'][3] - 18],
          'STD_GUI_DEFINITIONS small popup RECT (EL71 only; popups without a header: wait, keypad locked, '
-         'media player wait). The whole main area as the S68 wait popup: the 132x116 theme popup picture '
-         'is centred on it (frame at y 53..138) and the white fill of the wait popup covers the main area; '
-         'with 6,46,125,144 the fill was 12 px narrower than the picture and the frame hung below the popup'),
+         'media player wait, Java permission prompts). The S68 popup RECT 6,42,125,133 is 3 px inside the '
+         'frame of the theme popup picture centred on it (frame lines 39 and 136). The SE89 popup picture is '
+         'centred on the main area (frame lines 53 and 138), so the rect is 0,56,131,135, which has the same '
+         'centre (and the picture stays there, see 20_themes_132x176). With the whole main area the text of the '
+         'Java permission prompts started at y 39, on the transparent top rows of the picture above the frame; '
+         'EL71 pictures have no such margins. The width stays 132: the wait popup places its icon box from '
+         'the popup left edge, at x 6 it was 6 px right of the S68 position'),
         (0xA0C429EC, [0, 60, 239, 283], [0, 25 + ib, 131, 150],
          'STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150)'),
         (0xA0C42B68, [8], [11], 'list style (S68 A0A15468)'),
@@ -583,15 +587,15 @@ def media_wait_sites():
     (85,31,121,186), progress bar (5,149,214,164) and two rects under it. In the 119x98 SE89 popup the
     hourglass was right-aligned and the progress bar below the popup. Laid out as on S75: text at the
     top, the hourglass centred under it, the progress bar near the bottom. The positions were made for
-    the 119x98 popup at 6,46; the popup is now the whole main area (0,38), so they are moved by 6,8 to
-    stay where they were on the screen.
+    the 119x98 popup at 6,46; the popup is now 0,56 (see the small popup RECT), so they are moved to
+    stay where they were on the screen (the text 2 px lower, at the popup top).
     """
     import struct
-    rects = [(0xA08B47B4, (5, 5, 214, 129), (9, 16, 122, 53), 'text'),
-             (0xA08B47D0, (3, 164, 53, 179), (8, 98, 35, 105), 'left rect under the bar'),
-             (0xA08B47EC, (169, 164, 219, 179), (96, 98, 125, 105), 'right rect under the bar'),
-             (0xA08B4808, (85, 31, 121, 186), (47, 28, 83, 79), 'hourglass animation (the picture is drawn 29 px below the rect top)'),
-             (0xA08B4818, (5, 149, 214, 164), (12, 81, 119, 97), 'progress bar')]
+    rects = [(0xA08B47B4, (5, 5, 214, 129), (9, 0, 122, 35), 'text'),
+             (0xA08B47D0, (3, 164, 53, 179), (8, 80, 35, 87), 'left rect under the bar'),
+             (0xA08B47EC, (169, 164, 219, 179), (96, 80, 125, 87), 'right rect under the bar'),
+             (0xA08B4808, (85, 31, 121, 186), (47, 10, 83, 61), 'hourglass animation (the picture is drawn 29 px below the rect top)'),
+             (0xA08B4818, (5, 149, 214, 164), (12, 63, 119, 79), 'progress bar')]
     return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
              f'media player wait popup: {w} {o} -> {n}') for a, o, n, w in rects]
 

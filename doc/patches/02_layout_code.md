@@ -966,19 +966,19 @@ SE89 shows the EL71 240x130 world maps scaled to 132x72 (pictures 1606..1643, al
 
 ## Media player "Refreshing database" popup
 
-The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with children from a template at A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar at y 149. In the SE89 popup the hourglass was against the right edge and the progress bar under the popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); the hourglass picture is drawn 29 px below its rect top, so the rect starts higher. The positions are relative to the popup, which is now the whole main area (0,38) instead of 6,46, so they are 6,8 more than in that layout and the children stay where they were on the screen.
+The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with children from a template at A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar at y 149. In the SE89 popup the hourglass was against the right edge and the progress bar under the popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); the hourglass picture is drawn 29 px below its rect top, so the rect starts higher. The positions are relative to the popup, which is now 0,56 (the inside of the theme popup frame, see GUI definitions) instead of 6,46, so they are -6 and +10 more than in that layout and the children stay where they were on the screen (the text 2 px lower, at the popup top).
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A08B47B4 | 05000500d6008100 | 090010007a003500 | media player wait popup: text (5, 5, 214, 129) -> (9, 16, 122, 53) |
-| A08B47D0 | 0300a4003500b300 | 0800620023006900 | media player wait popup: left rect under the bar (3, 164, 53, 179) -> (8, 98, 35, 105) |
-| A08B47EC | a900a400db00b300 | 600062007d006900 | media player wait popup: right rect under the bar (169, 164, 219, 179) -> (96, 98, 125, 105) |
-| A08B4808 | 55001f007900ba00 | 2f001c0053004f00 | media player wait popup: hourglass animation (the picture is drawn 29 px below the rect top) (85, 31, 121, 186) -> (47, 28, 83, 79) |
-| A08B4818 | 05009500d600a400 | 0c00510077006100 | media player wait popup: progress bar (5, 149, 214, 164) -> (12, 81, 119, 97) |
+| A08B47B4 | 05000500d6008100 | 090000007a002300 | media player wait popup: text (5, 5, 214, 129) -> (9, 0, 122, 35) |
+| A08B47D0 | 0300a4003500b300 | 0800500023005700 | media player wait popup: left rect under the bar (3, 164, 53, 179) -> (8, 80, 35, 87) |
+| A08B47EC | a900a400db00b300 | 600050007d005700 | media player wait popup: right rect under the bar (169, 164, 219, 179) -> (96, 80, 125, 87) |
+| A08B4808 | 55001f007900ba00 | 2f000a0053003d00 | media player wait popup: hourglass animation (the picture is drawn 29 px below the rect top) (85, 31, 121, 186) -> (47, 10, 83, 61) |
+| A08B4818 | 05009500d600a400 | 0c003f0077004f00 | media player wait popup: progress bar (5, 149, 214, 164) -> (12, 63, 119, 79) |
 
 ## Wait popup icon box
 
-Icon popups built by A0A2F94A take their icon box {w, h} from +0x120 of a popup style. In all nine styles it is the EL71 58x154. The wait popup (A0958BB2: Settings > Network > Network info, styles A0C41E2C / A0C41D04) centres the box on the popup, so in the 116 px SE89 main area it reached y 171: its background was a dim box over the left softkey, the 4-ball animation stuck out of the popup frame and "Please wait" wrapped in the 50 px left next to the box. 32x80 is the feedback dialog box width and the S68 box height (the animation is 78 px); the text follows at x 43 as on S68. The popup itself is the small popup RECT, now the whole main area (see GUI definitions).
+Icon popups built by A0A2F94A take their icon box {w, h} from +0x120 of a popup style. In all nine styles it is the EL71 58x154. The wait popup (A0958BB2: Settings > Network > Network info, styles A0C41E2C / A0C41D04) centres the box on the popup, so in the 116 px SE89 main area it reached y 171: its background was a dim box over the left softkey, the 4-ball animation stuck out of the popup frame and "Please wait" wrapped in the 50 px left next to the box. 32x80 is the feedback dialog box width and the S68 box height (the animation is 78 px); the text follows at x 43 as on S68. The popup itself is the small popup RECT, 0,56,131,135 (see GUI definitions): the box fills its height.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
@@ -1161,13 +1161,13 @@ The picture screensaver is centred in an EL71 area (0,0,240,286) from templates 
 
 ## GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs
 
-The firmware's table of GUI metrics: margins, popup RECTs, list style paddings and item width, bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops moved below the icon bar. The list style's last three values are EL71-only right margins. EL71 gives popups with a header its first popup RECT and S68 its full-width one (A095ECDC, S68 A0803B8E), so the first EL71 RECT takes the S68 full-width values.
+The firmware's table of GUI metrics: margins, popup RECTs, list style paddings and item width, bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops moved below the icon bar. The list style's last three values are EL71-only right margins. EL71 gives popups with a header its first popup RECT and S68 its full-width one (A095ECDC, S68 A0803B8E), so the first EL71 RECT takes the S68 full-width values. Popups without a header get the EL71-only small popup RECT; like the S68 popup RECT it is the inside of the frame of the theme popup picture, which is centred on it and drawn over the empty rows around the frame (20_themes_132x176). Feedback dialogs centre their content in it; text popups (Java permission prompts, A0AF0A00 with the scroll-text GUI A0AFF922) start their text at its top.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
 | A0C429AC | 6,3,4,2000,6,4 | 4,2,4,2000,8,4 | STD_GUI_DEFINITIONS margins (S68 A0A152D4) |
 | A0C429CC | 10,60,229,283 | 0,41,131,150 | STD_GUI_DEFINITIONS popup RECT, used by popups with a header (A095ECDC; S68 A0803B8E uses its full-width popup RECT for them): S68 full-width 0,25,131,150, top moved below the icon bar. The header title and its theme band are drawn at the top of this rect (EL71 60 = the 0,60,239,91 header): with the S68 popup RECT 6,58,125,133 the band was drawn under the title, over the first symbol row |
-| A0C429DC | 10,71,229,240 | 0,38,131,153 | STD_GUI_DEFINITIONS small popup RECT (EL71 only; popups without a header: wait, keypad locked, media player wait). The whole main area as the S68 wait popup: the 132x116 theme popup picture is centred on it (frame at y 53..138) and the white fill of the wait popup covers the main area; with 6,46,125,144 the fill was 12 px narrower than the picture and the frame hung below the popup |
+| A0C429DC | 10,71,229,240 | 0,56,131,135 | STD_GUI_DEFINITIONS small popup RECT (EL71 only; popups without a header: wait, keypad locked, media player wait, Java permission prompts). The S68 popup RECT 6,42,125,133 is 3 px inside the frame of the theme popup picture centred on it (frame lines 39 and 136). The SE89 popup picture is centred on the main area (frame lines 53 and 138), so the rect is 0,56,131,135, which has the same centre (and the picture stays there, see 20_themes_132x176). With the whole main area the text of the Java permission prompts started at y 39, on the transparent top rows of the picture above the frame; EL71 pictures have no such margins. The width stays 132: the wait popup places its icon box from the popup left edge, at x 6 it was 6 px right of the S68 position |
 | A0C429EC | 0,60,239,283 | 0,41,131,150 | STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150) |
 | A0C42B68 | 8 | 11 | list style (S68 A0A15468) |
 | A0C42B78 | 4,6,6,6,6,6,4,4,1,0,2,0,232,1,4,10,8,10 | 3,3,3,8,6,8,2,2,1,0,1,0,116,1,4,8,6,8 | list style paddings (S68 A0A15478), top margin is read at +0x30 by A095E7A4; +0x38 is the fixed list height of menus with flag 0x8000 (A095B2F8, e.g. Vibration, Profiles > Change sett.): EL71 232 = its main area 56..287, S68 130; SE89 main area 38..153 = 116, with 130 the gap between rows was spread over 14 px too many and the last row ran under the softkeys; the last three are EL71-only right margins (+0x44/48/4C), S68 uses the left ones (+0x14/18/1C) |

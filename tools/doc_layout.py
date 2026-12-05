@@ -226,8 +226,9 @@ SECTIONS = [
      'at y 149. In the SE89 popup the hourglass was against the right edge and the progress bar under the '
      'popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); '
      'the hourglass picture is drawn 29 px below its rect top, so the rect starts higher. The positions are '
-     'relative to the popup, which is now the whole main area (0,38) instead of 6,46, so they are 6,8 more '
-     'than in that layout and the children stay where they were on the screen.',
+     'relative to the popup, which is now 0,56 (the inside of the theme popup frame, see GUI definitions) '
+     'instead of 6,46, so they are -6 and +10 more than in that layout and the children stay where they were '
+     'on the screen (the text 2 px lower, at the popup top).',
      [(0xA08B47B4, 0xA08B4820)]),
     ('Wait popup icon box',
      'Icon popups built by A0A2F94A take their icon box {w, h} from +0x120 of a popup style. In all nine '
@@ -236,7 +237,7 @@ SECTIONS = [
      'its background was a dim box over the left softkey, the 4-ball animation stuck out of the popup frame '
      'and "Please wait" wrapped in the 50 px left next to the box. 32x80 is the feedback dialog box width and '
      'the S68 box height (the animation is 78 px); the text follows at x 43 as on S68. The popup itself is '
-     'the small popup RECT, now the whole main area (see GUI definitions).',
+     'the small popup RECT, 0,56,131,135 (see GUI definitions): the box fills its height.',
      [(a, a) for a in (0xA084F51C, 0xA084F644, 0xA0879ED0, 0xA0C41E24, 0xA0C41F4C, 0xA0C4229C, 0xA0C8D8C4,
                        0xA0CBC1AC, 0xA0CBD364)]),
     ('"Keypad locked" message',
@@ -312,7 +313,11 @@ SECTIONS = [
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '
      'moved below the icon bar. The list style\'s last three values are EL71-only right margins. EL71 '
      'gives popups with a header its first popup RECT and S68 its full-width one (A095ECDC, S68 A0803B8E), '
-     'so the first EL71 RECT takes the S68 full-width values.',
+     'so the first EL71 RECT takes the S68 full-width values. Popups without a header get the EL71-only '
+     'small popup RECT; like the S68 popup RECT it is the inside of the frame of the theme popup picture, '
+     'which is centred on it and drawn over the empty rows around the frame (20_themes_132x176). Feedback '
+     'dialogs centre their content in it; text popups (Java permission prompts, A0AF0A00 with the '
+     'scroll-text GUI A0AFF922) start their text at its top.',
      [(0xA0C429AC, 0xA0C42C2C), (0xA0C5E1D8, 0xA0C5E1F8)]),
     ('Idle screen row tables',
      'Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows.',

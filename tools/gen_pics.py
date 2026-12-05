@@ -89,11 +89,11 @@ def pick_type(img, typ):
     return 0x8A if ((a > 0) & (a < 255)).any() else typ
 
 
-# Feedback dialog icons (information, question, warning, ...; 26x87 or 32x85 with the picture in the
+# Feedback dialog icons (1316 error, 1317 warning, 1320.. information, question, ...; 26x87 or 32x85 with the picture in the
 # middle 48 rows): the dialog content is as high as the icon, and with 85 rows it scrolled in the
 # 58 px content area of the SE89 popup (Stopwatch "Save changes?"). They are cut to FEEDBACK_H rows
 # around the picture; the icon box (02_layout_code A0A2FA06) has the same height.
-FEEDBACK = range(1320, 1328)
+FEEDBACK = (1316, 1317, *range(1320, 1328))
 FEEDBACK_H = 52
 
 
