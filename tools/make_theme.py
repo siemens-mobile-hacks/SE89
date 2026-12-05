@@ -279,7 +279,7 @@ def jpeg(data, size):
     return buf.getvalue()
 
 
-def from_240x320(files, cfg, main_h, tab):
+def from_240x320(files, cfg, main_h, tab, ib):
     """Convert the pictures of a 240x320 theme to 132x176; returns the new config.spc."""
     res = dict(re.findall(r'<res name="([^"]+)"\s+src="([^"]+)"', cfg))
 
@@ -324,6 +324,14 @@ def from_240x320(files, cfg, main_h, tab):
     for name in ('wait_animation', 'pin_input_animation'):
         if name in res:
             files[res[name]] = gif(files[res[name]], fit(name, 32, 80))
+    # The icon bar draws the top ib rows of the fullscreen headline (20_themes_132x176), the header the
+    # standard one. Those rows get the theme's own statusbar, so that the line along the top of the
+    # headline (DeepBlue: cyan) is drawn only at the header top, between it and the icon bar, as on EL71.
+    hf = 'background_picture_headline_fullscreen'
+    if 'statusbar_fullscreen' in res and hf in res:
+        head = load(files[res[hf]])
+        head.paste(frame(load(files[res['statusbar_fullscreen']]), (W, ib)), (0, 0))
+        files[res[hf]] = png(head)
     # the statusbar pictures are made from the headline below, as for 132x176 themes
     for name in ('statusbar_standard', 'statusbar_fullscreen'):
         if name in res:
@@ -356,7 +364,7 @@ def convert(data, flash, ib=16, hdr=22, sk=22, tab=20):
     main_h = 176 - sk - hdr - ib
     big = re.search(r'name="Resolution:"\s+content="240x320', cfg) is not None
     if big:
-        cfg = from_240x320(files, cfg, main_h, tab)
+        cfg = from_240x320(files, cfg, main_h, tab, ib)
     head = re.search(r'name="background_picture_headline_(?:fullscreen|default)"\s+src="([^"]+)"', cfg).group(1)
     bar = subprocess.run(['convert', 'png:-', '-crop', f'132x{ib}+0+0', '+repage', *PNG_OUT],
                          input=files[head], capture_output=True, check=True).stdout

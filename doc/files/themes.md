@@ -44,8 +44,8 @@ Every picture gets the size the S75 themes use, the backgrounds the size of the 
 
 | resource | EL71 | SE89 | how |
 |---|---|---|---|
-| headline, bottom (softkey) bars | 240x32 | 132x22 | 2 px top line -> 1 px, the flat rest stretched |
-| statusbar | 240x24 | 132x16 | dropped and made from the headline as for 132x176 themes (the icon bar draws the headline anyway) |
+| headline, bottom (softkey) bars | 240x32 | 132x22 | 2 px top line -> 1 px, the flat rest stretched; the top 16 rows of the fullscreen headline are the statusbar (below) |
+| statusbar | 240x24 | 132x16 | drawn into the top of the fullscreen headline, which the icon bar draws (see below); the statusbar resources are then made from that headline as for 132x176 themes |
 | body | 240x232 | 132x116 | 2 px top line -> 1 px; the photo keeps its aspect ratio and is cut |
 | tab body | 240x232 | 132x116 | dark tab strip 31 -> 20 rows (the tab height), its line 1 px below it, photo cut |
 | options popup | 240x232 | 132x116 | lines 1 px, title strip 32 -> 19 rows (with its lines the 21 rows of the popup title, 38..58), body photo cut, bottom line |
@@ -60,6 +60,17 @@ Every picture gets the size the S75 themes use, the backgrounds the size of the 
 | switch on/off, net search, screensaver | 240x320 | 132x176 | every frame scaled |
 | wait / PIN animation | 44x145, 58x154 | 24x80, 30x80 | fit into the 32x80 icon box of the wait popup (the PIN screen was not checked) |
 | feedback icons | (EL71 defaults) | 32x85 | EL71 defaults from the flash at 55 %, as for the S68 themes |
+
+**Icon bar.** The firmware draws the icon bar from the top 16 rows of a headline picture
+(`doc/patches/20_themes_132x176.md`): in the screens with a header it is the fullscreen headline
+(`background_picture_headline_fullscreen`), while the header draws the standard one from its own top.
+A theme whose headline pictures are 22 px headlines alone (DeepBlue: a cyan 1 px line, then dark blue)
+had that line along the top of the screen as well as at the header top. `make_theme.py` puts the
+theme's own `statusbar_fullscreen` (DeepBlue: dark blue, no line), scaled to 132x16, into the top 16
+rows of the fullscreen headline, so the icon bar is plain and the cyan line separates it from the
+header, as on EL71 (black statusbar, line at the top of the header). The idle screen draws no icon
+bar background (wallpaper), as on EL71. Checked with a theme whose headline and statusbar pictures
+were coloured by row: icon bar = fullscreen headline rows 0..15, header = standard headline rows 0..21.
 
 Lines are found on the middle row and column of a picture (runs of 1-4 pixels of a colour that
 differs from the inside) or as rows of one colour that stand out from the rows next to them, and
