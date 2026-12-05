@@ -654,7 +654,8 @@ def insn_sites():
          '(S68 A04B113A)'),
         (0xA0191848, 0x053F, 0x04BF, 'Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)'),
         (0xA019185C, 0x2103, 0x2101, 'Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)'),
-        (0xA0191868, 0x3818, 0x3808, 'Openwave dialog text width W - 24 -> W - 8'),
+        (0xA0191868, 0x3818, 0x380C, 'Openwave dialog text width W - 24 -> W - 12 (S68 sets none; with W - 8 '
+         '"Are you sure you" fit on one line up to x 129, S68 wraps it before "you")'),
         (0xA0191872, 0x201D, 0x200D, 'Openwave dialog icon box width 58.0 -> 26.0 (S68 A015A248)'),
         (0xA0191878, 0x204D, 0x2057, 'Openwave dialog icon box height 154.0 -> 87.0 (S68 A015A24E) ...'),
         (0xA019187A, 0x0440, 0x0400, '... lsls #17 -> #16'),
