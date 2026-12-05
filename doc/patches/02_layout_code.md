@@ -1063,6 +1063,25 @@ The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) la
 | A0A2582C | 681A | 2205 | symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like S68 (A088AC78: its font 5) |
 | A0A25832 | 681A | 2205 | symbol table cursor font: ldr r2,[r3] -> movs r2,#5 |
 
+## Scrollbars of lists and text views
+
+One scrollbar widget (draw A0A34400, S68 A0899594: the same code) is shared by menus and lists, text views, the symbol table, the contact view and the scrolling text screen. EL71 draws its track 2 px wide at x + 1 and its thumb 4 px wide from x, in a 4 px column at the right of the view; S68 draws a 1 px track at x + 1 and a 3 px thumb in a 3 px column. With the EL71 widths the SE89 lists had the track at x 129..130 and the thumb at 128..131 (S68 130 and 129..131). The draw code takes the S68 widths, and each view that places the scrollbar at x2 - 3 (4 px) or x2 - 4 puts it at the S68 x2 - 2 or x2 - 3; where the view narrows its content for the scrollbar it is narrowed by the S68 amount (3 instead of 4 px). Menus and lists do not narrow their rows for it (the selection ends at x 125 with or without one, as on S68). The contact view takes its scrollbar RECT from a template (see the contact view section); with the S68 widths it draws the S68 bar there.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0A3450C | 3 | 2 | scrollbar thumb x2 = x + 3 -> + 2 (S68 A089967E) |
+| A0A34534 | 3 | 2 | scrollbar thumb inner x2 = x + 3 -> + 2 (S68 A08996A6) |
+| A0961DF8 | 4 | 3 | text view: text x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A0806946) |
+| A0961E18 | 3 | 2 | text view: scrollbar x = x2 - 3 -> - 2 (S68 A0806966) |
+| A0A25A58 | 4 | 3 | symbol table: grid x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A088AEA4) |
+| A0A25988 | 3 | 2 | symbol table: scrollbar x = x2 - 3 -> - 2 (S68 A088ADD4) |
+| A0A2DE7C | 4 | 3 | A0A2DDxx view: content x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A0893080) |
+| A0A2DEC4 | 4 | 3 | A0A2DDxx view: scrollbar x = x2 - 4 -> - 3 (S68 A08930C8) |
+| A0B0007C | 4 | 3 | scrolling text screen (A0AFF434): text width = w - 4 -> - 3 next to its scrollbar (S68 A0930B2A) |
+| A0B0051E | 3 | 2 | scrolling text screen: scrollbar x = x2 - 3 -> - 2 (S68 A0930FBC) |
+| A0A344D6 | 1C72 | 1C32 | scrollbar track x2 = x1 + 1 -> x1: adds r2,r6,#1 -> adds r2,r6,#0, a 1 px track (S68 A089964C: adds r2,r0,#0) |
+| A095BCCC | 1ED9 | 1E99 | menu/list scrollbar x = x2 - 3 -> x2 - 2: subs r1,r3,#3 -> subs r1,r3,#2 (S68 A0800C10) |
+
 ## Calendar month, week and day views
 
 The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's. The month and week views draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at S68's 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views start their rows at its top; these were EL71 56..287 and are 38..153.

@@ -144,6 +144,16 @@
 0A25B26: 0338 0138 ; 3 -> 1: symbol table: cell y2 = top + row pitch - 3 -> - 1; the 15 px font fills the 15 px rows, with - 3 its glyphs were cut at the bottom
 0A2593C: 0138 0038 ; 1 -> 0: symbol table: columns = rect width / (5/6 font height) - 1 -> - 0: 10 columns as on S68 (A088AD88 has no - 1), so the 50 symbols fit in 5 rows
 0A25984: 2032 1332 ; 32 -> 19: symbol table: scroll bar top = rect y1 + 32 (EL71 title) -> + 19, the grid top (S68 A088ADCC: no title in its offset)
+0A3450C: 0332 0232 ; 3 -> 2: scrollbar thumb x2 = x + 3 -> + 2 (S68 A089967E)
+0A34534: 0332 0232 ; 3 -> 2: scrollbar thumb inner x2 = x + 3 -> + 2 (S68 A08996A6)
+0961DF8: 0438 0338 ; 4 -> 3: text view: text x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A0806946)
+0961E18: 0339 0239 ; 3 -> 2: text view: scrollbar x = x2 - 3 -> - 2 (S68 A0806966)
+0A25A58: 0438 0338 ; 4 -> 3: symbol table: grid x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A088AEA4)
+0A25988: 0339 0239 ; 3 -> 2: symbol table: scrollbar x = x2 - 3 -> - 2 (S68 A088ADD4)
+0A2DE7C: 0438 0338 ; 4 -> 3: A0A2DDxx view: content x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A0893080)
+0A2DEC4: 0439 0339 ; 4 -> 3: A0A2DDxx view: scrollbar x = x2 - 4 -> - 3 (S68 A08930C8)
+0B0007C: 0438 0338 ; 4 -> 3: scrolling text screen (A0AFF434): text width = w - 4 -> - 3 next to its scrollbar (S68 A0930B2A)
+0B0051E: 0339 0239 ; 3 -> 2: scrolling text screen: scrollbar x = x2 - 3 -> - 2 (S68 A0930FBC)
 00B3D76: 0D22 0F22 ; 13 -> 15: Openwave symbol picker cell width 26.0 -> 15.0 (S68 A00B2106) ...
 00B3D7C: 0F22 0922 ; 15 -> 9: Openwave symbol picker cell height 30.0 -> 18.0 (9 << 17, S68 A00B210C)
 00B379A: 0121 0321 ; 1 -> 3: Openwave symbol picker x 16.0 -> 3.0 ...
@@ -866,6 +876,8 @@
 0375A10: 14 00 ; memory assistant tabs: line under the tabs, second tab selected: x f2d + f29 + 20 -> + 0 20 -> 0
 0375B7E: 0A 01 ; memory assistant tabs: list top f1c (23) + 10 -> + 1: 24 px under the screen top as S75 (A07D053F: f1b) 10 -> 1
 0897EA0: 0D006700E0008000 07004A007A005800 ; progress popup bar template RECT (13, 103, 224, 128) -> (7, 74, 122, 88) (S68 A0416A14 7,58,122,72 + icon bar)
+0A344D6: 721C 321C ; scrollbar track x2 = x1 + 1 -> x1: adds r2,r6,#1 -> adds r2,r6,#0, a 1 px track (S68 A089964C: adds r2,r0,#0)
+095BCCC: D91E 991E ; menu/list scrollbar x = x2 - 3 -> x2 - 2: subs r1,r3,#3 -> subs r1,r3,#2 (S68 A0800C10)
 0A19204: 7047 8369 ; surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)
 05C2A44: 0001 4143 ; icon bar middle icons: lsls r0,r0,#4 -> muls r1,r0 (r1 = 14n)
 05C2A46: 091A 4439 ; icon bar middle icons: subs r1,r1,r0 -> subs r1,#68

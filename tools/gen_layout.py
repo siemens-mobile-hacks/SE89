@@ -265,6 +265,19 @@ def code_sites(L):
          'S68 (A088AD88 has no - 1), so the 50 symbols fit in 5 rows'),
         (0xA0A25984, 0x20, 19, 'symbol table: scroll bar top = rect y1 + 32 (EL71 title) -> + 19, the grid top '
          '(S68 A088ADCC: no title in its offset)'),
+        # scrollbar widget (draw A0A34400, S68 A0899594): thumb x..x+3 -> x..x+2; its 3 px column at the
+        # right of every view that has one (S68 values)
+        (0xA0A3450C, 3, 2, 'scrollbar thumb x2 = x + 3 -> + 2 (S68 A089967E)'),
+        (0xA0A34534, 3, 2, 'scrollbar thumb inner x2 = x + 3 -> + 2 (S68 A08996A6)'),
+        (0xA0961DF8, 4, 3, 'text view: text x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A0806946)'),
+        (0xA0961E18, 3, 2, 'text view: scrollbar x = x2 - 3 -> - 2 (S68 A0806966)'),
+        (0xA0A25A58, 4, 3, 'symbol table: grid x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A088AEA4)'),
+        (0xA0A25988, 3, 2, 'symbol table: scrollbar x = x2 - 3 -> - 2 (S68 A088ADD4)'),
+        (0xA0A2DE7C, 4, 3, 'A0A2DDxx view: content x2 = x2 - 4 -> - 3 next to its scrollbar (S68 A0893080)'),
+        (0xA0A2DEC4, 4, 3, 'A0A2DDxx view: scrollbar x = x2 - 4 -> - 3 (S68 A08930C8)'),
+        (0xA0B0007C, 4, 3, 'scrolling text screen (A0AFF434): text width = w - 4 -> - 3 next to its scrollbar '
+         '(S68 A0930B2A)'),
+        (0xA0B0051E, 3, 2, 'scrolling text screen: scrollbar x = x2 - 3 -> - 2 (S68 A0930FBC)'),
         # Openwave symbol picker (* in the SMS editor; grid picker A00B3726, S68 A00B1ADA)
         (0xA00B3D76, 0x0D, 0x0F, 'Openwave symbol picker cell width 26.0 -> 15.0 (S68 A00B2106) ...'),
         (0xA00B3D7C, 0x0F, 9, 'Openwave symbol picker cell height 30.0 -> 18.0 (9 << 17, S68 A00B210C)'),
@@ -585,6 +598,10 @@ def data_sites(L):
 def insn_sites():
     """(EL71 address, EL71 halfword, new halfword, comment): Thumb instructions that are not imm8 ones."""
     return [
+        (0xA0A344D6, 0x1C72, 0x1C32, 'scrollbar track x2 = x1 + 1 -> x1: adds r2,r6,#1 -> adds r2,r6,#0, a 1 px '
+         'track (S68 A089964C: adds r2,r0,#0)'),
+        (0xA095BCCC, 0x1ED9, 0x1E99, 'menu/list scrollbar x = x2 - 3 -> x2 - 2: subs r1,r3,#3 -> subs r1,r3,#2 '
+         '(S68 A0800C10)'),
         # el71v45_fixes_for_s68_hardware.vkp made the surface getpixel return at once (reading the
         # 240x320 screen crashed); it then returns the surface address as the colour, which the list
         # and header tickers copy as their background (olive 0x9D00 from A8EA9D00). The screen

@@ -336,6 +336,20 @@ SECTIONS = [
      'scroll bar starts at the grid top instead of y1 + 32.',
      [(0xA0A2582C, 0xA0A25832), (0xA0A2593C, 0xA0A2593C), (0xA0A25984, 0xA0A25984), (0xA0A25A8A, 0xA0A25A8A),
       (0xA0A25B26, 0xA0A25B26)]),
+    ('Scrollbars of lists and text views',
+     'One scrollbar widget (draw A0A34400, S68 A0899594: the same code) is shared by menus and lists, text '
+     'views, the symbol table, the contact view and the scrolling text screen. EL71 draws its track 2 px '
+     'wide at x + 1 and its thumb 4 px wide from x, in a 4 px column at the right of the view; S68 draws a '
+     '1 px track at x + 1 and a 3 px thumb in a 3 px column. With the EL71 widths the SE89 lists had the '
+     'track at x 129..130 and the thumb at 128..131 (S68 130 and 129..131). The draw code takes the S68 '
+     'widths, and each view that places the scrollbar at x2 - 3 (4 px) or x2 - 4 puts it at the S68 '
+     'x2 - 2 or x2 - 3; where the view narrows its content for the scrollbar it is narrowed by the S68 '
+     'amount (3 instead of 4 px). Menus and lists do not narrow their rows for it (the selection ends at '
+     'x 125 with or without one, as on S68). The contact view takes its scrollbar RECT from a template '
+     '(see the contact view section); with the S68 widths it draws the S68 bar there.',
+     [(0xA0A344D6, 0xA0A344D6), (0xA0A3450C, 0xA0A3450C), (0xA0A34534, 0xA0A34534), (0xA095BCCC, 0xA095BCCC),
+      (0xA0961DF8, 0xA0961DF8), (0xA0961E18, 0xA0961E18), (0xA0A25988, 0xA0A25988), (0xA0A25A58, 0xA0A25A58),
+      (0xA0A2DE7C, 0xA0A2DE7C), (0xA0A2DEC4, 0xA0A2DEC4), (0xA0B0007C, 0xA0B0007C), (0xA0B0051E, 0xA0B0051E)]),
     ('Calendar month, week and day views',
      'The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew '
      'the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and '
