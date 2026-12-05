@@ -1318,6 +1318,14 @@ The firmware's table of GUI metrics: margins, popup RECTs, list style paddings a
 | A0C5E1E8 | 0,56,239,287 | 0,38,131,153 | main area RECT (S68 A0A2A508) |
 | A0C5E1F8 | 0,288,239,319 | 0,154,131,175 | softkey bar RECT (S68 A0A2A518) |
 
+## Scrolling text screen margin
+
+The scrolling text screen (redraw A0AFF434; Messages > Inst. message welcome text, Settings > Phone > Identity no. and other text pages) starts its text at a left margin from STD_GUI_DEFINITIONS +0x34 when its rect starts at x 0 (A0B0003A). EL71 has 0 there, S68 2 (+0x24 of its shorter table), so the text started at x 2 where S68 and S75 have x 4. The STD_GUI_DEFINITIONS margins at the start of the table are not read by this screen.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0C42A00 | 0 | 2 | STD_GUI_DEFINITIONS +0x34: left text margin of the scrolling text screen (A0AFF434) when its rect starts at x 0 (getter A09602BE, read by A0B0003A); S68 A0A15318 (+0x24, getter A0804EB2): 2 |
+
 ## Idle screen row tables
 
 Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows.

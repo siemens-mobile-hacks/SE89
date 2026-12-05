@@ -447,7 +447,14 @@ SECTIONS = [
      'which is centred on it and drawn over the empty rows around the frame (20_themes_132x176). Feedback '
      'dialogs centre their content in it; text popups (Java permission prompts, A0AF0A00 with the '
      'scroll-text GUI A0AFF922) start their text at its top.',
-     [(0xA0C429AC, 0xA0C42C2C), (0xA0C5E1D8, 0xA0C5E1F8)]),
+     [(0xA0C429AC, 0xA0C429FC), (0xA0C42A04, 0xA0C42C2C), (0xA0C5E1D8, 0xA0C5E1F8)]),
+    ('Scrolling text screen margin',
+     'The scrolling text screen (redraw A0AFF434; Messages > Inst. message welcome text, Settings > Phone '
+     '> Identity no. and other text pages) starts its text at a left margin from STD_GUI_DEFINITIONS +0x34 '
+     'when its rect starts at x 0 (A0B0003A). EL71 has 0 there, S68 2 (+0x24 of its shorter table), so '
+     'the text started at x 2 where S68 and S75 have x 4. The STD_GUI_DEFINITIONS margins at the start of '
+     'the table are not read by this screen.',
+     [(0xA0C42A00, 0xA0C42A00)]),
     ('Idle screen row tables',
      'Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows.',
      [(0xA0852B00, 0xA0852F00), (0xA0830830, 0xA08308E0)]),
