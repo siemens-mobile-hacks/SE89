@@ -1014,8 +1014,13 @@ def screensaver_sites():
               for a in (0xA0878508, 0xA0878524, 0xA0878540)]
     rects += [(a, (16, 291, 240, 319), (10, 161, 132, 175), 'operator name right of the icon')
               for a in (0xA087855C, 0xA0878578, 0xA0878594)]
-    return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
-             f'screensaver: {w} {o} -> {n}') for a, o, n, w in rects]
+    out = [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
+            f'screensaver: {w} {o} -> {n}') for a, o, n, w in rects]
+    # the two words after the font: EL71 0, 1, S68 (A04093E8..) and S75 (A043ACB8..) 1, 0
+    out += [(a + 12, '0000000001000000', '0100000000000000',
+             'screensaver: operator name text words after the font 0, 1 -> 1, 0 (S68/S75)')
+            for a in (0xA0878508, 0xA0878524, 0xA0878540, 0xA087855C, 0xA0878578, 0xA0878594)]
+    return out
 
 
 def media_bar_sites():
