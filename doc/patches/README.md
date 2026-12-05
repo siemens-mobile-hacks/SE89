@@ -42,5 +42,7 @@ documented in [doc/files](../files/):
 - [built-in theme](../files/builtin_theme.md): the "Standard" theme in `2:\Default\` at 132x176, its
   240x320 theme cache removed
 - [fak.pd](../files/fak.md): S68 key assignments (softkeys, joystick, keys 5/6, jokers, side keys) and one-key hints in the dialer (`SHOW_FUNCTION=1`), `2:\Default\PD\`
+- [Java apps](../files/java_apps.md): no files; the preinstalled Java apps start once the phone's date
+  is set to 2007
 
 When a patch changes, its file here changes with it.

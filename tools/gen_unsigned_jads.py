@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Write unsigned copies of the preinstalled EL71 Java apps' .jad files to ffs/Data.
+"""DEPRECATED, no longer run: write unsigned copies of the preinstalled EL71 Java apps' .jad files to ffs/Data.
 
   gen_unsigned_jads.py
+
+Since 2026-12-05 SE89 keeps the original signed jads: with the phone's date set to 2007 the
+certificate is valid and the apps install as trusted (doc/files/java_apps.md). The unsigned jads are
+no longer in ffs/ and build.py does not install them; this script is kept for reference only.
 
 The jads in SE89_initial.bin are signed with the "Siemens_mobile / Manufacturer Application Services"
 certificate, valid until 2014-02-20; the phone refuses to start them ("Installation failed.
@@ -10,7 +14,8 @@ untrusted. Everything else is kept: MIDlet-Permissions must equal the jar manife
 phone says "Application incorrect!".
 
 Download Assistant is left out: its manifest requires com.siemens.mp.drm.Content.read, which an
-untrusted app cannot get ("Missing Java interface!"), so it fails either way.
+untrusted app cannot get ("Missing Java interface!"), so it fails unsigned (signed, with a 2007
+date, it starts).
 """
 import os
 import subprocess
