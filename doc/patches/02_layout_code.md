@@ -188,9 +188,6 @@ The editor keeps its own text surface (stride 2 * width bytes), input field and 
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A06D8F3C | 239 | 129 | editor header counter x = this - width (S68 A04722DC) |
-| A06D8F40 | 26 | 18 | editor header counter y (S68 A04722E0: 2) |
-| A06D8DA2 | 37 | 26 | editor header title + counter length limit (S68 A0472148) |
 | A06D7C4E | 225 | 9 | editor text surface stride 0xFF+0xE1 bytes (S68 A0470E7A: 0xFF+9) |
 | A06D7CF2 | 225 | 9 | editor text surface stride, reset (S68 A0470F1C: 0xFF+9) |
 | A06D9AB6 | 255 | 134 | input field: threshold and bottom y1 0xFF+1 (S68 A0472E52: 0x86) |
@@ -201,44 +198,6 @@ The editor keeps its own text surface (stride 2 * width bytes), input field and 
 | A06D9ADC | 10 | 6 | input field x1 (S68 A0472E70) |
 | A06D9ACE | 255 | 153 | main area y2 0xFF+0x20 (S68 A0472E64: 153) |
 | A06D9AD0 | 32 | 0 |  |
-| A0B2A378 | 255 | 153 | editor main area y2 0xFF+0x20 (S68 A04DD57E: 153) |
-| A0B2A37A | 32 | 0 |  |
-| A0B28FAC | 30 | 16 | calendar week view x (S68 A04DF066) |
-| A0B290A6 | 238 | 130 | calendar week view x (S68 A04DF160) |
-| A0B290A8 | 26 | 15 | calendar week view x (S68 A04DF162) |
-| A0B290DE | 25 | 14 | calendar week view x (S68 A04DF198) |
-| A0B2913E | 238 | 130 | calendar week view x (S68 A04DF1F8) |
-| A0B29140 | 26 | 15 | calendar week view x (S68 A04DF1FA) |
-| A0B29214 | 29 | 15 | calendar week view x (S68 A04DF2CE) |
-| A0B29252 | 30 | 16 | calendar week view x (S68 A04DF30C) |
-| A0B292CC | 29 | 15 | calendar week view x (S68 A04DF386) |
-| A0B294CE | 26 | 15 | calendar week view x (S68 A04DF588) |
-| A0B294FE | 30 | 16 | calendar week view x (S68 A04DF5B8) |
-| A0B28FAE | 56 | 38 | calendar week view y (S68 A04DF068: 0x16) |
-| A0B2920C | 58 | 40 | calendar week view y (S68 A04DF2C6: 0x18) |
-| A0B2925A | 58 | 40 | calendar week view y (S68 A04DF314: 0x18) |
-| A0B294FA | 58 | 40 | calendar week view y (S68 A04DF5B4: 0x18) |
-| A0B28F64 | 30 | 16 | calendar week view: column pitch 30 -> 16 (S68 lsls #4) |
-| A0B28F68 | 26 | 15 | calendar week view: column x origin 26 -> 15 |
-| A0B291B8 | 30 | 16 | calendar week view: column pitch |
-| A0B291C2 | 26 | 15 | calendar week view: column x origin |
-| A0B294CA | 30 | 16 | calendar week view: day header column pitch |
-| A0B2889E | 122 | 62 | editor (S68 A04DC9E8) |
-| A0B288A2 | 127 | 67 | editor (S68 A04DC9EC) |
-| A0B288A6 | 22 | 13 | editor (S68 A04DC9F0) |
-| A0B288AA | 239 | 131 | editor RECT x2 (S68 A04DC9F4) |
-| A0B28C48 | 255 | 153 | editor main area RECT y2 0xFF+0x20 (S68 A04DE310: 0x99) |
-| A0B28C4A | 32 | 0 |  |
-| A0B28C4C | 56 | 38 | editor main area RECT y1 (S68 A04DE30C) |
-| A0B28C50 | 239 | 131 | editor main area RECT x2 (S68 A04DE312) |
-| A0B291F6 | 56 | 38 | editor main area y1 (S68 A04DF2B0) |
-| A0B29238 | 56 | 38 | editor main area y1 (S68 A04DF2F2) |
-| A0B2932A | 255 | 153 | editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99) |
-| A0B2932C | 32 | 0 |  |
-| A0B2932E | 56 | 38 | editor main area RECT y1 (S68 A04DF3E4) |
-| A0B29332 | 239 | 131 | editor main area RECT x2 (S68 A04DF3EA) |
-| A0B294EA | 56 | 38 | editor main area y1 (S68 A04DF5A4) |
-| A0B29A4E | 56 | 38 | editor main area y1 (S68 A04DCC52) |
 
 ## Input mode indicator of date and time fields
 
@@ -274,6 +233,42 @@ When a tab bar has more tabs than fit, the EL71 layout (A0B037D2) puts a "more" 
 | A0B0398E | 2101 | 2100 | tab bar overflow: right "more" tile stays hidden |
 | A0B03994 | 9901 | 9903 | tab bar overflow: last visible tab = first one that does not fit - 1 |
 | A0B0399A | 6A7D | E7D9 | tab bar overflow: b A0B03950, content width stays the end of the last tab (not the "more" tile) |
+
+## Memory assistant tabs (romized Java com/siemens/mp/app/memoryassistant)
+
+Settings > Phone settings > Memory assist. is a romized Java screen that draws its own two tabs (phone, memory card) instead of using the tab bar widget. The constructor (A02C3004) sets the cell height and width to 25 and the paint method (A03758B4) adds EL71 constants to them: cells 35x25 filled from 3 px above the bar, icons at + 5, - 1, tab lines at x + 35 and x + 45, the line under the tabs at y 25, the list from 10 px below that (f1c + 10). On SE89 the bar had 35x26 cells, a 7 px gap and the list from y 71 (4.5 rows). S75 has the same classes (constructor A073682F, paint A07D0264) with 20 for both sizes, icons at + 3, + 3, the line under the tabs at y 19 and the list from f1b, 24 px under the screen top. The constants are rewritten in place (S68 has no memory card tab): 20x20 cells at x 14 and 34, lines at x 14, 34, 54, the line under the tabs at y 19 and the list 24 px under the top, as on S75; the list now shows 5 rows.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A02C3006 | 19 | 14 | memory assistant tabs: cell height f28 (bipush) 25 -> 20 |
+| A02C300C | 19 | 14 | memory assistant tabs: cell width f29 (bipush) 25 -> 20 |
+| A037590F | 06 | 04 | memory assistant tabs: cell fill y - 3 -> y - 1 (iconst_3 -> iconst_1) 6 -> 4 |
+| A0375914 | 0a | 00 | memory assistant tabs: cell fill width f29 + 10 -> + 0 10 -> 0 |
+| A0375918 | 06 | 03 | memory assistant tabs: cell fill height f28 + 3 -> + 0 (iconst) 6 -> 3 |
+| A0375947 | 08 | 06 | memory assistant tabs: icon x + 5 -> + 3 (iconst) 8 -> 6 |
+| A037594A | 04 | 06 | memory assistant tabs: icon y - 1 -> + 3: iconst_1 -> iconst_3 ... 4 -> 6 |
+| A037594B | 64 | 60 | memory assistant tabs: ... isub -> iadd 100 -> 96 |
+| A0375955 | 0a | 00 | memory assistant tabs: cell pitch f29 + 10 -> + 0 10 -> 0 |
+| A0375988 | 19 | 14 | memory assistant tabs: top line y f29 - 25 -> - 20 (0) 25 -> 20 |
+| A037598C | 08 | 03 | memory assistant tabs: top line x2 f2c - 5 + 3 * f29 -> f2c - 0 + 2 * f29: iconst_5 -> iconst_0 8 -> 3 |
+| A0375990 | 06 | 05 | memory assistant tabs: top line x2: iconst_3 -> iconst_2 6 -> 5 |
+| A0375996 | 19 | 14 | memory assistant tabs: top line y2 f29 - 25 -> - 20 (0) 25 -> 20 |
+| A037599F | 23 | 14 | memory assistant tabs: middle line x f2e + 35 -> + 20 35 -> 20 |
+| A03759A5 | 23 | 14 | memory assistant tabs: middle line x2 35 -> 20 |
+| A03759B2 | 2d | 14 | memory assistant tabs: right line x f2e + 45 + f29 -> + 20 + f29 45 -> 20 |
+| A03759BB | 2d | 14 | memory assistant tabs: right line x2 45 -> 20 |
+| A03759E8 | 0a | 00 | memory assistant tabs: line under the tabs, first tab selected: x f2d + 10 -> + 0 10 -> 0 |
+| A03759DC | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A03759E0 | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A03759EB | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A03759FB | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A0375A05 | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A0375A13 | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A0375A19 | 19 | 13 | memory assistant tabs: line under the tabs: y 25 -> 19 25 -> 19 |
+| A03759F1 | 18 | 13 | memory assistant tabs: line under the tabs: y2 24 -> 19 24 -> 19 |
+| A0375A02 | 0a | 00 | memory assistant tabs: line under the tabs, second tab selected: x2 f2c + f29 + 10 -> + 0 10 -> 0 |
+| A0375A10 | 14 | 00 | memory assistant tabs: line under the tabs, second tab selected: x f2d + f29 + 20 -> + 0 20 -> 0 |
+| A0375B7E | 0a | 01 | memory assistant tabs: list top f1c (23) + 10 -> + 1: 24 px under the screen top as S75 (A07D053F: f1b) 10 -> 1 |
 
 ## Feedback dialog icon box
 
@@ -368,6 +363,30 @@ The Openwave host keeps the display geometry it gives Openwave (context 0xd, set
 | A06D7D28 | 23 | 15 | Openwave display relayout: y0 = title height + icon bar - 1 (S68 A0470F98: title - 1) |
 | A06D4628 | 24 | 16 | Openwave page height = height - softkeys - title - icon bar (S68 A046D846: no add) |
 
+## Openwave header scroll arrow
+
+When an Openwave screen can scroll (forms such as browser Setup), the host (A06D8BC2, S68 A0471F6E) draws an up/down arrow picture (89..92) at the right end of the header and pads the right-hand header text with spaces to make room for it. EL71 reserves the arrow width - 12 and draws the arrow at x 239 - width, y 26; if the room plus the text is over 37 px there is no arrow. With the 11 px S75 arrow the room was 11 - 12 = 255 (8 bit), so SE89 never showed the arrow. Room, limit, x and y are the S68 ones (y + the 16 px icon bar), as on S68 the arrow is at x 118..128 in the header.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A06D8F3C | 239 | 129 | Openwave header scroll arrow x = this - arrow width (S68 A04722DC) |
+| A06D8F40 | 26 | 18 | Openwave header scroll arrow y (S68 A04722E0: 2) |
+| A06D8DA2 | 37 | 26 | Openwave header scroll arrow: room + width of the header right text at most 26, else no arrow (S68 A0472148) |
+| A06D8D8C | 30F4 | 3000 | Openwave header scroll arrow room = arrow width - 12 -> arrow width: adds r0,#0xF4 -> #0 (S68 A0472136); the 11 px arrow gave 255 and no arrow |
+
+## Openwave browser Setup forms
+
+Browser Options > Setup... > Browser and Protocol parameters are Openwave XML forms (gen_openwave.py) whose x and widths come from variables that A076B6D6 (S68 A04B101A) sets: $(icborderhorizontal) 8.0, $(icwidth) W - 16 and $(ic_cb_width) W - 56. With the EL71 values every label, radio button and checkbox started 6 px right of S68 and "Configurable URL" wrapped to a second line. S68 has 2.0, W - 4 and W - 29; the timeout field position for right-to-left languages uses the same width.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A076B730 | 16 | 4 | browser Setup forms: $(icwidth) = W - 16 -> W - 4 (S68 A04B106E) |
+| A076B72C | 56 | 29 | browser Setup: $(ic_cb_width) = W - 56 -> W - 29 (S68 A04B1070) |
+| A076C4C6 | 16 | 4 | Protocol parameters timeout field, right-to-left languages only: x = (W - 16) + 8 - (x + width) -> (W - 4) + 2 - (x + width): W - 4 ... (S68 A04B1E0A) |
+| A076C4CE | 8 | 2 | ... + 2 (S68 A04B1E10) |
+| A076B776 | 04D2 | 0452 | browser Setup > Browser: $(icborderhorizontal) 8.0 -> 2.0: lsls #19 -> #17 (S68 A04B10B8) |
+| A076B7F8 | 04D2 | 0452 | browser Setup > Protocol parameters: $(icborderhorizontal) 8.0 -> 2.0 (S68 A04B113A) |
+
 ## Other screens with a 240 px width or the EL71 main area
 
 RECTs and widths found by comparing with the matching S68 code (main area bottom 153, x2 131, right edge line, centring width).
@@ -382,12 +401,6 @@ RECTs and widths found by comparing with the matching S68 code (main area bottom
 | A0A863CE | 32 | 0 |  |
 | A0A863D0 | 56 | 38 | main area RECT y1 (S68 A04C5D88) |
 | A0A863D4 | 239 | 131 | main area RECT x2 (S68 A04C5D8E) |
-| A09A2F9A | 255 | 175 | right edge line y2 0xFF+0x40 (S68 A0494DDA: 0xAF) |
-| A09A2F9C | 64 | 0 |  |
-| A09A2FA0 | 239 | 131 | right edge line x2 (S68 A0494DDE) |
-| A09A2FA2 | 239 | 131 | right edge line x1 (S68 A0494DE0) |
-| A09A3076 | 239 | 131 | centering width (S68 A0494EB2) |
-| A09A3176 | 239 | 131 | centering width (S68 A0494FAE) |
 
 ## Line gaps in the editor (contact entry form)
 
@@ -621,357 +634,363 @@ Organiser > Time zones showed a Java IllegalArgumentException. Its "Please wait"
 
 ## Time zones (romized Java com/siemens/mp/app/worldclock)
 
-SE89 shows the EL71 240x130 world maps scaled to 132x72 (pictures 1606..1643, all from el71-scaled). The cities are added with their position on the EL71 map (Zone, A02C5258), so the cross that marks the selected city was drawn at the EL71 position; every x is scaled by 132/240 and every y by 72/130. The city list starts at map height + 18 + 6 (A030DD05); S68 has + 18, and the extra 6 left a gap under the UTC row and only one list row visible.
+The Java app is the S68 one with EL71 art: the zone x values (WorldClockCore zone list) are in S68 map units in both firmwares. WorldMap draws the map at the canvas top, scrolled so that the zone is at x 63, the zone overlay (clipped to the middle of the screen) and the cross of the selected city, then the UTC row (zone offset and time) and the city list (ListManager, rows of the small font height, the same code as S68) from map height + 18 to the canvas bottom. SE89 had the EL71 240x130 map scaled to 132x72 with the cities on EL71 positions, a 24 px white UTC band that covered the top 6 px of the list (only the selected row and half of the one above were readable), the list top at map height + 24 (A030DD05) and the 10x10 EL71 cross. Now: the S75/S68 144x71 maps (pictures 1606..1643, icons.py MANUAL), the S68 city positions (Zone, A02C5258; two iconst x 4/5 where S68 has 6 stay 5), the S68 7x7 cross (clinit pixel array A030DA66), the overlay clip x at width / 4 as on S68, the UTC row 71..89 with the text centred at y 75 (fixed values: the map picture is 71 px high) and the list from y 89, as on S68 16 px lower. The title is "Time zones" padded with spaces up to the time (A030B07C), measured against the canvas width minus the header icon picture width and a margin string, which came out at about 2 spaces more than the room right of the SE89 header icon: no space was added and the time ran into the title. The room is now width - 24, which with the margin is at most the 104 px from the title x 28 to the screen edge; "Time zones 05:21" (106 px in the header font) does not fit, so the title is shortened with "..." ("Time zo... 05:21"), as S75 does in 12 h mode. S68 has room for both because it draws the time in a smaller font.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A030DD05 | 1006 | 1000 | WorldMap (Time zones): list top = map height + 18 + 6 -> + 18 + 0 (S68 A060B6D0: + 18) |
-| A02C5269 | 1100e8 | 110080 | Zone: city x 232 -> 128 |
-| A02C526C | 105a | 1032 | Zone: city y 90 -> 50 |
-| A02C5276 | 1100e4 | 11007d | Zone: city x 228 -> 125 |
-| A02C5279 | 1040 | 1023 | Zone: city y 64 -> 35 |
-| A02C5293 | 1100e9 | 110080 | Zone: city x 233 -> 128 |
-| A02C5296 | 1023 | 1013 | Zone: city y 35 -> 19 |
-| A02C52A0 | 05 | 04 | Zone: city x 2 -> 1 |
-| A02C52A1 | 1052 | 102d | Zone: city y 82 -> 45 |
-| A02C52AB | 07 | 05 | Zone: city x 4 -> 2 |
-| A02C52AC | 1039 | 1020 | Zone: city y 57 -> 32 |
-| A02C52B7 | 05 | 04 | Zone: city x 2 -> 1 |
-| A02C52B8 | 1058 | 1031 | Zone: city y 88 -> 49 |
-| A02C52C4 | 1061 | 1036 | Zone: city y 97 -> 54 |
-| A02C52DF | 08 | 06 | Zone: city x 5 -> 3 |
-| A02C52E0 | 1056 | 1030 | Zone: city y 86 -> 48 |
-| A02C52FB | 07 | 05 | Zone: city x 4 -> 2 |
-| A02C52FC | 101f | 1011 | Zone: city y 31 -> 17 |
-| A02C5307 | 100a | 1006 | Zone: city x 10 -> 6 |
-| A02C5309 | 105c | 1033 | Zone: city y 92 -> 51 |
-| A02C5324 | 1018 | 100d | Zone: city x 24 -> 13 |
-| A02C5326 | 1035 | 101d | Zone: city y 53 -> 29 |
-| A02C5331 | 1014 | 100b | Zone: city x 20 -> 11 |
-| A02C5333 | 1032 | 101c | Zone: city y 50 -> 28 |
-| A02C533E | 1018 | 100d | Zone: city x 24 -> 13 |
-| A02C5340 | 1035 | 101d | Zone: city y 53 -> 29 |
-| A02C534B | 1011 | 1009 | Zone: city x 17 -> 9 |
-| A02C534D | 1059 | 1031 | Zone: city y 89 -> 49 |
-| A02C5368 | 1020 | 1012 | Zone: city x 32 -> 18 |
-| A02C536A | 102c | 1018 | Zone: city y 44 -> 24 |
-| A02C5375 | 101f | 1011 | Zone: city x 31 -> 17 |
-| A02C5377 | 102d | 1019 | Zone: city y 45 -> 25 |
-| A02C5382 | 101b | 100f | Zone: city x 27 -> 15 |
-| A02C5384 | 102d | 1019 | Zone: city y 45 -> 25 |
-| A02C538F | 101f | 1011 | Zone: city x 31 -> 17 |
-| A02C5391 | 103b | 1021 | Zone: city y 59 -> 33 |
-| A02C539C | 101a | 100e | Zone: city x 26 -> 14 |
-| A02C539E | 1037 | 101e | Zone: city y 55 -> 30 |
-| A02C53A9 | 101a | 100e | Zone: city x 26 -> 14 |
-| A02C53AB | 1034 | 101d | Zone: city y 52 -> 29 |
-| A02C53C6 | 1020 | 1012 | Zone: city x 32 -> 18 |
-| A02C53C8 | 1063 | 1037 | Zone: city y 99 -> 55 |
-| A02C53D3 | 102a | 1017 | Zone: city x 42 -> 23 |
-| A02C53D5 | 1029 | 1017 | Zone: city y 41 -> 23 |
-| A02C53E0 | 1029 | 1017 | Zone: city x 41 -> 23 |
-| A02C53E2 | 1041 | 1024 | Zone: city y 65 -> 36 |
-| A02C53ED | 1027 | 1015 | Zone: city x 39 -> 21 |
-| A02C53EF | 1027 | 1016 | Zone: city y 39 -> 22 |
-| A02C53FA | 102c | 1018 | Zone: city x 44 -> 24 |
-| A02C53FC | 1043 | 1025 | Zone: city y 67 -> 37 |
-| A02C5407 | 102b | 1018 | Zone: city x 43 -> 24 |
-| A02C5409 | 1045 | 1026 | Zone: city y 69 -> 38 |
-| A02C5414 | 1029 | 1017 | Zone: city x 41 -> 23 |
-| A02C5416 | 1042 | 1025 | Zone: city y 66 -> 37 |
-| A02C5431 | 1031 | 101b | Zone: city x 49 -> 27 |
-| A02C5433 | 103b | 1021 | Zone: city y 59 -> 33 |
-| A02C543E | 1034 | 101d | Zone: city x 52 -> 29 |
-| A02C5440 | 102e | 1019 | Zone: city y 46 -> 25 |
-| A02C544B | 1033 | 101c | Zone: city x 51 -> 28 |
-| A02C544D | 102a | 1017 | Zone: city y 42 -> 23 |
-| A02C5458 | 1034 | 101d | Zone: city x 52 -> 29 |
-| A02C545A | 102e | 1019 | Zone: city y 46 -> 25 |
-| A02C5465 | 1033 | 101c | Zone: city x 51 -> 28 |
-| A02C5467 | 103d | 1022 | Zone: city y 61 -> 34 |
-| A02C5472 | 1032 | 101c | Zone: city x 50 -> 28 |
-| A02C5474 | 103e | 1022 | Zone: city y 62 -> 34 |
-| A02C547F | 1034 | 101d | Zone: city x 52 -> 29 |
-| A02C5481 | 1045 | 1026 | Zone: city y 69 -> 38 |
-| A02C548C | 1032 | 101c | Zone: city x 50 -> 28 |
-| A02C548E | 1056 | 1030 | Zone: city y 86 -> 48 |
-| A02C5499 | 1031 | 101b | Zone: city x 49 -> 27 |
-| A02C549B | 104c | 102a | Zone: city y 76 -> 42 |
-| A02C54B6 | 103f | 1023 | Zone: city x 63 -> 35 |
-| A02C54B8 | 105d | 1034 | Zone: city y 93 -> 52 |
-| A02C54C3 | 103c | 1021 | Zone: city x 60 -> 33 |
-| A02C54C5 | 1075 | 1041 | Zone: city y 117 -> 65 |
-| A02C54D0 | 103c | 1021 | Zone: city x 60 -> 33 |
-| A02C54D2 | 1059 | 1031 | Zone: city y 89 -> 49 |
-| A02C54DD | 1035 | 101d | Zone: city x 53 -> 29 |
-| A02C54DF | 1062 | 1036 | Zone: city y 98 -> 54 |
-| A02C54EA | 103a | 1020 | Zone: city x 58 -> 32 |
-| A02C54EC | 1045 | 1026 | Zone: city y 69 -> 38 |
-| A02C54F7 | 103d | 1022 | Zone: city x 61 -> 34 |
-| A02C54F9 | 102a | 1017 | Zone: city y 42 -> 23 |
-| A02C5504 | 1038 | 101f | Zone: city x 56 -> 31 |
-| A02C5506 | 100a | 1006 | Zone: city y 10 -> 6 |
-| A02C5511 | 1039 | 101f | Zone: city x 57 -> 31 |
-| A02C5513 | 1045 | 1026 | Zone: city y 69 -> 38 |
-| A02C551E | 1036 | 101e | Zone: city x 54 -> 30 |
-| A02C5520 | 105c | 1033 | Zone: city y 92 -> 51 |
-| A02C552B | 103c | 1021 | Zone: city x 60 -> 33 |
-| A02C552D | 104f | 102c | Zone: city y 79 -> 44 |
-| A02C5548 | 1042 | 1024 | Zone: city x 66 -> 36 |
-| A02C554A | 1029 | 1017 | Zone: city y 41 -> 23 |
-| A02C5565 | 1047 | 1027 | Zone: city x 71 -> 39 |
-| A02C5567 | 1057 | 1030 | Zone: city y 87 -> 48 |
-| A02C5572 | 104a | 1029 | Zone: city x 74 -> 41 |
-| A02C5574 | 105a | 1032 | Zone: city y 90 -> 50 |
-| A02C557F | 1043 | 1025 | Zone: city x 67 -> 37 |
-| A02C5581 | 101d | 1010 | Zone: city y 29 -> 16 |
-| A02C558C | 1043 | 1025 | Zone: city x 67 -> 37 |
-| A02C558E | 104d | 102b | Zone: city y 77 -> 43 |
-| A02C5599 | 1040 | 1023 | Zone: city x 64 -> 35 |
-| A02C559B | 1065 | 1038 | Zone: city y 101 -> 56 |
-| A02C55A6 | 1040 | 1023 | Zone: city x 64 -> 35 |
-| A02C55A8 | 1067 | 1039 | Zone: city y 103 -> 57 |
-| A02C55B3 | 1040 | 1023 | Zone: city x 64 -> 35 |
-| A02C55B5 | 104b | 102a | Zone: city y 75 -> 42 |
-| A02C55D0 | 1050 | 102c | Zone: city x 80 -> 44 |
-| A02C55D2 | 1053 | 102e | Zone: city y 83 -> 46 |
-| A02C55ED | 1052 | 102d | Zone: city x 82 -> 45 |
-| A02C55EF | 1031 | 101b | Zone: city y 49 -> 27 |
-| A02C55FA | 1059 | 1031 | Zone: city x 89 -> 49 |
-| A02C55FC | 1009 | 1005 | Zone: city y 9 -> 5 |
-| A02C5607 | 1056 | 102f | Zone: city x 86 -> 47 |
-| A02C5609 | 1042 | 1025 | Zone: city y 66 -> 37 |
-| A02C5624 | 1061 | 1035 | Zone: city x 97 -> 53 |
-| A02C5626 | 1024 | 1014 | Zone: city y 36 -> 20 |
-| A02C5631 | 1062 | 1036 | Zone: city x 98 -> 54 |
-| A02C5633 | 1032 | 101c | Zone: city y 50 -> 28 |
-| A02C563E | 1064 | 1037 | Zone: city x 100 -> 55 |
-| A02C5640 | 1027 | 1016 | Zone: city y 39 -> 22 |
-| A02C564B | 105d | 1033 | Zone: city x 93 -> 51 |
-| A02C564D | 104a | 1029 | Zone: city y 74 -> 41 |
-| A02C5658 | 1061 | 1035 | Zone: city x 97 -> 53 |
-| A02C565A | 104b | 102a | Zone: city y 75 -> 42 |
-| A02C5665 | 1061 | 1035 | Zone: city x 97 -> 53 |
-| A02C5667 | 1037 | 101e | Zone: city y 55 -> 30 |
-| A02C5672 | 105f | 1034 | Zone: city x 95 -> 52 |
-| A02C5674 | 1016 | 100c | Zone: city y 22 -> 12 |
-| A02C568F | 1070 | 103e | Zone: city x 112 -> 62 |
-| A02C5691 | 105d | 1034 | Zone: city y 93 -> 52 |
-| A02C569C | 1069 | 103a | Zone: city x 105 -> 58 |
-| A02C569E | 1028 | 1016 | Zone: city y 40 -> 22 |
-| A02C56A9 | 106e | 103d | Zone: city x 110 -> 61 |
-| A02C56AB | 102a | 1017 | Zone: city y 42 -> 23 |
-| A02C56B6 | 106b | 103b | Zone: city x 107 -> 59 |
-| A02C56B8 | 102c | 1018 | Zone: city y 44 -> 24 |
-| A02C56C3 | 1069 | 103a | Zone: city x 105 -> 58 |
-| A02C56C5 | 1028 | 1016 | Zone: city y 40 -> 22 |
-| A02C56D0 | 1071 | 103e | Zone: city x 113 -> 62 |
-| A02C56D2 | 102b | 1018 | Zone: city y 43 -> 24 |
-| A02C56DD | 1062 | 1036 | Zone: city x 98 -> 54 |
-| A02C56DF | 1030 | 101b | Zone: city y 48 -> 27 |
-| A02C56EA | 1068 | 1039 | Zone: city x 104 -> 57 |
-| A02C56EC | 1028 | 1016 | Zone: city y 40 -> 22 |
-| A02C56F7 | 1070 | 103e | Zone: city x 112 -> 62 |
-| A02C56F9 | 102d | 1019 | Zone: city y 45 -> 25 |
-| A02C5704 | 106e | 103d | Zone: city x 110 -> 61 |
-| A02C5706 | 1030 | 101b | Zone: city y 48 -> 27 |
-| A02C5711 | 106f | 103d | Zone: city x 111 -> 61 |
-| A02C5713 | 101f | 1011 | Zone: city y 31 -> 17 |
-| A02C571E | 1071 | 103e | Zone: city x 113 -> 62 |
-| A02C5720 | 102e | 1019 | Zone: city y 46 -> 25 |
-| A02C572B | 1074 | 1040 | Zone: city x 116 -> 64 |
-| A02C572D | 1028 | 1016 | Zone: city y 40 -> 22 |
-| A02C5738 | 106c | 103b | Zone: city x 108 -> 59 |
-| A02C573A | 1035 | 101d | Zone: city y 53 -> 29 |
-| A02C5755 | 107c | 1044 | Zone: city x 124 -> 68 |
-| A02C5757 | 1038 | 101f | Zone: city y 56 -> 31 |
-| A02C5762 | 107f | 1046 | Zone: city x 127 -> 70 |
-| A02C5764 | 1035 | 101d | Zone: city y 53 -> 29 |
-| A02C576F | 1078 | 1042 | Zone: city x 120 -> 66 |
-| A02C5771 | 102a | 1017 | Zone: city y 42 -> 23 |
-| A02C577C | 107b | 1044 | Zone: city x 123 -> 68 |
-| A02C577E | 1032 | 101c | Zone: city y 50 -> 28 |
-| A02C5789 | 1076 | 1041 | Zone: city x 118 -> 65 |
-| A02C578B | 1032 | 101c | Zone: city y 50 -> 28 |
-| A02C5796 | 1076 | 1041 | Zone: city x 118 -> 65 |
-| A02C5798 | 101e | 1011 | Zone: city y 30 -> 17 |
-| A02C57A3 | 1076 | 1041 | Zone: city x 118 -> 65 |
-| A02C57A5 | 1030 | 101b | Zone: city y 48 -> 27 |
-| A02C57B0 | 1079 | 1043 | Zone: city x 121 -> 67 |
-| A02C57B2 | 1029 | 1017 | Zone: city y 41 -> 23 |
-| A02C57BD | 1076 | 1041 | Zone: city x 118 -> 65 |
-| A02C57BF | 1030 | 101b | Zone: city y 48 -> 27 |
-| A02C57CA | 1078 | 1042 | Zone: city x 120 -> 66 |
-| A02C57CC | 1023 | 1013 | Zone: city y 35 -> 19 |
-| A02C57D7 | 107e | 1045 | Zone: city x 126 -> 69 |
-| A02C57D9 | 1036 | 101e | Zone: city y 54 -> 30 |
-| A02C57E5 | 107e | 1045 | Zone: city x 126 -> 69 |
-| A02C57E7 | 1036 | 101e | Zone: city y 54 -> 30 |
-| A02C57F3 | 1079 | 1043 | Zone: city x 121 -> 67 |
-| A02C57F5 | 1039 | 1020 | Zone: city y 57 -> 32 |
-| A02C5800 | 107a | 1043 | Zone: city x 122 -> 67 |
-| A02C5802 | 1059 | 1031 | Zone: city y 89 -> 49 |
-| A02C580D | 1079 | 1043 | Zone: city x 121 -> 67 |
-| A02C580F | 105c | 1033 | Zone: city y 92 -> 51 |
-| A02C581A | 107d | 1045 | Zone: city x 125 -> 69 |
-| A02C581C | 1037 | 101e | Zone: city y 55 -> 30 |
-| A02C5837 | 110080 | 110046 | Zone: city x 128 -> 70 |
-| A02C583A | 1023 | 1013 | Zone: city y 35 -> 19 |
-| A02C5845 | 110084 | 110049 | Zone: city x 132 -> 73 |
-| A02C5848 | 1030 | 101b | Zone: city y 48 -> 27 |
-| A02C5853 | 110081 | 110047 | Zone: city x 129 -> 71 |
-| A02C5856 | 1033 | 101c | Zone: city y 51 -> 28 |
-| A02C5861 | 110082 | 110048 | Zone: city x 130 -> 72 |
-| A02C5864 | 104c | 102a | Zone: city y 76 -> 42 |
-| A02C586F | 107f | 1046 | Zone: city x 127 -> 70 |
-| A02C5871 | 104c | 102a | Zone: city y 76 -> 42 |
-| A02C587C | 110083 | 110048 | Zone: city x 131 -> 72 |
-| A02C587F | 103b | 1021 | Zone: city y 59 -> 33 |
-| A02C589A | 110086 | 11004a | Zone: city x 134 -> 74 |
-| A02C589D | 1035 | 101d | Zone: city y 53 -> 29 |
-| A02C58B8 | 110084 | 110049 | Zone: city x 132 -> 73 |
-| A02C58BB | 1033 | 101c | Zone: city y 51 -> 28 |
-| A02C58C6 | 11008a | 11004c | Zone: city x 138 -> 76 |
-| A02C58C9 | 1021 | 1012 | Zone: city y 33 -> 18 |
-| A02C58D4 | 110083 | 110048 | Zone: city x 131 -> 72 |
-| A02C58D7 | 1030 | 101b | Zone: city y 48 -> 27 |
-| A02C58E2 | 110084 | 110049 | Zone: city x 132 -> 73 |
-| A02C58E5 | 1028 | 1016 | Zone: city y 40 -> 22 |
-| A02C58F0 | 110089 | 11004b | Zone: city x 137 -> 75 |
-| A02C58F3 | 103d | 1022 | Zone: city y 61 -> 34 |
-| A02C58FE | 11008b | 11004c | Zone: city x 139 -> 76 |
-| A02C5901 | 103e | 1022 | Zone: city y 62 -> 34 |
-| A02C590C | 110086 | 11004a | Zone: city x 134 -> 74 |
-| A02C590F | 105b | 1032 | Zone: city y 91 -> 50 |
-| A02C592A | 110094 | 110051 | Zone: city x 148 -> 81 |
-| A02C592D | 1037 | 101e | Zone: city y 55 -> 30 |
-| A02C5948 | 11008f | 11004f | Zone: city x 143 -> 79 |
-| A02C594B | 102e | 1019 | Zone: city y 46 -> 25 |
-| A02C5956 | 11008f | 11004f | Zone: city x 143 -> 79 |
-| A02C5959 | 1022 | 1013 | Zone: city y 34 -> 19 |
-| A02C5964 | 110094 | 110051 | Zone: city x 148 -> 81 |
-| A02C5967 | 1032 | 101c | Zone: city y 50 -> 28 |
-| A02C5972 | 110097 | 110053 | Zone: city x 151 -> 83 |
-| A02C5975 | 1037 | 101e | Zone: city y 55 -> 30 |
-| A02C5980 | 110096 | 110052 | Zone: city x 150 -> 82 |
-| A02C5983 | 104a | 1029 | Zone: city y 74 -> 41 |
-| A02C599E | 110098 | 110054 | Zone: city x 152 -> 84 |
-| A02C59A1 | 103c | 1021 | Zone: city y 60 -> 33 |
-| A02C59BC | 1100a1 | 110059 | Zone: city x 161 -> 89 |
-| A02C59BF | 103d | 1022 | Zone: city y 61 -> 34 |
-| A02C59DA | 11009e | 110057 | Zone: city x 158 -> 87 |
-| A02C59DD | 102b | 1018 | Zone: city y 43 -> 24 |
-| A02C59E8 | 11009d | 110056 | Zone: city x 157 -> 86 |
-| A02C59EB | 1023 | 1013 | Zone: city y 35 -> 19 |
-| A02C59F6 | 110098 | 110054 | Zone: city x 152 -> 84 |
-| A02C59F9 | 1024 | 1014 | Zone: city y 36 -> 20 |
-| A02C5A04 | 11009d | 110056 | Zone: city x 157 -> 86 |
-| A02C5A07 | 1045 | 1026 | Zone: city y 69 -> 38 |
-| A02C5A12 | 1100a0 | 110058 | Zone: city x 160 -> 88 |
-| A02C5A15 | 103e | 1022 | Zone: city y 62 -> 34 |
-| A02C5A20 | 1100a2 | 110059 | Zone: city x 162 -> 89 |
-| A02C5A23 | 103e | 1022 | Zone: city y 62 -> 34 |
-| A02C5A3E | 1100a2 | 110059 | Zone: city x 162 -> 89 |
-| A02C5A41 | 1042 | 1025 | Zone: city y 66 -> 37 |
-| A02C5A5C | 1100a1 | 110059 | Zone: city x 161 -> 89 |
-| A02C5A5F | 1024 | 1014 | Zone: city y 36 -> 20 |
-| A02C5A6A | 1100a3 | 11005a | Zone: city x 163 -> 90 |
-| A02C5A6D | 102c | 1018 | Zone: city y 44 -> 24 |
-| A02C5A78 | 1100a8 | 11005c | Zone: city x 168 -> 92 |
-| A02C5A7B | 1045 | 1026 | Zone: city y 69 -> 38 |
-| A02C5A87 | 1100ab | 11005e | Zone: city x 171 -> 94 |
-| A02C5A8A | 1040 | 1023 | Zone: city y 64 -> 35 |
-| A02C5A96 | 1100b0 | 110061 | Zone: city x 176 -> 97 |
-| A02C5A99 | 104e | 102b | Zone: city y 78 -> 43 |
-| A02C5AA5 | 1100ac | 11005f | Zone: city x 172 -> 95 |
-| A02C5AA8 | 1045 | 1026 | Zone: city y 69 -> 38 |
-| A02C5AB4 | 1100ad | 11005f | Zone: city x 173 -> 95 |
-| A02C5AB7 | 104f | 102c | Zone: city y 79 -> 44 |
-| A02C5AC3 | 1100a6 | 11005b | Zone: city x 166 -> 91 |
-| A02C5AC6 | 1044 | 1026 | Zone: city y 68 -> 38 |
-| A02C5AE2 | 1100aa | 11005e | Zone: city x 170 -> 94 |
-| A02C5AE5 | 1027 | 1016 | Zone: city y 39 -> 22 |
-| A02C5AF1 | 1100b0 | 110061 | Zone: city x 176 -> 97 |
-| A02C5AF4 | 102d | 1019 | Zone: city y 45 -> 25 |
-| A02C5B00 | 1100b2 | 110062 | Zone: city x 178 -> 98 |
-| A02C5B03 | 1034 | 101d | Zone: city y 52 -> 29 |
-| A02C5B0F | 1100b2 | 110062 | Zone: city x 178 -> 98 |
-| A02C5B12 | 103b | 1021 | Zone: city y 59 -> 33 |
-| A02C5B1E | 1100aa | 11005e | Zone: city x 170 -> 94 |
-| A02C5B21 | 104b | 102a | Zone: city y 75 -> 42 |
-| A02C5B2D | 1100b8 | 110065 | Zone: city x 184 -> 101 |
-| A02C5B30 | 1046 | 1027 | Zone: city y 70 -> 39 |
-| A02C5B3C | 1100b2 | 110062 | Zone: city x 178 -> 98 |
-| A02C5B3F | 1066 | 1038 | Zone: city y 102 -> 56 |
-| A02C5B4B | 1100ac | 11005f | Zone: city x 172 -> 95 |
-| A02C5B4E | 104d | 102b | Zone: city y 77 -> 43 |
-| A02C5B5A | 1100b9 | 110066 | Zone: city x 185 -> 102 |
-| A02C5B5D | 103c | 1021 | Zone: city y 60 -> 33 |
-| A02C5B79 | 1100ba | 110066 | Zone: city x 186 -> 102 |
-| A02C5B7C | 1050 | 102c | Zone: city y 80 -> 44 |
-| A02C5B88 | 1100bd | 110068 | Zone: city x 189 -> 104 |
-| A02C5B8B | 104d | 102b | Zone: city y 77 -> 43 |
-| A02C5B97 | 1100b6 | 110064 | Zone: city x 182 -> 100 |
-| A02C5B9A | 1031 | 101b | Zone: city y 49 -> 27 |
-| A02C5BA6 | 1100ba | 110066 | Zone: city x 186 -> 102 |
-| A02C5BA9 | 1033 | 101c | Zone: city y 51 -> 28 |
-| A02C5BB5 | 1100c0 | 11006a | Zone: city x 192 -> 106 |
-| A02C5BB8 | 1033 | 101c | Zone: city y 51 -> 28 |
-| A02C5BD4 | 1100c1 | 11006a | Zone: city x 193 -> 106 |
-| A02C5BD7 | 1067 | 1039 | Zone: city y 103 -> 57 |
-| A02C5BE3 | 1100bc | 110067 | Zone: city x 188 -> 103 |
-| A02C5BE6 | 105d | 1034 | Zone: city y 93 -> 52 |
-| A02C5C02 | 1100c9 | 11006f | Zone: city x 201 -> 111 |
-| A02C5C05 | 106c | 103c | Zone: city y 108 -> 60 |
-| A02C5C11 | 1100c8 | 11006e | Zone: city x 200 -> 110 |
-| A02C5C14 | 1068 | 103a | Zone: city y 104 -> 58 |
-| A02C5C20 | 1100cc | 110070 | Zone: city x 204 -> 112 |
-| A02C5C23 | 1064 | 1037 | Zone: city y 100 -> 55 |
-| A02C5C2F | 1100bf | 110069 | Zone: city x 191 -> 105 |
-| A02C5C32 | 102e | 1019 | Zone: city y 46 -> 25 |
-| A02C5C3E | 1100c9 | 11006f | Zone: city x 201 -> 111 |
-| A02C5C41 | 1063 | 1037 | Zone: city y 99 -> 55 |
-| A02C5C4D | 1100c8 | 11006e | Zone: city x 200 -> 110 |
-| A02C5C50 | 104b | 102a | Zone: city y 75 -> 42 |
-| A02C5C5C | 1100c8 | 11006e | Zone: city x 200 -> 110 |
-| A02C5C5F | 1056 | 1030 | Zone: city y 86 -> 48 |
-| A02C5C7B | 1100c6 | 11006d | Zone: city x 198 -> 109 |
-| A02C5C7E | 106c | 103c | Zone: city y 108 -> 60 |
-| A02C5C9A | 1100c9 | 11006f | Zone: city x 201 -> 111 |
-| A02C5C9D | 101f | 1011 | Zone: city y 31 -> 17 |
-| A02C5CA9 | 1100cf | 110072 | Zone: city x 207 -> 114 |
-| A02C5CAC | 1052 | 102d | Zone: city y 82 -> 45 |
-| A02C5CB8 | 1100d2 | 110074 | Zone: city x 210 -> 116 |
-| A02C5CBB | 1047 | 1027 | Zone: city y 71 -> 39 |
-| A02C5CC7 | 1100d3 | 110074 | Zone: city x 211 -> 116 |
-| A02C5CCA | 105c | 1033 | Zone: city y 92 -> 51 |
-| A02C5CD6 | 1100d5 | 110075 | Zone: city x 213 -> 117 |
-| A02C5CD9 | 105c | 1033 | Zone: city y 92 -> 51 |
-| A02C5CF5 | 1100d1 | 110073 | Zone: city x 209 -> 115 |
-| A02C5CF8 | 1062 | 1036 | Zone: city y 98 -> 54 |
-| A02C5D14 | 1100da | 110078 | Zone: city x 218 -> 120 |
-| A02C5D17 | 1069 | 103a | Zone: city y 105 -> 58 |
-| A02C5D23 | 1100d8 | 110077 | Zone: city x 216 -> 119 |
-| A02C5D26 | 106b | 103b | Zone: city y 107 -> 59 |
-| A02C5D32 | 1100d8 | 110077 | Zone: city x 216 -> 119 |
-| A02C5D35 | 101e | 1011 | Zone: city y 30 -> 17 |
-| A02C5D41 | 1100dc | 110079 | Zone: city x 220 -> 121 |
-| A02C5D44 | 1042 | 1025 | Zone: city y 66 -> 37 |
-| A02C5D50 | 1100dc | 110079 | Zone: city x 220 -> 121 |
-| A02C5D53 | 103e | 1022 | Zone: city y 62 -> 34 |
-| A02C5D5F | 1100da | 110078 | Zone: city x 218 -> 120 |
-| A02C5D62 | 1059 | 1031 | Zone: city y 89 -> 49 |
-| A02C5D6E | 1100e0 | 11007b | Zone: city x 224 -> 123 |
-| A02C5D71 | 104d | 102b | Zone: city y 77 -> 43 |
-| A02C5D7D | 1100dd | 11007a | Zone: city x 221 -> 122 |
-| A02C5D80 | 103e | 1022 | Zone: city y 62 -> 34 |
-| A02C5D9C | 1100df | 11007b | Zone: city x 223 -> 123 |
-| A02C5D9F | 1068 | 103a | Zone: city y 104 -> 58 |
-| A02C5DBB | 1100df | 11007b | Zone: city x 223 -> 123 |
-| A02C5DBE | 105c | 1033 | Zone: city y 92 -> 51 |
-| A02C5DCB | 1054 | 102f | Zone: city y 84 -> 47 |
-| A02C5DE7 | 1007 | 1004 | Zone: city x 7 -> 4 |
-| A02C5DE9 | 1057 | 1030 | Zone: city y 87 -> 48 |
+| A02C5269 | 1100e8 | 11007f | Zone: city x 232 -> 127 (S68 140) |
+| A02C526C | 105a | 102f | Zone: city y 90 -> 47 (S68 47) |
+| A02C5276 | 1100e4 | 11007f | Zone: city x 228 -> 127 (S68 136) |
+| A02C5279 | 1040 | 1023 | Zone: city y 64 -> 35 (S68 35) |
+| A02C5293 | 1100e9 | 11007f | Zone: city x 233 -> 127 (S68 140) |
+| A02C5296 | 1023 | 1013 | Zone: city y 35 -> 19 (S68 19) |
+| A02C52A1 | 1052 | 102d | Zone: city y 82 -> 45 (S68 45) |
+| A02C52AB | 07 | 03 | Zone: city x 4 -> 0 (S68 0) |
+| A02C52AC | 1039 | 1020 | Zone: city y 57 -> 32 (S68 32) |
+| A02C52B7 | 05 | 06 | Zone: city x 2 -> 3 (S68 3) |
+| A02C52B8 | 1058 | 1030 | Zone: city y 88 -> 48 (S68 48) |
+| A02C52C4 | 1061 | 1035 | Zone: city y 97 -> 53 (S68 53) |
+| A02C52E0 | 1056 | 102f | Zone: city y 86 -> 47 (S68 47) |
+| A02C52FB | 07 | 08 | Zone: city x 4 -> 5 (S68 6) |
+| A02C52FC | 101f | 1010 | Zone: city y 31 -> 16 (S68 16) |
+| A02C5309 | 105c | 1032 | Zone: city y 92 -> 50 (S68 50) |
+| A02C5324 | 1018 | 1010 | Zone: city x 24 -> 16 (S68 16) |
+| A02C5326 | 1035 | 101c | Zone: city y 53 -> 28 (S68 28) |
+| A02C5331 | 1014 | 100e | Zone: city x 20 -> 14 (S68 14) |
+| A02C5333 | 1032 | 101a | Zone: city y 50 -> 26 (S68 26) |
+| A02C533E | 1018 | 1010 | Zone: city x 24 -> 16 (S68 16) |
+| A02C5340 | 1035 | 101c | Zone: city y 53 -> 28 (S68 28) |
+| A02C534B | 1011 | 100b | Zone: city x 17 -> 11 (S68 11) |
+| A02C534D | 1059 | 1032 | Zone: city y 89 -> 50 (S68 50) |
+| A02C5368 | 1020 | 1016 | Zone: city x 32 -> 22 (S68 22) |
+| A02C536A | 102c | 1017 | Zone: city y 44 -> 23 (S68 23) |
+| A02C5375 | 101f | 1016 | Zone: city x 31 -> 22 (S68 22) |
+| A02C5377 | 102d | 1019 | Zone: city y 45 -> 25 (S68 25) |
+| A02C5382 | 101b | 1012 | Zone: city x 27 -> 18 (S68 18) |
+| A02C5384 | 102d | 1019 | Zone: city y 45 -> 25 (S68 25) |
+| A02C538F | 101f | 1016 | Zone: city x 31 -> 22 (S68 22) |
+| A02C5391 | 103b | 1021 | Zone: city y 59 -> 33 (S68 33) |
+| A02C539C | 101a | 1012 | Zone: city x 26 -> 18 (S68 18) |
+| A02C539E | 1037 | 101f | Zone: city y 55 -> 31 (S68 31) |
+| A02C53A9 | 101a | 1012 | Zone: city x 26 -> 18 (S68 18) |
+| A02C53AB | 1034 | 101c | Zone: city y 52 -> 28 (S68 28) |
+| A02C53C6 | 1020 | 1016 | Zone: city x 32 -> 22 (S68 22) |
+| A02C53C8 | 1063 | 1035 | Zone: city y 99 -> 53 (S68 53) |
+| A02C53D3 | 102a | 101c | Zone: city x 42 -> 28 (S68 28) |
+| A02C53D5 | 1029 | 1015 | Zone: city y 41 -> 21 (S68 21) |
+| A02C53E0 | 1029 | 101c | Zone: city x 41 -> 28 (S68 28) |
+| A02C53E2 | 1041 | 1024 | Zone: city y 65 -> 36 (S68 36) |
+| A02C53ED | 1027 | 101b | Zone: city x 39 -> 27 (S68 27) |
+| A02C53EF | 1027 | 1014 | Zone: city y 39 -> 20 (S68 20) |
+| A02C53FA | 102c | 101d | Zone: city x 44 -> 29 (S68 29) |
+| A02C53FC | 1043 | 1024 | Zone: city y 67 -> 36 (S68 36) |
+| A02C5407 | 102b | 101d | Zone: city x 43 -> 29 (S68 29) |
+| A02C5409 | 1045 | 1025 | Zone: city y 69 -> 37 (S68 37) |
+| A02C5414 | 1029 | 101c | Zone: city x 41 -> 28 (S68 28) |
+| A02C5416 | 1042 | 1024 | Zone: city y 66 -> 36 (S68 36) |
+| A02C5431 | 1031 | 1023 | Zone: city x 49 -> 35 (S68 35) |
+| A02C5433 | 103b | 101f | Zone: city y 59 -> 31 (S68 31) |
+| A02C543E | 1034 | 1024 | Zone: city x 52 -> 36 (S68 36) |
+| A02C5440 | 102e | 1019 | Zone: city y 46 -> 25 (S68 25) |
+| A02C544B | 1033 | 1023 | Zone: city x 51 -> 35 (S68 35) |
+| A02C544D | 102a | 1016 | Zone: city y 42 -> 22 (S68 22) |
+| A02C5458 | 1034 | 1024 | Zone: city x 52 -> 36 (S68 36) |
+| A02C545A | 102e | 1019 | Zone: city y 46 -> 25 (S68 25) |
+| A02C5465 | 1033 | 1022 | Zone: city x 51 -> 34 (S68 34) |
+| A02C5467 | 103d | 1021 | Zone: city y 61 -> 33 (S68 33) |
+| A02C5472 | 1032 | 1023 | Zone: city x 50 -> 35 (S68 35) |
+| A02C5474 | 103e | 1022 | Zone: city y 62 -> 34 (S68 34) |
+| A02C547F | 1034 | 1024 | Zone: city x 52 -> 36 (S68 36) |
+| A02C5481 | 1045 | 1025 | Zone: city y 69 -> 37 (S68 37) |
+| A02C548C | 1032 | 1022 | Zone: city x 50 -> 34 (S68 34) |
+| A02C548E | 1056 | 102f | Zone: city y 86 -> 47 (S68 47) |
+| A02C5499 | 1031 | 1021 | Zone: city x 49 -> 33 (S68 33) |
+| A02C549B | 104c | 102a | Zone: city y 76 -> 42 (S68 42) |
+| A02C54B6 | 103f | 102a | Zone: city x 63 -> 42 (S68 42) |
+| A02C54B8 | 105d | 1032 | Zone: city y 93 -> 50 (S68 50) |
+| A02C54C3 | 103c | 1029 | Zone: city x 60 -> 41 (S68 41) |
+| A02C54C5 | 1075 | 1040 | Zone: city y 117 -> 64 (S68 64) |
+| A02C54D0 | 103c | 1029 | Zone: city x 60 -> 41 (S68 41) |
+| A02C54D2 | 1059 | 1030 | Zone: city y 89 -> 48 (S68 48) |
+| A02C54DD | 1035 | 1025 | Zone: city x 53 -> 37 (S68 37) |
+| A02C54DF | 1062 | 1036 | Zone: city y 98 -> 54 (S68 54) |
+| A02C54EA | 103a | 1027 | Zone: city x 58 -> 39 (S68 39) |
+| A02C54EC | 1045 | 1026 | Zone: city y 69 -> 38 (S68 38) |
+| A02C54F7 | 103d | 1028 | Zone: city x 61 -> 40 (S68 40) |
+| A02C54F9 | 102a | 1016 | Zone: city y 42 -> 22 (S68 22) |
+| A02C5504 | 1038 | 1026 | Zone: city x 56 -> 38 (S68 38) |
+| A02C5506 | 100a | 1004 | Zone: city y 10 -> 4 (S68 4) |
+| A02C5511 | 1039 | 1027 | Zone: city x 57 -> 39 (S68 39) |
+| A02C5513 | 1045 | 1026 | Zone: city y 69 -> 38 (S68 38) |
+| A02C551E | 1036 | 1025 | Zone: city x 54 -> 37 (S68 37) |
+| A02C5520 | 105c | 1032 | Zone: city y 92 -> 50 (S68 50) |
+| A02C552B | 103c | 1028 | Zone: city x 60 -> 40 (S68 40) |
+| A02C552D | 104f | 102b | Zone: city y 79 -> 43 (S68 43) |
+| A02C5548 | 1042 | 102c | Zone: city x 66 -> 44 (S68 44) |
+| A02C554A | 1029 | 1016 | Zone: city y 41 -> 22 (S68 22) |
+| A02C5565 | 1047 | 102d | Zone: city x 71 -> 45 (S68 45) |
+| A02C5567 | 1057 | 1030 | Zone: city y 87 -> 48 (S68 48) |
+| A02C5572 | 104a | 1030 | Zone: city x 74 -> 48 (S68 48) |
+| A02C5574 | 105a | 1031 | Zone: city y 90 -> 49 (S68 49) |
+| A02C557F | 1043 | 102d | Zone: city x 67 -> 45 (S68 45) |
+| A02C5581 | 101d | 100e | Zone: city y 29 -> 14 (S68 14) |
+| A02C558C | 1043 | 102d | Zone: city x 67 -> 45 (S68 45) |
+| A02C558E | 104d | 102a | Zone: city y 77 -> 42 (S68 42) |
+| A02C5599 | 1040 | 102a | Zone: city x 64 -> 42 (S68 42) |
+| A02C559B | 1065 | 1037 | Zone: city y 101 -> 55 (S68 55) |
+| A02C55A6 | 1040 | 102a | Zone: city x 64 -> 42 (S68 42) |
+| A02C55A8 | 1067 | 1039 | Zone: city y 103 -> 57 (S68 57) |
+| A02C55B3 | 1040 | 102b | Zone: city x 64 -> 43 (S68 43) |
+| A02C55B5 | 104b | 1029 | Zone: city y 75 -> 41 (S68 41) |
+| A02C55D0 | 1050 | 1032 | Zone: city x 80 -> 50 (S68 50) |
+| A02C55D2 | 1053 | 102d | Zone: city y 83 -> 45 (S68 45) |
+| A02C55ED | 1052 | 1034 | Zone: city x 82 -> 52 (S68 52) |
+| A02C55EF | 1031 | 1018 | Zone: city y 49 -> 24 (S68 24) |
+| A02C55FA | 1059 | 1039 | Zone: city x 89 -> 57 (S68 57) |
+| A02C55FC | 1009 | 1004 | Zone: city y 9 -> 4 (S68 4) |
+| A02C5607 | 1056 | 1037 | Zone: city x 86 -> 55 (S68 55) |
+| A02C5609 | 1042 | 1024 | Zone: city y 66 -> 36 (S68 36) |
+| A02C5624 | 1061 | 103d | Zone: city x 97 -> 61 (S68 61) |
+| A02C5626 | 1024 | 1014 | Zone: city y 36 -> 20 (S68 20) |
+| A02C5631 | 1062 | 103e | Zone: city x 98 -> 62 (S68 62) |
+| A02C5633 | 1032 | 101a | Zone: city y 50 -> 26 (S68 26) |
+| A02C563E | 1064 | 103f | Zone: city x 100 -> 63 (S68 63) |
+| A02C5640 | 1027 | 1014 | Zone: city y 39 -> 20 (S68 20) |
+| A02C564B | 105d | 103c | Zone: city x 93 -> 60 (S68 60) |
+| A02C564D | 104a | 1026 | Zone: city y 74 -> 38 (S68 38) |
+| A02C5658 | 1061 | 103e | Zone: city x 97 -> 62 (S68 62) |
+| A02C565A | 104b | 1027 | Zone: city y 75 -> 39 (S68 39) |
+| A02C5665 | 1061 | 103e | Zone: city x 97 -> 62 (S68 62) |
+| A02C5667 | 1037 | 101c | Zone: city y 55 -> 28 (S68 28) |
+| A02C5672 | 105f | 103c | Zone: city x 95 -> 60 (S68 60) |
+| A02C5674 | 1016 | 100d | Zone: city y 22 -> 13 (S68 13) |
+| A02C568F | 1070 | 1046 | Zone: city x 112 -> 70 (S68 70) |
+| A02C5691 | 105d | 1030 | Zone: city y 93 -> 48 (S68 48) |
+| A02C569C | 1069 | 1043 | Zone: city x 105 -> 67 (S68 67) |
+| A02C569E | 1028 | 1015 | Zone: city y 40 -> 21 (S68 21) |
+| A02C56A9 | 106e | 1045 | Zone: city x 110 -> 69 (S68 69) |
+| A02C56AB | 102a | 1016 | Zone: city y 42 -> 22 (S68 22) |
+| A02C56B6 | 106b | 1043 | Zone: city x 107 -> 67 (S68 67) |
+| A02C56B8 | 102c | 1018 | Zone: city y 44 -> 24 (S68 24) |
+| A02C56C3 | 1069 | 1043 | Zone: city x 105 -> 67 (S68 67) |
+| A02C56C5 | 1028 | 1016 | Zone: city y 40 -> 22 (S68 22) |
+| A02C56D0 | 1071 | 1047 | Zone: city x 113 -> 71 (S68 71) |
+| A02C56D2 | 102b | 1017 | Zone: city y 43 -> 23 (S68 23) |
+| A02C56DD | 1062 | 103f | Zone: city x 98 -> 63 (S68 63) |
+| A02C56DF | 1030 | 101a | Zone: city y 48 -> 26 (S68 26) |
+| A02C56EA | 1068 | 1042 | Zone: city x 104 -> 66 (S68 66) |
+| A02C56EC | 1028 | 1016 | Zone: city y 40 -> 22 (S68 22) |
+| A02C56F7 | 1070 | 1046 | Zone: city x 112 -> 70 (S68 70) |
+| A02C56F9 | 102d | 1017 | Zone: city y 45 -> 23 (S68 23) |
+| A02C5704 | 106e | 1045 | Zone: city x 110 -> 69 (S68 69) |
+| A02C5706 | 1030 | 101a | Zone: city y 48 -> 26 (S68 26) |
+| A02C5711 | 106f | 1046 | Zone: city x 111 -> 70 (S68 70) |
+| A02C5713 | 101f | 100f | Zone: city y 31 -> 15 (S68 15) |
+| A02C571E | 1071 | 1047 | Zone: city x 113 -> 71 (S68 71) |
+| A02C5720 | 102e | 1018 | Zone: city y 46 -> 24 (S68 24) |
+| A02C572B | 1074 | 104a | Zone: city x 116 -> 74 (S68 74) |
+| A02C572D | 1028 | 1015 | Zone: city y 40 -> 21 (S68 21) |
+| A02C5738 | 106c | 1044 | Zone: city x 108 -> 68 (S68 68) |
+| A02C573A | 1035 | 101c | Zone: city y 53 -> 28 (S68 28) |
+| A02C5755 | 107c | 104e | Zone: city x 124 -> 78 (S68 78) |
+| A02C5757 | 1038 | 101e | Zone: city y 56 -> 30 (S68 30) |
+| A02C5762 | 107f | 104f | Zone: city x 127 -> 79 (S68 79) |
+| A02C5764 | 1035 | 101e | Zone: city y 53 -> 30 (S68 30) |
+| A02C576F | 1078 | 104b | Zone: city x 120 -> 75 (S68 75) |
+| A02C5771 | 102a | 1015 | Zone: city y 42 -> 21 (S68 21) |
+| A02C577C | 107b | 104d | Zone: city x 123 -> 77 (S68 77) |
+| A02C577E | 1032 | 101a | Zone: city y 50 -> 26 (S68 26) |
+| A02C5789 | 1076 | 1049 | Zone: city x 118 -> 73 (S68 73) |
+| A02C578B | 1032 | 101a | Zone: city y 50 -> 26 (S68 26) |
+| A02C5796 | 1076 | 104a | Zone: city x 118 -> 74 (S68 74) |
+| A02C5798 | 101e | 100f | Zone: city y 30 -> 15 (S68 15) |
+| A02C57A3 | 1076 | 104a | Zone: city x 118 -> 74 (S68 74) |
+| A02C57A5 | 1030 | 1019 | Zone: city y 48 -> 25 (S68 25) |
+| A02C57B0 | 1079 | 104c | Zone: city x 121 -> 76 (S68 76) |
+| A02C57B2 | 1029 | 1015 | Zone: city y 41 -> 21 (S68 21) |
+| A02C57BD | 1076 | 104a | Zone: city x 118 -> 74 (S68 74) |
+| A02C57BF | 1030 | 1019 | Zone: city y 48 -> 25 (S68 25) |
+| A02C57CA | 1078 | 104b | Zone: city x 120 -> 75 (S68 75) |
+| A02C57CC | 1023 | 1012 | Zone: city y 35 -> 18 (S68 18) |
+| A02C57D7 | 107e | 104f | Zone: city x 126 -> 79 (S68 79) |
+| A02C57D9 | 1036 | 101d | Zone: city y 54 -> 29 (S68 29) |
+| A02C57E5 | 107e | 104f | Zone: city x 126 -> 79 (S68 79) |
+| A02C57E7 | 1036 | 101d | Zone: city y 54 -> 29 (S68 29) |
+| A02C57F3 | 1079 | 104c | Zone: city x 121 -> 76 (S68 76) |
+| A02C57F5 | 1039 | 101f | Zone: city y 57 -> 31 (S68 31) |
+| A02C5800 | 107a | 104c | Zone: city x 122 -> 76 (S68 76) |
+| A02C5802 | 1059 | 1031 | Zone: city y 89 -> 49 (S68 49) |
+| A02C580D | 1079 | 104c | Zone: city x 121 -> 76 (S68 76) |
+| A02C580F | 105c | 1032 | Zone: city y 92 -> 50 (S68 50) |
+| A02C581A | 107d | 104f | Zone: city x 125 -> 79 (S68 79) |
+| A02C581C | 1037 | 101d | Zone: city y 55 -> 29 (S68 29) |
+| A02C5837 | 110080 | 110051 | Zone: city x 128 -> 81 (S68 81) |
+| A02C583A | 1023 | 1012 | Zone: city y 35 -> 18 (S68 18) |
+| A02C5845 | 110084 | 110052 | Zone: city x 132 -> 82 (S68 82) |
+| A02C5848 | 1030 | 1018 | Zone: city y 48 -> 24 (S68 24) |
+| A02C5853 | 110081 | 110052 | Zone: city x 129 -> 82 (S68 82) |
+| A02C5856 | 1033 | 101b | Zone: city y 51 -> 27 (S68 27) |
+| A02C5861 | 110082 | 110052 | Zone: city x 130 -> 82 (S68 82) |
+| A02C5864 | 104c | 1029 | Zone: city y 76 -> 41 (S68 41) |
+| A02C586F | 107f | 1050 | Zone: city x 127 -> 80 (S68 80) |
+| A02C5871 | 104c | 1029 | Zone: city y 76 -> 41 (S68 41) |
+| A02C587C | 110083 | 110053 | Zone: city x 131 -> 83 (S68 83) |
+| A02C587F | 103b | 101f | Zone: city y 59 -> 31 (S68 31) |
+| A02C589A | 110086 | 110054 | Zone: city x 134 -> 84 (S68 84) |
+| A02C589D | 1035 | 101a | Zone: city y 53 -> 26 (S68 26) |
+| A02C58B8 | 110084 | 110053 | Zone: city x 132 -> 83 (S68 83) |
+| A02C58BB | 1033 | 1019 | Zone: city y 51 -> 25 (S68 25) |
+| A02C58C6 | 11008a | 110056 | Zone: city x 138 -> 86 (S68 86) |
+| A02C58C9 | 1021 | 1012 | Zone: city y 33 -> 18 (S68 18) |
+| A02C58D4 | 110083 | 110053 | Zone: city x 131 -> 83 (S68 83) |
+| A02C58D7 | 1030 | 1019 | Zone: city y 48 -> 25 (S68 25) |
+| A02C58E2 | 110084 | 110053 | Zone: city x 132 -> 83 (S68 83) |
+| A02C58E5 | 1028 | 1014 | Zone: city y 40 -> 20 (S68 20) |
+| A02C58F0 | 110089 | 110057 | Zone: city x 137 -> 87 (S68 87) |
+| A02C58F3 | 103d | 101f | Zone: city y 61 -> 31 (S68 31) |
+| A02C58FE | 11008b | 110058 | Zone: city x 139 -> 88 (S68 88) |
+| A02C5901 | 103e | 1020 | Zone: city y 62 -> 32 (S68 32) |
+| A02C590C | 110086 | 110057 | Zone: city x 134 -> 87 (S68 87) |
+| A02C590F | 105b | 1032 | Zone: city y 91 -> 50 (S68 50) |
+| A02C592A | 110094 | 11005c | Zone: city x 148 -> 92 (S68 92) |
+| A02C592D | 1037 | 101d | Zone: city y 55 -> 29 (S68 29) |
+| A02C5948 | 11008f | 11005a | Zone: city x 143 -> 90 (S68 90) |
+| A02C594B | 102e | 1016 | Zone: city y 46 -> 22 (S68 22) |
+| A02C5956 | 11008f | 11005a | Zone: city x 143 -> 90 (S68 90) |
+| A02C5959 | 1022 | 1011 | Zone: city y 34 -> 17 (S68 17) |
+| A02C5964 | 110094 | 11005c | Zone: city x 148 -> 92 (S68 92) |
+| A02C5967 | 1032 | 101a | Zone: city y 50 -> 26 (S68 26) |
+| A02C5972 | 110097 | 11005e | Zone: city x 151 -> 94 (S68 94) |
+| A02C5975 | 1037 | 101e | Zone: city y 55 -> 30 (S68 30) |
+| A02C5980 | 110096 | 11005d | Zone: city x 150 -> 93 (S68 93) |
+| A02C5983 | 104a | 1029 | Zone: city y 74 -> 41 (S68 41) |
+| A02C599E | 110098 | 110060 | Zone: city x 152 -> 96 (S68 96) |
+| A02C59A1 | 103c | 1021 | Zone: city y 60 -> 33 (S68 33) |
+| A02C59BC | 1100a1 | 110062 | Zone: city x 161 -> 98 (S68 98) |
+| A02C59BF | 103d | 1022 | Zone: city y 61 -> 34 (S68 34) |
+| A02C59DA | 11009e | 110062 | Zone: city x 158 -> 98 (S68 98) |
+| A02C59DD | 102b | 1017 | Zone: city y 43 -> 23 (S68 23) |
+| A02C59E8 | 11009d | 110061 | Zone: city x 157 -> 97 (S68 97) |
+| A02C59EB | 1023 | 1012 | Zone: city y 35 -> 18 (S68 18) |
+| A02C59F6 | 110098 | 110060 | Zone: city x 152 -> 96 (S68 96) |
+| A02C59F9 | 1024 | 1013 | Zone: city y 36 -> 19 (S68 19) |
+| A02C5A04 | 11009d | 110060 | Zone: city x 157 -> 96 (S68 96) |
+| A02C5A07 | 1045 | 1026 | Zone: city y 69 -> 38 (S68 38) |
+| A02C5A12 | 1100a0 | 110063 | Zone: city x 160 -> 99 (S68 99) |
+| A02C5A15 | 103e | 1023 | Zone: city y 62 -> 35 (S68 35) |
+| A02C5A20 | 1100a2 | 110064 | Zone: city x 162 -> 100 (S68 100) |
+| A02C5A23 | 103e | 1022 | Zone: city y 62 -> 34 (S68 34) |
+| A02C5A3E | 1100a2 | 110065 | Zone: city x 162 -> 101 (S68 101) |
+| A02C5A41 | 1042 | 1024 | Zone: city y 66 -> 36 (S68 36) |
+| A02C5A5C | 1100a1 | 110065 | Zone: city x 161 -> 101 (S68 101) |
+| A02C5A5F | 1024 | 1012 | Zone: city y 36 -> 18 (S68 18) |
+| A02C5A6A | 1100a3 | 110065 | Zone: city x 163 -> 101 (S68 101) |
+| A02C5A6D | 102c | 1018 | Zone: city y 44 -> 24 (S68 24) |
+| A02C5A78 | 1100a8 | 110068 | Zone: city x 168 -> 104 (S68 104) |
+| A02C5A7B | 1045 | 1025 | Zone: city y 69 -> 37 (S68 37) |
+| A02C5A87 | 1100ab | 11006b | Zone: city x 171 -> 107 (S68 107) |
+| A02C5A8A | 1040 | 1023 | Zone: city y 64 -> 35 (S68 35) |
+| A02C5A96 | 1100b0 | 11006a | Zone: city x 176 -> 106 (S68 106) |
+| A02C5A99 | 104e | 102a | Zone: city y 78 -> 42 (S68 42) |
+| A02C5AA5 | 1100ac | 11006b | Zone: city x 172 -> 107 (S68 107) |
+| A02C5AA8 | 1045 | 1026 | Zone: city y 69 -> 38 (S68 38) |
+| A02C5AB4 | 1100ad | 11006a | Zone: city x 173 -> 106 (S68 106) |
+| A02C5AB7 | 104f | 102c | Zone: city y 79 -> 44 (S68 44) |
+| A02C5AC3 | 1100a6 | 110068 | Zone: city x 166 -> 104 (S68 104) |
+| A02C5AC6 | 1044 | 1025 | Zone: city y 68 -> 37 (S68 37) |
+| A02C5AE2 | 1100aa | 11006a | Zone: city x 170 -> 106 (S68 106) |
+| A02C5AE5 | 1027 | 1014 | Zone: city y 39 -> 20 (S68 20) |
+| A02C5AF1 | 1100b0 | 11006d | Zone: city x 176 -> 109 (S68 109) |
+| A02C5AF4 | 102d | 1018 | Zone: city y 45 -> 24 (S68 24) |
+| A02C5B00 | 1100b2 | 11006e | Zone: city x 178 -> 110 (S68 110) |
+| A02C5B03 | 1034 | 101b | Zone: city y 52 -> 27 (S68 27) |
+| A02C5B0F | 1100b2 | 11006e | Zone: city x 178 -> 110 (S68 110) |
+| A02C5B12 | 103b | 101f | Zone: city y 59 -> 31 (S68 31) |
+| A02C5B1E | 1100aa | 110069 | Zone: city x 170 -> 105 (S68 105) |
+| A02C5B21 | 104b | 1028 | Zone: city y 75 -> 40 (S68 40) |
+| A02C5B2D | 1100b8 | 110072 | Zone: city x 184 -> 114 (S68 114) |
+| A02C5B30 | 1046 | 1025 | Zone: city y 70 -> 37 (S68 37) |
+| A02C5B3C | 1100b2 | 11006e | Zone: city x 178 -> 110 (S68 110) |
+| A02C5B3F | 1066 | 1037 | Zone: city y 102 -> 55 (S68 55) |
+| A02C5B4B | 1100ac | 11006a | Zone: city x 172 -> 106 (S68 106) |
+| A02C5B4E | 104d | 1029 | Zone: city y 77 -> 41 (S68 41) |
+| A02C5B5A | 1100b9 | 110072 | Zone: city x 185 -> 114 (S68 114) |
+| A02C5B5D | 103c | 1020 | Zone: city y 60 -> 32 (S68 32) |
+| A02C5B79 | 1100ba | 110073 | Zone: city x 186 -> 115 (S68 115) |
+| A02C5B7C | 1050 | 102b | Zone: city y 80 -> 43 (S68 43) |
+| A02C5B88 | 1100bd | 110074 | Zone: city x 189 -> 116 (S68 116) |
+| A02C5B8B | 104d | 1029 | Zone: city y 77 -> 41 (S68 41) |
+| A02C5B97 | 1100b6 | 110072 | Zone: city x 182 -> 114 (S68 114) |
+| A02C5B9A | 1031 | 101a | Zone: city y 49 -> 26 (S68 26) |
+| A02C5BA6 | 1100ba | 110073 | Zone: city x 186 -> 115 (S68 115) |
+| A02C5BA9 | 1033 | 101c | Zone: city y 51 -> 28 (S68 28) |
+| A02C5BB5 | 1100c0 | 110077 | Zone: city x 192 -> 119 (S68 119) |
+| A02C5BB8 | 1033 | 101b | Zone: city y 51 -> 27 (S68 27) |
+| A02C5BD4 | 1100c1 | 110077 | Zone: city x 193 -> 119 (S68 119) |
+| A02C5BD7 | 1067 | 1038 | Zone: city y 103 -> 56 (S68 56) |
+| A02C5BE3 | 1100bc | 110074 | Zone: city x 188 -> 116 (S68 116) |
+| A02C5BE6 | 105d | 1033 | Zone: city y 93 -> 51 (S68 51) |
+| A02C5C02 | 1100c9 | 11007b | Zone: city x 201 -> 123 (S68 123) |
+| A02C5C05 | 106c | 103c | Zone: city y 108 -> 60 (S68 60) |
+| A02C5C11 | 1100c8 | 11007b | Zone: city x 200 -> 123 (S68 123) |
+| A02C5C14 | 1068 | 1038 | Zone: city y 104 -> 56 (S68 56) |
+| A02C5C20 | 1100cc | 11007b | Zone: city x 204 -> 123 (S68 123) |
+| A02C5C23 | 1064 | 1037 | Zone: city y 100 -> 55 (S68 55) |
+| A02C5C2F | 1100bf | 110076 | Zone: city x 191 -> 118 (S68 118) |
+| A02C5C32 | 102e | 1017 | Zone: city y 46 -> 23 (S68 23) |
+| A02C5C3E | 1100c9 | 11007c | Zone: city x 201 -> 124 (S68 124) |
+| A02C5C41 | 1063 | 1035 | Zone: city y 99 -> 53 (S68 53) |
+| A02C5C4D | 1100c8 | 11007b | Zone: city x 200 -> 123 (S68 123) |
+| A02C5C50 | 104b | 1028 | Zone: city y 75 -> 40 (S68 40) |
+| A02C5C5C | 1100c8 | 11007b | Zone: city x 200 -> 123 (S68 123) |
+| A02C5C5F | 1056 | 102e | Zone: city y 86 -> 46 (S68 46) |
+| A02C5C7B | 1100c6 | 11007b | Zone: city x 198 -> 123 (S68 123) |
+| A02C5C7E | 106c | 103c | Zone: city y 108 -> 60 (S68 60) |
+| A02C5C9A | 1100c9 | 11007c | Zone: city x 201 -> 124 (S68 124) |
+| A02C5C9D | 101f | 1010 | Zone: city y 31 -> 16 (S68 16) |
+| A02C5CA9 | 1100cf | 11007f | Zone: city x 207 -> 127 (S68 127) |
+| A02C5CAC | 1052 | 102d | Zone: city y 82 -> 45 (S68 45) |
+| A02C5CB8 | 1100d2 | 11007f | Zone: city x 210 -> 127 (S68 131) |
+| A02C5CBB | 1047 | 1027 | Zone: city y 71 -> 39 (S68 39) |
+| A02C5CC7 | 1100d3 | 11007f | Zone: city x 211 -> 127 (S68 130) |
+| A02C5CCA | 105c | 1032 | Zone: city y 92 -> 50 (S68 50) |
+| A02C5CD6 | 1100d5 | 11007f | Zone: city x 213 -> 127 (S68 131) |
+| A02C5CD9 | 105c | 1030 | Zone: city y 92 -> 48 (S68 48) |
+| A02C5CF5 | 1100d1 | 11007f | Zone: city x 209 -> 127 (S68 130) |
+| A02C5CF8 | 1062 | 1033 | Zone: city y 98 -> 51 (S68 51) |
+| A02C5D14 | 1100da | 11007f | Zone: city x 218 -> 127 (S68 133) |
+| A02C5D17 | 1069 | 1038 | Zone: city y 105 -> 56 (S68 56) |
+| A02C5D23 | 1100d8 | 11007f | Zone: city x 216 -> 127 (S68 133) |
+| A02C5D26 | 106b | 103b | Zone: city y 107 -> 59 (S68 59) |
+| A02C5D32 | 1100d8 | 11007f | Zone: city x 216 -> 127 (S68 133) |
+| A02C5D35 | 101e | 100f | Zone: city y 30 -> 15 (S68 15) |
+| A02C5D41 | 1100dc | 11007f | Zone: city x 220 -> 127 (S68 136) |
+| A02C5D44 | 1042 | 1023 | Zone: city y 66 -> 35 (S68 35) |
+| A02C5D50 | 1100dc | 11007f | Zone: city x 220 -> 127 (S68 136) |
+| A02C5D53 | 103e | 1023 | Zone: city y 62 -> 35 (S68 35) |
+| A02C5D5F | 1100da | 11007f | Zone: city x 218 -> 127 (S68 133) |
+| A02C5D62 | 1059 | 1033 | Zone: city y 89 -> 51 (S68 51) |
+| A02C5D6E | 1100e0 | 11007f | Zone: city x 224 -> 127 (S68 138) |
+| A02C5D71 | 104d | 102c | Zone: city y 77 -> 44 (S68 44) |
+| A02C5D7D | 1100dd | 11007f | Zone: city x 221 -> 127 (S68 135) |
+| A02C5D80 | 103e | 1022 | Zone: city y 62 -> 34 (S68 34) |
+| A02C5D9C | 1100df | 11007f | Zone: city x 223 -> 127 (S68 137) |
+| A02C5D9F | 1068 | 103a | Zone: city y 104 -> 58 (S68 58) |
+| A02C5DBB | 1100df | 11007f | Zone: city x 223 -> 127 (S68 137) |
+| A02C5DBE | 105c | 1035 | Zone: city y 92 -> 53 (S68 53) |
+| A02C5DCB | 1054 | 1031 | Zone: city y 84 -> 49 (S68 49) |
+| A02C5DE7 | 1007 | 1006 | Zone: city x 7 -> 6 (S68 6) |
+| A02C5DE9 | 1057 | 1031 | Zone: city y 87 -> 49 (S68 49) |
+| A030DD05 | 1006 | 1000 | WorldMap clinit: list top = map height + 18 + 6 -> + 18 + 0 (S68 A060B6D0: + 18) |
+| A030A982 | b2117e | 11004b | WorldMap paint: UTC row text y = map height (getstatic) -> 75 = 71 + (18 - 12) / 2 + 1, the text centred in the 18 px row (S68 A060499E computes it) |
+| A030A9B2 | 1506 | 1047 | WorldMap paint: UTC row white band y = text y -> 71 (map bottom) |
+| A030A9BA | 100c | 1009 | WorldMap paint: UTC row band height (y + 12) - (y - 12) = 24 -> 18, to the list top (it covered 6 px of the list) |
+| A030A9BF | 100c | 1009 | WorldMap paint: UTC row band height, second term 12 -> 9 |
+| A030AB1E | 08 | 07 | WorldMap paint: zone overlay clip x = width / 5 -> width / 4 (S68 A0604B5A) |
+| A030DA66 | 1064 | 1031 | WorldMap clinit: cross pixels int[100] -> int[49] (S68 A060B73C) |
+| A030DA6A | 5903034f5904034f5905034f5906cc0d244f5907cc0d244f5908cc0d244f591006cc0d244f591007034f591008034f591009034f59100a034f59100b034f59100c034f59100dcc0d244f59100e024f59100f024f591010cc0d244f591011034f591012034f591013034f591014034f591015034f591016034f591017cc0d244f591018024f591019024f59101acc0d244f59101b034f59101c034f59101d034f59101ecc0d244f59101fcc0d244f591020cc0d244f591021cc0d244f591022024f591023024f591024cc0d244f591025cc0d244f591026cc0d244f591027cc0d244f591028cc0d244f591029024f59102a024f59102b024f59102c024f59102d024f59102e024f59102f024f591030024f591031cc0d244f591032cc0d244f591033024f591034024f591035024f591036024f591037024f591038024f591039024f59103a024f59103bcc0d244f59103ccc0d244f59103dcc0d244f59103ecc0d244f59103fcc0d244f591040024f591041024f591042cc0d244f591043cc0d244f591044cc0d244f591045cc0d244f591046034f591047034f591048034f591049cc0d244f59104a024f59104b024f59104ccc0d244f59104d034f59104e034f59104f034f591050034f591051034f591052034f591053cc0d244f591054024f591055024f591056cc0d244f591057034f591058034f591059034f59105a034f59105b034f59105c034f59105dcc0d244f59105ecc0d244f59105fcc0d244f591060cc0d244f591061034f591062034f591063034f | 5905cc0d244f5906cc0d244f5907cc0d244f591009cc0d244f59100a024f59100bcc0d244f59100ecc0d244f59100fcc0d244f591010cc0d244f591011024f591012cc0d244f591013cc0d244f591014cc0d244f591015cc0d244f591016024f591017024f591018024f591019024f59101a024f59101bcc0d244f59101ccc0d244f59101dcc0d244f59101ecc0d244f59101f024f591020cc0d244f591021cc0d244f591022cc0d244f591025cc0d244f591026024f591027cc0d244f59102ccc0d244f59102dcc0d244f59102ecc0d244fa701640000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | WorldMap clinit: cross pixels, the S68 7x7 cross (0 = transparent, -1 white, cc 0d24 black), then goto putstatic; the rest nop |
+| A030DCAF | 100a100a | 10071007 | WorldMap clinit: createRGBImage(cross, 10, 10) -> 7, 7 |
+| A030B135 | b2115de20d44 | 101800000000 | WorldMap title: room for title and time = width - header icon picture width -> width - 24; less the margin string the code adds (5..8 px) this is the 104 px right of the SE89 header icon (title x 28), so the time does not run into the title |
 
 ## Media player "Refreshing database" popup
 
@@ -1070,11 +1089,11 @@ The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) la
 
 ## Calendar month, week and day views
 
-The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's. The month and week views draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at S68's 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid.
+The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and the week view with 30 px day columns. The month grid takes the S68 table (A0C6C600: column x bytes, cell size, header rect, six week rows) and the cell, day name and week number immediates; x values are S68's, y values S68 + 16 because the icon bar takes 16 px above the header. The day view computes its hour rows as area height / font height from 231 (EL71 56..287) and resets the first row y to 56 on every refresh (A0B2A7DC), both now from the main area 38..153. The week view sets its grid top (2 font rows + 58) and bottom (234) in A0B2B0F8 and its refresh copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71's. The month and week views draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at S68's 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views start their rows at its top; these were EL71 56..287 and are 38..153.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A0B2A378 | 255 | 153 | editor main area y2 0xFF+0x20 (S68 A04DD57E: 153) |
+| A0B2A378 | 255 | 153 | calendar day view: hour rows background y2 0xFF+0x20 (S68 A04DD57E: 153) |
 | A0B2A37A | 32 | 0 |  |
 | A0B29D10 | 239 | 131 | calendar day view x (S68 A04DCF14) |
 | A0B29DA0 | 198 | 109 | calendar day view x (S68 A04DCFA4) |
@@ -1138,13 +1157,18 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0B28758 | 235 | 139 | calendar month/week view bottom line y (S68 A04DC8A4: 0x7B, under week row 6) |
 | A0B2875C | 235 | 139 | calendar bottom line y2 (S68 A04DC8A8) |
 | A0B2875E | 239 | 131 | calendar bottom line x2 (S68 A04DC8AA) |
-| A0B291F6 | 56 | 38 | editor main area y1 (S68 A04DF2B0) |
-| A0B29238 | 56 | 38 | editor main area y1 (S68 A04DF2F2) |
-| A0B2932A | 255 | 153 | editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99) |
+| A0B28C48 | 255 | 153 | calendar day view redraw: background RECT y2 0xFF+0x20 (S68 A04DE310: 0x99) |
+| A0B28C4A | 32 | 0 |  |
+| A0B28C4C | 56 | 38 | calendar day view redraw: background RECT y1 (S68 A04DE30C) |
+| A0B28C50 | 239 | 131 | calendar day view redraw: background RECT x2 (S68 A04DE312) |
+| A0B291F6 | 56 | 38 | calendar week view: row y = 2 font rows + main area top (S68 A04DF2B0) |
+| A0B29238 | 56 | 38 | calendar week view: row y = 2 font rows + main area top (S68 A04DF2F2) |
+| A0B2932A | 255 | 153 | calendar month/week view redraw: background RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99) |
 | A0B2932C | 32 | 0 |  |
-| A0B2932E | 56 | 38 | editor main area RECT y1 (S68 A04DF3E4) |
-| A0B29332 | 239 | 131 | editor main area RECT x2 (S68 A04DF3EA) |
-| A0B294EA | 56 | 38 | editor main area y1 (S68 A04DF5A4) |
+| A0B2932E | 56 | 38 | calendar month/week view redraw: background RECT y1 (S68 A04DF3E4) |
+| A0B29332 | 239 | 131 | calendar month/week view redraw: background RECT x2 (S68 A04DF3EA) |
+| A0B294EA | 56 | 38 | calendar week view: day header y2 = font row + main area top (S68 A04DF5A4) |
+| A0B29A4E | 56 | 38 | calendar day view: first row y (S68 A04DCC52) |
 | A0C6C600 | 1e3c5a7896b4d200 | 1121314151617100 | calendar: column x (S68 A0545740) |
 | A0C6C608 | 000000001e001800 | 0000000010000f00 | calendar: cell size (S68) |
 | A0C6C628 | 00001800ef003700 | 0000100083002500 | calendar: header rect (S68 0,0,131,21 + 16) |
@@ -1154,6 +1178,62 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0C6C670 | 00009a00ef00b100 | 00005f0083006d00 | calendar: week row 4 (S68 + 16) |
 | A0C6C678 | 0000b200ef00c900 | 00006e0083007c00 | calendar: week row 5 (S68 + 16) |
 | A0C6C680 | 0000ca00ef00e100 | 00007d0083008b00 | calendar: week row 6 (S68 + 16) |
+
+## Calendar month view: entries of the selected day
+
+Under the month grid S68 lists the selected day (A04DC8B4): a holiday row if the day has one, then the entries as "start-end description", 14 px rows from y 124 below the line at 123, at most 2 rows. S75 does the same. EL71 (A0B28768) has the same code with its 240x320 values: rows from y 236, which is below the SE89 screen, so the space under the grid stayed empty. x values are S68's, y values S68 + 16; the SE89 main area ends where S68's does, so below the line at 139 there is room for one row (140..153) and the list shows at most one row (the holiday row, or the first entry). The row height is S68's 14 px, so the first row starts right under the line (S68 leaves 1 px). Font ids stay EL71's as in the grid.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0B2879C | 236 | 140 | calendar entry list: top y (S68 A04DC8E8: 0x7C) |
+| A0B287B6 | 255 | 153 | calendar holiday row background y2 0xFF+5 (S68 A04DC908: 0x8A, + 16 is the softkey bar) |
+| A0B287BC | 5 | 0 |  |
+| A0B287BA | 239 | 131 | calendar holiday row background x2 (S68 A04DC904) |
+| A0B287CC | 22 | 13 | calendar holiday row: text y2 = top + 13 (S68 A04DC916) |
+| A0B287DC | 239 | 131 | calendar holiday row: width shared by the holiday names (S68 A04DC926) |
+| A0B287E2 | 26 | 15 | calendar holiday row: name rect height (S68 A04DC92C) |
+| A0B28878 | 26 | 15 | calendar entry list: entries below the holiday row (S68 A04DC9C2) |
+| A0B28892 | 143 | 74 | calendar entry list: time column x2, 12 h clock (S68 A04DC9DC) |
+| A0B28896 | 148 | 79 | calendar entry list: description x, 12 h clock (S68 A04DC9E0) |
+| A0B2889E | 122 | 62 | calendar entry list: time column x2, 24 h clock (S68 A04DC9E8) |
+| A0B288A2 | 127 | 67 | calendar entry list: description x, 24 h clock (S68 A04DC9EC) |
+| A0B288A6 | 22 | 13 | calendar entry list: description rect height (S68 A04DC9F0) |
+| A0B288AA | 239 | 131 | calendar entry list: description rect x2 (S68 A04DC9F4) |
+| A0B288D2 | 2 | 0 | calendar entry list: row y = top + 2 -> + 0 (S68 + 1): the row fills 140..153 |
+| A0B289B8 | 22 | 13 | calendar entry list: row y2 = y + 13 (S68 A04DCB02) |
+| A0B28A14 | 24 | 14 | calendar entry list: row pitch (S68 A04DCB5E) |
+| A0B28A2E | 2 | 1 | calendar entry list: at most 2 rows -> 1 (S68 A04DCB78: 2); the SE89 main area ends at the same y as S68 but the grid is 16 px lower |
+| A0B287C8 | 1CAA | 1C6A | calendar holiday row: text y = top + 2 -> + 1: adds r2,r5,#1 (S68 A04DC912) |
+
+## Organiser entry detail (calendar entry, task, reminder)
+
+Opening a calendar entry or a task, and the ringing calendar reminder, show one view (items built by A09A3762, laid out by A09A2FBA; S68 A0494DFA): date, times, category picture, description and alarm line, each centred, one below the other. The layout puts the items from y 56 and spreads the height left before y 286 (0xFF + 0x1F) evenly as gaps between them; if they do not fit, the description gets half its height. With the EL71 values on the 176 px screen the 230 px of EL71 main area made the gaps so large that the picture fell under the softkeys and the description and alarm line were off the screen. S68 lays out the same items from y 22 to 152; SE89 uses y 38 (S68 + 16 for the icon bar) to 152, where S68 ends too because the softkey bar is at the same y. The x values (centring width, description width, the start - end time row, the empty item parked at the bottom right) are S68's. The category picture comes from a big or a small picture set, chosen by whether the picture and 5 text rows fit in the main area (EL71 231 px, S68 131); S68's value is used. A task with a due date has six rows on S68 and S75 (date, time, priority, picture, description, alarm), 129 px from the header to the softkeys with no gaps; in the 114 px of SE89 the free height became negative, wrapped to a huge gap and every item was drawn below the screen (empty view). The date and the time now share the first row ("2026-12-05 07:39", the format a calendar entry over several days uses, A09A3676 with flags 0) instead of item 4 and item 5, so a task has the five rows of a calendar entry. This is the one difference from S68 in this view.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A09A2F80 | 239 | 127 | organiser detail: description width clamp: cmp (S68 A0494DC0) |
+| A09A2F84 | 239 | 127 | organiser detail: description width clamp: mov (S68 A0494DC4) |
+| A09A2F9A | 255 | 175 | organiser detail: empty item parked at the bottom right: y 0xFF+0x40 (S68 A0494DDA: 0xAF) |
+| A09A2F9C | 64 | 0 |  |
+| A09A2FA0 | 239 | 131 | organiser detail: empty item x2 (S68 A0494DDE) |
+| A09A2FA2 | 239 | 131 | organiser detail: empty item x1 (S68 A0494DE0) |
+| A09A3076 | 239 | 131 | organiser detail: category picture centring width (S68 A0494EB2) |
+| A09A30D4 | 56 | 38 | organiser detail: items from y 56 -> the main area top (S68 A0494F10: 0x16) |
+| A09A30D6 | 255 | 152 | organiser detail: items end at 0xFF+0x1F -> 152 as on S68 (A0494F14: 0x98), the softkey bar is at the same y |
+| A09A30D8 | 31 | 0 |  |
+| A09A30E2 | 56 | 38 | organiser detail: free height = end - items - top, spread as gaps (S68 A0494F1C: 0x16) |
+| A09A3176 | 239 | 131 | organiser detail: text row centring width (S68 A0494FAE) |
+| A09A3212 | 239 | 127 | organiser detail: start - end time row width (S68 A049504A) |
+| A09A330C | 231 | 131 | organiser detail: big category picture set when picture + 5 font rows + 5 < 231 (EL71 main area) -> 131 (S68 A04962CA) |
+| A09A3822 | 2200 | 1C20 | task detail: adds r0,r4,#0 ... |
+| A09A3824 | 9200 | 3030 | ... adds r0,#0x30: due date |
+| A09A3826 | 220F | 1C21 | task detail: adds r1,r4,#0 ... |
+| A09A3828 | 1C3B | 3138 | ... adds r1,#0x38: due time |
+| A09A382A | 1C21 | 9A21 | task detail: ldr r2,[sp,#0x84]: item 4 |
+| A09A382C | 3130 | 2300 | task detail: movs r3,#0: full date, one space |
+| A09A382E | 9821 | F7FF | task detail: bl A09A3676 (date and time into item 4) ... |
+| A09A3830 | F006 | FF22 | ... |
+| A09A3832 | FBFC | E005 | task detail: b A09A3840 (skip the time into item 5) |
 
 ## Screensaver
 
@@ -1167,6 +1247,31 @@ The picture screensaver is centred in an EL71 area (0,0,240,286) from templates 
 | A08784E8 | 00002b0110003f01 | 0000a5000900af00 | screensaver: icon at the bottom left (0, 299, 16, 319) -> (0, 165, 9, 175) |
 | A08784F8 | 00002b0110003f01 | 0000a5000900af00 | screensaver: icon at the bottom left (0, 299, 16, 319) -> (0, 165, 9, 175) |
 | A071070C | 1131937792 | 1126432768 | analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it) |
+
+## Idle alarm and reminder icons
+
+A05C31A6 draws the alarm and reminder status icons left of the idle clock: x = row x2 - time width - icon width - 1, the reminder icon left of the alarm icon. EL71 centred the icons on the row height and cleared a 16 px box behind each; S68 (A02D4BC8) puts them at the row top - 1 and clears 14x14, the size of the S68/S75 icons. With the scaled 11 px EL71 alarm icon the 16 px box reached into the first digit of the clock. The SE89 clock digits sit 1 px lower and 1 px further right in the row than the S68 ones, so the icons go to the row top and 1 px right: as on S68 they start 1 px above the digits and leave 3 px before them. A reminder icon without an alarm icon is 2 px further right, as on S68.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A05C3226 | 1 | 0 | idle alarm icon x = row x2 - time width - w - 1 -> - 0: the SE89 time width has 1 px more before the digits than S68 (A02D4BCE: - 1), so the gap to the digits is 3 px as on S68 |
+| A05C329C | 15 | 13 | idle reminder icon: cleared box x2 = x + 13, 14 px icon (S68 A02D4C0C) |
+| A05C32A4 | 15 | 13 | idle reminder icon: cleared box y2 = y + 13 (S68 A02D4C16) |
+| A05C3390 | 15 | 13 | idle alarm icon: cleared box y2 = y + 13 (S68 A02D4CCA) |
+| A05C3398 | 15 | 13 | idle alarm icon: cleared box x2 = x + 13 (S68 A02D4CD2) |
+| A05C328A | 1840 | 2000 | idle reminder icon y: adds r0,r0,r1 -> movs r0,#0: y = row top (S68 A02D4C08: row top - 1) |
+| A05C334E | 1808 | 2000 | idle alarm icon y: adds r0,r1,r0 -> movs r0,#0: y = row top (S68 A02D4C92: row top - 1) |
+| A05C3246 | 3E01 | 3602 | idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> + 2: subs r6,#1 -> adds r6,#2 (S68 A02D4BEE: + 1, 2 px right of the alarm icon; see A05C3226) |
+
+## Alarm clock ringing
+
+The ringing alarm screen (GUI A08785C4, created by A07109B4) has an animation item with its own RECT and two text items ("Alarm clock" and the alarm time) with an absolute row y, all in EL71 coordinates: the animation was drawn at y 100 and the two text rows (190, 220) below the softkey bar. S68 has the same GUI data (A04094B0..) with its values; SE89 takes them moved down by the icon bar.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A08785F8 | 6553610,12452070 | 3670022,7012478 | alarm clock ringing: animation RECT {x, y, x2, y2} as int16, EL71 10,100,230,190; S68 A04094D8: 6,40,126,91, y + icon bar |
+| A0878658 | 190 | 106 | alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90) |
+| A0878674 | 220 | 136 | alarm clock ringing: alarm time text row y (S68 A0409554: 120) |
 
 ## GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs
 
@@ -1215,3 +1320,21 @@ Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows
 | A08308B0 | 156 | 72 | idle row y 156 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
 | A08308C0 | 223 | 110 | idle row y 223 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
 | A08308D0 | 255 | 128 | idle row y 255 {y, font, colours} (S68 rows 11/30/48/64/102/120 at A03F7BD4) |
+
+## Dialer number field by digit count
+
+The dialer picks one of four number field RECTs (1 to 4 lines, see 01_layout_rects) from the number of digits (A06651C6). EL71 switches at 8, 16 and 24 digits, the digits per line of its 240 px screen; with the S68 font 13 digits fit a line, so from 8 digits on the number sat one line too high (2-line field, y 64 instead of 77). The limits are the S68 ones.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A06651CE | 8 | 13 | dialer: up to 12 digits use the 1-line number field (S68 A02C7214: 13) |
+| A06651D6 | 16 | 26 | dialer: 2-line number field up to 25 digits (S68 A02C721C: 26) |
+| A06651DE | 24 | 39 | dialer: 3-line number field up to 38 digits (S68 A02C7224: 39) |
+
+## Device check > Keys and the Self-test keys step
+
+*#06# > Device check > Keys shows the keypad as one text (A0790B82): every key glyph, highlighted until it is pressed, is put at a column tab 0xE300 + x with x = column * 27 (A0790B3C), columns 2..6, so the keypad was 162 px wide and wrapped into a scrolling jumble at 132 px. S68 builds the same text with 15 px columns (30..90). The 8 text lines of 15 px are S68 + 16 px (y 38..157); the last line (the dashes, drawn at y 149..150) ends below the 116 px main area, so the view shows a scrollbar. S68 has no icon bar on this screen and fits the lines in 132 px.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0790B48 | 27 | 15 | keys test: keypad column pitch 27 -> 15 px (S68 A0373A0A: col * 16 - col) |

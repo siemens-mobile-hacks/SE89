@@ -76,8 +76,7 @@ SECTIONS = [
     ('Text editor (SMS and other input)',
      'The editor keeps its own text surface (stride 2 * width bytes), input field and line positions. '
      'With the EL71 stride the text came out skewed; the field and line positions are the S68 ones.',
-     [(0xA06D7C4E, 0xA06D7C4E), (0xA06D7CF2, 0xA06D7CF2), (0xA06D8DA2, 0xA06D8DA2), (0xA06D8F3C, 0xA06D9ADC),
-      (0xA0B2889E, 0xA0B29A4E), (0xA0B2A378, 0xA0B2A37A)]),
+     [(0xA06D7C4E, 0xA06D7C4E), (0xA06D7CF2, 0xA06D7CF2), (0xA06D9AB6, 0xA06D9ADC)]),
     ('Input mode indicator of date and time fields',
      'The header shows the input mode of the focused field (A0A23F56; S68 A08893C8, the same code). Its '
      'picture comes from a table of 54 entries (A0C5E320, getter A0A30958; S68 A0A2A640) that EL71 and S68 '
@@ -100,6 +99,18 @@ SECTIONS = [
      'tabs and scrolls by whole tabs to keep the selected one visible. Tab bars that fit (Contacts) do '
      'not change.',
      [(0xA0B0389E, 0xA0B0399A)]),
+    ('Memory assistant tabs (romized Java com/siemens/mp/app/memoryassistant)',
+     'Settings > Phone settings > Memory assist. is a romized Java screen that draws its own two tabs '
+     '(phone, memory card) instead of using the tab bar widget. The constructor (A02C3004) sets the cell '
+     'height and width to 25 and the paint method (A03758B4) adds EL71 constants to them: cells 35x25 '
+     'filled from 3 px above the bar, icons at + 5, - 1, tab lines at x + 35 and x + 45, the line under the '
+     'tabs at y 25, the list from 10 px below that (f1c + 10). On SE89 the bar had 35x26 cells, a 7 px gap '
+     'and the list from y 71 (4.5 rows). S75 has the same classes (constructor A073682F, paint A07D0264) '
+     'with 20 for both sizes, icons at + 3, + 3, the line under the tabs at y 19 and the list from f1b, '
+     '24 px under the screen top. The constants are rewritten in place (S68 has no memory card tab): 20x20 '
+     'cells at x 14 and 34, lines at x 14, 34, 54, the line under the tabs at y 19 and the list 24 px under '
+     'the top, as on S75; the list now shows 5 rows.',
+     [(0xA02C3006, 0xA02C300C), (0xA037590F, 0xA0375B7E)]),
     ('Feedback dialog icon box',
      'Information, warning and question popups reserve a 58x154 box for the theme icon. The SE89 theme '
      'icons are 55% of the EL71 ones (tools/make_theme.py), 32x85, and the built-in ones (PIT 1320..1327) '
@@ -149,10 +160,26 @@ SECTIONS = [
      'right below the header.',
      [(0xA06D8F00, 0xA06D8F00), (0xA06D7C3E, 0xA06D7C48), (0xA06D7CCA, 0xA06D7CCE), (0xA06D7D28, 0xA06D7D28),
       (0xA06D4628, 0xA06D4628)]),
+    ('Openwave header scroll arrow',
+     'When an Openwave screen can scroll (forms such as browser Setup), the host (A06D8BC2, S68 A0471F6E) '
+     'draws an up/down arrow picture (89..92) at the right end of the header and pads the right-hand '
+     'header text with spaces to make room for it. EL71 reserves the arrow width - 12 and draws the '
+     'arrow at x 239 - width, y 26; if the room plus the text is over 37 px there is no arrow. With the '
+     '11 px S75 arrow the room was 11 - 12 = 255 (8 bit), so SE89 never showed the arrow. Room, limit, x '
+     'and y are the S68 ones (y + the 16 px icon bar), as on S68 the arrow is at x 118..128 in the header.',
+     [(0xA06D8D8C, 0xA06D8D8C), (0xA06D8DA2, 0xA06D8DA2), (0xA06D8F3C, 0xA06D8F40)]),
+    ('Openwave browser Setup forms',
+     'Browser Options > Setup... > Browser and Protocol parameters are Openwave XML forms '
+     '(gen_openwave.py) whose x and widths come from variables that A076B6D6 (S68 A04B101A) sets: '
+     '$(icborderhorizontal) 8.0, $(icwidth) W - 16 and $(ic_cb_width) W - 56. With the EL71 values every '
+     'label, radio button and checkbox started 6 px right of S68 and "Configurable URL" wrapped to a '
+     'second line. S68 has 2.0, W - 4 and W - 29; the timeout field position for right-to-left '
+     'languages uses the same width.',
+     [(0xA076B72C, 0xA076B7F8), (0xA076C4C6, 0xA076C4CE)]),
     ('Other screens with a 240 px width or the EL71 main area',
      'RECTs and widths found by comparing with the matching S68 code (main area bottom 153, x2 131, '
      'right edge line, centring width).',
-     [(0xA0639AE0, 0xA0639AE0), (0xA0790A5C, 0xA0790A68), (0xA0A863CC, 0xA0A863D4), (0xA09A2F9A, 0xA09A3176)]),
+     [(0xA0639AE0, 0xA0639AE0), (0xA0790A5C, 0xA0790A68), (0xA0A863CC, 0xA0A863D4)]),
     ('Line gaps in the editor (contact entry form)',
      'Text lines get a gap below them from two places. The editor (A0AFB6B4) writes a line-gap control '
      'code (0xE029 + value, read by A09550BE) after each item: EL71 6, or 10 for item type 1; S68 has the '
@@ -223,12 +250,25 @@ SECTIONS = [
      'and without icon, A02C1B68). S68 has no PleaseWait class.',
      [(0xA02C1742, 0xA02C1C77)]),
     ('Time zones (romized Java com/siemens/mp/app/worldclock)',
-     'SE89 shows the EL71 240x130 world maps scaled to 132x72 (pictures 1606..1643, all from el71-scaled). '
-     'The cities are added with their position on the EL71 map (Zone, A02C5258), so the cross that marks '
-     'the selected city was drawn at the EL71 position; every x is scaled by 132/240 and every y by 72/130. '
-     'The city list starts at map height + 18 + 6 (A030DD05); S68 has + 18, and the extra 6 left a gap '
-     'under the UTC row and only one list row visible.',
-     [(0xA02C5258, 0xA02C5DEF), (0xA030DD05, 0xA030DD05)]),
+     'The Java app is the S68 one with EL71 art: the zone x values (WorldClockCore zone list) are in S68 map '
+     'units in both firmwares. WorldMap draws the map at the canvas top, scrolled so that the zone is at x 63, '
+     'the zone overlay (clipped to the middle of the screen) and the cross of the selected city, then the UTC '
+     'row (zone offset and time) and the city list (ListManager, rows of the small font height, the same code as '
+     'S68) from map height + 18 to the canvas bottom. SE89 had the EL71 240x130 map scaled to 132x72 with the '
+     'cities on EL71 positions, a 24 px white UTC band that covered the top 6 px of the list (only the selected '
+     'row and half of the one above were readable), the list top at map height + 24 (A030DD05) and the 10x10 '
+     'EL71 cross. Now: the S75/S68 144x71 maps (pictures 1606..1643, icons.py MANUAL), the S68 city positions '
+     '(Zone, A02C5258; two iconst x 4/5 where S68 has 6 stay 5), the S68 7x7 cross (clinit pixel array '
+     'A030DA66), the overlay clip x at width / 4 as on S68, the UTC row 71..89 with the text centred at y 75 '
+     '(fixed values: the map picture is 71 px high) and the list from y 89, as on S68 16 px lower. '
+     'The title is "Time zones" padded with spaces up to the time (A030B07C), measured against the canvas width '
+     'minus the header icon picture width and a margin string, which came out at about 2 spaces more than the '
+     'room right of the SE89 header icon: no space was added and the time ran into the title. The room is now '
+     'width - 24, which with the margin is at most the 104 px from the title x 28 to the screen edge; "Time zones '
+     '05:21" (106 px in the header font) does not fit, so the title is shortened with "..." ("Time zo... 05:21"), '
+     'as S75 does in 12 h mode. S68 has room for both because it draws the time in a smaller font.',
+     [(0xA02C5258, 0xA02C5DEF), (0xA030A982, 0xA030AB1E), (0xA030B135, 0xA030B135), (0xA030DA66, 0xA030DCAF),
+      (0xA030DD05, 0xA030DD05)]),
     ('Media player "Refreshing database" popup',
      'The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with children from a template at '
      'A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar '
@@ -306,10 +346,41 @@ SECTIONS = [
      'copy; S68 uses 0x18 and 0x7A. Font ids (EL71 8, S68 0xB) stay EL71\'s. The month and week views '
      'draw a line under the grid (A0B2874C; EL71 y 235, S68 123 = the bottom of week row 6); it was at '
      'S68\'s 123 without the icon bar, so in the month view it ran through week row 5 with row 6 below it, '
-     'and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid.',
-     [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A74, 0xA0B2A7DC),
-      (0xA0B28758, 0xA0B2875E),
+     'and in the week view it crossed the hour rows. It is at 139, under row 6 (125..139) and the week grid. '
+     'The redraws clear the main area (A0B28C34 day view, A0B292F8 month/week view) and the week and day views '
+     'start their rows at its top; these were EL71 56..287 and are 38..153.',
+     [(0xA0A861B2, 0xA0A86306), (0xA0C6C600, 0xA0C6C680), (0xA0B28F64, 0xA0B294FE), (0xA0B29A4E, 0xA0B2A7DC),
+      (0xA0B28758, 0xA0B2875E), (0xA0B28C48, 0xA0B28C50),
       (0xA0B2B120, 0xA0B2B188)]),
+    ('Calendar month view: entries of the selected day',
+     'Under the month grid S68 lists the selected day (A04DC8B4): a holiday row if the day has one, then '
+     'the entries as "start-end description", 14 px rows from y 124 below the line at 123, at most 2 rows. '
+     'S75 does the same. EL71 (A0B28768) has the same code with its 240x320 values: rows from y 236, which '
+     'is below the SE89 screen, so the space under the grid stayed empty. x values are S68\'s, y values '
+     'S68 + 16; the SE89 main area ends where S68\'s does, so below the line at 139 there is room for one '
+     'row (140..153) and the list shows at most one row (the holiday row, or the first entry). The row '
+     'height is S68\'s 14 px, so the first row starts right under the line (S68 leaves 1 px). Font ids '
+     'stay EL71\'s as in the grid.',
+     [(0xA0B2879C, 0xA0B28A2E)]),
+    ('Organiser entry detail (calendar entry, task, reminder)',
+     'Opening a calendar entry or a task, and the ringing calendar reminder, show one view (items built by '
+     'A09A3762, laid out by A09A2FBA; S68 A0494DFA): date, times, category picture, description and alarm '
+     'line, each centred, one below the other. The layout puts the items from y 56 and spreads the height '
+     'left before y 286 (0xFF + 0x1F) evenly as gaps between them; if they do not fit, the description '
+     'gets half its height. With the EL71 values on the 176 px screen the 230 px of EL71 main area made '
+     'the gaps so large that the picture fell under the softkeys and the description and alarm line were '
+     'off the screen. S68 lays out the same items from y 22 to 152; SE89 uses y 38 (S68 + 16 for the icon '
+     'bar) to 152, where S68 ends too because the softkey bar is at the same y. The x values (centring '
+     'width, description width, the start - end time row, the empty item parked at the bottom right) are '
+     'S68\'s. The category picture comes from a big or a small picture set, chosen by whether the picture '
+     'and 5 text rows fit in the main area (EL71 231 px, S68 131); S68\'s value is used. '
+     'A task with a due date has six rows on S68 and S75 (date, time, priority, picture, description, '
+     'alarm), 129 px from the header to the softkeys with no gaps; in the 114 px of SE89 the free height '
+     'became negative, wrapped to a huge gap and every item was drawn below the screen (empty view). The '
+     'date and the time now share the first row ("2026-12-05 07:39", the format a calendar entry over '
+     'several days uses, A09A3676 with flags 0) instead of item 4 and item 5, so a task has the five rows '
+     'of a calendar entry. This is the one difference from S68 in this view.',
+     [(0xA09A2F80, 0xA09A330C), (0xA09A3822, 0xA09A3832)]),
     ('Screensaver',
      'The picture screensaver is centred in an EL71 area (0,0,240,286) from templates A08784B8.., so the '
      '132x176 theme picture was drawn at 54,55 and mostly off the screen; the area is the whole screen as '
@@ -317,6 +388,21 @@ SECTIONS = [
      'height: minute hand (248.0 - top) / 2 - 41 = 83 px on a 53 px dial (A0710548); 248.0 -> 164.0 gives '
      '41 px (EL71 proportions), the hour hand is 0.6 of it.',
      [(0xA08784B8, 0xA08784F8), (0xA071070C, 0xA071070C)]),
+    ('Idle alarm and reminder icons',
+     'A05C31A6 draws the alarm and reminder status icons left of the idle clock: x = row x2 - time width - '
+     'icon width - 1, the reminder icon left of the alarm icon. EL71 centred the icons on the row height and '
+     'cleared a 16 px box behind each; S68 (A02D4BC8) puts them at the row top - 1 and clears 14x14, the size '
+     'of the S68/S75 icons. With the scaled 11 px EL71 alarm icon the 16 px box reached into the first digit of '
+     'the clock. The SE89 clock digits sit 1 px lower and 1 px further right in the row than the S68 ones, so '
+     'the icons go to the row top and 1 px right: as on S68 they start 1 px above the digits and leave 3 px '
+     'before them. A reminder icon without an alarm icon is 2 px further right, as on S68.',
+     [(0xA05C3226, 0xA05C3398)]),
+    ('Alarm clock ringing',
+     'The ringing alarm screen (GUI A08785C4, created by A07109B4) has an animation item with its own RECT '
+     'and two text items ("Alarm clock" and the alarm time) with an absolute row y, all in EL71 '
+     'coordinates: the animation was drawn at y 100 and the two text rows (190, 220) below the softkey bar. '
+     'S68 has the same GUI data (A04094B0..) with its values; SE89 takes them moved down by the icon bar.',
+     [(0xA08785F8, 0xA0878674)]),
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '
@@ -331,6 +417,20 @@ SECTIONS = [
     ('Idle screen row tables',
      'Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows.',
      [(0xA0852B00, 0xA0852F00), (0xA0830830, 0xA08308E0)]),
+    ('Dialer number field by digit count',
+     'The dialer picks one of four number field RECTs (1 to 4 lines, see 01_layout_rects) from the number '
+     'of digits (A06651C6). EL71 switches at 8, 16 and 24 digits, the digits per line of its 240 px screen; '
+     'with the S68 font 13 digits fit a line, so from 8 digits on the number sat one line too high (2-line '
+     'field, y 64 instead of 77). The limits are the S68 ones.',
+     [(0xA06651CE, 0xA06651DE)]),
+    ('Device check > Keys and the Self-test keys step',
+     '*#06# > Device check > Keys shows the keypad as one text (A0790B82): every key glyph, highlighted '
+     'until it is pressed, is put at a column tab 0xE300 + x with x = column * 27 (A0790B3C), columns 2..6, '
+     'so the keypad was 162 px wide and wrapped into a scrolling jumble at 132 px. S68 builds the same '
+     'text with 15 px columns (30..90). The 8 text lines of 15 px are S68 + 16 px (y 38..157); the last '
+     'line (the dashes, drawn at y 149..150) ends below the 116 px main area, so the view shows a '
+     'scrollbar. S68 has no icon bar on this screen and fits the lines in 132 px.',
+     [(0xA0790B48, 0xA0790B48)]),
 ]
 
 

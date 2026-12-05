@@ -34,6 +34,9 @@ the same as the copies in `themes/` used for testing so far, except that the fee
 98-row frame (cut, not scaled; `themes/` predates that) and colour 21 of SkinScheme.col keeps its S68
 value (see `doc/patches/20_themes_132x176.md`: the firmware does not read it).
 
+The theme the phone starts with, "Standard" in Settings > Themes, is not one of these files: it is
+the set of pictures in `2:\Default`, converted the same way (`doc/files/builtin_theme.md`).
+
 ## SE89 DeepBlue: how the 240x320 pictures are converted
 
 `make_theme.py` converts a theme whose "Resolution:" is 240x320 (`from_240x320`) before repacking it.

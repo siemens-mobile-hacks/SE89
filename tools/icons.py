@@ -43,9 +43,8 @@ NAMES = {'el71': (0xA0CB395C, 266), 's75v40': (0xA0CEB330, 242)}
 RUN_SIM = 0.1
 GAP = 0.1
 ORDER_SIM = float(os.environ.get('ORDER_SIM', 0.05))
-# EL71 pictures whose automatic pair is wrong (checked on the icons.py sheet). 1610, 1637, 1641:
-# Time zones maps; S75 has another map, it must match the other EL71 maps and the city positions
-EXCLUDE = {1545, 1546, 1610, 1637, 1641}
+# EL71 pictures whose automatic pair is wrong (checked on the icons.py sheet).
+EXCLUDE = {1545, 1546}
 # Pairs the similarity cannot find because the art differs: the editor input mode indicators (pen/T9 +
 # Abc/abc/123/...), the 'next character' arrows and the character counter bars. EL71 1261..1305 are S75
 # 1303..1347 in the same order; EL71 1306/1307 (T9 Pinyin simplified/traditional) have one S75 picture
@@ -99,6 +98,18 @@ MANUAL.update({50: 68, 1318: 1358, **{i: i + 46 for i in range(1573, 1579)},
 # icons 520..522 (envelope, arrow in/both/out) the S75 mailbox with the same arrows (S75 565..567 sit
 # between the same neighbours, 564 key and 568). 485, 516, 517 and 598 are in icons/drawn.
 MANUAL.update({483: 529, 518: 1292, 519: 1291, 520: 565, 521: 566, 522: 567})
+# Time zones (romized Java worldclock): world map 1606 and the 37 zone overlays 1607..1643, EL71
+# 240x130 art. S75 (= S68 1679..1716) has the 144x71 map the zone x values in the Java code are made
+# for. Zone k (WorldClockCore zone list order) loads EL71 1607 + k and S68 1680 + k (seen in a PIT
+# load trace while stepping through the zones), so the pictures pair in order.
+MANUAL.update({1606 + k: 1661 + k for k in range(38)})
+# Openwave header scroll arrows 89..92 (down, none, both, up; drawn by A06D8BC2): the up arrow is EL71
+# 37x26 flat art, S75 a 11x14 arrow like its neighbours.
+MANUAL.update({92: 112})
+
+# Alarm clock: 3 alarm on (main screen, Set), ringing animation 5, 6 (waves) and 7 (no waves). S75 has
+# 6 frames (5..9 growing waves, 10 none); EL71 5/6 get the S75 double-wave frames S68 shows (7, 8).
+MANUAL.update({3: 3, 5: 7, 6: 8, 7: 10})
 
 # Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
 # Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479

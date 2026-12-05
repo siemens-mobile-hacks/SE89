@@ -82,7 +82,7 @@ margins, spacers).
 | A023ABD8 | A0FF8280 | MMS viewer header | row spacer -18 -> -8 |
 | A023FAEC | A0FFD030 | browser Enter URL | margin 8 -> 4 |
 | A019CA64, A019CD45 | A0162EA0, A0163181 | browser URL and text dialogs | text height 23 -> 15 |
-| A0883C8E, A0885200 | A0541C46, A05431B8 | browser settings | text height 26 -> 15, x 40/56 -> 25/36 |
+| A0883C8E, A0885200 | A0541C46, A05431B8 | browser settings | text height 26 -> 15, x 40/56 -> 25/36 (the $(icborderhorizontal)/$(icwidth) they use are set in code: 02_layout_code.md, "Openwave browser Setup forms") |
 | A08B660F | A0785757 | browser sie:team-page | picture 240x234 -> 130x130 |
 | A087FB94, A0880230 | A053D94C, A053DEDC | default menu item templates (skin variables set at A0765B02/A0765B16) | text / icon list items |
 

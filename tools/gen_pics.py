@@ -17,6 +17,7 @@ RGB565 (0xE000 transparent), or ARGB if the PNG has alpha other than 0 and 255.
 """
 import argparse
 import os
+import re
 import struct
 import sys
 
@@ -185,6 +186,39 @@ def main():
             ''] + lines + ['']
     open(path, 'wb').write('\r\n'.join(text).encode('cp1251'))
     print(f'wrote {os.path.relpath(path, ROOT)}')
+    update_docs(end)
+
+
+def update_docs(end):
+    """Write the moving end of the picture data into the docs that give it."""
+    e, a0, a1 = end - 0xA0000000, AREA[0] - 0xA0000000, AREA[1] - 0xA0000000
+    free = 0x2000000 - e
+    H = '[0-9A-F]{7}'
+    subs = {
+        'doc/patches/40_pictures.md': [
+            (rf'\| {a0:07X}\.\.{H} \| new picture data(.*?)\(\d+ bytes\) \|',
+             rf'| {a0:07X}..{e - 1:07X} | new picture data\1({e - a0} bytes) |'),
+            (rf'\| {H}\.\.{a1 - 1:07X} \| rest of the EL71 picture data, erased to FF \(\d+ bytes\) \|',
+             f'| {e:07X}..{a1 - 1:07X} | rest of the EL71 picture data, erased to FF ({a1 - e} bytes) |'),
+            (rf'{H}\.\.1FFFFFF \([\d.]+ MB, see', f'{e:07X}..1FFFFFF ({free / 2**20:.1f} MB, see'),
+        ],
+        'doc/free_space.md': [
+            (rf'\| {H} \| 1FFFFFF \| \d+ \([\d.]+ MB\) \| {H}\.\.{a1 - 1:07X}: EL71 picture data(.*?), \d+ bytes;',
+             rf'| {e:07X} | 1FFFFFF | {free} ({free / 2**20:.2f} MB) | {e:07X}..{a1 - 1:07X}: EL71 picture data\1, '
+             rf'{a1 - e} bytes;'),
+            (rf'- \*\*{H}\*\*( \([^)]*\))? is where the new pictures end',
+             f'- **{e:07X}** is where the new pictures end'),
+        ],
+    }
+    for rel, reps in subs.items():
+        path = os.path.join(ROOT, rel)
+        s = open(path).read()
+        for pat, rep in reps:
+            s, n = re.subn(pat, rep, s)
+            if n != 1:
+                raise SystemExit(f'{rel}: expected one match for {pat!r}, found {n}')
+        open(path, 'w').write(s)
+    print('updated doc/patches/40_pictures.md, doc/free_space.md')
 
 
 if __name__ == '__main__':

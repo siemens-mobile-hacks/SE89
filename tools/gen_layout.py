@@ -55,12 +55,19 @@ def rect_map(L):
         (14, 127, 226, 287): ((6, 64, 126, 153), 'dialer number field, 2 lines (S68 6,64,126,153)'),
         (14, 104, 226, 287): ((6, 51, 126, 153), 'dialer number field, 3 lines (S68 6,51,126,153)'),
         (14, 81, 226, 287): ((6, 38, 126, 153), 'dialer number field, 4 lines (S68 6,38,126,153)'),
-        (14, 88, 226, 287): ((6, 54, 126, 153), 'number field (main area mapped)'),
+        # text page under a tab bar (A08B5E44, Online settings > Edit > Source); EL71 y 88 = main area + 32 px
+        # tab bar. S68 A041B064 (same dialog, same softkey tables): 0,44,131,153 = 3 px under its tab bar
+        (14, 88, 226, 287): ((0, L['main'][1] + 22, W - 1, H - SK - 1),
+                             'text page under a tab bar (Online settings > Edit > Source; S68 A041B064 0,44,131,153)'),
+        # Settings > Display > Screensaver form (A08B42B4): S68 A0419A6C 0,24,131,153 (2 px under the header)
+        (0, 58, 239, 287): ((0, L['main'][1] + 2, W - 1, H - SK - 1),
+                            'Screensaver settings form (S68 A0419A6C 0,24,131,153)'),
         # video progress bar between the two times (MediaDWidget A0897A10)
         (96, 259, 153, 277): ((53, 140, 84, 148), 'video progress bar'),
         (96, 259, 153, 268): ((53, 140, 84, 144), 'video progress bar, top half'),
         (96, 269, 153, 278): ((53, 145, 84, 149), 'video progress bar, bottom half'),
         (14, 64, 226, 287): ((6, 42, 126, 153), 'number field (main area mapped)'),
+        (14, 255, 239, 281): ((6, 138, 131, 153), 'dialer one-key hint, "*: Swit. off tones" (S68 A03F630C)'),
         (10, 66, 229, 287): (L['main'], 'Settings > Clock > Time/date view (A0893610; S68 A04132A4: its main area)'),
     }
 
@@ -117,6 +124,12 @@ def code_sites(L):
         (0xA0A2BE18, 0x40, 0, ''),
         (0xA05AB6F6, 0xFF, H, 'screen height 0xFF+0x41 (S68 A0252EB8: 176)'),
         (0xA05AB6F8, 0x41, 0, ''),
+        (0xA05C3226, 0x01, 0x00, 'idle alarm icon x = row x2 - time width - w - 1 -> - 0: the SE89 time width '
+         'has 1 px more before the digits than S68 (A02D4BCE: - 1), so the gap to the digits is 3 px as on S68'),
+        (0xA05C329C, 0x0F, 0x0D, 'idle reminder icon: cleared box x2 = x + 13, 14 px icon (S68 A02D4C0C)'),
+        (0xA05C32A4, 0x0F, 0x0D, 'idle reminder icon: cleared box y2 = y + 13 (S68 A02D4C16)'),
+        (0xA05C3390, 0x0F, 0x0D, 'idle alarm icon: cleared box y2 = y + 13 (S68 A02D4CCA)'),
+        (0xA05C3398, 0x0F, 0x0D, 'idle alarm icon: cleared box x2 = x + 13 (S68 A02D4CD2)'),
         (0xA05C39F8, 0xFF, H - 1, 'screen y2 0xFF+0x40 (S68 A02D533A: 175)'),
         (0xA05C39FA, 0x40, 0, ''),
         (0xA06702B6, 0xFF, H - SK, 'softkey bar top 0xFF+0x21 (S68 A02D34E0: 154)'),
@@ -188,9 +201,16 @@ def code_sites(L):
         (0xA06D7CCE, 0x18, ib[3] + 1, 'Openwave display without title: y0 = icon bar height (S68 A0470EEA: 0)'),
         (0xA06D7D28, 0x17, ib[3], 'Openwave display relayout: y0 = title height + icon bar - 1 (S68 A0470F98: title - 1)'),
         (0xA06D4628, 0x18, ib[3] + 1, 'Openwave page height = height - softkeys - title - icon bar (S68 A046D846: no add)'),
-        (0xA06D8F3C, 0xEF, 0x81, 'editor header counter x = this - width (S68 A04722DC)'),
-        (0xA06D8F40, 0x1A, ib[3] + 3, 'editor header counter y (S68 A04722E0: 2)'),
-        (0xA06D8DA2, 0x25, 0x1A, 'editor header title + counter length limit (S68 A0472148)'),
+        (0xA06D8F3C, 0xEF, 0x81, 'Openwave header scroll arrow x = this - arrow width (S68 A04722DC)'),
+        (0xA06D8F40, 0x1A, ib[3] + 3, 'Openwave header scroll arrow y (S68 A04722E0: 2)'),
+        (0xA06D8DA2, 0x25, 0x1A, 'Openwave header scroll arrow: room + width of the header right text at most '
+         '26, else no arrow (S68 A0472148)'),
+        # Openwave browser Setup > Browser / Protocol parameters (A076B6D6, S68 A04B101A): form variables
+        (0xA076B730, 0x10, 4, 'browser Setup forms: $(icwidth) = W - 16 -> W - 4 (S68 A04B106E)'),
+        (0xA076B72C, 0x38, 0x1D, 'browser Setup: $(ic_cb_width) = W - 56 -> W - 29 (S68 A04B1070)'),
+        (0xA076C4C6, 0x10, 4, 'Protocol parameters timeout field, right-to-left languages only: '
+         'x = (W - 16) + 8 - (x + width) -> (W - 4) + 2 - (x + width): W - 4 ... (S68 A04B1E0A)'),
+        (0xA076C4CE, 8, 2, '... + 2 (S68 A04B1E10)'),
         (0xA0764E04, 0x1A, 0x0E, 'Openwave default font size (S68 A04AA878)'),
         (0xA0764E52, 0x1C, 0x10, 'Openwave font size clamp (S68 A04AA8C6)'),
         (0xA0764E56, 0x2C, 0x16, 'Openwave largest font size (S68 A04AA8CA)'),
@@ -260,7 +280,7 @@ def code_sites(L):
         (0xA09609A6, 0x0E, 10, 'popup without icon box: left margin (S68 A080548A)'),
         (0xA0A2D172, 0xFF, H, 'screen height 0xFF+0x41 (S68 A08924BC: 176)'),
         (0xA0A2D174, 0x41, 0, ''),
-        (0xA0B2A378, 0xFF, main[3], 'editor main area y2 0xFF+0x20 (S68 A04DD57E: 153)'),
+        (0xA0B2A378, 0xFF, main[3], 'calendar day view: hour rows background y2 0xFF+0x20 (S68 A04DD57E: 153)'),
         (0xA0B2A37A, 0x20, 0, ''),
         (0xA08DC09A, 0xF0, W, 'main LCD layer (screen buffer) width (S68 A07A6940: 0x84)'),
         (0xA08DC0A2, 0xFF, H, 'main LCD layer height 0xFF+0x41 (S68 A07A6946: 0xB0)'),
@@ -340,28 +360,58 @@ def code_sites(L):
         (0xA0B28758, 0xEB, 0x7B + 16, 'calendar month/week view bottom line y (S68 A04DC8A4: 0x7B, under week row 6)'),
         (0xA0B2875C, 0xEB, 0x7B + 16, 'calendar bottom line y2 (S68 A04DC8A8)'),
         (0xA0B2875E, 0xEF, W - 1, 'calendar bottom line x2 (S68 A04DC8AA)'),
-        (0xA0B2889E, 0x7A, 0x3E, 'editor (S68 A04DC9E8)'),
-        (0xA0B288A2, 0x7F, 0x43, 'editor (S68 A04DC9EC)'),
-        (0xA0B288A6, 0x16, 0x0D, 'editor (S68 A04DC9F0)'),
-        (0xA0B288AA, 0xEF, W - 1, 'editor RECT x2 (S68 A04DC9F4)'),
-        (0xA0B28C48, 0xFF, main[3], 'editor main area RECT y2 0xFF+0x20 (S68 A04DE310: 0x99)'),
+        # calendar month view: holiday row and entries of the selected day under the grid (A0B28768,
+        # S68 A04DC8B4); S68 has 2 rows of 14 px from y 124, SE89 room for one below the line at 139
+        (0xA0B2879C, 0xEC, 0x7C + 16, 'calendar entry list: top y (S68 A04DC8E8: 0x7C)'),
+        (0xA0B287B6, 0xFF, main[3], 'calendar holiday row background y2 0xFF+5 (S68 A04DC908: 0x8A, + 16 is the '
+         'softkey bar)'),
+        (0xA0B287BC, 5, 0, ''),
+        (0xA0B287BA, 0xEF, W - 1, 'calendar holiday row background x2 (S68 A04DC904)'),
+        (0xA0B287CC, 0x16, 0x0D, 'calendar holiday row: text y2 = top + 13 (S68 A04DC916)'),
+        (0xA0B287DC, 0xEF, W - 1, 'calendar holiday row: width shared by the holiday names (S68 A04DC926)'),
+        (0xA0B287E2, 0x1A, 0x0F, 'calendar holiday row: name rect height (S68 A04DC92C)'),
+        (0xA0B28878, 0x1A, 0x0F, 'calendar entry list: entries below the holiday row (S68 A04DC9C2)'),
+        (0xA0B28892, 0x8F, 0x4A, 'calendar entry list: time column x2, 12 h clock (S68 A04DC9DC)'),
+        (0xA0B28896, 0x94, 0x4F, 'calendar entry list: description x, 12 h clock (S68 A04DC9E0)'),
+        (0xA0B2889E, 0x7A, 0x3E, 'calendar entry list: time column x2, 24 h clock (S68 A04DC9E8)'),
+        (0xA0B288A2, 0x7F, 0x43, 'calendar entry list: description x, 24 h clock (S68 A04DC9EC)'),
+        (0xA0B288A6, 0x16, 0x0D, 'calendar entry list: description rect height (S68 A04DC9F0)'),
+        (0xA0B288AA, 0xEF, W - 1, 'calendar entry list: description rect x2 (S68 A04DC9F4)'),
+        (0xA0B288D2, 2, 0, 'calendar entry list: row y = top + 2 -> + 0 (S68 + 1): the row fills 140..153'),
+        (0xA0B289B8, 0x16, 0x0D, 'calendar entry list: row y2 = y + 13 (S68 A04DCB02)'),
+        (0xA0B28A14, 0x18, 0x0E, 'calendar entry list: row pitch (S68 A04DCB5E)'),
+        (0xA0B28A2E, 2, 1, 'calendar entry list: at most 2 rows -> 1 (S68 A04DCB78: 2); the SE89 main area '
+         'ends at the same y as S68 but the grid is 16 px lower'),
+        (0xA0B28C48, 0xFF, main[3], 'calendar day view redraw: background RECT y2 0xFF+0x20 (S68 A04DE310: 0x99)'),
         (0xA0B28C4A, 0x20, 0, ''),
-        (0xA0B28C4C, 0x38, main[1], 'editor main area RECT y1 (S68 A04DE30C)'),
-        (0xA0B28C50, 0xEF, W - 1, 'editor main area RECT x2 (S68 A04DE312)'),
-        (0xA0B291F6, 0x38, main[1], 'editor main area y1 (S68 A04DF2B0)'),
-        (0xA0B29238, 0x38, main[1], 'editor main area y1 (S68 A04DF2F2)'),
-        (0xA0B2932A, 0xFF, main[3], 'editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99)'),
+        (0xA0B28C4C, 0x38, main[1], 'calendar day view redraw: background RECT y1 (S68 A04DE30C)'),
+        (0xA0B28C50, 0xEF, W - 1, 'calendar day view redraw: background RECT x2 (S68 A04DE312)'),
+        (0xA0B291F6, 0x38, main[1], 'calendar week view: row y = 2 font rows + main area top (S68 A04DF2B0)'),
+        (0xA0B29238, 0x38, main[1], 'calendar week view: row y = 2 font rows + main area top (S68 A04DF2F2)'),
+        (0xA0B2932A, 0xFF, main[3], 'calendar month/week view redraw: background RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99)'),
         (0xA0B2932C, 0x20, 0, ''),
-        (0xA0B2932E, 0x38, main[1], 'editor main area RECT y1 (S68 A04DF3E4)'),
-        (0xA0B29332, 0xEF, W - 1, 'editor main area RECT x2 (S68 A04DF3EA)'),
-        (0xA0B294EA, 0x38, main[1], 'editor main area y1 (S68 A04DF5A4)'),
-        (0xA0B29A4E, 0x38, main[1], 'editor main area y1 (S68 A04DCC52)'),
-        (0xA09A2F9A, 0xFF, H - 1, 'right edge line y2 0xFF+0x40 (S68 A0494DDA: 0xAF)'),
+        (0xA0B2932E, 0x38, main[1], 'calendar month/week view redraw: background RECT y1 (S68 A04DF3E4)'),
+        (0xA0B29332, 0xEF, W - 1, 'calendar month/week view redraw: background RECT x2 (S68 A04DF3EA)'),
+        (0xA0B294EA, 0x38, main[1], 'calendar week view: day header y2 = font row + main area top (S68 A04DF5A4)'),
+        (0xA0B29A4E, 0x38, main[1], 'calendar day view: first row y (S68 A04DCC52)'),
+        # organiser entry detail (calendar entry, task, reminder; items laid out by A09A2FBA, S68 A0494DFA)
+        (0xA09A2F80, 0xEF, 0x7F, 'organiser detail: description width clamp: cmp (S68 A0494DC0)'),
+        (0xA09A2F84, 0xEF, 0x7F, 'organiser detail: description width clamp: mov (S68 A0494DC4)'),
+        (0xA09A2F9A, 0xFF, H - 1, 'organiser detail: empty item parked at the bottom right: y 0xFF+0x40 (S68 A0494DDA: 0xAF)'),
         (0xA09A2F9C, 0x40, 0, ''),
-        (0xA09A2FA0, 0xEF, W - 1, 'right edge line x2 (S68 A0494DDE)'),
-        (0xA09A2FA2, 0xEF, W - 1, 'right edge line x1 (S68 A0494DE0)'),
-        (0xA09A3076, 0xEF, W - 1, 'centering width (S68 A0494EB2)'),
-        (0xA09A3176, 0xEF, W - 1, 'centering width (S68 A0494FAE)'),
+        (0xA09A2FA0, 0xEF, W - 1, 'organiser detail: empty item x2 (S68 A0494DDE)'),
+        (0xA09A2FA2, 0xEF, W - 1, 'organiser detail: empty item x1 (S68 A0494DE0)'),
+        (0xA09A3076, 0xEF, W - 1, 'organiser detail: category picture centring width (S68 A0494EB2)'),
+        (0xA09A30D4, 0x38, 0x16 + 16, 'organiser detail: items from y 56 -> the main area top (S68 A0494F10: 0x16)'),
+        (0xA09A30D6, 0xFF, 0x98, 'organiser detail: items end at 0xFF+0x1F -> 152 as on S68 (A0494F14: 0x98), '
+         'the softkey bar is at the same y'),
+        (0xA09A30D8, 0x1F, 0, ''),
+        (0xA09A30E2, 0x38, 0x16 + 16, 'organiser detail: free height = end - items - top, spread as gaps '
+         '(S68 A0494F1C: 0x16)'),
+        (0xA09A3176, 0xEF, W - 1, 'organiser detail: text row centring width (S68 A0494FAE)'),
+        (0xA09A3212, 0xEF, 0x7F, 'organiser detail: start - end time row width (S68 A049504A)'),
+        (0xA09A330C, 0xE7, 0x83, 'organiser detail: big category picture set when picture + 5 font rows + 5 < 231 '
+         '(EL71 main area) -> 131 (S68 A04962CA)'),
         (0xA06714A4, 0xEF, W - 1, 'clamp x2: cmp (S68 A02D46B6)'),
         (0xA06714A8, 0xEF, W - 1, 'clamp x2: mov (S68 A02D46BA)'),
         (0xA0670338, 0x38, main[1], 'main area y1 (S68 A02D354A)'),
@@ -402,6 +452,13 @@ def code_sites(L):
         (0xA0774034, 0x23, 23, 'contact view: row measure x after an icon'),
         (0xA0774044, 0x61, ib[3] + 50, 'contact view: row measure y2'),
         (0xA077404A, 0xE7, W - 9, 'contact view: row measure x2'),
+        # dialer number field RECT by digit count (A06651C6, S68 A02C7214): EL71 fits 8 digits per line
+        (0xA06651CE, 8, 13, 'dialer: up to 12 digits use the 1-line number field (S68 A02C7214: 13)'),
+        (0xA06651D6, 16, 26, 'dialer: 2-line number field up to 25 digits (S68 A02C721C: 26)'),
+        (0xA06651DE, 24, 39, 'dialer: 3-line number field up to 38 digits (S68 A02C7224: 39)'),
+        # *#06# > Device check > Keys and the Self-test keys step: the keypad text (A0790B82) puts every
+        # glyph at a column tab 0xE300 + x, x = column * 27 (A0790B3C)
+        (0xA0790B48, 27, 15, 'keys test: keypad column pitch 27 -> 15 px (S68 A0373A0A: col * 16 - col)'),
         (0xA0A24240, 0x32, 0x30, 'input mode indicator of date fields: "Fn" -> calendar (S68 A088969C: 0x30)'),
         (0xA0A2424A, 0x33, 0x31, 'input mode indicator of time fields: "Fn" lock -> clock (S68 A08896A6: 0x31)'),
     ]
@@ -491,6 +548,11 @@ def data_sites(L):
          'contact view: scrollbar child RECT {x, y, x2, y2} as int16 (template A0886FB4): EL71 236,95,239,301 '
          '(from the first row y); drawn inside the rect, so 129,63,131,154 puts the track at x 130, y 64..153 '
          'as on S68 (48..153, + icon bar)'),
+        (0xA08785F8, [100 << 16 | 10, 190 << 16 | 230], [(40 + ib) << 16 | 6, (91 + ib) << 16 | 126],
+         'alarm clock ringing: animation RECT {x, y, x2, y2} as int16, EL71 10,100,230,190; S68 A04094D8: '
+         '6,40,126,91, y + icon bar'),
+        (0xA0878658, [190], [90 + ib], 'alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90)'),
+        (0xA0878674, [220], [120 + ib], 'alarm clock ringing: alarm time text row y (S68 A0409554: 120)'),
         (0xA071070C, [0x43780000], [0x43240000],
          'analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the '
          '53 px dial; hour hand 0.6 of it)'),
@@ -522,11 +584,26 @@ def insn_sites():
         (0xA05C2A46, 0x1A09, 0x3900 | MID_W, 'icon bar middle icons: subs r1,r1,r0 -> subs r1,#68'),
         (0xA05C2A48, 0x8A98, 0x4249, 'icon bar middle icons: ldrh r0,[r3,#0x14] (n again) -> negs r1,r1 '
          '(68 - 14n; r0 is still n)'),
+        # idle alarm/reminder icons left of the clock (A05C31A6, S68 A02D4BC8): S68 puts them at the row top - 1,
+        # EL71 centres them on the row height ((h - icon h) / 2 + top). The SE89 clock digits start 1 px lower
+        # in the row than the S68 ones (row top + 1), so the icons go to the row top: 1 px above the digits
+        (0xA05C328A, 0x1840, 0x2000, 'idle reminder icon y: adds r0,r0,r1 -> movs r0,#0: y = row top '
+         '(S68 A02D4C08: row top - 1)'),
+        (0xA05C334E, 0x1808, 0x2000, 'idle alarm icon y: adds r0,r1,r0 -> movs r0,#0: y = row top '
+         '(S68 A02D4C92: row top - 1)'),
+        (0xA05C3246, 0x3E01, 0x3602, 'idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> '
+         '+ 2: subs r6,#1 -> adds r6,#2 (S68 A02D4BEE: + 1, 2 px right of the alarm icon; see A05C3226)'),
         # Openwave dialog (A01913A0, S68 A0159D84): icon box and margins in 16.16, S68 values
         # native symbol table (A0A25814): normal and cursor font [A0C60F78] (EL71 4, 15 px thin) -> 5
         (0xA0A2582C, 0x681A, 0x2205, 'symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like '
          'S68 (A088AC78: its font 5)'),
         (0xA0A25832, 0x681A, 0x2205, 'symbol table cursor font: ldr r2,[r3] -> movs r2,#5'),
+        (0xA06D8D8C, 0x30F4, 0x3000, 'Openwave header scroll arrow room = arrow width - 12 -> arrow width: '
+         'adds r0,#0xF4 -> #0 (S68 A0472136); the 11 px arrow gave 255 and no arrow'),
+        (0xA076B776, 0x04D2, 0x0452, 'browser Setup > Browser: $(icborderhorizontal) 8.0 -> 2.0: lsls #19 -> #17 '
+         '(S68 A04B10B8)'),
+        (0xA076B7F8, 0x04D2, 0x0452, 'browser Setup > Protocol parameters: $(icborderhorizontal) 8.0 -> 2.0 '
+         '(S68 A04B113A)'),
         (0xA0191848, 0x053F, 0x04BF, 'Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)'),
         (0xA019185C, 0x2103, 0x2101, 'Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)'),
         (0xA0191868, 0x3818, 0x3808, 'Openwave dialog text width W - 24 -> W - 8'),
@@ -554,6 +631,20 @@ def insn_sites():
         (0xA076A49A, 0x1841, 0x1C01, '... adds r1,r0,r1 -> adds r1,r0,#0 (S68 keeps the layer width: 5 columns)'),
         (0xA00B37AC, 0x1818, 0x1C18, 'Openwave symbol picker height 5 rows -> 4 rows + 6.0: adds r0,r3,r0 -> '
          'adds r0,r3,#0 (S68 A00B1B54: 4 rows)'),
+        (0xA0B287C8, 0x1CAA, 0x1C6A, 'calendar holiday row: text y = top + 2 -> + 1: adds r2,r5,#1 (S68 A04DC912)'),
+        # organiser detail of a task with a due date (A09A3762): the date went to item 4 and the time to
+        # item 5, two rows. S68/S75 need 129 px for the task's six rows, SE89 has 114, so the date and time
+        # share item 4 as in a multi-day calendar entry: FUN_A09A3676(date, time, item 4, 0) writes
+        # "date time"; item 5 stays empty
+        (0xA09A3822, 0x2200, 0x1C20, 'task detail: adds r0,r4,#0 ...'),
+        (0xA09A3824, 0x9200, 0x3030, '... adds r0,#0x30: due date'),
+        (0xA09A3826, 0x220F, 0x1C21, 'task detail: adds r1,r4,#0 ...'),
+        (0xA09A3828, 0x1C3B, 0x3138, '... adds r1,#0x38: due time'),
+        (0xA09A382A, 0x1C21, 0x9A21, 'task detail: ldr r2,[sp,#0x84]: item 4'),
+        (0xA09A382C, 0x3130, 0x2300, 'task detail: movs r3,#0: full date, one space'),
+        (0xA09A382E, 0x9821, 0xF7FF, 'task detail: bl A09A3676 (date and time into item 4) ...'),
+        (0xA09A3830, 0xF006, 0xFF22, '...'),
+        (0xA09A3832, 0xFBFC, 0xE005, 'task detail: b A09A3840 (skip the time into item 5)'),
         # tab bar layout A0B037D2: no "more tabs" tiles (tab items -2/-1, a tile without an icon)
         (0xA0B0389E, 0xDD10, 0xE010, 'tab bar: first tab scrolled away: ble -> b, no left "more" tile'),
         (0xA0B03976, 0x9A01, 0x9A03, 'tab bar overflow: hide tabs from the first one that does not fit '
@@ -579,7 +670,47 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites()
+
+
+def memassist_tab_sites():
+    """Memory assistant (romized Java com/siemens/mp/app/memoryassistant, Settings > Phone settings >
+    Memory assist.): its two tabs (phone, memory card) are drawn by the screen's paint method
+    (A03758B4) from fields the constructor sets (A02C3004: cell height f28 = 25, width f29 = 25,
+    x f2c = f2e = 14) and from constants: cells f29 + 10 = 35 wide from y - 3, icons at + 5, - 1,
+    tab lines at x + 35 and x + 45 + f29, the line under the tabs at y 25, the list from f1c + 10.
+    S75 (constructor bipush operands A0736835/A073683B, paint A07D0264) has 20 for both fields, 20 px
+    cells at a pitch of f28 + 1, icons at + 3, + 3, tab lines 19 px apart, the line under the tabs
+    at y 19 and the list from f1b (24). Each constant is rewritten in place to give the S75 layout: 20x20 cells at
+    x 14 and 34, lines at x 14, 34, 54 and y 0 and 19.
+    """
+    def b(a, o, n, what):
+        return (a, f'{o:02x}', f'{n:02x}', f'memory assistant tabs: {what} {o} -> {n}')
+    out = [b(0xA02C3006, 25, 20, 'cell height f28 (bipush)'),
+           b(0xA02C300C, 25, 20, 'cell width f29 (bipush)'),
+           b(0xA037590F, 0x06, 0x04, 'cell fill y - 3 -> y - 1 (iconst_3 -> iconst_1)'),
+           b(0xA0375914, 10, 0, 'cell fill width f29 + 10 -> + 0'),
+           b(0xA0375918, 0x06, 0x03, 'cell fill height f28 + 3 -> + 0 (iconst)'),
+           b(0xA0375947, 0x08, 0x06, 'icon x + 5 -> + 3 (iconst)'),
+           b(0xA037594A, 0x04, 0x06, 'icon y - 1 -> + 3: iconst_1 -> iconst_3 ...'),
+           b(0xA037594B, 0x64, 0x60, '... isub -> iadd'),
+           b(0xA0375955, 10, 0, 'cell pitch f29 + 10 -> + 0'),
+           b(0xA0375988, 25, 20, 'top line y f29 - 25 -> - 20 (0)'),
+           b(0xA037598C, 0x08, 0x03, 'top line x2 f2c - 5 + 3 * f29 -> f2c - 0 + 2 * f29: iconst_5 -> iconst_0'),
+           b(0xA0375990, 0x06, 0x05, 'top line x2: iconst_3 -> iconst_2'),
+           b(0xA0375996, 25, 20, 'top line y2 f29 - 25 -> - 20 (0)'),
+           b(0xA037599F, 35, 20, 'middle line x f2e + 35 -> + 20'),
+           b(0xA03759A5, 35, 20, 'middle line x2'),
+           b(0xA03759B2, 45, 20, 'right line x f2e + 45 + f29 -> + 20 + f29'),
+           b(0xA03759BB, 45, 20, 'right line x2'),
+           b(0xA03759E8, 10, 0, 'line under the tabs, first tab selected: x f2d + 10 -> + 0')]
+    out += [b(a, 25, 19, 'line under the tabs: y 25 -> 19') for a in
+            (0xA03759DC, 0xA03759E0, 0xA03759EB, 0xA03759FB, 0xA0375A05, 0xA0375A13, 0xA0375A19)]
+    out += [b(0xA03759F1, 24, 19, 'line under the tabs: y2 24 -> 19'),
+            b(0xA0375A02, 10, 0, 'line under the tabs, second tab selected: x2 f2c + f29 + 10 -> + 0'),
+            b(0xA0375A10, 20, 0, 'line under the tabs, second tab selected: x f2d + f29 + 20 -> + 0'),
+            b(0xA0375B7E, 10, 1, 'list top f1c (23) + 10 -> + 1: 24 px under the screen top as S75 (A07D053F: f1b)')]
+    return out
 
 
 def media_wait_sites():
@@ -683,36 +814,101 @@ def media_bar_sites():
 def city_sites():
     """com/siemens/mp/app/worldclock/Zone (romized Java): the cities' positions on the time zone map.
 
-    Each city is added with `cc name; push flag; push x; push y; invokevirtual 1086` (A02C5258,
-    2968 bytes), x/y on the EL71 240x130 map. SE89 shows the EL71 map scaled to 132x72, so the
-    cross was drawn at the EL71 position. The pushes are iconst_m1..5 (02..08), bipush or sipush and
-    are rewritten in place with the scaled values.
+    Each city is added with `cc name; push flag; push x; push y; invokevirtual` (EL71 A02C5258, 2968
+    bytes; S68 A05E51C4, 2908 bytes), x/y of the cross on the map. EL71 has them on its 240x130 map;
+    SE89 shows the S68/S75 144x71 map, so they take the S68 values. Both firmwares add the same 174
+    cities in the same order. The pushes are iconst_m1..5 (02..08), bipush or sipush and are rewritten
+    in place. Where the S68 value does not fit the EL71 push (iconst x 4/5 -> S68 6, iconst_m1 -> S68 -2)
+    the nearest value that fits is used. One S68 city has y 4349 (EL71 y 78, A02C5A99), a cross below the
+    map: it gets 42, the EL71 y on the S68 scale (S68 y = 0.56 * EL71 y - 1.5 for the other cities).
     """
     import re
-    d = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()
-    lo, n = 0xA02C5258, 2968
-    code = d[lo - 0xA0000000:lo - 0xA0000000 + n]
     push = rb'([\x02-\x08]|\x10.|\x11..)'
-    out = []
+
+    def cities(fn, lo, n, inv):
+        d = open(os.path.join(ROOT, fn), 'rb').read()
+        code = d[lo - 0xA0000000:lo - 0xA0000000 + n]
+        return lo, list(re.finditer(rb'\xcc..' + push + push + push + rb'\xe2' + inv, code, re.S))
 
     def val(b):
         return b[0] - 3 if len(b) == 1 else int.from_bytes(b[1:], 'big', signed=True)
 
     def enc(b, v):
         if len(b) == 1:
-            if not -1 <= v <= 5:
-                raise SystemExit(f'iconst {v}')
-            return bytes([3 + v])
-        return bytes([b[0]]) + v.to_bytes(len(b) - 1, 'big', signed=True)
+            return bytes([3 + max(-1, min(5, v))])
+        return bytes([b[0]]) + max(-128, min(127, v)).to_bytes(len(b) - 1, 'big', signed=True)
 
-    for m in re.finditer(rb'\xcc..' + push + push + push + rb'\xe2\x10\x86', code, re.S):
-        for g, scale, what in ((2, 132 / 240, 'x'), (3, 72 / 130, 'y')):
-            b = m.group(g)
-            o, v = val(b), round(val(b) * scale)
-            if o != v:
-                out.append((lo + m.start(g), b.hex(), enc(b, v).hex(), f'Zone: city {what} {o} -> {v}'))
-    if len(out) < 300:
-        raise SystemExit(f'Zone: only {len(out)} city coordinates found')
+    lo, E = cities('EL71v45.bin', 0xA02C5258, 2968, rb'\x10\x86')
+    _, S = cities('S68v52_en.bin', 0xA05E51C4, 2908, rb'\x2d\x01')
+    if len(E) != 174 or len(S) != 174:
+        raise SystemExit(f'Zone: {len(E)} EL71 / {len(S)} S68 cities')
+    out = []
+    for me, ms in zip(E, S):
+        for g, what in ((2, 'x'), (3, 'y')):
+            b = me.group(g)
+            o, v = val(b), val(ms.group(g))
+            if what == 'y' and v > 71:
+                v = round(0.56 * o - 1.5)
+            nb = enc(b, v)
+            if nb != b:
+                out.append((lo + me.start(g), b.hex(), nb.hex(), f'Zone: city {what} {o} -> {val(nb)} (S68 {v})'))
+    return out
+
+
+CROSS = ('..###..',
+         '..#W#..',
+         '###W###',
+         '#WWWWW#',
+         '###W###',
+         '..#W#..',
+         '..###..')
+
+
+def worldmap_sites():
+    """com/siemens/mp/app/worldclock/WorldMap (romized Java): Time zones screen.
+
+    The map (picture 1606, now the S75 144x71 one) is drawn at the canvas top, scrolled so that the
+    zone (x in S68 map units in both firmwares) is at x 63, then the zone overlay, clipped to
+    x w/5..w/5+w/2 (S68 w/4). Under it the UTC row (zone offset and time), then the city list
+    (ListManager, rows of the small font height) from map height + 18 to the canvas bottom.
+    """
+    out = [(0xA030DD05, '1006', '1000', 'WorldMap clinit: list top = map height + 18 + 6 -> + 18 + 0 '
+            '(S68 A060B6D0: + 18)')]
+    # paint (A030A954; S68 A0604970)
+    out += [
+        (0xA030A982, 'b2117e', '11004b', 'WorldMap paint: UTC row text y = map height (getstatic) -> 75 = '
+         '71 + (18 - 12) / 2 + 1, the text centred in the 18 px row (S68 A060499E computes it)'),
+        (0xA030A9B2, '1506', '1047', 'WorldMap paint: UTC row white band y = text y -> 71 (map bottom)'),
+        (0xA030A9BA, '100c', '1009', 'WorldMap paint: UTC row band height (y + 12) - (y - 12) = 24 -> 18, '
+         'to the list top (it covered 6 px of the list)'),
+        (0xA030A9BF, '100c', '1009', 'WorldMap paint: UTC row band height, second term 12 -> 9'),
+        (0xA030AB1E, '08', '07', 'WorldMap paint: zone overlay clip x = width / 5 -> width / 4 (S68 A0604B5A)'),
+    ]
+    # clinit: the 10x10 cross marker (int[100] -> Image.createRGBImage) -> the S68 7x7 one
+    code = bytearray()
+    for i, ch in enumerate(''.join(CROSS)):
+        if ch == '.':
+            continue
+        code += b'\x59' + (bytes([3 + i]) if i <= 5 else bytes([0x10, i]))
+        code += b'\x02' if ch == 'W' else b'\xcc\x0d\x24'
+        code += b'\x4f'
+    a0, a1 = 0xA030DA6A, 0xA030DCA0
+    d = open(os.path.join(ROOT, 'EL71v45.bin'), 'rb').read()
+    old = d[a0 - 0xA0000000:a1 - 0xA0000000]
+    goto = a1 - (a0 + len(code))
+    code += bytes([0xA7]) + goto.to_bytes(2, 'big', signed=True)
+    code += bytes(len(old) - len(code))
+    out += [
+        (0xA030DA66, '1064', '1031', 'WorldMap clinit: cross pixels int[100] -> int[49] (S68 A060B73C)'),
+        (a0, old.hex(), code.hex(), 'WorldMap clinit: cross pixels, the S68 7x7 cross (0 = transparent, '
+         '-1 white, cc 0d24 black), then goto putstatic; the rest nop'),
+        (0xA030DCAF, '100a100a', '10071007', 'WorldMap clinit: createRGBImage(cross, 10, 10) -> 7, 7'),
+    ]
+    # title + time (A030B07C): the title is padded with spaces to put the time at the right
+    out.append((0xA030B135, 'b2115de20d44', '101800000000',
+                'WorldMap title: room for title and time = width - header icon picture width -> width - 24; '
+                'less the margin string the code adds (5..8 px) this is the 104 px right of the SE89 header '
+                'icon (title x 28), so the time does not run into the title'))
     return out
 
 
@@ -767,8 +963,6 @@ def please_wait_sites():
                     (0xA02C1C1C, 32, 18), (0xA02C1C5D, 36, 20), (0xA02C1C65, 32, 18), (0xA02C1C6E, 32, 18),
                     (0xA02C1C77, 32, 18)):
         bi(a, o, n, 'text row y / row spacing (without icon)')
-    out.append((0xA030DD05, '1006', '1000', 'WorldMap (Time zones): list top = map height + 18 + 6 -> + 18 + 0 '
-                '(S68 A060B6D0: + 18)'))
     return out
 
 
