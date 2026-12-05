@@ -232,9 +232,9 @@
 07B2A4C: EF30A003 8330A003 ; picture viewer: rect x2 = screen width - 1: 239 -> 131
 07B85B0: EF00A0E3 8300A0E3 ; picture viewer: rect x2 = screen width - 1: 239 -> 131
 07B85F4: EF00A0E3 8300A0E3 ; picture viewer: rect x2 = screen width - 1: 239 -> 131
-07B9F1C: EF30A0E3 8330A0E3 ; picture viewer: rect x2 = screen width - 1: 239 -> 131
+07B9F1C: EF30A0E3 8330A0E3 ; theme preview: animation rect x2 = screen width - 1: 239 -> 131
+07B9F20: 3820A0E3 2620A0E3 ; theme preview: animation rect y1 = main area top: 56 -> 38
 07B250C: 3810A0E3 2610A0E3 ; picture viewer: rect y1 = main area top: 56 -> 38
-07B9F20: 3820A0E3 2620A0E3 ; picture viewer: rect y1 = main area top: 56 -> 38
 07B2504: FA30A0E3 8730A0E3 ; picture viewer: rect y2 in the main area: 250 -> 135
 07B2A44: FA30A003 8730A003 ; picture viewer: rect y2 in the main area: 250 -> 135
 07B2A50: 5320A003 3420A003 ; picture viewer: rect y1 in the main area: 83 -> 52
@@ -749,6 +749,7 @@
 082FF1C: 4F005900EF003F01 2C003E008300AF00 ; PIN / phone code entry text right of the balls: EL71 79,89,239,319; S68 A03DCAD4: 44,54,131,175. SE89 balls (17 px, S68 14) are at x 18..35, y 60..135; the text starts next to the first one
 082FF58: 4F005900EF003F01 2C003E008300AF00 ; PIN / phone code entry text, second variant (Settings > Security > PIN codes): S68 A03DCD10: 38,66,131,175; at x 38 the text touched the larger SE89 balls
 07B2B98: 1E010000 99000000 ; video: time row y2 (literal of A07B2918)
+07BA034: 1F010000 99000000 ; theme preview: animation rect y2 = main area bottom (literal of A07B9F28)
 071070C: 00007843 00002443 ; analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it)
 087F258: 080000001200000004000000 080000000B00000001000000 ; Openwave font table: font 8 ascent/descent of the S68 font it shows
 087F26C: 090000001200000004000000 090000000B00000001000000 ; Openwave font table: font 9 ascent/descent of the S68 font it shows
