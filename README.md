@@ -4,6 +4,14 @@ SE89 is the BenQ-Siemens EL71 firmware (v45) running on S68 hardware. The EL71 u
 made for a 240x320 screen; SE89's patches and files adapt it to the S68's 132x176 screen: layout,
 S68 fonts and pictures, the S68 key assignments and main menu, and themes that fit the small screen.
 
+**Why:** not just newer firmware. The EL71 firmware brings a media player that plays MP3 and AAC,
+which the S68's own firmware cannot do.
+
+**What it does not add:** the S68 hardware stays what it is. It has no camera and no memory card
+slot, and new firmware does not make them appear. The EL71's camera functions and memory card
+drive stay unusable: the camera entries end with "An error occurred!". Music and other files go
+into the phone memory (about 6 MB free after the install).
+
 This guide turns an EL71v45 fullflash into an SE89 fullflash by hand, without the build scripts.
 
 Each row: the EL71 firmware on S68 hardware before the patches, SE89, and the S68's own firmware.
