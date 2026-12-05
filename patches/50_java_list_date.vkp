@@ -1,0 +1,4 @@
+;EL71v45
+;SE89: Java list (My stuff > Games / Applications) second line: date only, like S68/S75
+
+072C1B4: 2010A0E3 B7FFFFEA ; mov r1,#0x20 -> b 0xA072C098 (return after the date)

@@ -18,6 +18,7 @@ SE89 patches:
 - [20_themes_132x176](20_themes_132x176.md): accept 132x176 themes
 - [25_boot_logo](25_boot_logo.md): switch-on logo (S68 "SIEMENS mobile")
 - [45_openwave](45_openwave.md): Openwave skin, skin variables, tab size
+- [50_java_list_date](50_java_list_date.md): date without the time under Java names (Games, Applications)
 
 Files for the phone's filesystem are not patches (a file's place in the flash moves whenever the
 filesystem is written); they are in `ffs/`, laid out by drive (`ffs/Config` is `2:\`), and
