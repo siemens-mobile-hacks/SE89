@@ -65,7 +65,8 @@ SECTIONS = [
     ('Text editor (SMS and other input)',
      'The editor keeps its own text surface (stride 2 * width bytes), input field and line positions. '
      'With the EL71 stride the text came out skewed; the field and line positions are the S68 ones.',
-     [(0xA06D7C4E, 0xA06D9ADC), (0xA0B28758, 0xA0B29A4E), (0xA0B2A378, 0xA0B2A37A)]),
+     [(0xA06D7C4E, 0xA06D7C4E), (0xA06D7CF2, 0xA06D7CF2), (0xA06D8DA2, 0xA06D8DA2), (0xA06D8F3C, 0xA06D9ADC),
+      (0xA0B28758, 0xA0B29A4E), (0xA0B2A378, 0xA0B2A37A)]),
     ('Tab bar',
      'Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68 size 104x20 at '
      'x 14, at the top of the main area.',
@@ -86,6 +87,18 @@ SECTIONS = [
      'text is not pushed to x 71 by a 58 px icon box. The font table ascents/descents are raised so '
      'ascent + descent is the height of the S68 font, otherwise the top row of glyphs was cut.',
      [(0xA0764E04, 0xA0764E72), (0xA0191848, 0xA01918A2), (0xA087F258, 0xA087F258 + 20 * 12)]),
+    ('Openwave content area below the header',
+     'The Openwave host keeps the display geometry it gives Openwave (context 0xd, set at A06D7C1E, '
+     'A06D7CB0 and A06D7D16): the content starts at y0 = the 24 px EL71 icon bar, or with a title at '
+     'title height + 23, and the page height subtracts the 24 px again (A06D460A). The host also draws '
+     'the theme header picture for Openwave screens at y 24 (A06D8F00). With the 22 px header the '
+     'content (lists, editors, tabs, popups) started at y 45 and a second header picture left its '
+     'bottom line at y 43..44: an empty 8 px band and a double line under the header in the SMS/MMS '
+     'editors, message lists and settings, templates and the browser. S68 has 0 and title height - 1 '
+     'there (no icon bar); SE89 adds its 16 px icon bar instead of 24, so the content starts at y 37/38 '
+     'right below the header.',
+     [(0xA06D8F00, 0xA06D8F00), (0xA06D7C3E, 0xA06D7C48), (0xA06D7CCA, 0xA06D7CCE), (0xA06D7D28, 0xA06D7D28),
+      (0xA06D4628, 0xA06D4628)]),
     ('Other screens with a 240 px width or the EL71 main area',
      'RECTs and widths found by comparing with the matching S68 code (main area bottom 153, x2 131, '
      'right edge line, centring width).',

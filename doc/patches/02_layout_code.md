@@ -266,6 +266,20 @@ Openwave (Messages, browser) has its own font sizes and dialog layout in 16.16 f
 | A087F320 | 2,36,8 | 2,19,4 | Openwave font table: font 2 ascent/descent of the S68 font it shows |
 | A087F334 | 3,36,8 | 3,19,4 | Openwave font table: font 3 ascent/descent of the S68 font it shows |
 
+## Openwave content area below the header
+
+The Openwave host keeps the display geometry it gives Openwave (context 0xd, set at A06D7C1E, A06D7CB0 and A06D7D16): the content starts at y0 = the 24 px EL71 icon bar, or with a title at title height + 23, and the page height subtracts the 24 px again (A06D460A). The host also draws the theme header picture for Openwave screens at y 24 (A06D8F00). With the 22 px header the content (lists, editors, tabs, popups) started at y 45 and a second header picture left its bottom line at y 43..44: an empty 8 px band and a double line under the header in the SMS/MMS editors, message lists and settings, templates and the browser. S68 has 0 and title height - 1 there (no icon bar); SE89 adds its 16 px icon bar instead of 24, so the content starts at y 37/38 right below the header.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A06D8F00 | 24 | 16 | Openwave header picture y = rect y + icon bar height (S68 A04722A6: no add) |
+| A06D7C3E | 24 | 16 | Openwave display init: content y0 = icon bar height (S68 A0470E5E: 0) |
+| A06D7C48 | 24 | 16 | Openwave display init: content height = screen height - y0 (S68: no sub) |
+| A06D7CCA | 23 | 15 | Openwave display with title: y0 = title height + icon bar - 1 (S68 A0470EF6: title - 1) |
+| A06D7CCE | 24 | 16 | Openwave display without title: y0 = icon bar height (S68 A0470EEA: 0) |
+| A06D7D28 | 23 | 15 | Openwave display relayout: y0 = title height + icon bar - 1 (S68 A0470F98: title - 1) |
+| A06D4628 | 24 | 16 | Openwave page height = height - softkeys - title - icon bar (S68 A046D846: no add) |
+
 ## Other screens with a 240 px width or the EL71 main area
 
 RECTs and widths found by comparing with the matching S68 code (main area bottom 153, x2 131, right edge line, centring width).
