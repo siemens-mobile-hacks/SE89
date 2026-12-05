@@ -404,6 +404,7 @@ def data_sites(L):
          'PIN / phone code entry text, second variant (Settings > Security > PIN codes): S68 A03DCD10: '
          '38,66,131,175; at x 38 the text touched the larger SE89 balls'),
         (0xA07B2B98, [286], [H - SK - 1], 'video: time row y2 (literal of A07B2918)'),
+        (0xA07BA034, [287], [L['main'][3]], 'theme preview: animation rect y2 = main area bottom (literal of A07B9F28)'),
         (0xA071070C, [0x43780000], [0x43240000],
          'analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the '
          '53 px dial; hour hand 0.6 of it)'),
@@ -679,10 +680,11 @@ def arm_imm_sites():
     out += [(a, 320, 176, 'picture viewer: centre on the screen height') for a in
             (0xA07B2250, 0xA07B2354, 0xA07B26F4)]
     out += [(a, 239, 131, 'picture viewer: rect x2 = screen width - 1') for a in
-            (0xA07B14A0, 0xA07B24E8, 0xA07B2508, 0xA07B2A4C, 0xA07B85B0, 0xA07B85F4, 0xA07B9F1C)]
+            (0xA07B14A0, 0xA07B24E8, 0xA07B2508, 0xA07B2A4C, 0xA07B85B0, 0xA07B85F4)]
     out += [
+        (0xA07B9F1C, 239, 131, 'theme preview: animation rect x2 = screen width - 1'),
+        (0xA07B9F20, 56, top, 'theme preview: animation rect y1 = main area top'),
         (0xA07B250C, 56, top, 'picture viewer: rect y1 = main area top'),
-        (0xA07B9F20, 56, top, 'picture viewer: rect y1 = main area top'),
         (0xA07B2504, 250, y(250), 'picture viewer: rect y2 in the main area'),
         (0xA07B2A44, 250, y(250), 'picture viewer: rect y2 in the main area'),
         (0xA07B2A50, 83, y(83), 'picture viewer: rect y1 in the main area'),

@@ -371,9 +371,7 @@ The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded th
 | A07B2A4C | 239 | 131 | picture viewer: rect x2 = screen width - 1 |
 | A07B85B0 | 239 | 131 | picture viewer: rect x2 = screen width - 1 |
 | A07B85F4 | 239 | 131 | picture viewer: rect x2 = screen width - 1 |
-| A07B9F1C | 239 | 131 | picture viewer: rect x2 = screen width - 1 |
 | A07B250C | 56 | 38 | picture viewer: rect y1 = main area top |
-| A07B9F20 | 56 | 38 | picture viewer: rect y1 = main area top |
 | A07B2504 | 250 | 135 | picture viewer: rect y2 in the main area |
 | A07B2A44 | 250 | 135 | picture viewer: rect y2 in the main area |
 | A07B2A50 | 83 | 52 | picture viewer: rect y1 in the main area |
@@ -409,6 +407,16 @@ The viewer used the EL71 screen size 240x320 (A073C574). On "down" it decoded th
 | A07B3220 | 4 | 2 | media status row: gap between icons |
 | A07B328C | 4 | 2 | media status row: gap between icons |
 | A07B2B98 | 286 | 153 | video: time row y2 (literal of A07B2918) |
+
+## Theme preview (My stuff > Themes > theme > Preview)
+
+The preview (pph/pphui_wid.c, A07B9F64) plays the theme's preview_animation in an animation widget whose rect the GUI sets to the EL71 main area 0,56,239,287 (A07B9ECC). The widget centres a picture smaller than its rect, so the 64x64 S68/S75 preview was centred on y 38..287 and drawn at y 131, over the softkey bar and off the screen. The rect is now the SE89 main area 0,38,131,153: the animation is centred in it as on S75.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A07B9F1C | 239 | 131 | theme preview: animation rect x2 = screen width - 1 |
+| A07B9F20 | 56 | 38 | theme preview: animation rect y1 = main area top |
+| A07BA034 | 287 | 153 | theme preview: animation rect y2 = main area bottom (literal of A07B9F28) |
 
 ## Video playback (My stuff > Videos)
 

@@ -12,6 +12,9 @@ The body and popup backgrounds fill the main area (EL71: 240x232 between the 56 
 32 px softkey bar). 132x176 themes have them 132x132; they are scaled to the SE89 main area
 height, 176 - softkey bar - header - icon bar, because the firmware centres popups on that size.
 The tab body background keeps its top 20 rows (the tab strip and its underline) unscaled.
+The feedback popup background is not scaled but cut to that height in the middle: its frame (98 rows
+on S68/S75) sits between empty rows, and scaled it was too short for five lines of text. If the cut
+rows are not empty (transparent or one colour) it is scaled like the others.
 """
 import argparse
 import io
@@ -21,6 +24,18 @@ import subprocess
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def empty_margins(png, h):
+    """True if the rows a centred crop to height h removes are each transparent or one colour."""
+    from PIL import Image
+    im = Image.open(io.BytesIO(png)).convert('RGBA')
+    cut = im.height - h
+    if cut < 0:
+        return False
+    rows = list(range(cut // 2)) + list(range(im.height - (cut - cut // 2), im.height))
+    ext = [im.crop((0, y, im.width, y + 1)).getextrema() for y in rows]
+    return all(e[3][1] == 0 or all(lo == hi for lo, hi in e) for e in ext)
 
 
 def main():
@@ -51,7 +66,11 @@ def main():
         m = re.search(rf'name="{res}"\s+src="([^"]+)"', cfg)
         if not m:
             continue
-        if res == 'background_picture_body_tab':
+        if res == 'background_picture_feedback_popup' and empty_margins(files[m.group(1)], main_h):
+            # the frame is drawn into the middle ~98 rows between empty margins; scaled it was 86
+            # rows and the text of five-line popups ran past it, so only the margins are cut
+            cmd = ['convert', 'png:-', '-gravity', 'center', '-crop', f'132x{main_h}+0+0', '+repage', 'png:-']
+        elif res == 'background_picture_body_tab':
             # the tab strip and its underline are drawn into the top of the picture; scaling them
             # would move the underline above the bottom of the 20 px tabs, so only the rest is scaled
             cmd = ['convert', 'png:-', '(', '-clone', '0', '-crop', f'132x{a.tab}+0+0', '+repage', ')',

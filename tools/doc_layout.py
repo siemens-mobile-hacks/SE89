@@ -141,7 +141,14 @@ SECTIONS = [
      'key) has its own 240x320 screen size (A07E69E4) and the same data abort.',
      [(0xA073C574, 0xA073C57C), (0xA0CFBB24, 0xA0CFBB24), (0xA0D060C8, 0xA0D060C8), (0xA07A010C, 0xA07A010C),
       (0xA07A0154, 0xA07A0154), (0xA07B92E4, 0xA07B92E4), (0xA07B1420, 0xA07B25BB), (0xA07B25C9, 0xA07B2704), (0xA07B272C, 0xA07B28FF),
-      (0xA07B2A40, 0xA07B9F20), (0xA07E69E4, 0xA07F8F78)]),
+      (0xA07B2A40, 0xA07B9F1B), (0xA07E69E4, 0xA07F8F78)]),
+    ('Theme preview (My stuff > Themes > theme > Preview)',
+     'The preview (pph/pphui_wid.c, A07B9F64) plays the theme\'s preview_animation in an animation widget '
+     'whose rect the GUI sets to the EL71 main area 0,56,239,287 (A07B9ECC). The widget centres a picture '
+     'smaller than its rect, so the 64x64 S68/S75 preview was centred on y 38..287 and drawn at y 131, '
+     'over the softkey bar and off the screen. The rect is now the SE89 main area 0,38,131,153: the '
+     'animation is centred in it as on S75.',
+     [(0xA07B9F1C, 0xA07B9F20), (0xA07BA034, 0xA07BA034)]),
     ('Video playback (My stuff > Videos)',
      'mediaplayer/widget/mediadv_main.c (A07B2848) places the elapsed and total time at y 256..286, the '
      'row above the EL71 softkey bar, and the video in y 56..250 of the main area. On the 176 px screen '
