@@ -117,11 +117,3 @@ Reference sets: `screenshots/el71v45_reference` (what the UI should contain),
 `S68v52_en.bin` is `S68v52.bin` switched to English in Phone settings and saved by the emulator
 (`--rw`), so the S68 reference has the same strings as the EL71. SE89 locks the keypad after a
 while (the slider reads as closed on S68 hardware), so screen scripts run right after boot.
-
-# Status
-
-- [x] Phase 0: tooling and baseline screenshots
-- [ ] Phase 1: layout research
-- [ ] Phase 2A: layout patches
-- [ ] Phase 2B: resource patches
-- [ ] Phase 3: 2022 dump build
