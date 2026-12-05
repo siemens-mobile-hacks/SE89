@@ -31,7 +31,8 @@ build already needs, like `build/SE89.bin`, and are listed in `.gitignore`:
 `tools/make_theme.py` reaches the next build without a step to forget. The theme title (shown in
 "Activate theme?") stays the original one, the file name has "SE89 " in front. The S68 themes are
 the same as the copies in `themes/` used for testing so far, except that the feedback popup keeps its
-98-row frame (cut, not scaled; `themes/` predates that) and colour 21 of SkinScheme.col keeps its S68
+98-row frame (cut, not scaled; `themes/` predates that) with its empty margins filled (see
+`doc/patches/20_themes_132x176.md`, "Feedback popup margins") and colour 21 of SkinScheme.col keeps its S68
 value (see `doc/patches/20_themes_132x176.md`: the firmware does not read it).
 
 The theme the phone starts with, "Standard" in Settings > Themes, is not one of these files: it is
