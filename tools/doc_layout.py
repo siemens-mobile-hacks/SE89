@@ -166,8 +166,20 @@ SECTIONS = [
      'A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar '
      'at y 149. In the SE89 popup the hourglass was against the right edge and the progress bar under the '
      'popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); '
-     'the hourglass picture is drawn 29 px below its rect top, so the rect starts higher.',
+     'the hourglass picture is drawn 29 px below its rect top, so the rect starts higher. The positions are '
+     'relative to the popup, which is now the whole main area (0,38) instead of 6,46, so they are 6,8 more '
+     'than in that layout and the children stay where they were on the screen.',
      [(0xA08B47B4, 0xA08B4820)]),
+    ('Wait popup icon box',
+     'Icon popups built by A0A2F94A take their icon box {w, h} from +0x120 of a popup style. In all nine '
+     'styles it is the EL71 58x154. The wait popup (A0958BB2: Settings > Network > Network info, styles '
+     'A0C41E2C / A0C41D04) centres the box on the popup, so in the 116 px SE89 main area it reached y 171: '
+     'its background was a dim box over the left softkey, the 4-ball animation stuck out of the popup frame '
+     'and "Please wait" wrapped in the 50 px left next to the box. 32x80 is the feedback dialog box width and '
+     'the S68 box height (the animation is 78 px); the text follows at x 43 as on S68. The popup itself is '
+     'the small popup RECT, now the whole main area (see GUI definitions).',
+     [(a, a) for a in (0xA084F51C, 0xA084F644, 0xA0879ED0, 0xA0C41E24, 0xA0C41F4C, 0xA0C4229C, 0xA0C8D8C4,
+                       0xA0CBC1AC, 0xA0CBD364)]),
     ('"Keypad locked" message',
      'The message is built from templates (A0853278.., A0853478.., A0C426B4) with absolute EL71 rects: the '
      'key picture in (10,45,239,319), "Keypad locked" from x 60 (cut at the right edge), the hint from y 173 '

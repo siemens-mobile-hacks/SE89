@@ -341,6 +341,21 @@ OW_METRICS = {18: [11, 1], 22: [13, 2], 36: [19, 4]}
 IDLE_ROWS = {29: 11, 63: 30, 95: 48, 156: 64, 223: 102, 255: 120}
 
 
+def popup_box_sites():
+    """Icon box {w, h} at +0x120 of the popup styles that A0A2F94A builds icon popups from.
+
+    The wait popup (A0958BB2, style A0C41E2C or A0C41D04, e.g. Settings > Network > Network info) puts
+    its 4-ball animation in a 58x154 box centred on the popup: in the 116 px SE89 main area the box
+    reached y 171, its background showed as a dim box over the left softkey, and the text next to it
+    wrapped in 50 px. The box is 32x80 as the feedback dialog box width (A0A2FA0A) and the S68 box
+    height (the animation is 78 px); the text starts after it at x 43 as on S68. The other styles use
+    the same constructor (A063A..., A071A11C, A0B5E418, A0BF3DDC, A0BF73C8).
+    """
+    return [(a, [58, 154], [32, 80], f'popup style {a - 0x120:08X}: icon box 58x154 -> 32x80')
+            for a in (0xA084F51C, 0xA084F644, 0xA0879ED0, 0xA0C41E24, 0xA0C41F4C, 0xA0C4229C, 0xA0C8D8C4,
+                      0xA0CBC1AC, 0xA0CBD364)]
+
+
 def data_sites(L):
     """(EL71 address, EL71 int32 values, new int32 values, comment)."""
     ib = L['iconbar'][3] + 1
@@ -352,8 +367,11 @@ def data_sites(L):
          'full-width popup RECT for them): S68 full-width 0,25,131,150, top moved below the icon bar. The header '
          'title and its theme band are drawn at the top of this rect (EL71 60 = the 0,60,239,91 header): with '
          'the S68 popup RECT 6,58,125,133 the band was drawn under the title, over the first symbol row'),
-        (0xA0C429DC, [10, 71, 229, 240], [6, 30 + ib, 125, 144],
-         'STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 98 so the media player wait popup fits as on S75)'),
+        (0xA0C429DC, [10, 71, 229, 240], list(L['main']),
+         'STD_GUI_DEFINITIONS small popup RECT (EL71 only; popups without a header: wait, keypad locked, '
+         'media player wait). The whole main area as the S68 wait popup: the 132x116 theme popup picture '
+         'is centred on it (frame at y 53..138) and the white fill of the wait popup covers the main area; '
+         'with 6,46,125,144 the fill was 12 px narrower than the picture and the frame hung below the popup'),
         (0xA0C429EC, [0, 60, 239, 283], [0, 25 + ib, 131, 150],
          'STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150)'),
         (0xA0C42B68, [8], [11], 'list style (S68 A0A15468)'),
@@ -372,6 +390,7 @@ def data_sites(L):
          'STD_GUI_DEFINITIONS bar metrics, softkey bar height at +0x18 (S68 A0A15520); +0xC is the width of '
          'the centre softkey slot (A0A347B2, x = (W - w) / 2): S68 12, but the SE89 centre icons are 14x14 '
          '(EL71 26x26 scaled) and the text renderer drops an icon that does not fit (A095583C), so it is 14'),
+    ] + popup_box_sites() + [
         (0xA0C5E1D8, [0, 0, 239, 319], list(L['full']), 'screen RECT (S68 A0A2A4F8)'),
         (0xA0C5E1E8, [0, 56, 239, 287], list(L['main']), 'main area RECT (S68 A0A2A508)'),
         (0xA0C5E1F8, [0, 288, 239, 319], [0, H - SK, W - 1, H - 1], 'softkey bar RECT (S68 A0A2A518)'),
@@ -454,14 +473,16 @@ def media_wait_sites():
     EL71 lays it out in its 219x169 small popup: text (5,5,214,129), hourglass animation
     (85,31,121,186), progress bar (5,149,214,164) and two rects under it. In the 119x98 SE89 popup the
     hourglass was right-aligned and the progress bar below the popup. Laid out as on S75: text at the
-    top, the hourglass centred under it, the progress bar near the bottom.
+    top, the hourglass centred under it, the progress bar near the bottom. The positions were made for
+    the 119x98 popup at 6,46; the popup is now the whole main area (0,38), so they are moved by 6,8 to
+    stay where they were on the screen.
     """
     import struct
-    rects = [(0xA08B47B4, (5, 5, 214, 129), (3, 8, 116, 45), 'text'),
-             (0xA08B47D0, (3, 164, 53, 179), (2, 90, 29, 97), 'left rect under the bar'),
-             (0xA08B47EC, (169, 164, 219, 179), (90, 90, 119, 97), 'right rect under the bar'),
-             (0xA08B4808, (85, 31, 121, 186), (41, 20, 77, 71), 'hourglass animation (the picture is drawn 29 px below the rect top)'),
-             (0xA08B4818, (5, 149, 214, 164), (6, 73, 113, 89), 'progress bar')]
+    rects = [(0xA08B47B4, (5, 5, 214, 129), (9, 16, 122, 53), 'text'),
+             (0xA08B47D0, (3, 164, 53, 179), (8, 98, 35, 105), 'left rect under the bar'),
+             (0xA08B47EC, (169, 164, 219, 179), (96, 98, 125, 105), 'right rect under the bar'),
+             (0xA08B4808, (85, 31, 121, 186), (47, 28, 83, 79), 'hourglass animation (the picture is drawn 29 px below the rect top)'),
+             (0xA08B4818, (5, 149, 214, 164), (12, 81, 119, 97), 'progress bar')]
     return [(a, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
              f'media player wait popup: {w} {o} -> {n}') for a, o, n, w in rects]
 
