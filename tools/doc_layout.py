@@ -193,12 +193,16 @@ SECTIONS = [
      [(0xA08530E4, 0xA08530E4), (0xA082FF1C, 0xA082FF1C), (0xA082FF58, 0xA082FF58)]),
     ('Symbol table of the native editor',
      'The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) lays its grid out from '
-     'the popup rect: top = y1 + 34, which in EL71 skips the 32 px popup title, and each cell is the row '
-     'pitch less 3 px. In SE89 the rect y1 (58) is already below the title, so the 5 rows got 41 px between '
-     'y 92 and 133 and each glyph was cut to 4 px. The grid starts at y1 + 1 and a cell is the 15 px pitch '
-     'less 1, so the glyphs are whole. The grid is 8 columns wide in the 120 px popup (S68: 10 across the '
-     'full screen width).',
-     [(0xA0A25A8A, 0xA0A25A8A), (0xA0A25B26, 0xA0A25B26)]),
+     'its popup rect, the STD_GUI_DEFINITIONS popup RECT that popups with a header get (A095ECDC), whose top '
+     'is the top of the title. EL71 skips its 32 px title with y1 + 34; the rect is the S68 one for these '
+     'popups (0,41,131,150 in SE89, see the GUI definitions) and the grid starts at y1 + 19 as on S68. The '
+     'font was the EL71 default edit font [A0C60F78] = 4, a 15 px thin font, in cells 12 px high (6 rows in '
+     '74 px), so the glyphs were cut at the bottom and ran into each other; it is font 5, the bold 15 px '
+     'one, as on S68 (font 5). The column count lost the EL71 "- 1" (S68 has none) and the cell is the row '
+     'pitch less 1: 10 columns of 13 px and 15 px rows show all 50 symbols at once as on S68 and S75. The '
+     'scroll bar starts at the grid top instead of y1 + 32.',
+     [(0xA0A2582C, 0xA0A25832), (0xA0A2593C, 0xA0A2593C), (0xA0A25984, 0xA0A25984), (0xA0A25A8A, 0xA0A25A8A),
+      (0xA0A25B26, 0xA0A25B26)]),
     ('Calendar month, week and day views',
      'The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other constants) drew '
      'the EL71 grid: 30x24 cells from x=28, the day view hour lines 36..238 from y=56 down to 287 and '
@@ -221,7 +225,9 @@ SECTIONS = [
     ('GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs',
      'The firmware\'s table of GUI metrics: margins, popup RECTs, list style paddings and item width, '
      'bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops '
-     'moved below the icon bar. The list style\'s last three values are EL71-only right margins.',
+     'moved below the icon bar. The list style\'s last three values are EL71-only right margins. EL71 '
+     'gives popups with a header its first popup RECT and S68 its full-width one (A095ECDC, S68 A0803B8E), '
+     'so the first EL71 RECT takes the S68 full-width values.',
      [(0xA0C429AC, 0xA0C42C2C), (0xA0C5E1D8, 0xA0C5E1F8)]),
     ('Idle screen row tables',
      'Two tables of idle screen text rows {y, font, colours}; y mapped to the S68 rows.',

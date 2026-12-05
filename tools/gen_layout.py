@@ -193,11 +193,14 @@ def code_sites(L):
          '(PIT 1320..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup)'),
         (0xA0A2FA0A, 0x3A, 32, 'feedback dialog icon box width 58 -> 32'),
         (0xA09606C6, 0x4E, 40, 'feedback dialog text x next to the icon box (S68 A08052B2)'),
-        (0xA0A25A8A, 0x22, 1, 'symbol table (* in a native editor): grid top = popup rect y1 + 34 (EL71, skips its '
-         '32 px title; S68 A088AED6: 19); the SE89 rect y1 58 is below the title, so with 34 the 5 rows had '
-         '41 px and were cut to 4 px each'),
-        (0xA0A25B26, 3, 1, 'symbol table: cell y2 = top + row pitch - 3 -> - 1, the 15 px SE89 rows (S68 16) '
-         'otherwise cut the glyphs at 12 px'),
+        (0xA0A25A8A, 0x22, 19, 'symbol table (* in a native editor): grid top = popup rect y1 + 34, which skips '
+         'the EL71 32 px title -> 19 (S68 A088AED6) under the 18 px SE89 title at the top of the rect'),
+        (0xA0A25B26, 3, 1, 'symbol table: cell y2 = top + row pitch - 3 -> - 1; the 15 px font fills the 15 px '
+         'rows, with - 3 its glyphs were cut at the bottom'),
+        (0xA0A2593C, 1, 0, 'symbol table: columns = rect width / (5/6 font height) - 1 -> - 0: 10 columns as on '
+         'S68 (A088AD88 has no - 1), so the 50 symbols fit in 5 rows'),
+        (0xA0A25984, 0x20, 19, 'symbol table: scroll bar top = rect y1 + 32 (EL71 title) -> + 19, the grid top '
+         '(S68 A088ADCC: no title in its offset)'),
         (0xA09606C8, 0x94, 82, 'feedback dialog text width (S68 A08052B4)'),
         (0xA09607CC, 0x0E, 8, 'popup without icon box (progress, wait): text x (S68 A08053AA)'),
         (0xA09607CE, 0xD4, 116, 'popup without icon box: text width 212 (S68 A08053AC)'),
@@ -340,8 +343,11 @@ def data_sites(L):
     return [
         (0xA0C429AC, [6, 3, 4, 2000, 6, 4], [4, 2, 4, 2000, 8, 4],
          'STD_GUI_DEFINITIONS margins (S68 A0A152D4)'),
-        (0xA0C429CC, [10, 60, 229, 283], [6, 42 + ib, 125, 133],
-         'STD_GUI_DEFINITIONS popup RECT (S68 6,42,125,133; top moved below icon bar)'),
+        (0xA0C429CC, [10, 60, 229, 283], [0, 25 + ib, 131, 150],
+         'STD_GUI_DEFINITIONS popup RECT, used by popups with a header (A095ECDC; S68 A0803B8E uses its '
+         'full-width popup RECT for them): S68 full-width 0,25,131,150, top moved below the icon bar. The header '
+         'title and its theme band are drawn at the top of this rect (EL71 60 = the 0,60,239,91 header): with '
+         'the S68 popup RECT 6,58,125,133 the band was drawn under the title, over the first symbol row'),
         (0xA0C429DC, [10, 71, 229, 240], [6, 30 + ib, 125, 144],
          'STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 98 so the media player wait popup fits as on S75)'),
         (0xA0C429EC, [0, 60, 239, 283], [0, 25 + ib, 131, 150],
@@ -401,6 +407,10 @@ def insn_sites():
         # surface is 132x176 now, so the read is restored.
         (0xA0A19204, 0x4770, 0x6983, 'surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)'),
         # Openwave dialog (A01913A0, S68 A0159D84): icon box and margins in 16.16, S68 values
+        # native symbol table (A0A25814): normal and cursor font [A0C60F78] (EL71 4, 15 px thin) -> 5
+        (0xA0A2582C, 0x681A, 0x2205, 'symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like '
+         'S68 (A088AC78: its font 5)'),
+        (0xA0A25832, 0x681A, 0x2205, 'symbol table cursor font: ldr r2,[r3] -> movs r2,#5'),
         (0xA0191848, 0x053F, 0x04BF, 'Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)'),
         (0xA019185C, 0x2103, 0x2101, 'Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)'),
         (0xA0191868, 0x3818, 0x3808, 'Openwave dialog text width W - 24 -> W - 8'),

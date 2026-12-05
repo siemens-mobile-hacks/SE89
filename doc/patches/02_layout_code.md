@@ -901,12 +901,16 @@ The code entry (Settings > Security > PIN codes, phone code) draws four balls an
 
 ## Symbol table of the native editor
 
-The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) lays its grid out from the popup rect: top = y1 + 34, which in EL71 skips the 32 px popup title, and each cell is the row pitch less 3 px. In SE89 the rect y1 (58) is already below the title, so the 5 rows got 41 px between y 92 and 133 and each glyph was cut to 4 px. The grid starts at y1 + 1 and a cell is the 15 px pitch less 1, so the glyphs are whole. The grid is 8 columns wide in the 120 px popup (S68: 10 across the full screen width).
+The "Symbols" popup (* in Notes, Contacts and other native editors; A0A25A40) lays its grid out from its popup rect, the STD_GUI_DEFINITIONS popup RECT that popups with a header get (A095ECDC), whose top is the top of the title. EL71 skips its 32 px title with y1 + 34; the rect is the S68 one for these popups (0,41,131,150 in SE89, see the GUI definitions) and the grid starts at y1 + 19 as on S68. The font was the EL71 default edit font [A0C60F78] = 4, a 15 px thin font, in cells 12 px high (6 rows in 74 px), so the glyphs were cut at the bottom and ran into each other; it is font 5, the bold 15 px one, as on S68 (font 5). The column count lost the EL71 "- 1" (S68 has none) and the cell is the row pitch less 1: 10 columns of 13 px and 15 px rows show all 50 symbols at once as on S68 and S75. The scroll bar starts at the grid top instead of y1 + 32.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A0A25A8A | 34 | 1 | symbol table (* in a native editor): grid top = popup rect y1 + 34 (EL71, skips its 32 px title; S68 A088AED6: 19); the SE89 rect y1 58 is below the title, so with 34 the 5 rows had 41 px and were cut to 4 px each |
-| A0A25B26 | 3 | 1 | symbol table: cell y2 = top + row pitch - 3 -> - 1, the 15 px SE89 rows (S68 16) otherwise cut the glyphs at 12 px |
+| A0A25A8A | 34 | 19 | symbol table (* in a native editor): grid top = popup rect y1 + 34, which skips the EL71 32 px title -> 19 (S68 A088AED6) under the 18 px SE89 title at the top of the rect |
+| A0A25B26 | 3 | 1 | symbol table: cell y2 = top + row pitch - 3 -> - 1; the 15 px font fills the 15 px rows, with - 3 its glyphs were cut at the bottom |
+| A0A2593C | 1 | 0 | symbol table: columns = rect width / (5/6 font height) - 1 -> - 0: 10 columns as on S68 (A088AD88 has no - 1), so the 50 symbols fit in 5 rows |
+| A0A25984 | 32 | 19 | symbol table: scroll bar top = rect y1 + 32 (EL71 title) -> + 19, the grid top (S68 A088ADCC: no title in its offset) |
+| A0A2582C | 681A | 2205 | symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like S68 (A088AC78: its font 5) |
+| A0A25832 | 681A | 2205 | symbol table cursor font: ldr r2,[r3] -> movs r2,#5 |
 
 ## Calendar month, week and day views
 
@@ -1009,12 +1013,12 @@ The picture screensaver is centred in an EL71 area (0,0,240,286) from templates 
 
 ## GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs
 
-The firmware's table of GUI metrics: margins, popup RECTs, list style paddings and item width, bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops moved below the icon bar. The list style's last three values are EL71-only right margins.
+The firmware's table of GUI metrics: margins, popup RECTs, list style paddings and item width, bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops moved below the icon bar. The list style's last three values are EL71-only right margins. EL71 gives popups with a header its first popup RECT and S68 its full-width one (A095ECDC, S68 A0803B8E), so the first EL71 RECT takes the S68 full-width values.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
 | A0C429AC | 6,3,4,2000,6,4 | 4,2,4,2000,8,4 | STD_GUI_DEFINITIONS margins (S68 A0A152D4) |
-| A0C429CC | 10,60,229,283 | 6,58,125,133 | STD_GUI_DEFINITIONS popup RECT (S68 6,42,125,133; top moved below icon bar) |
+| A0C429CC | 10,60,229,283 | 0,41,131,150 | STD_GUI_DEFINITIONS popup RECT, used by popups with a header (A095ECDC; S68 A0803B8E uses its full-width popup RECT for them): S68 full-width 0,25,131,150, top moved below the icon bar. The header title and its theme band are drawn at the top of this rect (EL71 60 = the 0,60,239,91 header): with the S68 popup RECT 6,58,125,133 the band was drawn under the title, over the first symbol row |
 | A0C429DC | 10,71,229,240 | 6,46,125,144 | STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 98 so the media player wait popup fits as on S75) |
 | A0C429EC | 0,60,239,283 | 0,41,131,150 | STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150) |
 | A0C42B68 | 8 | 11 | list style (S68 A0A15468) |

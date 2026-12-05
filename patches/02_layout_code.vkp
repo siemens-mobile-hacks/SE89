@@ -103,8 +103,10 @@
 0A2FA06: 9A22 3422 ; 154 -> 52: feedback dialog icon box height 154 -> 52: the dialog content is at least this high and scrolled in the 58 px content area of the popup (Stopwatch "Save changes?"); the icons (PIT 1320..1327) are cut to 52 rows by gen_pics.py (S68 box 24x80 in a 16 px taller popup)
 0A2FA0A: 3A23 2023 ; 58 -> 32: feedback dialog icon box width 58 -> 32
 09606C6: 4E27 2827 ; 78 -> 40: feedback dialog text x next to the icon box (S68 A08052B2)
-0A25A8A: 2230 0130 ; 34 -> 1: symbol table (* in a native editor): grid top = popup rect y1 + 34 (EL71, skips its 32 px title; S68 A088AED6: 19); the SE89 rect y1 58 is below the title, so with 34 the 5 rows had 41 px and were cut to 4 px each
-0A25B26: 0338 0138 ; 3 -> 1: symbol table: cell y2 = top + row pitch - 3 -> - 1, the 15 px SE89 rows (S68 16) otherwise cut the glyphs at 12 px
+0A25A8A: 2230 1330 ; 34 -> 19: symbol table (* in a native editor): grid top = popup rect y1 + 34, which skips the EL71 32 px title -> 19 (S68 A088AED6) under the 18 px SE89 title at the top of the rect
+0A25B26: 0338 0138 ; 3 -> 1: symbol table: cell y2 = top + row pitch - 3 -> - 1; the 15 px font fills the 15 px rows, with - 3 its glyphs were cut at the bottom
+0A2593C: 0138 0038 ; 1 -> 0: symbol table: columns = rect width / (5/6 font height) - 1 -> - 0: 10 columns as on S68 (A088AD88 has no - 1), so the 50 symbols fit in 5 rows
+0A25984: 2032 1332 ; 32 -> 19: symbol table: scroll bar top = rect y1 + 32 (EL71 title) -> + 19, the grid top (S68 A088ADCC: no title in its offset)
 09606C8: 9420 5220 ; 148 -> 82: feedback dialog text width (S68 A08052B4)
 09607CC: 0E27 0827 ; 14 -> 8: popup without icon box (progress, wait): text x (S68 A08053AA)
 09607CE: D425 7425 ; 212 -> 116: popup without icon box: text width 212 (S68 A08053AC)
@@ -731,6 +733,8 @@
 07B2990: D40CD4E1 5A352DEA ; media time row: bar check -> stub A12FFF00 (b)
 12FFF00: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF D40CD4E1010050E39D00D40501005003A4009405200090050000A013000050E3A3CAD21A0030A0E300308DE50020A0E30010A0E3A6CAD2EA ; media time row: bar only when the total time is known
 0A19204: 7047 8369 ; surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)
+0A2582C: 1A68 0522 ; symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like S68 (A088AC78: its font 5)
+0A25832: 1A68 0522 ; symbol table cursor font: ldr r2,[r3] -> movs r2,#5
 0191848: 3F05 BF04 ; Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)
 019185C: 0321 0121 ; Openwave dialog margin 12.0 -> 4.0 (S68 uses its 4.0 padding)
 0191868: 1838 0838 ; Openwave dialog text width W - 24 -> W - 8
@@ -740,7 +744,7 @@
 01918A2: 2038 0838 ; Openwave dialog without icon: text width W - 32 -> W - 8
 
 0C429AC: 060000000300000004000000D00700000600000004000000 040000000200000004000000D00700000800000004000000 ; STD_GUI_DEFINITIONS margins (S68 A0A152D4)
-0C429CC: 0A0000003C000000E50000001B010000 060000003A0000007D00000085000000 ; STD_GUI_DEFINITIONS popup RECT (S68 6,42,125,133; top moved below icon bar)
+0C429CC: 0A0000003C000000E50000001B010000 00000000290000008300000096000000 ; STD_GUI_DEFINITIONS popup RECT, used by popups with a header (A095ECDC; S68 A0803B8E uses its full-width popup RECT for them): S68 full-width 0,25,131,150, top moved below the icon bar. The header title and its theme band are drawn at the top of this rect (EL71 60 = the 0,60,239,91 header): with the S68 popup RECT 6,58,125,133 the band was drawn under the title, over the first symbol row
 0C429DC: 0A00000047000000E5000000F0000000 060000002E0000007D00000090000000 ; STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 98 so the media player wait popup fits as on S75)
 0C429EC: 000000003C000000EF0000001B010000 00000000290000008300000096000000 ; STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150)
 0C42B68: 08000000 0B000000 ; list style (S68 A0A15468)
