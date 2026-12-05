@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate patches/40_pictures.vkp: pictures for 132x176 (Phase 2B).
 
-  gen_pics.py [--icons s75v40,el71-scaled] [--preview DIR]
+  gen_pics.py [--icons s75v40,drawn,el71-scaled] [--preview DIR]
 
 Picture NNNN of the EL71 picture table (PIT) is taken from icons/<set>/NNNN.png, from the first set
 in --icons that has it (see tools/icons.py for the sets). A picture no set has is the EL71 picture
@@ -111,7 +111,7 @@ def load_png(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--icons', default='s75v40,el71-scaled', help='icon sets in icons/, first one wins')
+    ap.add_argument('--icons', default='s75v40,drawn,el71-scaled', help='icon sets in icons/, first one wins')
     ap.add_argument('--preview', help='write the new pictures as PNGs here')
     a = ap.parse_args()
     sets = [os.path.join(icons.ICONS, n) for n in a.icons.split(',')]

@@ -3,6 +3,7 @@
 
   icons.py el71-scaled           EL71 pictures scaled by 132/240 (16 px status icons by 16/24)
   icons.py s75v40 [--min-sim S]  S75v40 pictures paired with EL71 ones, plus sources.csv
+  icons.py drawn                 hand-made icon bar status icons (icons/drawn) from S75v40 parts
   icons.py sheet SET [--rows A:B] [--out tmp/sheet.png]   EL71 picture next to the set's picture
 
 tools/gen_pics.py takes the first set in its --icons list that has a picture and scales the EL71
@@ -68,6 +69,36 @@ MANUAL.update({449: 498, 453: 502, 455: 504, 480: 529, 481: 530, 482: 531, 484: 
 # Ring volume screen (Settings > Ringtones > Volume): muted, levels 1..5, crescendo. EL71 a speaker
 # over level bars, S75 (and S68 1534..1540) a note box filled to the level over a 0..5 scale.
 MANUAL.update({1472 + k: 1516 + k for k in range(7)})
+# Contacts: header (302; S75 342 is a phone, S68 342 a book), number/e-mail type icons ("Phone private"
+# 335/349 and the rest) and the list/form/detail tab icons (Groups 370 was orange mush). EL71 304..379
+# are S75 343..418 in the same order (offset 39), 303 (two heads and a card), 305 (house) and 345
+# (green dot) have no S75 picture; S75 417/418 (378/379, copy arrows) are 18 px wide, the EL71 slot 16.
+# Checked on sheets against the S68 shots (same ids as S75 here).
+MANUAL.update({302: 342, **{i: i + 39 for i in [304, *range(306, 315), *range(316, 345), *range(347, 359),
+                                                362, 367, *range(370, 375), 377]}})
+# Idle Inbox (f1) tab icons 1674/1676/1677, unit converter categories 1680..1687 and their neighbours:
+# EL71 1644..1692 are S75 1699..1747 (offset 55; S68 + 18). 1664/1666 (alarm/reminder) are left out,
+# S75 1701 (1646) is 18 px wide.
+MANUAL.update({i: i + 55 for i in [1649, 1654, 1658, 1660, 1667, 1673, 1674, 1676, 1677, 1680, 1681,
+                                   1682, 1684, 1686, 1687]})
+# Softkey and tab icons, offset 42 (S68 + 18): centre softkey "change" 1242 (faint EL71 arrows), pause/
+# play/record/... softkeys 1249..1256, Online status tabs 1228..1232, Media player header 1156 and tabs
+# 1161..1164. 773 and 837 are the same picture as 1232 (Online status tab 3).
+MANUAL.update({1242: 1284, **{i: i + 42 for i in [1249, 1250, 1251, 1253, 1254, 1256, 1228, 1230, 1231, 1232,
+                                                    1156, 1161, 1162, 1163, 1164]},
+               773: 744, 837: 808})
+# Spinner arrows around a choice field (Unit converter category, contact form): 841 down, 842 right,
+# 843 left, and 845 (gear with "!"); EL71 838..846 are S75 809..817.
+MANUAL.update({i: i - 29 for i in (841, 842, 843, 845)})
+# Appointments/Tasks list alarm indicator (S75 "1H"), hourglass, Sound recorder/Dictaphone headers and the
+# Remote sync screens (Last sync tabs 1599..1604, transfer pictures 1577/1578).
+MANUAL.update({50: 68, 1318: 1358, **{i: i + 46 for i in range(1573, 1579)},
+               **{i: i + 55 for i in range(1599, 1605)}})
+# Icon bar status icons without an S75 picture of their own: divert on both lines (483, "2+1") gets the
+# plain divert picture; media play/pause (518/519) the S75 softkey play/pause; the message transfer
+# icons 520..522 (envelope, arrow in/both/out) the S75 mailbox with the same arrows (S75 565..567 sit
+# between the same neighbours, 564 key and 568). 485, 516, 517 and 598 are in icons/drawn.
+MANUAL.update({483: 529, 518: 1292, 519: 1291, 520: 565, 521: 566, 522: 567})
 
 # Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
 # Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479
@@ -282,6 +313,82 @@ def make_s75(min_sim):
     print(f'wrote {len(rows)} pictures to {os.path.relpath(out, ROOT)} ({by})')
 
 
+# Hand-made icon bar status icons for EL71 pictures that S68/S75 have none for (icons/drawn), from
+# S75v40 parts and pixel maps in the S75 icon bar style (14x14, dark outlines, no scaling).
+# o outline, f fill, h highlight, b blue; '.' transparent.
+GREEN = {'o': (16, 48, 8), 'f': (128, 196, 32), 'h': (208, 252, 104), 'b': (0, 76, 224)}
+ARROW_RIGHT = ('....o...',
+               '....ho..',
+               'oooohfo.',
+               'ohhhhffo',
+               'offffff.',
+               'ooooofo.',
+               '....oo..',
+               '....o...')
+ARROW_BENT = ('.......o..',
+              '.......ho.',
+              '.ooooooohfo',
+              '.ohhhhhhffo',
+              '.offffffff.',
+              '.offoooofo.',
+              '.ofo...oo..',
+              '.ofo...o...',
+              '.ooo.......')
+WAVES = ('.........b...',
+         '.......b..b..',
+         '........b..b.',
+         '........b..b.',
+         '........b..b.',
+         '........b..b.',
+         '........b..b.',
+         '.......b..b..',
+         '.........b...')
+
+
+def paint(img, rows, x0, y0, pal):
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in pal and 0 <= y0 + y < img.shape[0] and 0 <= x0 + x < img.shape[1]:
+                img[y0 + y, x0 + x] = (*pal[ch], 255)
+
+
+def part(src, x0, y0, x1, y1, dst, dx, dy):
+    """Copy the opaque pixels of src[y0:y1, x0:x1] to dst at dx, dy."""
+    p = src[y0:y1, x0:x1]
+    sub = dst[dy:dy + p.shape[0], dx:dx + p.shape[1]]
+    sub[p[..., 3] > 0] = p[p[..., 3] > 0]
+
+
+def make_drawn():
+    path, addr, count = pit.FIRMWARES['s75v40']
+    fs = pit.Flash(path)
+    S = pit.sgold_pit(fs, addr, count)
+    s75 = lambda j: pit.safe_decode(fs, *S[j])  # noqa: E731
+    pics = {}
+    # 485 (phone with vibration waves): the S75 phone of 568 with blue waves as on EL71
+    img = np.zeros((14, 14, 4), np.uint8)
+    part(s75(568), 1, 0, 8, 14, img, 0, 0)
+    paint(img, WAVES, 0, 2, GREEN)
+    pics[485] = img
+    # 516 (data import, arrow into a box): the S75 document of 535 with a green arrow pointing into it
+    img = np.zeros((14, 14, 4), np.uint8)
+    part(s75(535), 2, 1, 12, 14, img, 4, 1)
+    paint(img, ARROW_RIGHT, 0, 4, GREEN)
+    pics[516] = img
+    # 517 (divert to the voice mailbox): a green bent arrow over the S75 voice mail symbol of 1620
+    img = np.zeros((14, 14, 4), np.uint8)
+    part(s75(1620), 2, 4, 16, 11, img, 0, 7)
+    paint(img, ARROW_BENT, 1, 0, GREEN)
+    pics[517] = img
+    # 598 (vibration alert): S75 589 is 18 px wide with 3 empty columns; 15 px fit the 16 px EL71 slot
+    pics[598] = s75(589)[:, 1:16].copy()
+    out = os.path.join(ICONS, 'drawn')
+    os.makedirs(out, exist_ok=True)
+    for i, img in pics.items():
+        save(img, os.path.join(out, f'{i:04d}.png'))
+    print(f'wrote {len(pics)} pictures to {os.path.relpath(out, ROOT)}')
+
+
 def sheet(name, rows, path):
     """The set's pictures at 1:1 next to the scaled EL71 picture they replace."""
     from PIL import ImageDraw
@@ -307,7 +414,7 @@ def sheet(name, rows, path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['el71-scaled', 's75v40', 'sheet'])
+    ap.add_argument('cmd', choices=['el71-scaled', 's75v40', 'drawn', 'sheet'])
     ap.add_argument('set', nargs='?')
     ap.add_argument('--min-sim', type=float, default=0.6)
     ap.add_argument('--rows', default='0:2000')
@@ -317,6 +424,8 @@ def main():
         make_scaled()
     elif a.cmd == 's75v40':
         make_s75(a.min_sim)
+    elif a.cmd == 'drawn':
+        make_drawn()
     else:
         sheet(a.set, tuple(map(int, a.rows.split(':'))), a.out)
 

@@ -2,11 +2,12 @@
 
 `icons/<set>/NNNN.png` replaces EL71v45 picture `NNNN` (index in the EL71 picture table, PIT) in
 `patches/40_pictures.vkp`. `tools/gen_pics.py --icons A,B,...` takes each picture from the first
-set that has it, and scales the EL71 picture for the rest. The default is `s75v40,el71-scaled`.
+set that has it, and scales the EL71 picture for the rest. The default is `s75v40,drawn,el71-scaled`.
 
 | set | what | made by |
 |---|---|---|
-| `s75v40` | S75v40 pictures (`/workspace/fullflashes/S75v40lg1.bin`) for 1171 of the 1701 EL71 pictures; `sources.csv` lists the S75 picture of each and how it was paired | `tools/icons.py s75v40` |
+| `s75v40` | S75v40 pictures (`/workspace/fullflashes/S75v40lg1.bin`) for 1282 of the 1701 EL71 pictures; `sources.csv` lists the S75 picture of each and how it was paired | `tools/icons.py s75v40` |
+| `drawn` | icon bar status icons S68/S75 have no picture for (485 phone with vibration waves, 516 data import, 517 divert to voice mail), drawn in the S75 style from S75 parts, and 598 (S75 589 without its empty columns) | `tools/icons.py drawn` |
 | `el71-scaled` | every EL71 picture scaled by 132/240 (16 px status icons by 16/24): the pictures of the builds before the S75 set | `tools/icons.py el71-scaled` |
 
 Any RGBA PNG can be dropped into a set, or a new set made and put first in `--icons`, e.g.

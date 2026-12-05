@@ -286,6 +286,8 @@
 0774034: 2320 1720 ; 35 -> 23: contact view: row measure x after an icon
 0774044: 6130 4130 ; 97 -> 65: contact view: row measure y2
 077404A: E720 7B20 ; 231 -> 123: contact view: row measure x2
+0A24240: 3220 3020 ; 50 -> 48: input mode indicator of date fields: "Fn" -> calendar (S68 A088969C: 0x30)
+0A2424A: 3320 3120 ; 51 -> 49: input mode indicator of time fields: "Fn" lock -> clock (S68 A08896A6: 0x31)
 
 07B2248: F01068E2 841068E2 ; picture viewer: centre on the screen width: 240 -> 132
 07B22D4: F00060E2 840060E2 ; picture viewer: centre on the screen width: 240 -> 132

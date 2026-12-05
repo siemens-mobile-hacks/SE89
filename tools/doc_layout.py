@@ -78,6 +78,15 @@ SECTIONS = [
      'With the EL71 stride the text came out skewed; the field and line positions are the S68 ones.',
      [(0xA06D7C4E, 0xA06D7C4E), (0xA06D7CF2, 0xA06D7CF2), (0xA06D8DA2, 0xA06D8DA2), (0xA06D8F3C, 0xA06D9ADC),
       (0xA0B2889E, 0xA0B29A4E), (0xA0B2A378, 0xA0B2A37A)]),
+    ('Input mode indicator of date and time fields',
+     'The header shows the input mode of the focused field (A0A23F56; S68 A08893C8, the same code). Its '
+     'picture comes from a table of 54 entries (A0C5E320, getter A0A30958; S68 A0A2A640) that EL71 and S68 '
+     'fill alike: 48 calendar, 49 clock, 50 and 51 "Fn" and "Fn" lock (S68: the cursor picture). S68 shows '
+     'entry 48 for a date field and 49 for a time field; EL71 shows 50 and 51, so Calendar settings > Start '
+     'of day and New entry > Start date showed a lock and "Fn" instead of the clock and the calendar. Not a '
+     'picture pairing: EL71 1331 (calendar) and 1333 (clock) are the S75 pictures already. The indices are '
+     'the S68 ones.',
+     [(0xA0A24240, 0xA0A2424A)]),
     ('Tab bar',
      'Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68 size 104x20 at '
      'x 14, at the top of the main area.',

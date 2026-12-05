@@ -402,6 +402,8 @@ def code_sites(L):
         (0xA0774034, 0x23, 23, 'contact view: row measure x after an icon'),
         (0xA0774044, 0x61, ib[3] + 50, 'contact view: row measure y2'),
         (0xA077404A, 0xE7, W - 9, 'contact view: row measure x2'),
+        (0xA0A24240, 0x32, 0x30, 'input mode indicator of date fields: "Fn" -> calendar (S68 A088969C: 0x30)'),
+        (0xA0A2424A, 0x33, 0x31, 'input mode indicator of time fields: "Fn" lock -> clock (S68 A08896A6: 0x31)'),
     ]
 
 

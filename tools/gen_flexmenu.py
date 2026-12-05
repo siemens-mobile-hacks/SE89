@@ -43,7 +43,7 @@ def icon_size(sets, i):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ib', type=int, default=16)
-    ap.add_argument('--icons', default='s75v40,el71-scaled')
+    ap.add_argument('--icons', default='s75v40,drawn,el71-scaled')
     a = ap.parse_args()
     sets = a.icons.split(',') + ['el71-scaled']
     uw, uh = icon_size(sets, UNSELECTED)

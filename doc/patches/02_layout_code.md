@@ -240,6 +240,15 @@ The editor keeps its own text surface (stride 2 * width bytes), input field and 
 | A0B294EA | 56 | 38 | editor main area y1 (S68 A04DF5A4) |
 | A0B29A4E | 56 | 38 | editor main area y1 (S68 A04DCC52) |
 
+## Input mode indicator of date and time fields
+
+The header shows the input mode of the focused field (A0A23F56; S68 A08893C8, the same code). Its picture comes from a table of 54 entries (A0C5E320, getter A0A30958; S68 A0A2A640) that EL71 and S68 fill alike: 48 calendar, 49 clock, 50 and 51 "Fn" and "Fn" lock (S68: the cursor picture). S68 shows entry 48 for a date field and 49 for a time field; EL71 shows 50 and 51, so Calendar settings > Start of day and New entry > Start date showed a lock and "Fn" instead of the clock and the calendar. Not a picture pairing: EL71 1331 (calendar) and 1333 (clock) are the S75 pictures already. The indices are the S68 ones.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0A24240 | 50 | 48 | input mode indicator of date fields: "Fn" -> calendar (S68 A088969C: 0x30) |
+| A0A2424A | 51 | 49 | input mode indicator of time fields: "Fn" lock -> clock (S68 A08896A6: 0x31) |
+
 ## Tab bar
 
 Tabs (Contacts, My stuff) are a widget with a hardcoded 204x32 rect at y 56; S68 size 104x20 at x 14, at the top of the main area.
