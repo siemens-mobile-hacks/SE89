@@ -93,33 +93,64 @@ A0670242 redraws the theme background behind a rect (used by the icon bar). It p
 
 ## Battery icon
 
-The battery is drawn at a fixed position at the right of the icon bar (EL71 52x16 at x 182); moved to the right end of the 132 px icon bar and sized for the 16 px bar.
+The battery is drawn at a fixed position at the right of the icon bar (EL71 52x16 at 182,4). SE89 uses the S68/S75 battery pictures (29x14, tools/icons.py), so it is placed as on S68: at 101,2, with the rect 101..128 x 2..15 cleared and checked for redraw.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A05C231C | 19 | 14 | battery rect y2 (EL71 52x16 at 182,4; SE89 35x11, S68 A0267658) |
-| A05C2334 | 233 | 127 | battery rect x2 (S68 A026765A: 0x80) |
-| A05C2336 | 182 | 93 | battery x (S68 A026765C: 0x65) |
+| A05C231C | 19 | 15 | battery rect y2 (S68 A0267658: 0xF) |
+| A05C232E | 4 | 2 | battery rect y (S68 A0267654: 2) |
+| A05C2334 | 233 | 128 | battery rect x2 (S68 A026765A: 0x80) |
+| A05C2336 | 182 | 101 | battery x (S68 A026765C: 0x65) |
 | A05C234C | 240 | 132 | battery area alternative: full width |
-| A05C235C | 182 | 93 | battery picture x (S68 A026766A) |
-| A05C2BDE | 19 | 14 | battery rect y2 (S68 A0267D40) |
-| A05C2BE6 | 182 | 93 | battery rect x (S68 A0267D48) |
-| A05C2BE8 | 233 | 127 | battery rect x2 (S68 A0267D4A) |
-| A05C2BF8 | 182 | 93 | battery picture x (S68 A0267D5A) |
+| A05C235A | 4 | 2 | battery picture y (S68 A0267668: 2) |
+| A05C235C | 182 | 101 | battery picture x (S68 A026766A) |
+| A05C2BB0 | 19 | 15 | battery redraw check rect y2 (S68 A0267D26) |
+| A05C2BB2 | 233 | 128 | battery redraw check rect x2 (S68 A0267D28) |
+| A05C2BB4 | 4 | 2 | battery redraw check rect y (S68 A0267D2A) |
+| A05C2BB6 | 182 | 101 | battery redraw check rect x (S68 A0267D2C) |
+| A05C2BDE | 19 | 15 | battery rect y2 (S68 A0267D40) |
+| A05C2BE4 | 4 | 2 | battery rect y (S68 A0267D46) |
+| A05C2BE6 | 182 | 101 | battery rect x (S68 A0267D48) |
+| A05C2BE8 | 233 | 128 | battery rect x2 (S68 A0267D4A) |
+| A05C2BF6 | 4 | 2 | battery picture y (S68 A0267D58) |
+| A05C2BF8 | 182 | 101 | battery picture x (S68 A0267D5A) |
+
+## Network icon
+
+The signal strength picture is drawn at the left of the icon bar (EL71 52x16 at 6,4, with a GPRS or EDGE label in the picture). SE89 uses the S68/S75 signal pictures (29x14); with GPRS or EDGE the label is written over their lower right as in EL71 (tools/icons.py). It is placed as on S68: at 3,2, with the rect 3..33 x 2..15 cleared and checked for redraw.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A05C25E4 | 19 | 15 | network redraw check rect y2 (S68 A02677E8) |
+| A05C25E6 | 57 | 33 | network redraw check rect x2 (S68 A02677EA: 0x21) |
+| A05C25E8 | 4 | 2 | network redraw check rect y (S68 A02677EC) |
+| A05C25EA | 6 | 3 | network redraw check rect x (S68 A02677EE) |
+| A05C2600 | 19 | 15 | network rect y2 (S68 A0267802) |
+| A05C2606 | 4 | 2 | network rect y (S68 A0267808) |
+| A05C2608 | 6 | 3 | network rect x (S68 A026780A) |
+| A05C260A | 57 | 33 | network rect x2 (S68 A026780C: 0x21) |
+| A05C2618 | 4 | 2 | network picture y (S68 A026781A) |
+| A05C261A | 6 | 3 | network picture x (S68 A026781C) |
 
 ## Icon bar middle icons
 
-Status icons that appear while something is going on (the envelope while an SMS is sent, alarm, call divert, ...) are spread over a region between the network icon and the battery (A05C2A40): EL71 x 58, 124 px wide, cleared with a rect 62..180 and 20 px high. On SE89 that region ran into the battery at 93, so the sending envelope was drawn inside the battery. S68 has no middle icons; the region is now 42..92, right of the network icon and its GPRS label (7..40), with the 15 px bar height of the battery. Three 16 px icons fit; more would overlap each other.
+Status icons that appear while something is going on (the envelope while an SMS is sent, alarm, call divert, ...) are spread over a region between the network icon and the battery (A05C2A40): EL71 x 58, 124 px wide (two icons: fixed x 88 and gap 30), cleared with a rect 62..180, at y 4. S68 spreads them over 33..100 at y 2. On SE89 the region is 34..100, right of the network icon (3..33) and left of the battery (101), at y 2..15 as the other icon bar pictures; two icons get the gap (67 - 32) / 3. EL71 counts 16 px per icon, so four fit (S68 shows at most four); more would overlap each other.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A05C2A42 | 124 | 50 | icon bar middle icons: region width 124 -> 50 (42..92) |
-| A05C2A56 | 58 | 42 | icon bar middle icons: region x 58 -> 42, right of the network icon and GPRS label (7..40) |
-| A05C2A94 | 62 | 42 | icon bar middle icons: clear rect x1 |
-| A05C2A96 | 180 | 92 | icon bar middle icons: clear rect x2, left of the battery at 93 |
-| A05C2A8C | 19 | 14 | icon bar middle icons: clear rect y2 (as the battery) |
-| A05C2AAC | 19 | 14 | icon bar middle icons: icon rect y2 |
-| A05C2AF2 | 19 | 14 | icon bar middle icons: clear rect y2 |
+| A05C2A42 | 124 | 67 | icon bar middle icons: region width 124 -> 67 (34..100; S68 A0267BC6: 68) |
+| A05C2A56 | 58 | 34 | icon bar middle icons: region x 58 -> 34, right of the network icon (3..33; S68 A0267BDC: 33) |
+| A05C2A36 | 30 | 11 | icon bar middle icons: 2 icons: gap (124 - 32) / 3 -> (67 - 32) / 3 |
+| A05C2A3A | 88 | 45 | icon bar middle icons: 2 icons: first x 58 + gap |
+| A05C2A94 | 62 | 34 | icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23) |
+| A05C2A96 | 180 | 100 | icon bar middle icons: clear rect x2, left of the battery (S68 A0267C12: 0x63) |
+| A05C2A8C | 19 | 15 | icon bar middle icons: clear rect y2 (S68 A0267C08) |
+| A05C2A92 | 4 | 2 | icon bar middle icons: clear rect y (S68 A0267C0E) |
+| A05C2AAC | 19 | 15 | icon bar middle icons: redraw check rect y2 (S68 A0267C28) |
+| A05C2ABC | 4 | 2 | icon bar middle icons: redraw check rect y (S68 A0267C38) |
+| A05C2AF2 | 19 | 15 | icon bar middle icons: icon rect y2 |
+| A05C2AFC | 4 | 2 | icon bar middle icons: icon rect y |
+| A05C2B18 | 4 | 2 | icon bar middle icons: picture y (S68 A0267C90) |
 
 ## Idle screen
 

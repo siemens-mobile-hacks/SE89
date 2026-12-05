@@ -13,6 +13,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H = 132, 176
 HDR = 22   # S68 header height
 SK = 22    # S68 softkey bar height
+# icon bar pictures (S68 A026761C, A02677E8, A0267BC4): 14 px high at y 2
+ICON_Y, ICON_Y2 = 2, 15
+NET_X, NET_X2 = 3, 33
+MID_X, MID_X2 = 34, 100
+BAT_X, BAT_X2 = 101, 128
 
 
 def layout(ib):
@@ -121,24 +126,50 @@ def code_sites(L):
         (0xA067028C, 0x21, 0, ''),
         (0xA067028E, 0x1F, SK - 1, 'theme background: softkey band height - 1 (154..175)'),
         (0xA0670322, 0x18, ib[3] + 1, 'theme background: headline picture drawn from y 24 -> 16'),
-        (0xA05C231C, 0x13, 14, 'battery rect y2 (EL71 52x16 at 182,4; SE89 35x11, S68 A0267658)'),
-        (0xA05C2334, 0xE9, 127, 'battery rect x2 (S68 A026765A: 0x80)'),
-        (0xA05C2336, 0xB6, 93, 'battery x (S68 A026765C: 0x65)'),
+        # icon bar pictures: S68/S75 14 px high at y 2 (EL71 16 px at y 4); battery 29x14 at x 101 and
+        # network 29x14 (GPRS/EDGE label drawn over it, icons.py) at x 3 as S68
+        (0xA05C231C, 0x13, ICON_Y2, 'battery rect y2 (S68 A0267658: 0xF)'),
+        (0xA05C232E, 4, ICON_Y, 'battery rect y (S68 A0267654: 2)'),
+        (0xA05C2334, 0xE9, BAT_X2, 'battery rect x2 (S68 A026765A: 0x80)'),
+        (0xA05C2336, 0xB6, BAT_X, 'battery x (S68 A026765C: 0x65)'),
         (0xA05C234C, 0xF0, W, 'battery area alternative: full width'),
-        (0xA05C235C, 0xB6, 93, 'battery picture x (S68 A026766A)'),
-        (0xA05C2BDE, 0x13, 14, 'battery rect y2 (S68 A0267D40)'),
-        # middle icons (SMS sending, alarm, ...) spread between the network/GPRS icon and the battery;
-        # EL71 region 58..181 ran into the SE89 battery at 93 (S68 has no middle icons)
-        (0xA05C2A42, 0x7C, 50, 'icon bar middle icons: region width 124 -> 50 (42..92)'),
-        (0xA05C2A56, 0x3A, 42, 'icon bar middle icons: region x 58 -> 42, right of the network icon and GPRS label (7..40)'),
-        (0xA05C2A94, 0x3E, 42, 'icon bar middle icons: clear rect x1'),
-        (0xA05C2A96, 0xB4, 92, 'icon bar middle icons: clear rect x2, left of the battery at 93'),
-        (0xA05C2A8C, 0x13, 14, 'icon bar middle icons: clear rect y2 (as the battery)'),
-        (0xA05C2AAC, 0x13, 14, 'icon bar middle icons: icon rect y2'),
-        (0xA05C2AF2, 0x13, 14, 'icon bar middle icons: clear rect y2'),
-        (0xA05C2BE6, 0xB6, 93, 'battery rect x (S68 A0267D48)'),
-        (0xA05C2BE8, 0xE9, 127, 'battery rect x2 (S68 A0267D4A)'),
-        (0xA05C2BF8, 0xB6, 93, 'battery picture x (S68 A0267D5A)'),
+        (0xA05C235A, 4, ICON_Y, 'battery picture y (S68 A0267668: 2)'),
+        (0xA05C235C, 0xB6, BAT_X, 'battery picture x (S68 A026766A)'),
+        (0xA05C2BB0, 0x13, ICON_Y2, 'battery redraw check rect y2 (S68 A0267D26)'),
+        (0xA05C2BB2, 0xE9, BAT_X2, 'battery redraw check rect x2 (S68 A0267D28)'),
+        (0xA05C2BB4, 4, ICON_Y, 'battery redraw check rect y (S68 A0267D2A)'),
+        (0xA05C2BB6, 0xB6, BAT_X, 'battery redraw check rect x (S68 A0267D2C)'),
+        (0xA05C2BDE, 0x13, ICON_Y2, 'battery rect y2 (S68 A0267D40)'),
+        (0xA05C2BE4, 4, ICON_Y, 'battery rect y (S68 A0267D46)'),
+        (0xA05C2BE6, 0xB6, BAT_X, 'battery rect x (S68 A0267D48)'),
+        (0xA05C2BE8, 0xE9, BAT_X2, 'battery rect x2 (S68 A0267D4A)'),
+        (0xA05C2BF6, 4, ICON_Y, 'battery picture y (S68 A0267D58)'),
+        (0xA05C2BF8, 0xB6, BAT_X, 'battery picture x (S68 A0267D5A)'),
+        (0xA05C25E4, 0x13, ICON_Y2, 'network redraw check rect y2 (S68 A02677E8)'),
+        (0xA05C25E6, 0x39, NET_X2, 'network redraw check rect x2 (S68 A02677EA: 0x21)'),
+        (0xA05C25E8, 4, ICON_Y, 'network redraw check rect y (S68 A02677EC)'),
+        (0xA05C25EA, 6, NET_X, 'network redraw check rect x (S68 A02677EE)'),
+        (0xA05C2600, 0x13, ICON_Y2, 'network rect y2 (S68 A0267802)'),
+        (0xA05C2606, 4, ICON_Y, 'network rect y (S68 A0267808)'),
+        (0xA05C2608, 6, NET_X, 'network rect x (S68 A026780A)'),
+        (0xA05C260A, 0x39, NET_X2, 'network rect x2 (S68 A026780C: 0x21)'),
+        (0xA05C2618, 4, ICON_Y, 'network picture y (S68 A026781A)'),
+        (0xA05C261A, 6, NET_X, 'network picture x (S68 A026781C)'),
+        # middle icons (SMS sending, alarm, ...) spread between the network icon and the battery
+        # (S68 33..100, 14 px icons, at most 4); EL71 region 58..181, 16 px icons
+        (0xA05C2A42, 0x7C, MID_X2 + 1 - MID_X, 'icon bar middle icons: region width 124 -> 67 (34..100; S68 A0267BC6: 68)'),
+        (0xA05C2A56, 0x3A, MID_X, 'icon bar middle icons: region x 58 -> 34, right of the network icon (3..33; S68 A0267BDC: 33)'),
+        (0xA05C2A36, 0x1E, (MID_X2 + 1 - MID_X - 32) // 3, 'icon bar middle icons: 2 icons: gap (124 - 32) / 3 -> (67 - 32) / 3'),
+        (0xA05C2A3A, 0x58, MID_X + (MID_X2 + 1 - MID_X - 32) // 3, 'icon bar middle icons: 2 icons: first x 58 + gap'),
+        (0xA05C2A94, 0x3E, MID_X, 'icon bar middle icons: clear rect x1 (S68 A0267C10: 0x23)'),
+        (0xA05C2A96, 0xB4, MID_X2, 'icon bar middle icons: clear rect x2, left of the battery (S68 A0267C12: 0x63)'),
+        (0xA05C2A8C, 0x13, ICON_Y2, 'icon bar middle icons: clear rect y2 (S68 A0267C08)'),
+        (0xA05C2A92, 4, ICON_Y, 'icon bar middle icons: clear rect y (S68 A0267C0E)'),
+        (0xA05C2AAC, 0x13, ICON_Y2, 'icon bar middle icons: redraw check rect y2 (S68 A0267C28)'),
+        (0xA05C2ABC, 4, ICON_Y, 'icon bar middle icons: redraw check rect y (S68 A0267C38)'),
+        (0xA05C2AF2, 0x13, ICON_Y2, 'icon bar middle icons: icon rect y2'),
+        (0xA05C2AFC, 4, ICON_Y, 'icon bar middle icons: icon rect y'),
+        (0xA05C2B18, 4, ICON_Y, 'icon bar middle icons: picture y (S68 A0267C90)'),
         (0xA06D8F00, 0x18, ib[3] + 1, 'Openwave header picture y = rect y + icon bar height (S68 A04722A6: no add)'),
         (0xA06D7C3E, 0x18, ib[3] + 1, 'Openwave display init: content y0 = icon bar height (S68 A0470E5E: 0)'),
         (0xA06D7C48, 0x18, ib[3] + 1, 'Openwave display init: content height = screen height - y0 (S68: no sub)'),

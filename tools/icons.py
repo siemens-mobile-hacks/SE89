@@ -17,6 +17,9 @@ is kept if it is named, has similarity >= --min-sim, or has similarity >= RUN_SI
 are paired with the neighbouring S75 pictures (a run of at least 3). Between two kept pairs, as
 many EL71 as S75 pictures left unpaired are paired in order ('order'). EXCLUDE lists wrong pairs
 found by looking at the sheet, MANUAL adds pairs it misses. The rest keeps the scaled EL71 picture.
+
+The icon bar battery and network pictures are not paired by look: they are taken from what the
+S68 code shows in the same state (ICONBAR_*), see "Icon bar pictures" below.
 """
 import argparse
 import csv
@@ -54,6 +57,35 @@ MANUAL.update({1033: 1063, 951: 983})
 # Ring volume levels 0..5 (Settings > Ringtones > Volume row): EL71 draws level bars, S75 (and S68
 # 1542..1547) a bell that fills its box.
 MANUAL.update({1480 + k: 1524 + k for k in range(6)})
+
+# Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
+# Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479
+# and S68 509..530 are in the same order.
+ICONBAR_BATTERY = {i: i + 49 for i in range(458, 480)}
+# Network (EL71 A05C244A, S68 A0267F9E): 6 signal levels, weakest first. EL71 has 12 tables
+# (RAM A8F594E0, filled at start-up): line (none, 1, 2) x data label (none, GPRS, EDGE) in the
+# picture, the label-less ones twice. S68 has 3 tables (RAM A8E81AD0) and no label (it shows GPRS
+# as a separate icon). The label variants are the S75 signal picture with the label drawn over its
+# lower right as in EL71: EL71 writes it in a light box (22x9, 4x7 glyphs) over the lower half of the
+# bars at the right; here a 17x7 box at LABEL_XY with the EL71 glyphs redrawn at 3x5.
+ICONBAR_NET_EL71 = {
+    ('', ''): ([547, 559, 571, 583, 595, 535], [545, 557, 569, 581, 593, 533]),
+    ('1', ''): ([539, 551, 563, 575, 587, 527], [537, 549, 561, 573, 585, 525]),
+    ('2', ''): ([543, 555, 567, 579, 591, 531], [541, 553, 565, 577, 589, 529]),
+    ('', 'GPRS'): ([546, 558, 570, 582, 594, 534],),
+    ('1', 'GPRS'): ([538, 550, 562, 574, 586, 526],),
+    ('2', 'GPRS'): ([542, 554, 566, 578, 590, 530],),
+    ('', 'EDGE'): ([544, 556, 568, 580, 592, 532],),
+    ('1', 'EDGE'): ([536, 548, 560, 572, 584, 524],),
+    ('2', 'EDGE'): ([540, 552, 564, 576, 588, 528],),
+}
+ICONBAR_NET_S75 = {'': [574, 577, 580, 583, 586, 571], '1': [572, 575, 578, 581, 584, 569],
+                   '2': [573, 576, 579, 582, 585, 570]}
+LABEL_XY = (12, 7)
+LABEL_PAPER, LABEL_INK = (232, 236, 232, 255), (104, 48, 40, 255)  # EL71 label colours
+GLYPHS = {'G': ('.##', '#..', '#.#', '#.#', '.##'), 'P': ('##.', '#.#', '##.', '#..', '#..'),
+          'R': ('##.', '#.#', '##.', '#.#', '#.#'), 'S': ('.##', '#..', '.#.', '..#', '##.'),
+          'E': ('###', '#..', '###', '#..', '###'), 'D': ('##.', '#.#', '#.#', '#.#', '##.')}
 
 
 def el71():
@@ -180,8 +212,36 @@ def pair_s75(min_sim):
     return fe, E, fs, S, A, B, keep
 
 
+def with_label(net, text):
+    """Signal picture with a one-line data label over its lower right, as in the EL71 pictures:
+    dark glyphs in a light box, 1 px around and between the letters."""
+    img = net.copy()
+    x0, y0 = LABEL_XY
+    img[y0:y0 + 7, x0:x0 + 4 * len(text) + 1] = LABEL_PAPER
+    for k, ch in enumerate(text):
+        for y, row in enumerate(GLYPHS[ch]):
+            for x, v in enumerate(row):
+                if v == '#':
+                    img[y0 + 1 + y, x0 + 1 + 4 * k + x] = LABEL_INK
+    return img
+
+
+def iconbar(B):
+    """EL71 id -> (picture, source) for the icon bar battery and network pictures."""
+    out = {i: (B['img'][j], str(j)) for i, j in ICONBAR_BATTERY.items()}
+    for (line, label), tables in ICONBAR_NET_EL71.items():
+        for table in tables:
+            for i, j in zip(table, ICONBAR_NET_S75[line]):
+                net = B['img'][j]
+                out[i] = (with_label(net, label), f'{j}+{label}') if label else (net, str(j))
+    return out
+
+
 def make_s75(min_sim):
     fe, E, fs, S, A, B, keep = pair_s75(min_sim)
+    bar = iconbar(B)
+    for i in bar:
+        keep.pop(i, None)
     out = os.path.join(ICONS, 's75v40')
     os.makedirs(out, exist_ok=True)
     for name in os.listdir(out):
@@ -197,6 +257,10 @@ def make_s75(min_sim):
             continue
         save(img, os.path.join(out, f'{i:04d}.png'))
         rows.append((i, j, f'{s:.3f}', how, f'{E[i][0]}x{E[i][1]}', f'{w}x{h}'))
+    for i, (img, src) in bar.items():
+        save(img, os.path.join(out, f'{i:04d}.png'))
+        rows.append((i, src, '', 'iconbar', f'{E[i][0]}x{E[i][1]}', f'{img.shape[1]}x{img.shape[0]}'))
+    rows.sort(key=lambda r: r[0])
     with open(os.path.join(out, 'sources.csv'), 'w', newline='') as fh:
         wr = csv.writer(fh)
         wr.writerow(['el71', 's75v40', 'similarity', 'paired_by', 'el71_size', 'size'])

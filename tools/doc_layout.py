@@ -47,17 +47,25 @@ SECTIONS = [
      '16..37, 38..153 and 154..175; the body and softkey picture tops were already mapped.',
      [(0xA067025C, 0xA067028E), (0xA0670322, 0xA0670322)]),
     ('Battery icon',
-     'The battery is drawn at a fixed position at the right of the icon bar (EL71 52x16 at x 182); '
-     'moved to the right end of the 132 px icon bar and sized for the 16 px bar.',
-     [(0xA05C231C, 0xA05C235C), (0xA05C2BDE, 0xA05C2BF8)]),
+     'The battery is drawn at a fixed position at the right of the icon bar (EL71 52x16 at 182,4). '
+     'SE89 uses the S68/S75 battery pictures (29x14, tools/icons.py), so it is placed as on S68: '
+     'at 101,2, with the rect 101..128 x 2..15 cleared and checked for redraw.',
+     [(0xA05C231C, 0xA05C235C), (0xA05C2BB0, 0xA05C2BF8)]),
+    ('Network icon',
+     'The signal strength picture is drawn at the left of the icon bar (EL71 52x16 at 6,4, with a GPRS '
+     'or EDGE label in the picture). SE89 uses the S68/S75 signal pictures (29x14); with GPRS or EDGE '
+     'the label is written over their lower right as in EL71 (tools/icons.py). It is placed as on S68: '
+     'at 3,2, with the rect 3..33 x 2..15 cleared and checked for redraw.',
+     [(0xA05C25E4, 0xA05C261A)]),
     ('Icon bar middle icons',
      'Status icons that appear while something is going on (the envelope while an SMS is sent, alarm, '
      'call divert, ...) are spread over a region between the network icon and the battery (A05C2A40): '
-     'EL71 x 58, 124 px wide, cleared with a rect 62..180 and 20 px high. On SE89 that region ran into '
-     'the battery at 93, so the sending envelope was drawn inside the battery. S68 has no middle icons; '
-     'the region is now 42..92, right of the network icon and its GPRS label (7..40), with the 15 px bar '
-     'height of the battery. Three 16 px icons fit; more would overlap each other.',
-     [(0xA05C2A42, 0xA05C2AF2)]),
+     'EL71 x 58, 124 px wide (two icons: fixed x 88 and gap 30), cleared with a rect 62..180, at y 4. '
+     'S68 spreads them over 33..100 at y 2. On SE89 the region is 34..100, right of the network icon '
+     '(3..33) and left of the battery (101), at y 2..15 as the other icon bar pictures; two icons get '
+     'the gap (67 - 32) / 3. EL71 counts 16 px per icon, so four fit (S68 shows at most four); more '
+     'would overlap each other.',
+     [(0xA05C2A36, 0xA05C2B18)]),
     ('Idle screen',
      'Idle screen text rows (date, clock, operator name, info lines) and the info picture are placed '
      'with hardcoded widths and y values; mapped to the S68 idle rows, moved down by the icon bar.',
