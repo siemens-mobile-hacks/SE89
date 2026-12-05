@@ -1240,6 +1240,14 @@ The ringing alarm screen (GUI A08785C4, created by A07109B4) has an animation it
 | A0878658 | 190 | 106 | alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90) |
 | A0878674 | 220 | 136 | alarm clock ringing: alarm time text row y (S68 A0409554: 120) |
 
+## Progress popup bar (theme activation)
+
+Activating a theme shows a "Please wait..." popup with a progress bar item built from the template A0897EA0, whose RECT is the EL71 212x26 bar 13,103,224,128. The popup layout (A0A304C4) takes the item's size from its RECT and centres it under the title; in the SE89 popup the bar came out as 7,110,125,98, with y2 above y1, so it stayed an empty box and its fill was never drawn. S68 has the same template at A0416A14 with 7,58,122,72, the size of the 116x15 theme progress bar picture; it is used with y + 16 for the icon bar (the layout only keeps the size). The bar now fills from the left as on S68, centred in the popup body (y 97..111; S68 89..103 with its taller body).
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A0897EA0 | 0d006700e0008000 | 07004a007a005800 | progress popup bar template RECT (13, 103, 224, 128) -> (7, 74, 122, 88) (S68 A0416A14 7,58,122,72 + icon bar) |
+
 ## "Send..." menu (My stuff > file > Options > Send...)
 
 The send menu (MENU_DESC A087A14C, built by A071E050) gives each of its 14 items (the code hides the ones that do not apply) the icon array A0C425D4 and has the menu flag 0x1. The rows then reserve an icon column and the 4 px gap after it (A0A32D58, list style +0x40) without drawing an icon: "Via MMS" started at x 26. S68 has the same menu (A0409AD8, same items and text ids) with no item icons and flags 0x48, and its text starts at x 9; these are the S68 values. Clearing only the flag (icons kept) drew the rows above the popup header.

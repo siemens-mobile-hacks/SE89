@@ -396,6 +396,16 @@ SECTIONS = [
      'coordinates: the animation was drawn at y 100 and the two text rows (190, 220) below the softkey bar. '
      'S68 has the same GUI data (A04094B0..) with its values; SE89 takes them moved down by the icon bar.',
      [(0xA08785F8, 0xA0878674)]),
+    ('Progress popup bar (theme activation)',
+     'Activating a theme shows a "Please wait..." popup with a progress bar item built from the template '
+     'A0897EA0, whose RECT is the EL71 212x26 bar 13,103,224,128. The popup layout (A0A304C4) takes the '
+     'item\'s size from its RECT and centres it under the title; in the SE89 popup the bar came out as '
+     '7,110,125,98, with y2 above y1, so it stayed an empty box and its fill '
+     'was never drawn. S68 has the same template at A0416A14 with 7,58,122,72, the size of the '
+     '116x15 theme progress bar picture; it is used with y + 16 for the icon bar (the layout only keeps '
+     'the size). The bar now fills from the left as on S68, centred in the popup body (y 97..111; S68 89..103 '
+     'with its taller body).',
+     [(0xA0897EA0, 0xA0897EA0)]),
     ('"Send..." menu (My stuff > file > Options > Send...)',
      'The send menu (MENU_DESC A087A14C, built by A071E050) gives each of its 14 items (the code hides the ones '
      'that do not apply) the icon array A0C425D4 and has the menu flag 0x1. The rows then reserve an icon '

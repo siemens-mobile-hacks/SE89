@@ -863,6 +863,7 @@
 0375A02: 0A 00 ; memory assistant tabs: line under the tabs, second tab selected: x2 f2c + f29 + 10 -> + 0 10 -> 0
 0375A10: 14 00 ; memory assistant tabs: line under the tabs, second tab selected: x f2d + f29 + 20 -> + 0 20 -> 0
 0375B7E: 0A 01 ; memory assistant tabs: list top f1c (23) + 10 -> + 1: 24 px under the screen top as S75 (A07D053F: f1b) 10 -> 1
+0897EA0: 0D006700E0008000 07004A007A005800 ; progress popup bar template RECT (13, 103, 224, 128) -> (7, 74, 122, 88) (S68 A0416A14 7,58,122,72 + icon bar)
 0A19204: 7047 8369 ; surface getpixel: bx lr -> ldr r3,[r0,#0x18] (EL71 code)
 05C2A44: 0001 4143 ; icon bar middle icons: lsls r0,r0,#4 -> muls r1,r0 (r1 = 14n)
 05C2A46: 091A 4439 ; icon bar middle icons: subs r1,r1,r0 -> subs r1,#68

@@ -680,7 +680,18 @@ def byte_sites():
         (0xA07B92E4, '2200a0e3', '1100a0e3', 'picture viewer bar 34 -> 17 (main area ratio)'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + memassist_tab_sites() + progress_bar_sites()
+
+
+def progress_bar_sites():
+    """Progress popup bar (theme activation "Please wait..."): template A0897EA0 with the EL71 212x26 RECT
+    13,103,224,128. The popup layout (A0A304C4) keeps the item's size and centres it; in the SE89 popup the
+    item came out 119 px wide with y2 above y1 (7,110,125,98), so the bar fill was never drawn. S68 A0416A14
+    has 7,58,122,72, the size of the 116x15 theme progress bar picture; used with y + the icon bar."""
+    import struct
+    o, n = (13, 103, 224, 128), (7, 74, 122, 88)
+    return [(0xA0897EA0, struct.pack('<4h', *o).hex(), struct.pack('<4h', *n).hex(),
+             f'progress popup bar template RECT {o} -> {n} (S68 A0416A14 7,58,122,72 + icon bar)')]
 
 
 def memassist_tab_sites():
