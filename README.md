@@ -11,9 +11,10 @@ This guide turns an EL71v45 fullflash into an SE89 fullflash by hand, without th
 ## What you need
 
 - An EL71v45 fullflash, `EL71v45.bin` (64 MiB). Keep the original and work on a copy.
-- The SE89 package, `SE89.zip` (made with `tools/build.py --release`). Unpack it. It has this guide, `patches/` (the .vkp patches) and
-  `ffs/` (the files that go into the phone's file system). The theme files in it are generated, so
-  a copy of the git repository does not have them: use the package.
+- The files of this repository: `patches/` (the .vkp patches) and `ffs/` (the files that go into
+  the phone's file system). Download it (on GitHub: **Code** > **Download ZIP**) and unpack it.
+  *Optional:* the SE89 package, `SE89.zip` (made with `tools/build.py --release`), has the same
+  files plus this guide and the docs, if you got that instead.
 - [Siemens web tools](https://tools.siepatch.dev) in a Chromium-based browser (Chrome, Edge). Steps
   2 and 3 run on the file in the browser; no phone is needed for them.
 - For step 4, a flasher for your S68, or an emulator.
@@ -41,14 +42,14 @@ This guide turns an EL71v45 fullflash into an SE89 fullflash by hand, without th
 
 3. **Change the files in the phone's file system.** In web tools open **File Explorer**, choose
    **Fullflash**, click **Open fullflash** and open the patched file. The folders `Data`, `Cache`
-   and `Config` are the phone's drives 0:, 1: and 2:; `ffs/Data` and `ffs/Config` in the package
+   and `Config` are the phone's drives 0:, 1: and 2:; `ffs/Data` and `ffs/Config` in the repository
    mirror `Data` and `Config`.
    1. Delete the files `ffs/delete.txt` lists:
       - in `Data` > `Themes`, delete `DeepBlue.sdt` (the **Delete** button in its row; it is the
         240x320 EL71 theme);
       - in `Cache` > `ThemeCache`, tick the box in the table header to select all files, then
         **Delete selected** (the phone makes this cache again at the first start).
-   2. Copy the package's files in:
+   2. Copy the repository's files in:
       - in `Data` > `Themes`, **Upload files**: the two .sdt files from `ffs/Data/Themes`;
       - in `Config`, **Upload folder**: `ffs/Config/Default`, and confirm overwriting the files;
       - in `Config`, **Upload folder**: `ffs/Config/japp`, and confirm overwriting.
@@ -56,9 +57,8 @@ This guide turns an EL71v45 fullflash into an SE89 fullflash by hand, without th
       SE89 fullflash.
 
 4. **Flash it**, or try it in an emulator first.
-   - Phone: write the SE89 fullflash to the S68 with a flasher that supports the S68, for example
-     x65flasher. Web tools' Flasher (tab **Phone**, **Write Memory**) and V_Klay can write it too,
-     but they need a driver (.vkd) for the phone.
+   - Phone: write the SE89 fullflash to the S68 with web tools' **Flasher/Patcher** (tab **Phone**,
+     **Write Memory**) or with V_Klay.
    - Emulator: open the file in the web emulator (pmb887x-emu-web) or run
      `pmb887x-emu --fullflash SE89.bin`. The patch `60_model_s68` marks the flash as an S68, so both
      pick the S68 board by themselves; no device has to be chosen.

@@ -5,9 +5,6 @@ tmp/
 screenshots/explore/
 themes/
 tools/__pycache__/
-ffs/Data/Themes/*.sdt
-ffs/Config/Default/*
-!ffs/Config/Default/PD/
 
 # emulator state files next to the fullflashes
 *.esn

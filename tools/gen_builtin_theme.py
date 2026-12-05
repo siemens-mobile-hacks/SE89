@@ -12,8 +12,8 @@ active theme does not set (GetDefaultResource, A06B5F4C), and which Settings > T
 own names. Only the pictures change; ColorControls.col and the sounds stay as they are.
 InsertSimAnimation.gif, which themes do not have, is scaled like the feedback icons (55 %).
 
-The files are not in git, they are made from the flash like the themes; tools/build.py runs this
-before it installs ffs/. See doc/files/builtin_theme.md.
+The files are committed (same bytes for the same input); tools/build.py runs this before it
+installs ffs/, so a change shows up in git status. See doc/files/builtin_theme.md.
 """
 import argparse
 import io

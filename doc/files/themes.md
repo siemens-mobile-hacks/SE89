@@ -12,8 +12,8 @@ manager or OBEX. `tools/build.py` does both for `build/SE89.bin` (`--no-ffs` lea
 (one path per line, `#` comments; a path the flash does not have is skipped, as on the EL71 2022
 flash) and then writes every file under `ffs/Data`, `ffs/Cache` and `ffs/Config`. They are files and
 not patches because a file's place in the flash changes whenever the filesystem is written.
-`gen_themes.py` deletes any other .sdt in `ffs/Data/Themes` (the .sdt files are not in git, so
-copies from older runs could otherwise be installed). The three other themes can be copied to
+`gen_themes.py` deletes any other .sdt in `ffs/Data/Themes` (so that copies from older runs, or
+from a theme no longer shipped, are not installed). The three other themes can be copied to
 `0:\Themes` or to a memory card's `Themes` folder by hand.
 
 **Why:** SE89 only accepts 132x176 themes (`doc/patches/20_themes_132x176.md`). The EL71 default
@@ -42,8 +42,11 @@ previewed ("Please wait", then back to the list) until another theme was activat
 has one entry per theme, the active one previews, stays active after a reboot and switching to
 another theme and back works (checked on a new build).
 
-**Not in git, made at build time:** the .sdt files (1.3 MB shipped, 2.4 MB in `build/themes`) are made
-from the fullflashes the build already needs, like `build/SE89.bin`, and are listed in `.gitignore`:
+**Generated, and committed:** the shipped .sdt files (1.3 MB; the other three, 2.4 MB, go to
+`build/themes`, which is not in git) are made from the fullflashes the build already needs. They are generated but committed, so the repository has everything the manual install in README.md
+needs; the output is the same bytes for the same input, and build.py regenerates them, so a change
+shows up in `git status` and is committed with the change that caused it.
+Sources:
 
 | theme | source | conversion |
 |---|---|---|

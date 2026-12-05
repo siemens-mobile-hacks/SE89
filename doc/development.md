@@ -88,11 +88,11 @@ same for the files in `ffs/` and says where each one goes on the phone.
   initial patches first (`build/SE89_from_v45.bin` is byte-identical to `SE89_initial.bin`).
   The optional `patches/90_optional_erase_free_space.vkp` (old font and picture data -> FF) is applied
   too unless `--no-optional`; see `doc/patches/90_optional_erase_free_space.md`.
-- `tools/build.py --release DIR`: the package for the manual install in [README.md](../README.md),
+- `tools/build.py --release DIR` (optional): a package for the manual install in [README.md](../README.md),
   without building a flash. It runs the theme generators and writes `DIR` and `DIR.zip` with
   `README.md`, `doc/`, `patches/` (the 3 initial, the numbered and the optional patch) and `ffs/`
-  (`delete.txt`, `Data`, `Config`). The generated theme files are not in git, so a user needs this
-  package rather than a checkout.
+  (`delete.txt`, `Data`, `Config`). The same files are in the repository (the generated theme files
+  are committed), so the package is only a convenience.
 - `tools/emu.py`: headless pmb887x-emu (`build-fresh`) driven through the QEMU monitor; runs on a
   copy in `build/run/<name>/`. `start/stop/key/shot/mon`, and
   `capture <name> <flash> <script> <outdir> [--device D]` to boot, walk a screen script and save PNGs.
