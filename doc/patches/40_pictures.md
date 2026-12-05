@@ -9,8 +9,8 @@ this page describes where the data goes and the erased tail.
 | 1B00000..1B01957 | resource header ("RE", "EL71", "RESOURCE"...), not touched |
 | 1B01958..1B06913 | picture table (PIT): 0x6A5 = 1701 entries `{s16 w, s16 h, u32 type, u32 data}`; every entry is pointed at its new data |
 | 1B06914..1B07067 | tables after the PIT (pointers into this range and picture numbers, no picture data), not touched |
-| 1B07068..1CC459E | new picture data, packed from the start of the area, each picture 4-aligned (1824055 bytes) |
-| 1CC459F..1FEBA45 | rest of the EL71 picture data, erased to FF (3306663 bytes) |
+| 1B07068..1CB99CE | new picture data, packed from the start of the area, each picture 4-aligned (1780071 bytes) |
+| 1CB99CF..1FEBA45 | rest of the EL71 picture data, erased to FF (3350647 bytes) |
 
 The addresses are for the current output; `gen_pics.py` prints them. The erase always starts right
 after the new data, so the free block grows or shrinks with the pictures.
@@ -26,7 +26,7 @@ picture in the area would be kept, because the erase would destroy it.
 
 **Erase:** the old EL71 data after the new data is set to FF, in records of 1024 bytes (sieflasher
 has no record length limit). With the FF after the area this gives one free block,
-1CC459F..1FFFFFF (3.2 MB, see [free_space](../free_space.md)). A later patch that puts data there
+1CB99CF..1FFFFFF (3.3 MB, see [free_space](../free_space.md)). A later patch that puts data there
 writes over FF.
 
 ## Checks
@@ -35,6 +35,6 @@ writes over FF.
   address of an EL71 picture (the 5 matches, 2 in the data after 2000000 and 3 at unaligned
   offsets, are the rate expected for random bytes), and the firmware finds pictures through the PIT
   by number.
-- A load trace (memwatch `loads=on`) over 1CC459F..1FFFFFF on the build with the erase, through
+- A load trace (memwatch `loads=on`) over 1CC459F..1FFFFFF (the tail start at the time) on the build with the erase, through
   boot, menus, animations (boot, wait, media player database refresh), Java, browser bookmarks and
   the main menu tour, logged no load.
