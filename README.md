@@ -17,7 +17,7 @@ Each row: the EL71 firmware on S68 hardware before the patches, SE89, and the S6
   the phone's file system). Download it (on GitHub: **Code** > **Download ZIP**) and unpack it.
   *Optional:* the SE89 package, `SE89.zip` (made with `tools/build.py --release`), has the same
   files plus this guide and the docs, if you got that instead.
-- [Siemens web tools](https://tools.siepatch.dev) in a Chromium-based browser (Chrome, Edge). Steps
+- [Siemens web tools](https://tools.siepatch.dev). Steps
   2 and 3 run on the file in the browser; no phone is needed for them.
 - For step 4, a flasher for your S68, or an emulator.
 
