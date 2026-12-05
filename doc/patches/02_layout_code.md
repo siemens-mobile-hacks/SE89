@@ -231,8 +231,6 @@ The editor keeps its own text surface (stride 2 * width bytes), input field and 
 | A0B28C4A | 32 | 0 |  |
 | A0B28C4C | 56 | 38 | editor main area RECT y1 (S68 A04DE30C) |
 | A0B28C50 | 239 | 131 | editor main area RECT x2 (S68 A04DE312) |
-| A0B28FAC | 30 | 16 | editor row height (S68 A04DF066) |
-| A0B28FAE | 56 | 38 | editor main area y1 (S68 A04DF068) |
 | A0B291F6 | 56 | 38 | editor main area y1 (S68 A04DF2B0) |
 | A0B29238 | 56 | 38 | editor main area y1 (S68 A04DF2F2) |
 | A0B2932A | 255 | 153 | editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99) |
@@ -1131,8 +1129,6 @@ The calendar (S68 module A04C5xxx/A04DCxxx/A04DExxx, the same code with other co
 | A0B28758 | 235 | 139 | calendar month/week view bottom line y (S68 A04DC8A4: 0x7B, under week row 6) |
 | A0B2875C | 235 | 139 | calendar bottom line y2 (S68 A04DC8A8) |
 | A0B2875E | 239 | 131 | calendar bottom line x2 (S68 A04DC8AA) |
-| A0B28FAC | 30 | 16 | editor row height (S68 A04DF066) |
-| A0B28FAE | 56 | 38 | editor main area y1 (S68 A04DF068) |
 | A0B291F6 | 56 | 38 | editor main area y1 (S68 A04DF2B0) |
 | A0B29238 | 56 | 38 | editor main area y1 (S68 A04DF2F2) |
 | A0B2932A | 255 | 153 | editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99) |

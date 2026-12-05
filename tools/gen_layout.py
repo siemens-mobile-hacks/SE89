@@ -348,8 +348,6 @@ def code_sites(L):
         (0xA0B28C4A, 0x20, 0, ''),
         (0xA0B28C4C, 0x38, main[1], 'editor main area RECT y1 (S68 A04DE30C)'),
         (0xA0B28C50, 0xEF, W - 1, 'editor main area RECT x2 (S68 A04DE312)'),
-        (0xA0B28FAC, 0x1E, 0x10, 'editor row height (S68 A04DF066)'),
-        (0xA0B28FAE, 0x38, main[1], 'editor main area y1 (S68 A04DF068)'),
         (0xA0B291F6, 0x38, main[1], 'editor main area y1 (S68 A04DF2B0)'),
         (0xA0B29238, 0x38, main[1], 'editor main area y1 (S68 A04DF2F2)'),
         (0xA0B2932A, 0xFF, main[3], 'editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99)'),

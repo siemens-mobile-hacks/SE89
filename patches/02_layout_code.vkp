@@ -233,8 +233,6 @@
 0B28C4A: 2033 0033 ; 32 -> 0: 
 0B28C4C: 3821 2621 ; 56 -> 38: editor main area RECT y1 (S68 A04DE30C)
 0B28C50: EF22 8322 ; 239 -> 131: editor main area RECT x2 (S68 A04DE312)
-0B28FAC: 1E32 1032 ; 30 -> 16: editor row height (S68 A04DF066)
-0B28FAE: 3821 2621 ; 56 -> 38: editor main area y1 (S68 A04DF068)
 0B291F6: 3833 2633 ; 56 -> 38: editor main area y1 (S68 A04DF2B0)
 0B29238: 3830 2630 ; 56 -> 38: editor main area y1 (S68 A04DF2F2)
 0B2932A: FF23 9923 ; 255 -> 153: editor main area RECT y2 0xFF+0x20 (S68 A04DF3E8: 0x99)
