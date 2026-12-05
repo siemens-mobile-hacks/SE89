@@ -23,6 +23,7 @@ Lines and frames of 1 to 4 pixels stay lines of 1 or 2 pixels, flat bars are str
 keep their aspect ratio and are cut to size. See doc/patches/20_themes_132x176.md.
 
 The feedback icons, which 132x176 themes do not have, are the EL71 defaults from --flash, scaled.
+A white progress bar track (theme colour 38) is made light grey (progress_track).
 """
 import argparse
 import io
@@ -31,6 +32,7 @@ import re
 import subprocess
 import tempfile
 import zipfile
+import zlib
 
 from PIL import Image
 
@@ -39,6 +41,9 @@ W = 132
 # rows of the options popup title at the top of the popup background: the popup is drawn from the main
 # area top and its title RECT ends 21 rows lower (S68 22..42, SE89 38..58)
 POPUP_TITLE = 21
+# theme colour of the empty progress bar track (see progress_track) and its replacement
+PROGRESS_TRACK = 38
+LIGHT_GREY = (214, 214, 214)
 LANCZOS, BOX = Image.Resampling.LANCZOS, Image.Resampling.BOX
 # ImageMagick output without its date chunks, so that the same input gives the same file
 PNG_OUT = ['-define', 'png:exclude-chunks=date,time', 'png:-']
@@ -353,6 +358,24 @@ def feedback_icon(flash, kind):
         return subprocess.run(['convert', src, '-resize', '55%', *PNG_OUT], capture_output=True, check=True).stdout
 
 
+def progress_track(col):
+    """SkinScheme.col with a white or near-white colour 38 made light grey.
+
+    EL71 draws the empty part of the recorder/dictaphone progress bar (widget at A0A33C06, colours
+    34/38/39/40) in colour 38 on the body; the S68 themes have it white, so on their white body the bar
+    was invisible. The data after "Data" is 60 lines 'RRR GGG BBB AAA', its CRC32 is in the header."""
+    text = col.decode('latin1')
+    head, data = text.split('Data\n', 1)
+    lines = data.split('\n')
+    r, g, b, alpha = lines[PROGRESS_TRACK].split()
+    if min(int(r), int(g), int(b)) < 230:
+        return col
+    lines[PROGRESS_TRACK] = '%03d %03d %03d %s' % (*LIGHT_GREY, alpha)
+    data = '\n'.join(lines)
+    head = re.sub(r'(CRC +)\d+', lambda m: m.group(1) + str(zlib.crc32(data.encode('latin1'))), head)
+    return (head + 'Data\n' + data).encode('latin1')
+
+
 def convert(data, flash, ib=16, hdr=22, sk=22, tab=20):
     """The .sdt data of a theme SE89 accepts."""
     zin = zipfile.ZipFile(io.BytesIO(data))
@@ -403,6 +426,9 @@ def convert(data, flash, ib=16, hdr=22, sk=22, tab=20):
             continue
         files[f'{res}.png'] = feedback_icon(flash, kind)
         cfg = cfg.replace('</format>', f'\t<res name="{res}"\tsrc="{res}.png"/>\n</format>')
+    m = re.search(r'name="text_colors"\s+src="([^"]+)"', cfg)
+    if m:
+        files[m.group(1)] = progress_track(files[m.group(1)])
     files['config.spc'] = cfg.encode('utf-8')
 
     buf = io.BytesIO()

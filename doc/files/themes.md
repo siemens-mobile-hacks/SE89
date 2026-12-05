@@ -53,6 +53,17 @@ the same as the copies in `themes/` used for testing so far, except that the fee
 98-row frame (cut, not scaled; `themes/` predates that) and colour 21 of SkinScheme.col keeps its S68
 value (see `doc/patches/20_themes_132x176.md`: the firmware does not read it).
 
+**Progress bar track, colour 38.** The progress bar widget at A0A33C06 (Dictat.machine recorder and
+playback screens, the Media player "Refreshing database" popup) draws its empty part in theme
+colour 38 (it also reads 34, 39 and 40). The S68 themes have it white or near-white (Siemens Mobile
+and Butterflies 255,254,254, Grid 247,255,235, Sunset 241,240,240), so on their white body and popup
+the bar was invisible. `make_theme.py` (`progress_track`) sets a colour 38 whose red, green and blue
+are all 230 or more to light grey 214,214,214 (alpha kept) and rewrites the CRC of SkinScheme.col
+(CRC32 of the text after the `Data` line). DeepBlue keeps its black, which stands out on its blue
+body and popups. The built-in "Standard" theme (`2:\Default`, ColorControls.col) is not changed.
+Shots: `screenshots/se89_progress_track.png` (Siemens Mobile recorder and refresh popup, DeepBlue
+recorder and refresh popup).
+
 The theme the phone starts with, "Standard" in Settings > Themes, is not one of these files: it is
 the set of pictures in `2:\Default`, converted the same way (`doc/files/builtin_theme.md`).
 
