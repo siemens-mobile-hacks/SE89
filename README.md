@@ -90,11 +90,13 @@ same for the files in `ffs/` and says where each one goes on the phone.
 
 # Tools
 
-- `tools/build.py [--base se89|el71|el71-2022] [--upto NN] [--only NN,..]`: copies the base fullflash
+- `tools/build.py [--base se89|el71|el71-2022] [--upto NN] [--only NN,..] [--no-optional]`: copies the base fullflash
   and applies the patches with sieflasher (`/workspace/sieflasher`, `apply --file`, run without
   `--yes` and without a terminal so a patch whose old bytes do not match fails the build instead
   of being force-written). Default output `build/SE89.bin`; `el71` and `el71-2022` apply the 3
   initial patches first (`build/SE89_from_v45.bin` is byte-identical to `SE89_initial.bin`).
+  The optional `patches/90_optional_erase_free_space.vkp` (old font and picture data -> FF) is applied
+  too unless `--no-optional`; see `doc/patches/90_optional_erase_free_space.md`.
 - `tools/emu.py`: headless pmb887x-emu (`build-fresh`) driven through the QEMU monitor; runs on a
   copy in `build/run/<name>/`. `start/stop/key/shot/mon`, and
   `capture <name> <flash> <script> <outdir> [--device D]` to boot, walk a screen script and save PNGs.

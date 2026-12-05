@@ -8,9 +8,10 @@ in --icons that has it (see tools/icons.py for the sets). A picture no set has i
 scaled like el71-scaled. The new pixel data is written over the EL71 picture data
 (A1B07068..A1FEBA46, only pictures live there), packed from its start, which is large enough because
 every new picture is smaller, and the PIT entries are pointed at it. No EL71 picture is kept, so the
-rest of the area, from the end of the new data to A1FEBA46, is erased to FF: one free block that grows
-or shrinks with the picture data (the script prints its size). See doc/patches/40_pictures.md and
-doc/free_space.md.
+rest of the area, from the end of the new data to A1FEBA46, is unused; the pictures section of the
+optional patches/90_optional_erase_free_space.vkp (tools/optional_erase.py) erases it to FF: one free
+block that grows or shrinks with the picture data (the script prints its size). See
+doc/patches/40_pictures.md and doc/free_space.md.
 
 Encoding: an EL71 1 bpp picture stays 1 bpp, a 32 bpp ARGB one stays ARGB; the others become 16 bpp
 RGB565 (0xE000 transparent), or ARGB if the PNG has alpha other than 0 and 255.
@@ -26,6 +27,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import icons  # noqa: E402
+import optional_erase  # noqa: E402
 import pit  # noqa: E402
 
 ROOT = pit.ROOT
@@ -158,7 +160,7 @@ def main():
     kept = [i for i, e in enumerate(entries) if e is None and AREA[0] <= E[i][3] < AREA[1]]
     if kept:
         raise SystemExit(f'EL71 pictures {kept} are kept in the area, which is erased after the new data')
-    print(f'picture data {AREA[0]:08X}..{end:08X}, erased to FF: {end:08X}..{AREA[1]:08X} ({AREA[1] - end} bytes)')
+    print(f'picture data {AREA[0]:08X}..{end:08X}, to erase to FF (optional patch): {end:08X}..{AREA[1]:08X} ({AREA[1] - end} bytes)')
 
     base = open(os.path.join(ROOT, 'SE89_initial.bin'), 'rb').read()
     lines = [f';Picture data, {AREA[0]:08X}..{AREA[0] + len(blob):08X} (over the EL71 picture data)', '']
@@ -166,11 +168,6 @@ def main():
     for k in range(0, len(blob), 32):
         chunk = blob[k:k + 32]
         lines.append(f'{o + k:07X}: {base[o + k:o + k + len(chunk)].hex().upper()} {chunk.hex().upper()}')
-    lines += ['', f';old EL71 picture data -> FF, {end:08X}..{AREA[1]:08X}']
-    for addr in range(end, AREA[1], ERASE_WIDTH):
-        old = base[addr - 0xA0000000:min(addr + ERASE_WIDTH, AREA[1]) - 0xA0000000]
-        if old != b'\xFF' * len(old):
-            lines.append(f'{addr - 0xA0000000:07X}: {old.hex().upper()} {"FF" * len(old)}')
     lines += ['', ';PIT entries {s16 w, s16 h, u32 type, u32 data}']
     for i, e in enumerate(entries):
         if e is None:
@@ -186,6 +183,12 @@ def main():
             ''] + lines + ['']
     open(path, 'wb').write('\r\n'.join(text).encode('cp1251'))
     print(f'wrote {os.path.relpath(path, ROOT)}')
+    erase = [f';old EL71 picture data -> FF, {end:08X}..{AREA[1]:08X}']
+    for addr in range(end, AREA[1], ERASE_WIDTH):
+        old = base[addr - 0xA0000000:min(addr + ERASE_WIDTH, AREA[1]) - 0xA0000000]
+        if old != b'\xFF' * len(old):
+            erase.append(f'{addr - 0xA0000000:07X}: {old.hex().upper()} {"FF" * len(old)}')
+    optional_erase.write_section('pictures', erase)
     update_docs(end)
 
 
@@ -198,8 +201,8 @@ def update_docs(end):
         'doc/patches/40_pictures.md': [
             (rf'\| {a0:07X}\.\.{H} \| new picture data(.*?)\(\d+ bytes\) \|',
              rf'| {a0:07X}..{e - 1:07X} | new picture data\1({e - a0} bytes) |'),
-            (rf'\| {H}\.\.{a1 - 1:07X} \| rest of the EL71 picture data, erased to FF \(\d+ bytes\) \|',
-             f'| {e:07X}..{a1 - 1:07X} | rest of the EL71 picture data, erased to FF ({a1 - e} bytes) |'),
+            (rf'\| {H}\.\.{a1 - 1:07X} \| rest of the EL71 picture data, unused;(.*?) \(\d+ bytes\) \|',
+             rf'| {e:07X}..{a1 - 1:07X} | rest of the EL71 picture data, unused;\1 ({a1 - e} bytes) |'),
             (rf'{H}\.\.1FFFFFF \([\d.]+ MB, see', f'{e:07X}..1FFFFFF ({free / 2**20:.1f} MB, see'),
         ],
         'doc/free_space.md': [

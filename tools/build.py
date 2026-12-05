@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Build an SE89 fullflash with sieflasher.
 
-  build.py [--base se89|el71|el71-2022] [--out FILE] [--upto NN] [--only NN,NN...] [--theme T.sdt]
+  build.py [--base se89|el71|el71-2022] [--out FILE] [--upto NN] [--only NN,NN...] [--no-optional]
+           [--theme T.sdt]
 
   se89 (default): SE89_initial.bin + patches/NN_*.vkp                 -> build/SE89.bin
   el71:           EL71v45.bin + the 3 initial patches + NN_*.vkp       -> build/SE89_from_v45.bin
   el71-2022:      EL71_2022-01-29_22-45-49.bin + the same              -> build/SE89_2022.bin
+
+Patches with "optional" in the name (90_optional_erase_free_space: old font and picture data -> FF)
+are applied too; --no-optional leaves them out.
 
 Then the files ffs/delete.txt lists are deleted from the flash's filesystem and every file under
 ffs/ is copied into it (tools/ffs.mjs; ffs/Config/x is 2:\\x on the phone). These are files, not
@@ -68,6 +72,7 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--upto', type=int)
     ap.add_argument('--only', help='comma-separated patch numbers')
+    ap.add_argument('--no-optional', action='store_true', help='leave out the NN_optional_*.vkp patches')
     ap.add_argument('--theme', help='.sdt theme to activate in the built flash')
     ap.add_argument('--no-ffs', action='store_true', help='do not copy ffs/ into the flash')
     a = ap.parse_args()
@@ -80,6 +85,8 @@ def main():
     if a.only:
         keep = {int(n) for n in a.only.split(',')}
         patches = [p for p in patches if int(os.path.basename(p)[:2]) in keep]
+    if a.no_optional:
+        patches = [p for p in patches if '_optional_' not in os.path.basename(p)]
     patches = [os.path.join(ROOT, p) for p in initial] + patches
 
     os.makedirs(os.path.dirname(out), exist_ok=True)
