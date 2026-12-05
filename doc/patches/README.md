@@ -1,6 +1,7 @@
 # Patch documentation
 
-What each patch in `patches/` changes and why, one file per patch. The pictures themselves are
+What each patch in `patches/` changes and why, one file per patch. How to apply them and install the
+files by hand: [the install guide](../../README.md). The pictures themselves are
 described where they are made (`tools/gen_pics.py`, `icons/README.md`).
 
 Free flash space (FF, unused) and what already uses part of it: [free_space](../free_space.md).
