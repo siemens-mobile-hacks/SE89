@@ -24,8 +24,19 @@ build activates, and a 132x176 version of DeepBlue, the EL71 theme. Butterflies,
 Drive info shows 5.72 MB free of 17.57 MB (3.26 MB with all five themes installed). Activating a
 theme copies its pictures to
 `0:\ActiveTheme\Slot0` (and its wallpaper, animations and sounds to `0:\Pictures` and `0:\Sounds`), so
-the active theme does not depend on the .sdt file: deleting DeepBlue.sdt changes nothing else, and
-`build.py --theme` activates a theme from the emulated memory card as before.
+the active theme does not depend on the .sdt file: deleting DeepBlue.sdt changes nothing else.
+
+**The active theme after the build.** `build.py --theme "ffs/Data/Themes/SE89 Siemens Mobile.sdt"`
+boots the built flash once and activates the theme from its phone-memory copy,
+`0:\Themes\SE89 Siemens Mobile.sdt`, with `tools/scripts/activate_theme.txt`: Settings > Themes,
+which on a new flash lists "Standard" (active) first and then the files of `0:\Themes` by name, the
+theme, Preview, Activate. The theme must be one of the files in `ffs/Data/Themes`. The phone
+remembers the file the theme was activated from: build.py used to activate it from an emulated
+memory card that was gone afterwards, and Settings > Themes then listed "SE89 Siemens Mobile" twice
+(the file and the active entry, with "Standard" below a separator) and the active entry could not be
+previewed ("Please wait", then back to the list) until another theme was activated. Now the list
+has one entry per theme, the active one previews, stays active after a reboot and switching to
+another theme and back works (checked on a new build).
 
 **Not in git, made at build time:** the .sdt files (1.3 MB shipped, 2.4 MB in `build/themes`) are made
 from the fullflashes the build already needs, like `build/SE89.bin`, and are listed in `.gitignore`:

@@ -12,9 +12,11 @@ ffs/ is copied into it (tools/ffs.mjs; ffs/Config/x is 2:\\x on the phone). Thes
 patches: where a file sits in the flash changes whenever the filesystem is written. The themes in
 ffs/Data/Themes are made first by tools/gen_themes.py. --no-ffs leaves all of this out.
 
---theme boots the patched flash in the emulator with a memory card holding the theme (made with
-tools/make_theme.py), activates it with tools/scripts/activate_theme.txt and keeps the flash the
-phone saved: the default EL71 theme is drawn for 240x320.
+--theme boots the patched flash in the emulator, activates the theme from its phone-memory copy
+(0:\\Themes, so it must be one of the files ffs/Data/Themes installs) with
+tools/scripts/activate_theme.txt and keeps the flash the phone saved: the default EL71 theme is drawn
+for 240x320. A theme activated from a memory card that is then gone stays listed twice in Settings >
+Themes, and the active entry cannot be previewed.
 """
 import argparse
 import glob
@@ -38,16 +40,22 @@ BASES = {
 
 
 def activate_theme(flash, theme):
-    card = os.path.join(ROOT, 'tmp', 'build_card')
-    shutil.rmtree(card, ignore_errors=True)
-    os.makedirs(os.path.join(card, 'Themes'))
-    shutil.copy(theme, os.path.join(card, 'Themes'))
+    installed = sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'ffs', 'Data', 'Themes', '*.sdt')))
+    if os.path.basename(theme) not in installed:
+        sys.exit(f'--theme must be one of the themes installed from ffs/Data/Themes: {", ".join(installed)}')
+    # Settings > Themes lists the active theme ("Standard" on a new flash) first, then the files of
+    # 0:\Themes by name
+    downs = ' '.join(['down'] * (1 + installed.index(os.path.basename(theme))))
+    script = os.path.join(ROOT, 'tmp', 'activate_theme.txt')
+    os.makedirs(os.path.dirname(script), exist_ok=True)
+    template = open(os.path.join(ROOT, 'tools', 'scripts', 'activate_theme.txt')).read()
+    open(script, 'w').write(template.replace('{downs}', downs))
     emu = [sys.executable, os.path.join(ROOT, 'tools', 'emu.py')]
     name = 'build_theme'
-    subprocess.run(emu + ['start', name, flash, '--', '--sdcard', card, '--rw'], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run(emu + ['start', name, flash, '--', '--rw'], check=True, stdout=subprocess.DEVNULL)
     try:
-        subprocess.run(emu + ['script', name, os.path.join(ROOT, 'tools', 'scripts', 'activate_theme.txt'),
-                              os.path.join(ROOT, 'tmp', 'build_theme_shots')], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(emu + ['script', name, script, os.path.join(ROOT, 'tmp', 'build_theme_shots')],
+                       check=True, stdout=subprocess.DEVNULL)
     finally:
         subprocess.run(emu + ['stop', name], stdout=subprocess.DEVNULL)
     shutil.copy(os.path.join(ROOT, 'build', 'run', name, os.path.basename(flash)), flash)
