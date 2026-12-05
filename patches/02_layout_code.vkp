@@ -22,6 +22,11 @@
 0A2BE18: 4032 0032 ; 64 -> 0: 
 05AB6F6: FF23 B023 ; 255 -> 176: screen height 0xFF+0x41 (S68 A0252EB8: 176)
 05AB6F8: 4133 0033 ; 65 -> 0: 
+05C3226: 013C 003C ; 1 -> 0: idle alarm icon x = row x2 - time width - w - 1 -> - 0: the SE89 time width has 1 px more before the digits than S68 (A02D4BCE: - 1), so the gap to the digits is 3 px as on S68
+05C329C: 0F30 0D30 ; 15 -> 13: idle reminder icon: cleared box x2 = x + 13, 14 px icon (S68 A02D4C0C)
+05C32A4: 0F30 0D30 ; 15 -> 13: idle reminder icon: cleared box y2 = y + 13 (S68 A02D4C16)
+05C3390: 0F30 0D30 ; 15 -> 13: idle alarm icon: cleared box y2 = y + 13 (S68 A02D4CCA)
+05C3398: 0F30 0D30 ; 15 -> 13: idle alarm icon: cleared box x2 = x + 13 (S68 A02D4CD2)
 05C39F8: FF20 AF20 ; 255 -> 175: screen y2 0xFF+0x40 (S68 A02D533A: 175)
 05C39FA: 4030 0030 ; 64 -> 0: 
 06702B6: FF25 9A25 ; 255 -> 154: softkey bar top 0xFF+0x21 (S68 A02D34E0: 154)
@@ -797,6 +802,9 @@
 05C2A44: 0001 4143 ; icon bar middle icons: lsls r0,r0,#4 -> muls r1,r0 (r1 = 14n)
 05C2A46: 091A 4439 ; icon bar middle icons: subs r1,r1,r0 -> subs r1,#68
 05C2A48: 988A 4942 ; icon bar middle icons: ldrh r0,[r3,#0x14] (n again) -> negs r1,r1 (68 - 14n; r0 is still n)
+05C328A: 4018 0020 ; idle reminder icon y: adds r0,r0,r1 -> movs r0,#0: y = row top (S68 A02D4C08: row top - 1)
+05C334E: 0818 0020 ; idle alarm icon y: adds r0,r1,r0 -> movs r0,#0: y = row top (S68 A02D4C92: row top - 1)
+05C3246: 013E 0236 ; idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> + 2: subs r6,#1 -> adds r6,#2 (S68 A02D4BEE: + 1, 2 px right of the alarm icon; see A05C3226)
 0A2582C: 1A68 0522 ; symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like S68 (A088AC78: its font 5)
 0A25832: 1A68 0522 ; symbol table cursor font: ldr r2,[r3] -> movs r2,#5
 0191848: 3F05 BF04 ; Openwave dialog padding lsls #20 -> #18: 16.0 -> 4.0 (S68 A015A22C)
@@ -854,6 +862,9 @@
 07B2B98: 1E010000 99000000 ; video: time row y2 (literal of A07B2918)
 07BA034: 1F010000 99000000 ; theme preview: animation rect y2 = main area bottom (literal of A07B9F28)
 0886FBC: EC005F00EF002D01 81003F0083009A00 ; contact view: scrollbar child RECT {x, y, x2, y2} as int16 (template A0886FB4): EL71 236,95,239,301 (from the first row y); drawn inside the rect, so 129,63,131,154 puts the track at x 130, y 64..153 as on S68 (48..153, + icon bar)
+08785F8: 0A006400E600BE00 060038007E006B00 ; alarm clock ringing: animation RECT {x, y, x2, y2} as int16, EL71 10,100,230,190; S68 A04094D8: 6,40,126,91, y + icon bar
+0878658: BE000000 6A000000 ; alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90)
+0878674: DC000000 88000000 ; alarm clock ringing: alarm time text row y (S68 A0409554: 120)
 071070C: 00007843 00002443 ; analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it)
 087F258: 080000001200000004000000 080000000B00000001000000 ; Openwave font table: font 8 ascent/descent of the S68 font it shows
 087F26C: 090000001200000004000000 090000000B00000001000000 ; Openwave font table: font 9 ascent/descent of the S68 font it shows

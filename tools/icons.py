@@ -68,6 +68,9 @@ MANUAL.update({449: 498, 453: 502, 455: 504, 480: 529, 481: 530, 482: 531, 484: 
 # Ring volume screen (Settings > Ringtones > Volume): muted, levels 1..5, crescendo. EL71 a speaker
 # over level bars, S75 (and S68 1534..1540) a note box filled to the level over a 0..5 scale.
 MANUAL.update({1472 + k: 1516 + k for k in range(7)})
+# Alarm clock: 3 alarm on (main screen, Set), ringing animation 5, 6 (waves) and 7 (no waves). S75 has
+# 6 frames (5..9 growing waves, 10 none); EL71 5/6 get the S75 double-wave frames S68 shows (7, 8).
+MANUAL.update({3: 3, 5: 7, 6: 8, 7: 10})
 
 # Icon bar pictures. S68 and S75 have the same pictures here, S75 id = S68 id - 2.
 # Battery (EL71 A05C2200, S68 A0267528 pick the picture of the same charge state): EL71 458..479

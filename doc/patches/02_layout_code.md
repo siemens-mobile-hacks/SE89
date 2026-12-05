@@ -1159,6 +1159,31 @@ The picture screensaver is centred in an EL71 area (0,0,240,286) from templates 
 | A08784F8 | 00002b0110003f01 | 0000a5000900af00 | screensaver: icon at the bottom left (0, 299, 16, 319) -> (0, 165, 9, 175) |
 | A071070C | 1131937792 | 1126432768 | analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the 53 px dial; hour hand 0.6 of it) |
 
+## Idle alarm and reminder icons
+
+A05C31A6 draws the alarm and reminder status icons left of the idle clock: x = row x2 - time width - icon width - 1, the reminder icon left of the alarm icon. EL71 centred the icons on the row height and cleared a 16 px box behind each; S68 (A02D4BC8) puts them at the row top - 1 and clears 14x14, the size of the S68/S75 icons. With the scaled 11 px EL71 alarm icon the 16 px box reached into the first digit of the clock. The SE89 clock digits sit 1 px lower and 1 px further right in the row than the S68 ones, so the icons go to the row top and 1 px right: as on S68 they start 1 px above the digits and leave 3 px before them. A reminder icon without an alarm icon is 2 px further right, as on S68.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A05C3226 | 1 | 0 | idle alarm icon x = row x2 - time width - w - 1 -> - 0: the SE89 time width has 1 px more before the digits than S68 (A02D4BCE: - 1), so the gap to the digits is 3 px as on S68 |
+| A05C329C | 15 | 13 | idle reminder icon: cleared box x2 = x + 13, 14 px icon (S68 A02D4C0C) |
+| A05C32A4 | 15 | 13 | idle reminder icon: cleared box y2 = y + 13 (S68 A02D4C16) |
+| A05C3390 | 15 | 13 | idle alarm icon: cleared box y2 = y + 13 (S68 A02D4CCA) |
+| A05C3398 | 15 | 13 | idle alarm icon: cleared box x2 = x + 13 (S68 A02D4CD2) |
+| A05C328A | 1840 | 2000 | idle reminder icon y: adds r0,r0,r1 -> movs r0,#0: y = row top (S68 A02D4C08: row top - 1) |
+| A05C334E | 1808 | 2000 | idle alarm icon y: adds r0,r1,r0 -> movs r0,#0: y = row top (S68 A02D4C92: row top - 1) |
+| A05C3246 | 3E01 | 3602 | idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> + 2: subs r6,#1 -> adds r6,#2 (S68 A02D4BEE: + 1, 2 px right of the alarm icon; see A05C3226) |
+
+## Alarm clock ringing
+
+The ringing alarm screen (GUI A08785C4, created by A07109B4) has an animation item with its own RECT and two text items ("Alarm clock" and the alarm time) with an absolute row y, all in EL71 coordinates: the animation was drawn at y 100 and the two text rows (190, 220) below the softkey bar. S68 has the same GUI data (A04094B0..) with its values; SE89 takes them moved down by the icon bar.
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A08785F8 | 6553610,12452070 | 3670022,7012478 | alarm clock ringing: animation RECT {x, y, x2, y2} as int16, EL71 10,100,230,190; S68 A04094D8: 6,40,126,91, y + icon bar |
+| A0878658 | 190 | 106 | alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90) |
+| A0878674 | 220 | 136 | alarm clock ringing: alarm time text row y (S68 A0409554: 120) |
+
 ## GUI definitions (STD_GUI_DEFINITIONS) and screen RECTs
 
 The firmware's table of GUI metrics: margins, popup RECTs, list style paddings and item width, bar metrics with the softkey bar height. Values are the S68 table (A0A152D4..), with the popup tops moved below the icon bar. The list style's last three values are EL71-only right margins. EL71 gives popups with a header its first popup RECT and S68 its full-width one (A095ECDC, S68 A0803B8E), so the first EL71 RECT takes the S68 full-width values. Popups without a header get the EL71-only small popup RECT; like the S68 popup RECT it is the inside of the frame of the theme popup picture, which is centred on it and drawn over the empty rows around the frame (20_themes_132x176). Feedback dialogs centre their content in it; text popups (Java permission prompts, A0AF0A00 with the scroll-text GUI A0AFF922) start their text at its top.

@@ -117,6 +117,12 @@ def code_sites(L):
         (0xA0A2BE18, 0x40, 0, ''),
         (0xA05AB6F6, 0xFF, H, 'screen height 0xFF+0x41 (S68 A0252EB8: 176)'),
         (0xA05AB6F8, 0x41, 0, ''),
+        (0xA05C3226, 0x01, 0x00, 'idle alarm icon x = row x2 - time width - w - 1 -> - 0: the SE89 time width '
+         'has 1 px more before the digits than S68 (A02D4BCE: - 1), so the gap to the digits is 3 px as on S68'),
+        (0xA05C329C, 0x0F, 0x0D, 'idle reminder icon: cleared box x2 = x + 13, 14 px icon (S68 A02D4C0C)'),
+        (0xA05C32A4, 0x0F, 0x0D, 'idle reminder icon: cleared box y2 = y + 13 (S68 A02D4C16)'),
+        (0xA05C3390, 0x0F, 0x0D, 'idle alarm icon: cleared box y2 = y + 13 (S68 A02D4CCA)'),
+        (0xA05C3398, 0x0F, 0x0D, 'idle alarm icon: cleared box x2 = x + 13 (S68 A02D4CD2)'),
         (0xA05C39F8, 0xFF, H - 1, 'screen y2 0xFF+0x40 (S68 A02D533A: 175)'),
         (0xA05C39FA, 0x40, 0, ''),
         (0xA06702B6, 0xFF, H - SK, 'softkey bar top 0xFF+0x21 (S68 A02D34E0: 154)'),
@@ -489,6 +495,11 @@ def data_sites(L):
          'contact view: scrollbar child RECT {x, y, x2, y2} as int16 (template A0886FB4): EL71 236,95,239,301 '
          '(from the first row y); drawn inside the rect, so 129,63,131,154 puts the track at x 130, y 64..153 '
          'as on S68 (48..153, + icon bar)'),
+        (0xA08785F8, [100 << 16 | 10, 190 << 16 | 230], [(40 + ib) << 16 | 6, (91 + ib) << 16 | 126],
+         'alarm clock ringing: animation RECT {x, y, x2, y2} as int16, EL71 10,100,230,190; S68 A04094D8: '
+         '6,40,126,91, y + icon bar'),
+        (0xA0878658, [190], [90 + ib], 'alarm clock ringing: "Alarm clock" text row y (S68 A0409538: 90)'),
+        (0xA0878674, [220], [120 + ib], 'alarm clock ringing: alarm time text row y (S68 A0409554: 120)'),
         (0xA071070C, [0x43780000], [0x43240000],
          'analogue clock screensaver: minute hand = (248.0 - top) / 2 - 41, float 248.0 -> 164.0 (41 px on the '
          '53 px dial; hour hand 0.6 of it)'),
@@ -520,6 +531,15 @@ def insn_sites():
         (0xA05C2A46, 0x1A09, 0x3900 | MID_W, 'icon bar middle icons: subs r1,r1,r0 -> subs r1,#68'),
         (0xA05C2A48, 0x8A98, 0x4249, 'icon bar middle icons: ldrh r0,[r3,#0x14] (n again) -> negs r1,r1 '
          '(68 - 14n; r0 is still n)'),
+        # idle alarm/reminder icons left of the clock (A05C31A6, S68 A02D4BC8): S68 puts them at the row top - 1,
+        # EL71 centres them on the row height ((h - icon h) / 2 + top). The SE89 clock digits start 1 px lower
+        # in the row than the S68 ones (row top + 1), so the icons go to the row top: 1 px above the digits
+        (0xA05C328A, 0x1840, 0x2000, 'idle reminder icon y: adds r0,r0,r1 -> movs r0,#0: y = row top '
+         '(S68 A02D4C08: row top - 1)'),
+        (0xA05C334E, 0x1808, 0x2000, 'idle alarm icon y: adds r0,r1,r0 -> movs r0,#0: y = row top '
+         '(S68 A02D4C92: row top - 1)'),
+        (0xA05C3246, 0x3E01, 0x3602, 'idle reminder icon without the alarm icon: x = row x2 - time width - w - 1 -> '
+         '+ 2: subs r6,#1 -> adds r6,#2 (S68 A02D4BEE: + 1, 2 px right of the alarm icon; see A05C3226)'),
         # Openwave dialog (A01913A0, S68 A0159D84): icon box and margins in 16.16, S68 values
         # native symbol table (A0A25814): normal and cursor font [A0C60F78] (EL71 4, 15 px thin) -> 5
         (0xA0A2582C, 0x681A, 0x2205, 'symbol table font: ldr r2,[r3] -> movs r2,#5, the 15 px bold font like '
