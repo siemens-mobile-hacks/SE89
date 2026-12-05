@@ -66,7 +66,9 @@ def rect_map(L):
         (96, 259, 153, 277): ((53, 140, 84, 148), 'video progress bar'),
         (96, 259, 153, 268): ((53, 140, 84, 144), 'video progress bar, top half'),
         (96, 269, 153, 278): ((53, 145, 84, 149), 'video progress bar, bottom half'),
-        (14, 64, 226, 287): ((6, 42, 126, 153), 'number field (main area mapped)'),
+        # number edit dialog that call control opens in place of the dialer (A08528EC, created by A0666086 on
+        # message 0x6025); S68 A03F6434 has the same descriptor and header (LGP 0x23A) with the dialer 2-line field
+        (14, 64, 226, 287): ((6, 64, 126, 153), 'call control number edit dialog (S68 A03F644C 6,64,126,153)'),
         (14, 255, 239, 281): ((6, 138, 131, 153), 'dialer one-key hint, "*: Swit. off tones" (S68 A03F630C)'),
         (10, 66, 229, 287): (L['main'], 'Settings > Clock > Time/date view (A0893610; S68 A04132A4: its main area)'),
     }
