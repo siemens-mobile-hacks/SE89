@@ -6,12 +6,12 @@ inclusive. Update this file when a patch takes or frees space.
 
 | start | end | size | content | how it was verified | used by |
 |---|---|---|---|---|---|
-| 12FA094 | 15BFFFF | 2908012 (2.77 MB) | FF in `SE89_initial.bin` and in EL71v45 | FF run between the end of firmware data (12FA093) and the language pack (15C0000); load trace (below) saw only the SIM strings | **12FFF00..12FFF37** media time row stub (`02_layout_code`, ARM code); **15BFE00..15BFECF** SIM tab strings (`55_sim_tab_strings`) |
+| 12FA094 | 15BFFFF | 2908012 (2.77 MB) | FF in `SE89_initial.bin` and in EL71v45 | FF run between the end of firmware data (12FA093) and the language pack (15C0000); load trace (below) saw only the SIM strings | **12FFF00..12FFF37** media time row stub (`02_layout_code`, ARM code); **12FFF40..12FFF6B** Messages capacity line-gap stub (`02_layout_code`, Thumb code); **15BFE00..15BFECF** SIM tab strings (`55_sim_tab_strings`) |
 | 19AF718 | 1AFFFFF | 1378536 (1.31 MB) | 19AF718..19F6F4F: EL71 font data, **erased to FF** by `30_fonts_s68` (`tools/gen_fonts.py`), 292920 bytes; 19F6F50..1AFFFFF: FF in EL71v45, the unused end of the language pack before the picture resources at 1B00000 | static: the fonts are reached only through the language pack header (A15C001C/A15C0020), no pointer into the old data; load traces (below) | none |
 | 1CB3367 | 1FFFFFF | 3460249 (3.30 MB) | 1CB3367..1FEBA45: EL71 picture data, **erased to FF** by `40_pictures` (`tools/gen_pics.py`), 3376863 bytes; 1FEBA46..1FFFFFF: FF in EL71v45 | static: every PIT entry points at new data, no word outside the PIT equals an EL71 picture address; load traces (below) | none |
 
 Free ranges in use, so subtract them before using the first range: 12FA094..12FFEFF (24172 bytes),
-12FFF38..15BFDFF (2883272 bytes), 15BFED0..15BFFFF (304 bytes).
+12FFF38..12FFF3F (8 bytes), 12FFF6C..15BFDFF (2883220 bytes), 15BFED0..15BFFFF (304 bytes).
 
 ## Moving boundaries
 
@@ -52,5 +52,5 @@ downwards, so the generators keep room to grow, and the generators' erase must s
   and the media player playing. Result: no load in 19348C4..195A3DB and 195A4FC..1AFFFFF on the
   build with the fonts at 1300000 (the old font data was already unused); no load in 19AF718..1AFFFFF
   or 1CC459F..1FFFFFF (the tail start at the time) on the build with the erase; in 12FA094..15BFFFF only the SIM strings at
-  15BFE00..15BFE9D (the stub at 12FFF00 is code: instruction fetches are not loads). Control ranges
+  15BFE00..15BFE9D (the stubs at 12FFF00 and 12FFF40 are code: instruction fetches are not loads). Control ranges
   (the font table, the new fonts) logged loads as expected.
