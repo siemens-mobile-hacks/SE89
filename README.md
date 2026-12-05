@@ -72,14 +72,6 @@ Each row: the EL71 firmware on S68 hardware before the patches, SE89, and the S6
    (SE89 Siemens Mobile, SE89 DeepBlue). Select one, press **Preview** (left softkey), then
    **Activate**, and wait until "Please wait..." is gone.
 
-7. **Before you start a preinstalled Java app for the first time, set the date to 2007.** The games
-   and applications in My stuff (Brick Challenge, NY Nights, Blog2Go, Download Assistant,
-   Mobipocket Reader, PhotoEditor) are signed with a certificate that expired in 2014; at today's
-   date the phone says "Installation failed. Certificate expired!". Set Settings > Clock >
-   Time/date to any day in 2007, start each app once, then set the date back. Apps installed this
-   way keep working. In the web emulator, Advanced > Date and time > "Year 2007" starts the phone in
-   2007. Details: [doc/files/java_apps.md](doc/files/java_apps.md).
-
 ## What it looks like
 
 More screens next to the unpatched EL71 firmware and the S68's own firmware:
