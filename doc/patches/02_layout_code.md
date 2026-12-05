@@ -821,15 +821,31 @@ SE89 shows the EL71 240x130 world maps scaled to 132x72 (pictures 1606..1643, al
 
 ## Media player "Refreshing database" popup
 
-The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with children from a template at A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar at y 149. In the SE89 popup the hourglass was against the right edge and the progress bar under the popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); the hourglass picture is drawn 29 px below its rect top, so the rect starts higher.
+The popup is the small popup (STD_GUI_DEFINITIONS small popup RECT) with children from a template at A08B47B4, in EL71 pixels relative to its 219x169 popup: text, hourglass animation at x 85, progress bar at y 149. In the SE89 popup the hourglass was against the right edge and the progress bar under the popup. Laid out as on S75 (text at the top, hourglass centred under it, progress bar under the hourglass); the hourglass picture is drawn 29 px below its rect top, so the rect starts higher. The positions are relative to the popup, which is now the whole main area (0,38) instead of 6,46, so they are 6,8 more than in that layout and the children stay where they were on the screen.
 
 | EL71 address | EL71 | SE89 | what |
 |---|---|---|---|
-| A08B47B4 | 05000500d6008100 | 0300080074002d00 | media player wait popup: text (5, 5, 214, 129) -> (3, 8, 116, 45) |
-| A08B47D0 | 0300a4003500b300 | 02005a001d006100 | media player wait popup: left rect under the bar (3, 164, 53, 179) -> (2, 90, 29, 97) |
-| A08B47EC | a900a400db00b300 | 5a005a0077006100 | media player wait popup: right rect under the bar (169, 164, 219, 179) -> (90, 90, 119, 97) |
-| A08B4808 | 55001f007900ba00 | 290014004d004700 | media player wait popup: hourglass animation (the picture is drawn 29 px below the rect top) (85, 31, 121, 186) -> (41, 20, 77, 71) |
-| A08B4818 | 05009500d600a400 | 0600490071005900 | media player wait popup: progress bar (5, 149, 214, 164) -> (6, 73, 113, 89) |
+| A08B47B4 | 05000500d6008100 | 090010007a003500 | media player wait popup: text (5, 5, 214, 129) -> (9, 16, 122, 53) |
+| A08B47D0 | 0300a4003500b300 | 0800620023006900 | media player wait popup: left rect under the bar (3, 164, 53, 179) -> (8, 98, 35, 105) |
+| A08B47EC | a900a400db00b300 | 600062007d006900 | media player wait popup: right rect under the bar (169, 164, 219, 179) -> (96, 98, 125, 105) |
+| A08B4808 | 55001f007900ba00 | 2f001c0053004f00 | media player wait popup: hourglass animation (the picture is drawn 29 px below the rect top) (85, 31, 121, 186) -> (47, 28, 83, 79) |
+| A08B4818 | 05009500d600a400 | 0c00510077006100 | media player wait popup: progress bar (5, 149, 214, 164) -> (12, 81, 119, 97) |
+
+## Wait popup icon box
+
+Icon popups built by A0A2F94A take their icon box {w, h} from +0x120 of a popup style. In all nine styles it is the EL71 58x154. The wait popup (A0958BB2: Settings > Network > Network info, styles A0C41E2C / A0C41D04) centres the box on the popup, so in the 116 px SE89 main area it reached y 171: its background was a dim box over the left softkey, the 4-ball animation stuck out of the popup frame and "Please wait" wrapped in the 50 px left next to the box. 32x80 is the feedback dialog box width and the S68 box height (the animation is 78 px); the text follows at x 43 as on S68. The popup itself is the small popup RECT, now the whole main area (see GUI definitions).
+
+| EL71 address | EL71 | SE89 | what |
+|---|---|---|---|
+| A084F51C | 58,154 | 32,80 | popup style A084F3FC: icon box 58x154 -> 32x80 |
+| A084F644 | 58,154 | 32,80 | popup style A084F524: icon box 58x154 -> 32x80 |
+| A0879ED0 | 58,154 | 32,80 | popup style A0879DB0: icon box 58x154 -> 32x80 |
+| A0C41E24 | 58,154 | 32,80 | popup style A0C41D04: icon box 58x154 -> 32x80 |
+| A0C41F4C | 58,154 | 32,80 | popup style A0C41E2C: icon box 58x154 -> 32x80 |
+| A0C4229C | 58,154 | 32,80 | popup style A0C4217C: icon box 58x154 -> 32x80 |
+| A0C8D8C4 | 58,154 | 32,80 | popup style A0C8D7A4: icon box 58x154 -> 32x80 |
+| A0CBC1AC | 58,154 | 32,80 | popup style A0CBC08C: icon box 58x154 -> 32x80 |
+| A0CBD364 | 58,154 | 32,80 | popup style A0CBD244: icon box 58x154 -> 32x80 |
 
 ## "Keypad locked" message
 
@@ -1001,7 +1017,7 @@ The firmware's table of GUI metrics: margins, popup RECTs, list style paddings a
 |---|---|---|---|
 | A0C429AC | 6,3,4,2000,6,4 | 4,2,4,2000,8,4 | STD_GUI_DEFINITIONS margins (S68 A0A152D4) |
 | A0C429CC | 10,60,229,283 | 6,58,125,133 | STD_GUI_DEFINITIONS popup RECT (S68 6,42,125,133; top moved below icon bar) |
-| A0C429DC | 10,71,229,240 | 6,46,125,144 | STD_GUI_DEFINITIONS small popup RECT (EL71 only; y mapped into the main area, height 98 so the media player wait popup fits as on S75) |
+| A0C429DC | 10,71,229,240 | 0,38,131,153 | STD_GUI_DEFINITIONS small popup RECT (EL71 only; popups without a header: wait, keypad locked, media player wait). The whole main area as the S68 wait popup: the 132x116 theme popup picture is centred on it (frame at y 53..138) and the white fill of the wait popup covers the main area; with 6,46,125,144 the fill was 12 px narrower than the picture and the frame hung below the popup |
 | A0C429EC | 0,60,239,283 | 0,41,131,150 | STD_GUI_DEFINITIONS full-width popup RECT (S68 0,25,131,150) |
 | A0C42B68 | 8 | 11 | list style (S68 A0A15468) |
 | A0C42B78 | 4,6,6,6,6,6,4,4,1,0,2,0,232,1,4,10,8,10 | 3,3,3,8,6,8,2,2,1,0,1,0,116,1,4,8,6,8 | list style paddings (S68 A0A15478), top margin is read at +0x30 by A095E7A4; +0x38 is the fixed list height of menus with flag 0x8000 (A095B2F8, e.g. Vibration, Profiles > Change sett.): EL71 232 = its main area 56..287, S68 130; SE89 main area 38..153 = 116, with 130 the gap between rows was spread over 14 px too many and the last row ran under the softkeys; the last three are EL71-only right margins (+0x44/48/4C), S68 uses the left ones (+0x14/18/1C) |
