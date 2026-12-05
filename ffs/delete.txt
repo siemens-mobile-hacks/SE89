@@ -1,0 +1,2 @@
+# Files removed from the flash before ffs/ is installed (tools/ffs.mjs), see doc/files/themes.md
+/Data/Themes/DeepBlue.sdt

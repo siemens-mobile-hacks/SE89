@@ -5,3 +5,4 @@ tmp/
 screenshots/explore/
 themes/
 tools/__pycache__/
+ffs/Data/Themes/*.sdt
