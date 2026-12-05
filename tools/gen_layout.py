@@ -794,7 +794,35 @@ def byte_sites():
          'movs r1,#0xff; adds r1,#0x26; lsls r0,r0,#5 -> movs r1,#18; muls r0,r1; movs r1,#161'),
         (0xA03039FC, '0a101a101a', '0a100e100e',
          'romized Java (FlexMenu list icons): newarray; bipush 26; bipush 26 -> 14, 14 (S68 A06024D8)'),
-    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + capacity_sites() + dialer_wallpaper_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites() + popup_text_inset_sites()
+    ] + calendar_table_sites() + please_wait_sites() + city_sites() + worldmap_sites() + media_wait_sites() + dictaphone_sites() + keylock_sites() + screensaver_sites() + media_bar_sites() + capacity_sites() + dialer_wallpaper_sites() + memassist_tab_sites() + progress_bar_sites() + stopwatch_sites() + popup_text_inset_sites() + menu_search_row_sites()
+
+
+def menu_search_row_sites():
+    """Menu with the search field (Menu index, main menu > Options > Search): list rows under the field.
+
+    Menu_Draw (A095BBF8) draws its item widgets in a loop (A095BED0..A095BEFE): every item that is not
+    hidden, not the header and not the softkeys ([sp+0x20], [sp+0x1C]) is drawn through its vtable, and
+    the search field ([gui+0x1A4], shown when [field+0xA8] != 0) is drawn after it (A095BAB6) at the
+    bottom of the main area, y 134..153. The rows are 18 px from y 38, so the hidden sixth row (128..145)
+    was drawn too and the field covered it from y 134 only: the top glyph row of its text (y 133) stayed
+    visible as a stray mark. S68 rows end so that its hidden row's glyphs start at y 135, under the field.
+    The checks and the draw call of the loop now go to a Thumb stub in free flash that also skips an item
+    whose RECT ([item]) has its centre at or below the field top and starts above the field bottom (the
+    scrollbar and the separator rows overlap the field too, but their centres are above it):
+
+        if (item == [sp+0x20] || item == [sp+0x1C]) return
+        f = [gui+0x1A4]
+        if (f && [f+0xA8] && [f] && [item] && item.y1 + item.y2 >= 2 * f.y1 && item.y1 <= f.y2) return
+        item->vtable[0](item)
+    """
+    stub = ('70B50400136A984224D0D369984221D0114BCE58002E19D0A823F358002B15D03668002E12D02568002D0FD0'
+            '0223EA5E0623E85E12180223F15E49008A4205DBEA5E0623F15E8A4200DC03E0200041680968884770BDC046A4010000')
+    return [
+        (0xA095BEE4, '0899884205d00799884202d0416809688847', '211c6a46014b984703e0c04601fe2fa1c046',
+         'Menu_Draw item loop: ldr r1,[sp,#0x20]; cmp; beq; ldr r1,[sp,#0x1c]; cmp; beq; draw via vtable -> '
+         'adds r1,r4,#0; mov r2,sp; ldr r3,=A12FFE01; blx r3; b A095BEF6 (literal)'),
+        (0xA12FFE00, 'FF' * (len(stub) // 2), stub, 'menu rows: skip a row under the search field (Thumb code)'),
+    ]
 
 
 def popup_text_inset_sites():

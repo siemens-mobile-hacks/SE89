@@ -596,8 +596,17 @@ SECTIONS = [
      'x 6..125, y 134..153 as on S68 and S75. The typed text goes into a canvas from field x + the inset at '
      '+0x14 of the search field config A0C42A14 (A0A2EC3C). EL71 has 35, for its 220x32 picture with a wider '
      'magnifier box, so the text started at x 42, 15 px into the white field. S68 and S75 start it at x 29, '
-     '2 px after the magnifier box: the inset is 22.',
-     [(0xA0C42A28, 0xA0C42A28)]),
+     '2 px after the magnifier box: the inset is 22. The list rows are 18 px from y 38, so the hidden sixth '
+     'row (y 128..145) was drawn as well and the field covered it from y 134: the top glyph row of its text '
+     '(y 133) stayed visible as a 4x1 mark (S68 rows put the hidden row\'s glyphs at y 135, under the field). '
+     'Menu_Draw (A095BBF8) draws the item widgets in a loop (A095BED0..A095BEFE) and the field after it '
+     '(A095BAB6). The loop\'s header/softkey checks and its draw call now go to a Thumb stub at A12FFE00 '
+     '(free flash, see doc/free_space.md) that does the same and also skips an item whose RECT ([item]) has '
+     'its centre at or below the top of the shown search field ([gui+0x1A4], shown when [field+0xA8] != 0; '
+     'its RECT [field]) and starts above the field bottom. The scrollbar and the separator rows overlap the '
+     'field as well but have their centre above it, so they are still drawn. y 128..133 keep the list '
+     'background, the field is unchanged (y 134..153).',
+     [(0xA0C42A28, 0xA0C42A28), (0xA095BEE4, 0xA095BEE4), (0xA12FFE00, 0xA12FFE00)]),
     ('Scrolling text screen margin',
      'The scrolling text screen (redraw A0AFF434; Messages > Inst. message welcome text, Settings > Phone '
      '> Identity no. and other text pages) starts its text at a left margin from STD_GUI_DEFINITIONS +0x34 '
