@@ -42,7 +42,7 @@ Each row: the EL71 firmware on S68 hardware before the patches, SE89, and the S6
    4. every numbered patch but 90, in the order of their numbers (today `01_layout_rects.vkp`,
       `02_layout_code.vkp`, `20_themes_132x176.vkp`, `25_boot_logo.vkp`, `30_fonts_s68.vkp`,
       `40_pictures.vkp`, `45_openwave.vkp`, `50_java_list_date.vkp`, `55_sim_tab_strings.vkp`,
-      `60_model_s68.vkp`)
+      `60_model_s68.vkp`, `65_side_keys.vkp`)
    5. *Optional:* `90_optional_erase_free_space.vkp`. It only erases old font and picture data that
       SE89 no longer uses; the phone works the same without it. It is large and takes a while.
 

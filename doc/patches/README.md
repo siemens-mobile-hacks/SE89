@@ -29,6 +29,8 @@ SE89 patches:
 - [55_sim_tab_strings](55_sim_tab_strings.md): "<Own numbers>" and "<Protected SIM>" with spaces (Contacts SIM tab)
 - [60_model_s68](60_model_s68.md): model "S68" in the flash info block, so emulators without a
   device (pmb887x-emu, the web emulator page) pick the siemens-s68 board
+- [65_side_keys](65_side_keys.md): side keys as EL71 music keys: left top show/hide the player,
+  left bottom play/pause, right rocker volume (goes with the side key and joker lines of `fak.pd`)
 
 Optional patch (not needed for the UI; `build.py --no-optional` leaves it out):
 
@@ -44,7 +46,7 @@ documented in [doc/files](../files/):
 - [themes](../files/themes.md): the .sdt themes in `0:\Themes\`, EL71 DeepBlue removed
 - [built-in theme](../files/builtin_theme.md): the "Standard" theme in `2:\Default\` at 132x176, its
   240x320 theme cache removed
-- [fak.pd](../files/fak.md): S68 key assignments (softkeys, joystick, keys 5/6, jokers, side keys) and one-key hints in the dialer (`SHOW_FUNCTION=1`), `2:\Default\PD\`
+- [fak.pd](../files/fak.md): S68 key assignments (softkeys, joystick, keys 5/6), EL71 joker and side key lines for 65_side_keys, and one-key hints in the dialer (`SHOW_FUNCTION=1`), `2:\Default\PD\`
 - [Java apps](../files/java_apps.md): no files; the preinstalled Java apps start once the phone's date
   is set to 2007
 

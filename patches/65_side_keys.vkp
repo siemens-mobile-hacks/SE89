@@ -1,0 +1,13 @@
+;EL71v45
+;SE89: S68 side keys as on EL71: left top = music key (show/hide the player), left bottom = play/pause, right rocker = volume
+;See doc/patches/65_side_keys.md
+
+;keypad port 2 table of HWID 28 (A08089D4+C8, the one SE89 uses): {~bitmask, key code}, bits 1..4 = matrix [1..4,10]
+;[1,10] right rocker lower: 14 (EL71 camera) -> 0E (volume down)
+808AA8: 14 0E
+;[2,10] right rocker upper: 15 (EL71 PTT) -> 0D (volume up)
+808AB0: 15 0D
+;[3,10] left top (S68 dictaphone key): 0D (volume up) -> 11 (EL71 music key)
+808AB8: 0D 11
+;[4,10] left bottom (S68 PTT key): 0E (volume down) -> 1D (EL71 play/pause key)
+808AC0: 0E 1D
