@@ -109,7 +109,8 @@ def rect_at(L):
     return out
 
 
-def gen_rects(ref, L):
+def gen_rects(ref, L, skip=()):
+    """skip: (start, end) file offsets written by 02_layout_code.vkp; RECTs there are left to it."""
     lines = []
     m = rect_map(L)
     at = rect_at(L)
@@ -123,6 +124,8 @@ def gen_rects(ref, L):
                 found.append((p, old, new, what))
             p = ref.find(pat, p + 1, code_end)
     for p, old, new, what in sorted(found):
+        if any(p < b and p + 8 > a for a, b in skip):
+            continue
         new, what = at.get(p, (new, what))
         lines.append(f'{p:07X}: {pack(old).hex().upper()} {pack(new).hex().upper()} ; {what} {old} -> {new}')
     return lines
@@ -1419,9 +1422,32 @@ def main():
     a = ap.parse_args()
     L = layout(a.ib)
     ref = open(os.path.join(ROOT, 'SE89_initial.bin'), 'rb').read()
-    write_vkp('01_layout_rects.vkp', f'SE89: GUI RECTs for 132x176 (icon bar {a.ib}px)', gen_rects(ref, L))
-    write_vkp('02_layout_code.vkp', f'SE89: hardcoded geometry in code for 132x176 (icon bar {a.ib}px)',
-              gen_code(ref, L) + [''] + gen_insns(ref) + [''] + gen_data(ref, L))
+    code = gen_code(ref, L) + [''] + gen_insns(ref) + [''] + gen_data(ref, L)
+    code_ranges = record_ranges(code)
+    rects = gen_rects(ref, L, code_ranges)
+    check_overlaps(record_ranges(rects) + code_ranges)
+    write_vkp('01_layout_rects.vkp', f'SE89: GUI RECTs for 132x176 (icon bar {a.ib}px)', rects)
+    write_vkp('02_layout_code.vkp', f'SE89: hardcoded geometry in code for 132x176 (icon bar {a.ib}px)', code)
+
+
+def record_ranges(lines):
+    """VKP lines -> [(start, end)] of the bytes each record writes."""
+    out = []
+    for l in lines:
+        if not l or l[0] == ';':
+            continue
+        addr, data = l.split(';')[0].split(':')
+        new = data.split()[-1]
+        out.append((int(addr, 16), int(addr, 16) + len(new) // 2))
+    return out
+
+
+def check_overlaps(ranges):
+    last = (0, 0)
+    for r in sorted(ranges):
+        if r[0] < last[1]:
+            raise SystemExit(f'records overlap: {last[0]:07X}..{last[1]:07X} and {r[0]:07X}..{r[1]:07X}')
+        last = max(last, r, key=lambda x: x[1])
 
 
 if __name__ == '__main__':

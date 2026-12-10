@@ -197,15 +197,22 @@ def preview(fonts, path, text='Messages Settings 12:45 Options Back Hello! Пр�
     subprocess.run(['convert', 'pgm:-', '-scale', '200%', path], input=pgm, check=True)
 
 
-def vkp_lines(base, start, new, width=32):
-    """Lines for the chunks of new (at start) that differ from base."""
+def vkp_lines(base, start, new, width=32, skip=None):
+    """Lines for the chunks of new (at start) that differ from base; chunks are cut at skip = (a, b), which
+    another record writes (the font table)."""
     o = start - 0xA0000000
     lines = []
     for i in range(0, len(new), width):
-        chunk = new[i:i + width]
-        old = base[o + i:o + i + len(chunk)]
-        if old != chunk:
-            lines.append(f'{o + i:07X}: {old.hex().upper()} {chunk.hex().upper()}')
+        parts = [(i, min(i + width, len(new)))]
+        if skip:
+            s0, s1 = skip[0] - start, skip[1] - start
+            parts = [(max(a, b0), min(b, b1)) for a, b in parts for b0, b1 in ((a, s0), (s1, b))]
+            parts = [(a, b) for a, b in parts if a < b]
+        for a, b in parts:
+            chunk = new[a:b]
+            old = base[o + a:o + b]
+            if old != chunk:
+                lines.append(f'{o + a:07X}: {old.hex().upper()} {chunk.hex().upper()}')
     return lines
 
 
@@ -249,7 +256,7 @@ def main():
     lines = [f';S68v52 fonts in EL71 format over the EL71 fonts at {start:08X}..{used:08X} (font table',
              f';{hole[0]:08X}..{hole[1]:08X} stays); the rest, {used:08X}..{end:08X}, is unused (erased by the optional',
              ';90_optional_erase_free_space.vkp)', '']
-    lines += vkp_lines(base, start, image[:used - start])
+    lines += vkp_lines(base, start, image[:used - start], skip=hole)
     lines += ['', ';EL71 font entries -> S68 fonts (glyph array, height, index table, ranges, fallback char)']
     for eid in range(12):
         e = table + 24 * eid
